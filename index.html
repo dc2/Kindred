@@ -393,6 +393,29 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
   .rpicks{grid-template-columns:1fr}.rpicks>.btn{justify-self:center;margin:0;transform:rotate(90deg)}
   .otd,.duprow{grid-template-columns:1fr}
 }
+
+/* time travel */
+.ctl-tt{left:50%;bottom:76px;transform:translateX(-50%);width:min(620px,calc(100% - 40px));gap:12px;padding:6px 8px 6px 6px;animation:ttIn .35s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ttIn{from{opacity:0;transform:translate(-50%,12px)}}
+.ctl .tt-play{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;flex:none}
+.ctl .tt-play:hover{background:var(--brand-ink)}
+.tt-play .i-pause,.tt-play.on .i-play{display:none}.tt-play.on .i-pause{display:block}
+.tt-read{display:flex;flex-direction:column;min-width:118px;line-height:1.15}
+.tt-read b{font:600 22px/1 var(--serif);font-variant-numeric:tabular-nums}
+.tt-read span{font-size:12px;color:var(--muted);white-space:nowrap}
+#ttRange{flex:1;min-width:60px;appearance:none;-webkit-appearance:none;height:6px;border-radius:3px;cursor:pointer;
+  background:linear-gradient(to right,var(--brand-ink) var(--p,50%),color-mix(in oklab,var(--ink) 14%,transparent) var(--p,50%))}
+#ttRange::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--brand-ink);box-shadow:var(--shadow)}
+#ttRange::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--brand-ink)}
+.stage.tt .card{transition:opacity .25s,filter .25s,border-color .2s,box-shadow .2s,background-color .3s,color .3s,scale .3s,translate .2s}
+.stage.tt .card.tt-unborn{opacity:.12;filter:grayscale(1)}
+.stage.tt .card.tt-gone{opacity:.32;filter:grayscale(.9)}
+.stage.tt .card.tt-unk{opacity:.22;filter:grayscale(1)}
+.stage.tt .card.tt-alive:not(.sel){border-color:var(--brand-ink)}
+.stage.tt .card[data-age]::after{content:'age ' attr(data-age);position:absolute;top:-10px;right:14px;padding:2px 8px;border-radius:9px;background:var(--brand-ink);color:#fff;font:700 11px/1.3 var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgb(0 0 0/.15)}
+.stage.tt .fseg.tt-unborn,.stage.tt .fseg.tt-unk{opacity:.12}
+.stage.tt .fseg.tt-gone{opacity:.35;filter:grayscale(.8)}
+@media (max-width:720px){.ctl-tt{top:66px;bottom:auto;left:12px;right:12px;width:auto;transform:none;gap:8px;animation:fade .3s both}.tt-read{min-width:76px}.tt-read b{font-size:18px}.tt-read span{font-size:11px}}
 @media (max-width:900px){.hint{display:none}}
 
 @media (max-width:980px){
@@ -478,6 +501,12 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
         <div class="legend" id="legend" hidden></div>
       </div>
       <div class="hlpill" id="hlPill" hidden><span id="hlText"></span><button id="hlClose" title="Clear highlight (Esc)" aria-label="Clear highlight"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="ctl ctl-tt" id="ttBar" hidden>
+        <button id="ttPlay" class="tt-play" aria-label="Play" title="Play through the years"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></button>
+        <div class="tt-read"><b id="ttYear"></b><span id="ttOut"></span></div>
+        <input type="range" id="ttRange" step="1" aria-label="Year">
+        <button id="ttClose" aria-label="Stop time travel" title="Stop time travel (T)"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
       <div class="ctl ctl-gen" id="genTime" hidden>
         <button class="tog" id="tlGroup" aria-pressed="true" title="Group lives by generation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M8 11h12M4 16h7M9 20h9"/></svg>By generation</button>
         <span class="shown" id="tlOut"></span>
@@ -486,10 +515,12 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
       <div class="ctl ctl-gen" id="genTree" hidden>
         <button class="tog" id="resetBtn" title="Back to the full tree of the starting person (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
         <span class="shown" id="shownOut"></span>
+        <button class="tog" data-tt aria-pressed="false" title="Time travel: who was alive in a given year (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time travel</button>
         <span class="hint">Expand with <b class="chip">⌃</b><b class="chip">⌄</b><b class="chip">+2</b> · hover to trace a line · double-click to re-centre</span>
       </div>
       <div class="ctl ctl-gen" id="genFan" hidden>
         <div class="step"><label><span class="lf">Generations</span><span class="ls">Gen.</span></label><button data-step="fanGens:-1" aria-label="Fewer generations"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanOut"></output><button data-step="fanGens:1" aria-label="More generations"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
+        <button class="tog" data-tt aria-pressed="false" title="Time travel: who was alive in a given year (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lf">Time travel</span></button>
         <div class="seg" id="spanSeg"><button data-span="180">Half</button><button data-span="270">¾</button><button data-span="360">Full</button></div>
       </div>
       <div class="ctl ctl-zoom" id="zoomCtl" hidden>
@@ -9230,7 +9261,7 @@ const tip = $('#tip'), dlg = $('#dlg');
 
 const prefs = Object.assign({view: 'tree', anc: 3, desc: 2, sib: true, fanGens: 6, fanSpan: 270, panel: innerWidth > 980, lens: 'default', tlGroup: true}, ls.get('kindred.prefs', {}));
 const savePrefs = () => ls.set('kindred.prefs', prefs);
-const state = {focus: null, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', media: new Map(), urls: new Map(), tok: new Map(), untok: new Map()};
+const state = {tt: null, focus: null, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', media: new Map(), urls: new Map(), tok: new Map(), untok: new Map()};
 
 /* ---------- camera ---------- */
 const cam = {x: 0, y: 0, k: 1};
@@ -9437,7 +9468,7 @@ function renderTree(opts = {}){
   for (const n of L.nodes){ x1 = Math.min(x1, n.x - W / 2); x2 = Math.max(x2, n.x + W / 2); y1 = Math.min(y1, n.y - H / 2); y2 = Math.max(y2, n.y + H / 2); }
   lastBounds = {x1, y1, x2, y2};
   renderLegend([...new Set(L.nodes.map(n => n.pid))]);
-  applyHL();
+  applyHL(); applyTT();
 
   const dur = opts.instant || reduced ? 0 : 640;
   cancelAnimationFrame(nodeRaf);
@@ -9690,7 +9721,7 @@ function renderFan(opts = {}){
   if (!reduced){ fanLayer.classList.remove('fan-in'); void fanLayer.getBoundingClientRect(); fanLayer.classList.add('fan-in'); }
   if (opts.initial || opts.refit) animateCam(fitBounds(bounds, 1.2), opts.initial ? 0 : 400);
   renderLegend([...new Set([...fanLayer.querySelectorAll('.fseg[data-pid]')].map(g => g.dataset.pid))]);
-  applyHL();
+  applyHL(); applyTT();
 }
 fanLayer.addEventListener('click', e => {
   if (dragDist > 5) return;
@@ -9943,6 +9974,7 @@ function render(opts = {}){
   } else if (prefs.view === 'time') renderTimeline(opts);
   else renderFan(opts);
   updateAxis();
+  if (prefs.view === 'time') applyTT();
 }
 function clearLayers(){
   cardsEl.textContent = ''; cardEls = new Map(); linkLayer.textContent = ''; linkEls = []; fanLayer.innerHTML = '';
@@ -10068,7 +10100,7 @@ function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
     ${k(['/'], 'Search')}${k(['Enter'], 'Re-centre the tree on the selected person')}${k(['R'], 'Reset the tree')}${k(['↑'], 'Go to father')}${k(['⇧', '↑'], 'Go to mother')}${k(['↓'], 'Go to first child')}
-    ${k(['←', '→'], 'Previous or next sibling')}${k(['Alt', '←'], 'Back in history')}${k(['1', '2', '3'], 'Tree, fan chart or timeline')}${k(['Esc'], 'Clear a highlight')}
+    ${k(['←', '→'], 'Previous or next sibling')}${k(['Alt', '←'], 'Back in history')}${k(['1', '2', '3'], 'Tree, fan chart or timeline')}${k(['T'], 'Time travel')}${k(['Esc'], 'Clear a highlight')}
     ${k(['+', '−'], 'Zoom')}${k(['F'], 'Fit to screen')}${k(['C'], 'Center on person')}${k(['I'], 'Toggle details panel')}${k(['O'], 'Open a file')}
   </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to expand ancestors, descendants and siblings, and double-click to re-centre the tree on someone. Rest the pointer on a card to trace their direct line.</p>`);
 }
@@ -10109,7 +10141,7 @@ async function loadText(text, name, opts = {}){
   $('#fileCount').textContent = `${D.people.size.toLocaleString()} people`;
   for (const id of ['fileChip', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'lensBox']) $('#' + id).hidden = false;
   $('#welcome').hidden = true;
-  lensCache = null; state.hl = null;
+  lensCache = null; state.hl = null; state.tt = null;
   clearLayers();
   setPanel(prefs.panel && innerWidth > 720);
   render({initial: true});
@@ -10128,7 +10160,7 @@ async function loadFile(file){
 function closeFile(){
   D = null; state.focus = null;
   idb.del();
-  state.hl = null; lensCache = null; clearLayers();
+  state.hl = null; lensCache = null; clearLayers(); setTT(false);
   stage.classList.remove('dimmed');
   for (const id of ['fileChip', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'genTree', 'genFan', 'genTime', 'lensBox', 'legend', 'hlPill']) $('#' + id).hidden = true;
   app.classList.add('no-panel');
@@ -10181,7 +10213,7 @@ document.addEventListener('keydown', e => {
   const typing = e.target.closest && e.target.closest('input,textarea,select,[contenteditable]');
   if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)){ if (D){ e.preventDefault(); q.focus(); q.select(); } return; }
   if (typing || dlg.open || e.metaKey || e.ctrlKey) return;
-  if (e.key === 'Escape'){ closeMenu(); if (clearHL()) return; if (innerWidth <= 980 && prefs.panel) setPanel(false); return; }
+  if (e.key === 'Escape'){ closeMenu(); if (clearHL()) return; if (state.tt){ setTT(false); return; } if (innerWidth <= 980 && prefs.panel) setPanel(false); return; }
   if (e.key === 'o' || e.key === 'O'){ $('#fileIn').click(); return; }
   if (e.key === '?'){ showKeys(); return; }
   if (!D || e.altKey) return;
@@ -10207,6 +10239,7 @@ document.addEventListener('keydown', e => {
     case 'r': case 'R': if (prefs.view === 'tree') resetTree(); break;
     case '2': setView('fan'); break;
     case '3': setView('time'); break;
+    case 't': case 'T': if (prefs.view !== 'time') setTT(!state.tt); break;
   }
 });
 
@@ -10936,6 +10969,72 @@ function storyOf(p){
   const paras = out.map(x => x ?? '\u0001').join(' ').split('\u0001').map(x => x.trim()).filter(Boolean);
   return out.filter(Boolean).length > 1 || fa || mo || bd ? paras.map(x => `<p>${x}</p>`).join('') : '';
 }
+
+/* =====================================================================
+   Time travel — who was alive in a given year
+   ===================================================================== */
+const ttBar = $('#ttBar'), ttRange = $('#ttRange'), ttPlay = $('#ttPlay');
+let ttRaf = 0;
+function ttBounds(){
+  const NOW = new Date().getFullYear();
+  let lo = Infinity;
+  for (const p of D.people.values()){ const r = lifeRange(p); if (r && !r.estS) lo = Math.min(lo, r.s); }
+  return {lo: lo === Infinity ? NOW - 300 : Math.floor(lo / 10) * 10, hi: NOW};
+}
+function setTT(on){
+  stopTT();
+  if (on && D){
+    const b = ttBounds(), r = lifeRange(P(state.focus));
+    const y = state.tt?.year ?? (r ? Math.min(r.s + 25, r.e) : Math.round((b.lo + b.hi) / 2));
+    state.tt = {year: clamp(y, b.lo, b.hi)};
+    ttRange.min = b.lo; ttRange.max = b.hi; ttRange.value = state.tt.year;
+  } else state.tt = null;
+  applyTT();
+}
+function applyTT(){
+  const on = !!state.tt && prefs.view !== 'time';
+  stage.classList.toggle('tt', on);
+  ttBar.hidden = !on;
+  for (const b of document.querySelectorAll('[data-tt]')) b.setAttribute('aria-pressed', on);
+  const els = document.querySelectorAll('#cards .card, #fanLayer .fseg[data-pid]');
+  if (!on){ for (const el of els){ el.classList.remove('tt-alive', 'tt-unborn', 'tt-gone', 'tt-unk'); delete el.dataset.age; } return; }
+  const y = state.tt.year, seen = new Set();
+  let alive = 0;
+  for (const el of els){
+    const pid = el.dataset.pid, r = lifeRange(P(pid));
+    const st = !r ? 'unk' : y < r.s ? 'unborn' : y > r.e ? 'gone' : 'alive';
+    el.classList.toggle('tt-alive', st === 'alive'); el.classList.toggle('tt-unborn', st === 'unborn');
+    el.classList.toggle('tt-gone', st === 'gone'); el.classList.toggle('tt-unk', st === 'unk');
+    if (st === 'alive' && !r.estS) el.dataset.age = y - r.s; else delete el.dataset.age;
+    if (st === 'alive' && !seen.has(pid)){ seen.add(pid); alive++; }
+  }
+  const era = ERAS.find(([a, b]) => y >= a && y <= b);
+  $('#ttYear').textContent = y;
+  $('#ttOut').textContent = `${alive} alive${era ? ' · ' + era[2] : ''}`;
+  ttRange.value = y;
+  ttRange.style.setProperty('--p', ((y - ttRange.min) / (ttRange.max - ttRange.min) * 100).toFixed(2) + '%');
+}
+function stopTT(){ cancelAnimationFrame(ttRaf); ttRaf = 0; ttPlay.classList.remove('on'); ttPlay.setAttribute('aria-label', 'Play'); }
+function playTT(){
+  if (ttRaf){ stopTT(); return; }
+  if (+ttRange.value >= +ttRange.max) state.tt.year = +ttRange.min;
+  ttPlay.classList.add('on'); ttPlay.setAttribute('aria-label', 'Pause');
+  let last = performance.now(), acc = 0;
+  const step = now => {
+    acc += (now - last) / 1000 * 9; last = now; // nine years a second
+    if (acc >= 1){
+      state.tt.year = Math.min(+ttRange.max, state.tt.year + Math.floor(acc)); acc %= 1;
+      applyTT();
+      if (state.tt.year >= +ttRange.max){ stopTT(); return; }
+    }
+    ttRaf = requestAnimationFrame(step);
+  };
+  ttRaf = requestAnimationFrame(step);
+}
+ttRange.addEventListener('input', () => { stopTT(); state.tt.year = +ttRange.value; applyTT(); });
+ttPlay.onclick = () => playTT();
+$('#ttClose').onclick = () => setTT(false);
+for (const b of document.querySelectorAll('[data-tt]')) b.onclick = () => setTT(!state.tt);
 
 /* ---------- start ---------- */
 {
