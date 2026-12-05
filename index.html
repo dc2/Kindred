@@ -11264,10 +11264,25 @@ function exportSVG(){
   const slug = title.replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
   return {text, w, h, name: slug};
 }
-function download(blob, name){
+// inside Claude the page saves through the downloads capability; opened as a plain file it uses a link
+const dlReady = window.claude && typeof window.claude.use === 'function'
+  ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+async function download(blob, name){
+  const ns = await dlReady;
+  if (ns){
+    try { await ns.save({filename: name, data: blob}); return true; }
+    catch (e){
+      const code = e && e.code;
+      if (code === 'declined') return false;
+      if (code === 'rate_limited'){ toast('Another save is waiting for your answer — try again in a moment.'); return false; }
+      if (code === 'host_unavailable'){ toast('This app cannot save files — open Kindred in a browser to download.'); return false; }
+      toast('Could not save the file' + (e && e.message ? ': ' + e.message : '.')); return false;
+    }
+  }
   const a = document.createElement('a'), u = URL.createObjectURL(blob);
   a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 4000);
+  return true;
 }
 function svgToPNG(ex){
   return new Promise((res, rej) => {
@@ -11297,7 +11312,7 @@ function openExport(){
     const bt = e.target.closest('[data-ex]'); if (!bt) return;
     if (bt.dataset.ex === 'svg'){ download(new Blob([ex.text], {type: 'image/svg+xml'}), ex.name + '.svg'); return; }
     busy('Rendering the image…');
-    try { const r = await svgToPNG(ex); download(r.blob, ex.name + '.png'); busy(null); toast(`Saved ${ex.name}.png (${r.w.toLocaleString()} × ${r.h.toLocaleString()} px)`); }
+    try { const r = await svgToPNG(ex); busy(null); if (await download(r.blob, ex.name + '.png')) toast(`Saved ${ex.name}.png (${r.w.toLocaleString()} × ${r.h.toLocaleString()} px)`); }
     catch (err){ busy(null); toast('Could not make the PNG: ' + err.message + '. Try the SVG instead.'); }
   });
 }
