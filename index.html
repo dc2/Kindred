@@ -376,6 +376,9 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .kd-nm{font:600 13px var(--sans);fill:var(--ink)}
 .kd-yr{font:500 12px var(--sans);fill:var(--muted)}
 .acts2{display:flex;justify-content:flex-end;margin-top:10px}
+.bars.pc .barrow{grid-template-columns:170px minmax(0,1fr) 128px}
+.bars.pc .v{white-space:nowrap}.bars.pc .v b{color:var(--ink);font-weight:600;margin-right:4px}
+.bars.pc .tr i{background:color-mix(in oklab,var(--brand-ink) calc(40% + var(--t) * 60%),var(--b3))}
 .duprow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;border-bottom:1px solid var(--cardline)}
 .duprow .pr{width:100%;margin:0}
 .otd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-bottom:22px}
@@ -429,7 +432,7 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .panel .star[aria-pressed=true]{color:#d4a017}
 .panel .star[aria-pressed=true] svg{fill:currentColor;transform:scale(1.1)}
 .panel .star:active svg{transform:scale(.8)}
-.ph{padding-right:100px}
+.ph{padding-right:30px;padding-top:40px}
 .cstar{position:absolute;right:9px;top:7px;width:14px;height:14px;color:#d4a017;line-height:0}
 .cstar svg{width:14px;height:14px;fill:currentColor;stroke-width:1}
 .sel .cstar{color:#ffd75e}
@@ -10812,18 +10815,42 @@ function researchChecks(){
   ];
   return {odd, ends, dups, miss, n};
 }
+// how much of each generation of ancestors is known (Ahnentafel slots), and who appears twice
+function pedigreeCompleteness(root, G = 12){
+  let gen = [root];
+  const rows = [], seen = new Map();
+  for (let g = 1; g <= G; g++){
+    const next = [];
+    for (const id of gen){ const f = id ? parentFamily(P(id)) : null; next.push(f?.husb || null, f?.wife || null); }
+    const ids = next.filter(Boolean);
+    if (!ids.length) break;
+    for (const id of ids) seen.set(id, (seen.get(id) || 0) + 1);
+    rows.push({g, known: ids.length, total: 2 ** g});
+    gen = next;
+  }
+  const twice = [...seen].filter(([, n]) => n > 1).map(([id, n]) => ({p: P(id), n}));
+  return {rows, twice, distinct: seen.size};
+}
+const genName = g => g === 1 ? 'Parents' : g === 2 ? 'Grandparents' : g === 3 ? 'Great-grandparents' : `${g - 2}× great-grandparents`;
+function completenessHTML(pc){
+  if (!pc.rows.length) return '<p class="missing">No ancestors recorded yet.</p>';
+  return `<div class="bars pc">${pc.rows.map(r => { const t = r.known / r.total;
+    return `<div class="barrow"><span class="lb">${genName(r.g)}</span><span class="tr"><i style="width:${(t * 100).toFixed(1)}%;--t:${t.toFixed(3)}"></i></span><span class="v"><b>${Math.round(t * 100)}%</b> ${r.known.toLocaleString()} of ${r.total.toLocaleString()}</span></div>`; }).join('')}</div>`;
+}
 function showChecks(){
-  const r = researchChecks(), rp = P(state.root);
+  const r = researchChecks(), rp = P(state.root), pc = pedigreeCompleteness(state.root);
   const row = (p, msg) => `<button class="pr s-${p.sex}" data-go="${esc(p.id)}">${avatar(p, 'sm')}<span class="t"><span class="n">${esc(p.name)}</span><span class="y">${esc(msg)}</span></span></button>`;
   const list = (arr, fn, max = 60) => arr.slice(0, max).map(fn).join('') + (arr.length > max ? `<p class="missing">and ${arr.length - max} more</p>` : '');
   openDialog(`<h2>Research checks</h2>
     <p class="missing" style="margin-top:-8px">Things in this file worth a second look. Click anyone to go to them.</p>
     <div class="kpis">
+      <div class="kpi"><b>${pc.distinct}</b><span>ancestors known</span></div>
       <div class="kpi"><b>${r.odd.length}</b><span>possible errors</span></div>
       <div class="kpi"><b>${r.ends.length}</b><span>end-of-line ancestors</span></div>
       <div class="kpi"><b>${r.dups.length}</b><span>possible duplicates</span></div>
-      <div class="kpi"><b>${Math.round(r.miss[3][1] / r.n * 100)}%</b><span>without sources</span></div>
     </div>
+    <h3>How far back ${esc(rp.name)}’s ancestry is known</h3>${completenessHTML(pc)}
+    ${pc.twice.length ? `<p class="missing" style="margin-top:-12px">${pc.twice.length} ancestor${pc.twice.length > 1 ? 's appear' : ' appears'} more than once, a sign of cousin marriage: ${pc.twice.slice(0, 6).map(t => `<button class="link" data-go="${esc(t.p.id)}">${esc(t.p.name)}</button> (${t.n}×)`).join(', ')}.</p>` : ''}
     <h3>Possible errors</h3>${r.odd.length ? list(r.odd, o => row(o.p, o.msg)) : '<p class="missing">No impossible dates or ages found.</p>'}
     <h3 style="margin-top:20px">End-of-line ancestors of ${esc(rp.name)}</h3>
     <p class="missing" style="margin-top:-4px">The next people to research: their parents are not in the file yet.</p>
