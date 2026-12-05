@@ -416,6 +416,12 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .stage.tt .fseg.tt-unborn,.stage.tt .fseg.tt-unk{opacity:.12}
 .stage.tt .fseg.tt-gone{opacity:.35;filter:grayscale(.8)}
 @media (max-width:720px){.ctl-tt{top:66px;bottom:auto;left:12px;right:12px;width:auto;transform:none;gap:8px;animation:fade .3s both}.tt-read{min-width:76px}.tt-read b{font-size:18px}.tt-read span{font-size:11px}}
+
+/* minimap */
+.ctl-mm{right:14px;bottom:254px;padding:4px;cursor:crosshair;animation:fade .25s both}
+.ctl-mm canvas{display:block;border-radius:8px;background:color-mix(in oklab,var(--ink) 3%,var(--card));touch-action:none}
+.ctl-mm.drag{cursor:grabbing}
+.ctl-zoom button[aria-pressed=false]{color:var(--muted);opacity:.6}
 @media (max-width:900px){.hint{display:none}}
 
 @media (max-width:980px){
@@ -523,10 +529,12 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
         <button class="tog" data-tt aria-pressed="false" title="Time travel: who was alive in a given year (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lf">Time travel</span></button>
         <div class="seg" id="spanSeg"><button data-span="180">Half</button><button data-span="270">¾</button><button data-span="360">Full</button></div>
       </div>
+      <div class="ctl ctl-mm" id="minimap" hidden title="Drag to move around"><canvas aria-label="Overview of the whole view"></canvas></div>
       <div class="ctl ctl-zoom" id="zoomCtl" hidden>
         <button data-zoom="in" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
         <button data-zoom="out" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
         <button data-zoom="fit" title="Fit to screen (F)" aria-label="Fit to screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button data-mm title="Minimap (M)" aria-label="Toggle minimap" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="10" width="6" height="5" rx="1" fill="currentColor" stroke="none"/></svg></button>
         <button data-zoom="focus" title="Center on person (C)" aria-label="Center on person"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
       </div>
 
@@ -9273,6 +9281,7 @@ function applyCam(){
   stage.style.backgroundSize = `${g}px ${g}px`;
   stage.style.backgroundPosition = `${cam.x}px ${cam.y}px`;
   if (prefs.view === 'time' && typeof updateAxis === 'function' && D) updateAxis();
+  if (typeof scheduleMinimap === 'function') scheduleMinimap();
 }
 const viewSize = () => ({w: stage.clientWidth, h: stage.clientHeight});
 function camFor(x, y, k){ const {w, h} = viewSize(); return {x: w / 2 - x * k, y: h / 2 - y * k, k}; }
@@ -9980,6 +9989,7 @@ function clearLayers(){
   cardsEl.textContent = ''; cardEls = new Map(); linkLayer.textContent = ''; linkEls = []; fanLayer.innerHTML = '';
   tlLayer.innerHTML = ''; tlState = null; hlLayer.textContent = ''; hlEls = [];
   state.hover = null; stage.classList.remove('lineage'); hideScrub(); tlAxis.hidden = true;
+  if (typeof scheduleMinimap === 'function') scheduleMinimap();
 }
 function setView(v){
   if (v === prefs.view || !D) return;
@@ -10100,7 +10110,7 @@ function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
     ${k(['/'], 'Search')}${k(['Enter'], 'Re-centre the tree on the selected person')}${k(['R'], 'Reset the tree')}${k(['↑'], 'Go to father')}${k(['⇧', '↑'], 'Go to mother')}${k(['↓'], 'Go to first child')}
-    ${k(['←', '→'], 'Previous or next sibling')}${k(['Alt', '←'], 'Back in history')}${k(['1', '2', '3'], 'Tree, fan chart or timeline')}${k(['T'], 'Time travel')}${k(['Esc'], 'Clear a highlight')}
+    ${k(['←', '→'], 'Previous or next sibling')}${k(['Alt', '←'], 'Back in history')}${k(['1', '2', '3'], 'Tree, fan chart or timeline')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['Esc'], 'Clear a highlight')}
     ${k(['+', '−'], 'Zoom')}${k(['F'], 'Fit to screen')}${k(['C'], 'Center on person')}${k(['I'], 'Toggle details panel')}${k(['O'], 'Open a file')}
   </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to expand ancestors, descendants and siblings, and double-click to re-centre the tree on someone. Rest the pointer on a card to trace their direct line.</p>`);
 }
@@ -10233,6 +10243,7 @@ document.addEventListener('keydown', e => {
     case '-': case '_': zoomBy(1 / 1.3); break;
     case 'f': case 'F': if (lastBounds) animateCam(fitBounds(lastBounds, prefs.view === 'fan' ? 1.2 : 1.1), 450); break;
     case 'c': case 'C': $('[data-zoom=focus]').click(); break;
+    case 'm': case 'M': toggleMinimap(); break;
     case 'i': case 'I': setPanel(!prefs.panel); break;
     case '1': setView('tree'); break;
     case 'Enter': if (prefs.view === 'tree' && state.focus !== state.root) reroot(state.focus); break;
@@ -10423,6 +10434,7 @@ function applyHL(){
   $('#hlText').textContent = h ? h.label : '';
   for (const b of document.querySelectorAll('#legend .lg')) b.classList.toggle('on', !!h && h.lk === b.dataset.lk);
   buildHLPaths(); if (prefs.view === 'tree') drawLinks();
+  scheduleMinimap();
 }
 function clearHL(){ if (!state.hl) return false; state.hl = null; applyHL(); return true; }
 function buildHLPaths(){
@@ -10672,7 +10684,7 @@ function renderTimeline(opts = {}){
     const lb = $('#lensBox'), top = lb.hidden ? 40 : lb.offsetTop + lb.offsetHeight + 12;
     animateCam({x: 20, y: top - (TLC.top - 14) * k, k}, opts.initial ? 0 : 400);
   }
-  updateAxis();
+  updateAxis(); scheduleMinimap();
   renderLegend(items.map(i => i.p.id));
   applyHL();
 }
@@ -11035,6 +11047,73 @@ ttRange.addEventListener('input', () => { stopTT(); state.tt.year = +ttRange.val
 ttPlay.onclick = () => playTT();
 $('#ttClose').onclick = () => setTT(false);
 for (const b of document.querySelectorAll('[data-tt]')) b.onclick = () => setTT(!state.tt);
+
+/* =====================================================================
+   Minimap — where am I in a big tree or timeline?
+   ===================================================================== */
+const mm = $('#minimap'), mmc = mm.querySelector('canvas'), mmx = mmc.getContext('2d');
+let mmRaf = 0, mmGeo = null, mmDrag = false;
+const colCache = new Map(), colProbe = document.createElement('i');
+colProbe.style.display = 'none'; document.body.appendChild(colProbe);
+function rc(c){ // resolve any CSS colour (vars, color-mix) to something canvas understands
+  let v = colCache.get(c); if (v) return v;
+  colProbe.style.color = ''; colProbe.style.color = c;
+  v = getComputedStyle(colProbe).color; colCache.set(c, v); return v;
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colCache.clear(); scheduleMinimap(); });
+function scheduleMinimap(){ if (!mmRaf) mmRaf = requestAnimationFrame(drawMinimap); }
+function mmItems(){
+  const L = lens(), sexC = p => `var(--${p.sex === 'M' ? 'm' : p.sex === 'F' ? 'f' : 'u'})`;
+  const col = p => p.id === state.focus ? 'var(--brand)' : L.keyOf ? (L.color(p) || 'var(--u)') : sexC(p);
+  const dim = pid => (state.hl && !state.hl.pids.has(pid)) ? .22 : 1;
+  if (prefs.view === 'tree'){
+    const {W, H} = LAY;
+    return [...cardEls.values()].map(c => { const p = P(c.el.dataset.pid); return {x: c.tx - W / 2, y: c.ty - H / 2, w: W, h: H, c: col(p), a: dim(p.id)}; });
+  }
+  if (prefs.view === 'time' && tlState)
+    return tlState.items.map(it => { const x = tlState.X(it.s); return {x, y: it.y, w: Math.max(8, tlState.X(it.e) - x), h: 20, c: col(it.p), a: dim(it.p.id)}; });
+  return [];
+}
+function drawMinimap(){
+  mmRaf = 0;
+  const b = lastBounds, items = D ? mmItems() : [];
+  const {w, h} = viewSize();
+  const v = {x1: -cam.x / cam.k, y1: -cam.y / cam.k, x2: (w - cam.x) / cam.k, y2: (h - cam.y) / cam.k};
+  const fits = b && v.x1 <= b.x1 + 2 && v.y1 <= b.y1 + 2 && v.x2 >= b.x2 - 2 && v.y2 >= b.y2 - 2;
+  const show = prefs.minimap !== false && items.length > 1 && b && !fits && prefs.view !== 'fan' && innerWidth > 720;
+  mm.hidden = !show;
+  for (const btn of document.querySelectorAll('[data-mm]')) btn.setAttribute('aria-pressed', prefs.minimap !== false);
+  if (!show) return;
+  const PAD = 8, bw = b.x2 - b.x1, bh = b.y2 - b.y1;
+  const s = Math.min((210 - 2 * PAD) / bw, (130 - 2 * PAD) / bh);
+  const cw = Math.round(bw * s + 2 * PAD), ch = Math.round(bh * s + 2 * PAD), dpr = devicePixelRatio || 1;
+  if (mmc.width !== cw * dpr || mmc.height !== ch * dpr){ mmc.width = cw * dpr; mmc.height = ch * dpr; mmc.style.width = cw + 'px'; mmc.style.height = ch + 'px'; }
+  const ox = PAD - b.x1 * s, oy = PAD - b.y1 * s;
+  mmGeo = {s, ox, oy};
+  mmx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  mmx.clearRect(0, 0, cw, ch);
+  for (const it of items){
+    mmx.globalAlpha = it.a; mmx.fillStyle = rc(it.c);
+    mmx.fillRect(ox + it.x * s, oy + it.y * s, Math.max(1.5, it.w * s), Math.max(1.5, it.h * s));
+  }
+  mmx.globalAlpha = 1;
+  const x1 = clamp(ox + v.x1 * s, 1, cw - 1), y1 = clamp(oy + v.y1 * s, 1, ch - 1), x2 = clamp(ox + v.x2 * s, 1, cw - 1), y2 = clamp(oy + v.y2 * s, 1, ch - 1);
+  mmx.fillStyle = rc('color-mix(in oklab, var(--brand) 12%, transparent)'); mmx.fillRect(x1, y1, x2 - x1, y2 - y1);
+  mmx.strokeStyle = rc('var(--brand-ink)'); mmx.lineWidth = 1.5; mmx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+}
+function mmMove(e){
+  if (!mmGeo) return;
+  const r = mmc.getBoundingClientRect();
+  cancelAnimationFrame(camRaf);
+  Object.assign(cam, camFor((e.clientX - r.left - mmGeo.ox) / mmGeo.s, (e.clientY - r.top - mmGeo.oy) / mmGeo.s, cam.k)); applyCam();
+}
+mmc.addEventListener('pointerdown', e => { e.stopPropagation(); mmc.setPointerCapture(e.pointerId); mmDrag = true; mm.classList.add('drag'); mmMove(e); });
+mmc.addEventListener('pointermove', e => { if (mmDrag) mmMove(e); });
+mmc.addEventListener('pointerup', () => { mmDrag = false; mm.classList.remove('drag'); });
+mmc.addEventListener('pointercancel', () => { mmDrag = false; mm.classList.remove('drag'); });
+function toggleMinimap(){ prefs.minimap = prefs.minimap === false; savePrefs(); scheduleMinimap(); if (prefs.minimap && mm.hidden && D) toast('The minimap appears when the view does not fit on screen'); }
+for (const btn of document.querySelectorAll('[data-mm]')) btn.onclick = toggleMinimap;
+addEventListener('resize', scheduleMinimap);
 
 /* ---------- start ---------- */
 {
