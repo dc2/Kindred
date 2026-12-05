@@ -1,0 +1,390 @@
+// Generates a fictional, deterministic sample family for Kindred and embeds it
+// into index.html (between the <script id="sample-ged"> tags).
+//   node tools/make-sample.mjs
+import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+let seed = 20261205;
+const rnd = () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+const pick = (a) => a[Math.floor(rnd() * a.length)];
+const chance = (p) => rnd() < p;
+
+const MODERN = {
+  m: ['David', 'Michael', 'Thomas', 'Peter', 'Robert', 'Daniel', 'Mark', 'Paul', 'James', 'Luc', 'Marc', 'Andrew', 'Simon', 'Martin'],
+  f: ['Susan', 'Linda', 'Karen', 'Julie', 'Claire', 'Sophie', 'Emma', 'Nathalie', 'Laura', 'Hanna', 'Isabelle', 'Rachel', 'Nora'],
+  s: ['Olson', 'Carter', 'Nguyen', 'Tremblay', 'Gagnon', 'Novak', 'Reyes', 'Walsh', 'Bianchi', 'Fischer', 'Larsen', 'Bouchard'],
+};
+const R = {
+  se: {
+    m: ['Johan', 'Erik', 'Lars', 'Anders', 'Nils', 'Per', 'Karl', 'Olof', 'Gustaf', 'Sven', 'Axel', 'Magnus', 'Jonas'],
+    f: ['Anna', 'Maria', 'Kristina', 'Brita', 'Karin', 'Ingrid', 'Elsa', 'Sigrid', 'Hedvig', 'Margareta', 'Ebba', 'Greta', 'Stina'],
+    s: ['Berg', 'Holm', 'Sjöberg', 'Åkesson', 'Nyström', 'Ekman', 'Dahl', 'Forsberg', 'Lund', 'Wikström'],
+    old: ['Västerås, Västmanland, Sweden', 'Sala, Västmanland, Sweden', 'Köping, Västmanland, Sweden', 'Arboga, Västmanland, Sweden', 'Fläckebo, Västmanland, Sweden'],
+    new: ['Minneapolis, Hennepin, Minnesota, USA', 'Lindström, Chisago, Minnesota, USA', 'Stillwater, Washington, Minnesota, USA'],
+    mig: 1882, src: '@S1@',
+    occ: ['Farmer', 'Crofter', 'Blacksmith', 'Carpenter', 'Miller', 'Soldier', 'Tenant farmer', 'Farmhand'],
+    occF: ['Maid', 'Weaver', 'Dairymaid'],
+    occNew: ['Lumberjack', 'Railroad worker', 'Farmer', 'Machinist', 'Grocer', 'Mill worker'],
+  },
+  de: {
+    m: ['Heinrich', 'Johann', 'Friedrich', 'Wilhelm', 'Hermann', 'Karl', 'August', 'Ludwig', 'Otto', 'Diedrich'],
+    f: ['Anna', 'Margarethe', 'Catharina', 'Sophie', 'Wilhelmine', 'Louise', 'Dorothea', 'Elise', 'Meta', 'Gesche'],
+    s: ['Hoffmann', 'Becker', 'Schröder', 'Krüger', 'Vogel', 'Brandt', 'Lange', 'Wolff', 'Meyer', 'Lührs'],
+    old: ['Bremen, Germany', 'Verden, Lower Saxony, Germany', 'Oldenburg, Lower Saxony, Germany', 'Achim, Lower Saxony, Germany'],
+    new: ['Milwaukee, Wisconsin, USA', 'Watertown, Wisconsin, USA', 'Minneapolis, Hennepin, Minnesota, USA'],
+    mig: 1868, src: '@S2@',
+    occ: ['Farmer', 'Cooper', 'Shoemaker', 'Baker', 'Day labourer', 'Brewer', 'Tailor'],
+    occF: ['Seamstress', 'Domestic servant'],
+    occNew: ['Brewer', 'Cabinet maker', 'Farmer', 'Tanner', 'Saloon keeper'],
+  },
+  fr: {
+    m: ['Jean', 'Pierre', 'Louis', 'Antoine', 'Joseph', 'François', 'Claude', 'Étienne', 'Henri', 'Benoît'],
+    f: ['Marie', 'Jeanne', 'Françoise', 'Claudine', 'Louise', 'Anne', 'Antoinette', 'Marguerite', 'Benoîte', 'Joséphine'],
+    s: ['Moreau', 'Girard', 'Lefèvre', 'Fontaine', 'Rousseau', 'Chevalier', 'Garnier', 'Perrin', 'Vial', 'Dumas'],
+    old: ['Lyon, Rhône, France', 'Villeurbanne, Rhône, France', 'Vienne, Isère, France', 'Bourgoin, Isère, France', 'Givors, Rhône, France'],
+    new: ['Montréal, Québec, Canada', 'Trois-Rivières, Québec, Canada', 'Sherbrooke, Québec, Canada'],
+    mig: 1891, src: '@S3@',
+    occ: ['Silk weaver', 'Vintner', 'Cultivateur', 'Stonemason', 'Carter', 'Dyer'],
+    occF: ['Silk winder', 'Laundress', 'Seamstress'],
+    occNew: ['Carpenter', 'Dock worker', 'Shoemaker', 'Notary', 'Printer'],
+  },
+  it: {
+    m: ['Giovanni', 'Giuseppe', 'Luigi', 'Antonio', 'Francesco', 'Giacomo', 'Pietro', 'Battista', 'Lorenzo', 'Emilio'],
+    f: ['Maria', 'Rosa', 'Caterina', 'Teresa', 'Angela', 'Giovanna', 'Luigia', 'Benedetta', 'Elena', 'Agnese'],
+    s: ['Ricci', 'Marchetti', 'Ferraro', 'Colombo', 'Bruno', 'Galli', 'Costa', 'Rinaldi', 'Podestà', 'Repetto'],
+    old: ['Genova, Liguria, Italy', 'Chiavari, Liguria, Italy', 'Savona, Liguria, Italy', 'Rapallo, Liguria, Italy'],
+    new: ['Montréal, Québec, Canada', 'Laval, Québec, Canada'],
+    mig: 1906, src: '@S5@',
+    occ: ['Fisherman', 'Sailor', 'Olive grower', 'Ropemaker', 'Mason'],
+    occF: ['Lace maker', 'Spinner'],
+    occNew: ['Terrazzo worker', 'Grocer', 'Labourer', 'Barber'],
+  },
+};
+const MODERN_OCC = ['Teacher', 'Nurse', 'Engineer', 'Architect', 'Accountant', 'Librarian', 'Software developer', 'Physician', 'Graphic designer', 'Electrician', 'Pharmacist', 'Journalist'];
+const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+const people = [];
+const fams = [];
+const newPerson = (o) => {
+  const p = { id: `@I${people.length + 1}@`, famc: null, fams: [], events: [], notes: [], ...o };
+  people.push(p);
+  return p;
+};
+const newFam = (o) => {
+  const f = { id: `@F${fams.length + 1}@`, children: [], ...o };
+  fams.push(f);
+  return f;
+};
+
+const place = (reg, y) => (y >= R[reg].mig ? pick(R[reg].new) : pick(R[reg].old));
+const given = (reg, sex, y) => (y >= 1945 ? pick(MODERN[sex]) : pick(R[reg][sex]));
+
+function date(y, prec) {
+  // prec: 'auto' picks a precision appropriate for the era
+  const m = ri(1, 12), d = ri(1, 28);
+  if (prec === 'full' || y >= 1900) return { y, m, d };
+  if (y < 1800) {
+    if (chance(0.45)) return { y, q: 'ABT' };
+    if (chance(0.35)) return { y, m };
+    return { y, m, d };
+  }
+  if (chance(0.12)) return { y, q: pick(['ABT', 'ABT', 'EST']) };
+  return chance(0.85) ? { y, m, d } : { y, m };
+}
+const addDays = (dt, n) => {
+  if (!dt.d) return { ...dt };
+  const t = new Date(Date.UTC(dt.y, dt.m - 1, dt.d + n));
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+};
+const fmt = (dt) => [dt.q, dt.d, dt.m && MON[dt.m - 1], dt.y].filter(Boolean).join(' ');
+
+function lifeEvents(p, minDeathYear) {
+  const by = p.birth.date.y;
+  const reg = p.region;
+  if (by < 1925 && chance(0.7)) {
+    p.events.push({ tag: 'CHR', date: addDays(p.birth.date, ri(1, 9)), place: p.birth.place });
+  }
+  let dead = by < 1932 || (by < 1950 && chance(0.5)) || chance(0.02);
+  let dy = null;
+  if (dead) {
+    let age = minDeathYear ? Math.max(ri(48, 93), minDeathYear - by + ri(0, 25)) : chance(by < 1900 ? 0.14 : 0.03) ? ri(0, 6) : ri(38, 94);
+    dy = by + age;
+    if (dy > 2025) dy = minDeathYear && minDeathYear > 2018 ? null : 2025 - ri(0, 6);
+    if (dy !== null && dy < by) dy = by;
+    if (dy === null) dead = false;
+  }
+  p.deathYear = dy;
+  // occupation (adults only)
+  const adult = !dy || dy - by >= 16;
+  if (adult && by < 2005) {
+    const y = by + 25;
+    let occ = null;
+    if (by >= 1940) occ = pick(MODERN_OCC);
+    else if (p.sex === 'm') occ = y >= R[reg].mig ? pick(R[reg].occNew) : pick(R[reg].occ);
+    else if (chance(0.45)) occ = by >= 1915 ? pick(['Teacher', 'Nurse', 'Secretary', 'Telephone operator', 'Seamstress']) : pick(R[reg].occF);
+    if (occ) p.events.push({ tag: 'OCCU', value: occ });
+  }
+  // emigration
+  const mig = R[reg].mig;
+  const ageAtMig = mig - by;
+  if (ageAtMig >= 14 && ageAtMig <= 48 && (!dy || dy > mig + 1)) {
+    const yy = mig + ri(-1, 1);
+    const from = pick(R[reg].old), to = pick(R[reg].new);
+    p.events.push({ tag: 'EMIG', date: { y: yy, m: ri(3, 6) }, place: from });
+    p.events.push({ tag: 'IMMI', date: { y: yy, m: ri(6, 9) }, place: to });
+    p.notes.push(
+      `Left ${from.split(',')[0]} in ${yy} and settled in ${to.split(',')[0]}. ` +
+        pick([
+          'Letters home describe a long crossing and a hard first winter.',
+          'Travelled with a cousin who had gone ahead two years earlier.',
+          'The family Bible records the date of departure on its inside cover.',
+          'Worked for several years to repay the cost of the passage.',
+        ]),
+    );
+  }
+  // census residence
+  if ((reg === 'se' || reg === 'de') && by < 1895 && (!dy || dy > 1901) && 1900 >= mig) {
+    p.events.push({ tag: 'RESI', date: { y: 1900 }, place: pick(R[reg].new), src: '@S4@' });
+  }
+  if (dead && dy !== null) {
+    const dd = date(dy);
+    const dplace = place(reg, dy);
+    p.death = { date: dd, place: dplace };
+    if (chance(0.6)) p.events.push({ tag: 'BURI', date: addDays(dd, ri(3, 8)), place: dplace });
+  }
+}
+
+function makeChild(fam, father, by, sex, minDeathYear) {
+  const reg = father.region;
+  const p = newPerson({
+    sex,
+    given: given(reg, sex, by),
+    surname: father.surname,
+    region: reg,
+    birth: { date: date(by), place: place(reg, by), src: by < 1900 ? R[reg].src : null },
+  });
+  p.famc = fam;
+  fam.children.push(p);
+  lifeEvents(p, minDeathYear);
+  return p;
+}
+
+const MISSING = [0, 0, 0, 0, 0.05, 0.12, 0.2, 0.32];
+function addAncestors(child, fReg, mReg, gen) {
+  if (gen > 7) return;
+  if (chance(MISSING[gen])) return;
+  const by = child.birth.date.y;
+  const fy = by - ri(25, 40);
+  const my = Math.min(by - ri(19, 36), fy + ri(-2, 8));
+  const childDeath = by; // parents survive at least until the child's birth
+  const father = newPerson({
+    sex: 'm', given: given(fReg, 'm', fy), surname: child.surname, region: fReg,
+    birth: { date: date(fy), place: place(fReg, fy), src: fy < 1900 ? R[fReg].src : null },
+  });
+  lifeEvents(father, childDeath);
+  let mSur = pick(R[mReg].s);
+  if (mSur === child.surname) mSur = pick(R[mReg].s);
+  const motherOnly = gen >= 5 && chance(0.08);
+  const fatherOnly = !motherOnly && gen >= 5 && chance(0.08);
+  const mother = fatherOnly ? null : newPerson({
+    sex: 'f', given: given(mReg, 'f', my), surname: mSur, region: mReg,
+    birth: { date: date(my), place: place(mReg, my), src: my < 1900 ? R[mReg].src : null },
+  });
+  if (mother) lifeEvents(mother, childDeath);
+  if (motherOnly) people.splice(people.indexOf(father), 1);
+  const fam = newFam({ husb: motherOnly ? null : father, wife: mother });
+  const marrY = Math.max(Math.max(fy, my) + 19, by - ri(0, 4));
+  if (marrY <= by) fam.marr = { date: date(Math.min(marrY, by)), place: place(mReg, marrY) };
+  if (!motherOnly) father.fams.push(fam);
+  if (mother) mother.fams.push(fam);
+  child.famc = fam;
+  fam.children.push(child);
+  // siblings
+  // the parents' and grandparents' generations always get siblings, so the file has cousins to discover
+  const n = gen === 2 ? ri(2, 3) : gen === 3 ? ri(2, 4) : by < 1900 ? ri(0, 5) : by < 1950 ? ri(0, 3) : ri(0, 2);
+  const lastY = Math.min(my + 43, 2024);
+  for (let i = 0; i < n; i++) {
+    const sy = ri(Math.max(marrY, my + 18), Math.max(lastY, marrY + 1));
+    if (Math.abs(sy - by) < 1) continue;
+    if (motherOnly) continue;
+    const s = makeChild(fam, father, sy, chance(0.5) ? 'm' : 'f');
+    if (gen === 2 && sy < 1978 && chance(0.85)) addFamily(s, sy, 1);
+    else if (gen === 3 && sy < 1950 && chance(0.6)) addFamily(s, sy, 2);
+  }
+  fam.children.sort((a, b) => a.birth.date.y - b.birth.date.y || (a.birth.date.m || 0) - (b.birth.date.m || 0));
+  if (motherOnly) {
+    // mother-only family: child keeps the line via the mother
+  }
+  if (!motherOnly) addAncestors(father, fReg, fReg, gen + 1);
+  if (mother) addAncestors(mother, mReg, mReg, gen + 1);
+}
+
+function addFamily(person, by, depth = 0) {
+  const sex = person.sex === 'm' ? 'f' : 'm';
+  const sy = by + ri(-4, 4);
+  const sp = newPerson({
+    sex, given: pick(MODERN[sex].concat(R[person.region][sex])), surname: pick(MODERN.s), region: person.region,
+    birth: { date: date(sy), place: place(person.region, sy) },
+  });
+  lifeEvents(sp);
+  const fam = person.sex === 'm' ? newFam({ husb: person, wife: sp }) : newFam({ husb: sp, wife: person });
+  const my = Math.max(by, sy) + ri(21, 30);
+  fam.marr = { date: date(my), place: person.birth.place };
+  person.fams.push(fam);
+  sp.fams.push(fam);
+  const father = fam.husb;
+  const n = ri(1, 3);
+  for (let i = 0; i < n; i++) makeChild(fam, father, Math.min(my + ri(1, 12), 2024), chance(0.5) ? 'm' : 'f');
+  fam.children.sort((a, b) => a.birth.date.y - b.birth.date.y);
+  if (depth > 0) for (const c of fam.children) {
+    const cy = c.birth.date.y;
+    if (cy < 1992 && !(c.death && c.death.date.y - cy < 24) && chance(0.6)) addFamily(c, cy, depth - 1);
+  }
+  return fam;
+}
+
+// ---------- the core family (hand-placed) ----------
+const maja = newPerson({
+  sex: 'f', given: 'Maja', surname: 'Lindqvist', region: 'se',
+  birth: { date: { y: 1991, m: 4, d: 17 }, place: 'Minneapolis, Hennepin, Minnesota, USA', src: '@S6@' },
+});
+maja.events.push({ tag: 'OCCU', value: 'Landscape architect' });
+maja.events.push({ tag: 'GRAD', date: { y: 2014, m: 5, d: 23 }, place: 'St. Paul, Ramsey, Minnesota, USA', value: 'University degree' });
+maja.notes.push('Started collecting the family papers in 2015 after a summer spent with her grandmother Margit, whose recollections fill many gaps in the Swedish line.\nThis is a fictional sample family generated for Kindred; any resemblance to real people is coincidental.');
+
+const erik = newPerson({
+  sex: 'm', given: 'Erik', surname: 'Lindqvist', region: 'se',
+  birth: { date: { y: 1958, m: 9, d: 2 }, place: 'Minneapolis, Hennepin, Minnesota, USA' },
+});
+erik.events.push({ tag: 'OCCU', value: 'Civil engineer' });
+const claire = newPerson({
+  sex: 'f', given: 'Claire', surname: 'Moreau', region: 'fr',
+  birth: { date: { y: 1962, m: 1, d: 29 }, place: 'Montréal, Québec, Canada' },
+});
+claire.events.push({ tag: 'OCCU', value: 'Translator' });
+claire.events.push({ tag: 'IMMI', date: { y: 1986, m: 8 }, place: 'Minneapolis, Hennepin, Minnesota, USA' });
+
+const karen = newPerson({
+  sex: 'f', given: 'Karen', surname: 'Olson', region: 'se',
+  birth: { date: { y: 1960, m: 6, d: 11 }, place: 'Duluth, St. Louis, Minnesota, USA' },
+});
+const f0 = newFam({ husb: erik, wife: karen, marr: { date: { y: 1981, m: 6, d: 20 }, place: 'Duluth, St. Louis, Minnesota, USA' }, div: { date: { y: 1986, m: 2 } } });
+erik.fams.push(f0); karen.fams.push(f0);
+const jonas = makeChild(f0, erik, 1983, 'm');
+jonas.given = 'Jonas';
+
+const f1 = newFam({ husb: erik, wife: claire, marr: { date: { y: 1988, m: 7, d: 9 }, place: 'Montréal, Québec, Canada' } });
+erik.fams.push(f1); claire.fams.push(f1);
+const anders = makeChild(f1, erik, 1989, 'm'); anders.given = 'Anders';
+maja.famc = f1; f1.children.push(maja);
+const sofie = makeChild(f1, erik, 1995, 'f'); sofie.given = 'Sofie';
+f1.children.sort((a, b) => a.birth.date.y - b.birth.date.y);
+for (const p of [anders, sofie, jonas]) { p.death = null; p.events = p.events.filter((e) => e.tag !== 'BURI'); }
+addFamily(anders, 1989);
+
+const tomas = newPerson({
+  sex: 'm', given: 'Tomás', surname: 'Reyes', region: 'se',
+  birth: { date: { y: 1989, m: 11, d: 3 }, place: 'San Antonio, Bexar, Texas, USA' },
+});
+tomas.events.push({ tag: 'OCCU', value: 'Cellist' });
+const f2 = newFam({ husb: tomas, wife: maja, marr: { date: { y: 2017, m: 8, d: 26 }, place: 'Stillwater, Washington, Minnesota, USA' } });
+tomas.fams.push(f2); maja.fams.push(f2);
+for (const [g, s, y, m, d] of [['Elsa', 'f', 2019, 3, 14], ['Leo', 'm', 2022, 10, 1]]) {
+  const c = newPerson({ sex: s, given: g, surname: 'Reyes', region: 'se', birth: { date: { y, m, d }, place: 'Minneapolis, Hennepin, Minnesota, USA' } });
+  c.famc = f2; f2.children.push(c);
+}
+
+addAncestors(erik, 'se', 'de', 2);
+addAncestors(claire, 'fr', 'it', 2);
+// the grandmother whose recollections are cited
+const gm = erik.famc?.wife;
+if (gm) { gm.given = 'Margit'; gm.notes.push('Her recollections, recorded on cassette in 1998, are the main source for the family stories of the Swedish and German lines.'); }
+
+// ---------- write GEDCOM ----------
+const L = [];
+const line = (lvl, tag, val) => L.push(`${lvl} ${tag}${val !== undefined && val !== '' ? ' ' + val : ''}`);
+const longText = (lvl, tag, text) => {
+  const parts = text.split('\n');
+  parts.forEach((part, i) => {
+    const chunks = part.match(/.{1,120}(\s|$)|.{1,120}/g) || [''];
+    chunks.forEach((c, j) => {
+      if (i === 0 && j === 0) line(lvl, tag, c);
+      else line(lvl + 1, j === 0 ? 'CONT' : 'CONC', c);
+    });
+  });
+};
+const evt = (lvl, tag, e) => {
+  line(lvl, tag, e.value);
+  if (e.date) line(lvl + 1, 'DATE', fmt(e.date));
+  if (e.place) line(lvl + 1, 'PLAC', e.place);
+  if (e.src) line(lvl + 1, 'SOUR', e.src);
+};
+
+line(0, 'HEAD');
+line(1, 'SOUR', 'KINDRED');
+line(2, 'NAME', 'Kindred sample generator');
+line(1, 'DATE', '5 DEC 2026');
+line(1, 'GEDC'); line(2, 'VERS', '5.5.1'); line(2, 'FORM', 'LINEAGE-LINKED');
+line(1, 'CHAR', 'UTF-8');
+line(1, 'LANG', 'English');
+longText(1, 'NOTE', 'A fictional family generated for the Kindred GEDCOM viewer. Any resemblance to real persons, living or dead, is coincidental.');
+
+const alive = people.filter((p) => people.includes(p));
+// ids are handed out by list length, and a few fathers are removed afterwards: renumber so they stay unique
+alive.forEach((p, i) => { p.id = `@I${i + 1}@`; });
+for (const p of alive) {
+  line(0, `${p.id} INDI`);
+  line(1, 'NAME', `${p.given} /${p.surname}/`);
+  line(2, 'GIVN', p.given);
+  line(2, 'SURN', p.surname);
+  line(1, 'SEX', p.sex.toUpperCase());
+  evt(1, 'BIRT', p.birth);
+  const ev = p.events.slice();
+  for (const e of ev.filter((e) => e.tag === 'CHR')) evt(1, e.tag, e);
+  for (const e of ev.filter((e) => !['CHR', 'BURI'].includes(e.tag))) evt(1, e.tag, e);
+  if (p.death) evt(1, 'DEAT', p.death);
+  for (const e of ev.filter((e) => e.tag === 'BURI')) evt(1, e.tag, e);
+  if (p.famc) line(1, 'FAMC', p.famc.id);
+  for (const f of p.fams) line(1, 'FAMS', f.id);
+  for (const n of p.notes) longText(1, 'NOTE', n);
+  if (p === maja || p === gm) line(1, 'SOUR', '@S6@');
+}
+for (const f of fams) {
+  line(0, `${f.id} FAM`);
+  if (f.husb && alive.includes(f.husb)) line(1, 'HUSB', f.husb.id);
+  if (f.wife) line(1, 'WIFE', f.wife.id);
+  if (f.marr) evt(1, 'MARR', f.marr);
+  if (f.div) evt(1, 'DIV', f.div);
+  for (const c of f.children) line(1, 'CHIL', c.id);
+}
+const SRC = [
+  ['@S1@', 'Parish registers, Västmanland', 'Household examination and birth records'],
+  ['@S2@', 'Kirchenbücher, Lower Saxony', 'Lutheran church books'],
+  ['@S3@', 'Registres paroissiaux et d’état civil, Rhône and Isère', 'Departmental archives'],
+  ['@S4@', 'United States Federal Census, 1900', 'Population schedules'],
+  ['@S5@', 'Atti di nascita, Liguria', 'Civil birth registers'],
+  ['@S6@', 'Lindqvist family papers', 'Letters, photographs and recorded recollections kept by the family'],
+];
+for (const [id, title, publ] of SRC) { line(0, `${id} SOUR`); line(1, 'TITL', title); line(1, 'PUBL', publ); }
+line(0, 'TRLR');
+
+const ged = L.join('\n') + '\n';
+writeFileSync(join(root, 'sample', 'kindred-sample.ged'), ged);
+
+const html = join(root, 'index.html');
+if (existsSync(html)) {
+  const src = readFileSync(html, 'utf8');
+  const re = /(<script id="sample-ged" type="text\/plain">)[\s\S]*?(<\/script>)/;
+  if (!re.test(src)) throw new Error('sample-ged block not found in index.html');
+  writeFileSync(html, src.replace(re, (_, a, b) => `${a}\n${ged}${b}`));
+}
+console.log(`${alive.length} people, ${fams.length} families, ${(ged.length / 1024).toFixed(1)} KB`);
