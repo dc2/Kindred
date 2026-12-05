@@ -347,6 +347,9 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .tl-in .tlbar{animation:barIn .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i) * 9ms)}
 .tl-in .tlh{animation:fade .5s both}
 @keyframes barIn{from{opacity:0;transform:translateX(-30px)}}
+.story p{margin:0 0 .65em;font:400 15.5px/1.6 var(--serif);text-wrap:pretty}
+.story p:last-child{margin-bottom:0}
+.story .link{font-weight:600}
 .kin{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:2px 22px 10px;padding:10px 12px;border-radius:12px;background:color-mix(in oklab,var(--brand) 8%,var(--card));font-size:14px;animation:rise .45s cubic-bezier(.2,.8,.3,1) both}
 .kin b{font-weight:600;flex:1 1 100%}
 .kin .side,.kin-big .side{font-size:12px;font-weight:600;color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,transparent);padding:2px 8px;border-radius:999px;vertical-align:2px;white-space:nowrap}
@@ -9760,6 +9763,8 @@ function renderPanel(){
   }
   if (prefs.view === 'tree' && D && state.focus !== state.root)
     h += `<div class="pact"><button class="btn" data-reroot><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Show tree from here</button></div>`;
+  const story = storyOf(p);
+  if (story) h += `<section class="psec story"><h3>Story</h3>${story}</section>`;
   const tl = timeline(p);
   if (tl) h += `<section class="psec"><h3>Life</h3><ol class="tl">${tl}</ol></section>`;
   // parents
@@ -10819,6 +10824,118 @@ function onThisDay(){
   return `<h3>On this day, ${t.getDate()} ${MN[m]}</h3><div class="otd">${out.slice(0, 10).map(o => `<button class="pr s-${o.p.sex}" data-go="${esc(o.p.id)}">${avatar(o.p, 'sm')}<span class="t"><span class="n">${o.y}</span><span class="y">${esc(o.what)} ${esc(o.p.name)}${esc(o.extra || '')}</span></span></button>`).join('')}</div>`;
 }
 
+
+/* =====================================================================
+   Life story — a short written biography from the records
+   ===================================================================== */
+const MONTH_FULL = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const NUMW = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const numw = n => NUMW[n] || String(n);
+const ORDW = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const listJoin = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const article = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
+function when(d){
+  if (!d || d.y == null) return '';
+  const y = d.y < 0 ? `${-d.y} BC` : d.y;
+  switch (d.qual){
+    case null: case undefined: case '': return d.d ? `on ${d.d} ${MONTH_FULL[d.m]} ${y}` : d.m ? `in ${MONTH_FULL[d.m]} ${y}` : `in ${y}`;
+    case 'before': return `before ${y}`;
+    case 'after': return `after ${y}`;
+    case 'range': return `between ${d.text.replace(' – ', ' and ')}`;
+    case 'from': return `from ${y}`;
+    case 'until': return `until ${y}`;
+    default: return `around ${y}`;
+  }
+}
+const at = pl => pl ? ` in ${esc(pl)}` : '';
+const plink = p => `<button class="link" data-go="${esc(p.id)}">${esc(p.name)}</button>`;
+function storyOf(p){
+  const NOW = new Date().getFullYear();
+  const first = (p.given || '').split(' ')[0] || p.name;
+  const he = p.sex === 'M' ? 'he' : p.sex === 'F' ? 'she' : first;
+  const his = p.sex === 'M' ? 'his' : p.sex === 'F' ? 'her' : `${first}’s`;
+  const bd = p.birth?.date || p.birthAlt?.date, dd = p.death?.date || p.deathAlt?.date;
+  const ageAt = d => { const a = ageBetween(bd, d); return a && a.y >= 0 ? a.y : null; };
+  const atAge = d => { const a = ageAt(d); return a != null ? (a === 0 ? 'as a baby' : `at ${a}`) : ''; };
+  const out = [];
+  // birth and parents
+  const f = parentFamily(p), fa = fatherOf(p), mo = motherOf(p);
+  let s = `${esc(p.name)} was born${bd ? ' ' + when(bd) : ''}${at(p.birth?.place || p.birthAlt?.place)}`;
+  if (fa || mo){
+    const kids = f ? f.children.length : 1, idx = f ? f.children.indexOf(p.id) : 0;
+    const par = [fa, mo].filter(Boolean).map(plink);
+    s += kids <= 1 ? `, the only child of ${listJoin(par)}` : `, the ${idx === 0 ? 'eldest' : idx === kids - 1 ? 'youngest' : ORDW[idx + 1] || ORD(idx + 1)} of ${numw(kids)} children of ${listJoin(par)}`;
+  }
+  out.push(s + '.');
+  const chr = p.events.find(e => e.tag === 'CHR' || e.tag === 'BAPM');
+  if (chr && (chr.date || chr.place)) out.push(`${cap(he)} was ${chr.tag === 'CHR' ? 'christened' : 'baptised'}${chr.date ? ' ' + when(chr.date) : ''}${at(chr.place)}.`);
+  // childhood losses
+  for (const [par, w] of [[fa, 'father'], [mo, 'mother']]){
+    if (!par || par.death?.tag !== 'DEAT') continue;
+    const a = ageAt(par.death.date);
+    if (a != null && a < 18) out.push(`${cap(his)} ${w} ${plink(par)} died when ${he} was ${a === 0 ? 'still a baby' : a}.`);
+  }
+  out.push(null); // paragraph break: adult life
+  // work, education
+  const occ = [...new Set(p.events.filter(e => e.tag === 'OCCU' && e.value).map(e => e.value.trim().toLowerCase()))];
+  if (occ.length) out.push(`${cap(he)} worked as ${occ.map(o => `${article(o)} ${esc(o)}`).join(' and later as ')}.`);
+  const grad = p.events.find(e => (e.tag === 'GRAD' || e.tag === 'EDUC') && (e.value || e.place));
+  if (grad) out.push(`${cap(he)} ${grad.tag === 'GRAD' ? 'graduated' : 'studied'}${grad.value ? ` (${esc(grad.value.toLowerCase())})` : ''}${grad.date ? ' ' + when(grad.date) : ''}${at(grad.place)}.`);
+  // migration
+  const em = p.events.find(e => e.tag === 'EMIG'), im = p.events.find(e => e.tag === 'IMMI');
+  if (em || im){
+    const d = (em || im).date, a = atAge(d);
+    let m = `${a ? cap(a) + ', ' + he : cap(he)} ${em ? 'emigrated' : 'immigrated'}`;
+    if (em) m += em.place ? ` from ${esc(em.place)}` : '';
+    if (em && im) m += `${im.place ? `, arriving in ${esc(im.place)}` : ''}${im.date ? ' ' + when(im.date) : ''}`;
+    else if (im) m += `${im.place ? ` to ${esc(im.place)}` : ''}${d ? ' ' + when(d) : ''}`;
+    else if (d) m += ' ' + when(d);
+    out.push(m + '.');
+  }
+  // partners and children
+  const fams = p.fams.map(F).sort((a, b) => (a.marriage?.date?.sort ?? 9e9) - (b.marriage?.date?.sort ?? 9e9));
+  fams.forEach((fm, i) => {
+    const sp = spouseIn(fm, p.id) ? P(spouseIn(fm, p.id)) : null, md = fm.marriage?.date;
+    let t = '';
+    if (sp){
+      const a = atAge(md);
+      t = `${i ? 'Later, ' + (a ? a + ', ' : '') + he : (a ? cap(a) + ', ' + he : cap(he))} married ${plink(sp)}${md ? ' ' + when(md) : ''}${at(fm.marriage?.place)}.`;
+    }
+    const kids = fm.children.map(P);
+    if (kids.length){
+      const who = sp ? 'They' : cap(he);
+      t += ` ${who} had ${numw(kids.length)} ${kids.length === 1 ? 'child' : 'children'}${kids.length <= 6 ? (kids.length === 1 ? ', ' : ': ') + listJoin(kids.map(plink)) : ''}.`;
+    }
+    if (fm.divorced){ const dv = fm.events.find(e => e.tag === 'DIV' || e.tag === 'ANUL'); t += ` The marriage ended in ${dv?.tag === 'ANUL' ? 'annulment' : 'divorce'}${dv?.date ? ' ' + when(dv.date) : ''}.`; }
+    else if (sp && sp.death?.date && (!dd || sp.death.date.sort < dd.sort)){
+      const a = ageAt(sp.death.date);
+      t += ` ${esc((sp.given || sp.name).split(' ')[0])} died ${when(sp.death.date)}${a != null ? `, when ${he} was ${a}` : ''}.`;
+    }
+    if (t) out.push(t.trim());
+  });
+  // children who died first
+  if (dd){
+    const kids = fams.flatMap(fm => fm.children.map(P));
+    const lost = kids.filter(c => c.death?.date && c.death.date.sort != null && c.death.date.sort < dd.sort);
+    if (lost.length) out.push(`${cap(he)} outlived ${lost.length === kids.length ? (kids.length === 1 ? 'that child' : `all ${numw(kids.length)} of ${his} children`) : `${numw(lost.length)} of ${his} ${numw(kids.length)} children`}.`);
+  }
+  const r = lifeRange(p);
+  if (r && !r.estS && !r.estE && r.s < 1914 && r.e > 1945) out.push(`${cap(he)} lived through both World Wars.`);
+  out.push(null); // paragraph break: the end
+  // death
+  if (p.death){
+    const a = ageAt(dd), bur = p.events.find(e => e.tag === 'BURI' || e.tag === 'CREM');
+    let t = `${cap(he)} died${dd ? ' ' + when(dd) : ''}${at(p.death.place)}${a != null ? `${p.death.place ? ',' : ''} at the age of ${a}` : ''}`;
+    if (bur?.place && bur.place !== p.death.place) t += `, and was ${bur.tag === 'CREM' ? 'cremated' : 'buried'} in ${esc(bur.place)}`;
+    out.push(t + '.');
+  } else if (bd?.y && bd.y > NOW - 105){
+    const a = NOW - bd.y;
+    if (a >= 0) out.push(`${cap(he)} would be about ${a} today.`);
+  }
+  const paras = out.map(x => x ?? '\u0001').join(' ').split('\u0001').map(x => x.trim()).filter(Boolean);
+  return out.filter(Boolean).length > 1 || fa || mo || bd ? paras.map(x => `<p>${x}</p>`).join('') : '';
+}
 
 /* ---------- start ---------- */
 {
