@@ -1,0 +1,14 @@
+export default async ({ev: ev0, shot, sleep}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(1500);
+  await ev(`document.querySelector('#genTree [data-tt]').click()`); await sleep(500);
+  console.log('tt on:', await ev(`JSON.stringify(state.tt) + ' ' + $('#ttOut').textContent + ' ages:' + document.querySelectorAll('.card[data-age]').length`));
+  await ev(`state.tt.year=1920; applyTT(); $('[data-zoom=focus]').click()`); await sleep(700); await shot('tt-1920');
+  await ev(`state.tt.year=1880; applyTT(); playTT()`); await sleep(1500);
+  console.log('playing ->', await ev(`state.tt.year + ' ' + $('#ttOut').textContent`)); await shot('tt-play');
+  await ev(`stopTT(); setView('fan')`); await sleep(1200); await shot('tt-fan');
+  await ev(`setView('time')`); await sleep(800); console.log('bar hidden in timeline:', await ev(`$('#ttBar').hidden`));
+  await ev(`setView('tree')`); await sleep(800);
+  await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))`); await sleep(300);
+  console.log('esc off:', await ev(`state.tt === null && $('#ttBar').hidden && !stage.classList.contains('tt')`));
+  await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'t',bubbles:true}))`); await sleep(300);
+  console.log('T on:', await ev(`!!state.tt`));
+};
