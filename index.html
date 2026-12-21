@@ -688,6 +688,12 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .mapcard{position:absolute;top:14px;right:14px;width:320px;max-height:calc(100% - 200px);overflow:auto;padding:18px;background:var(--card);border:1px solid var(--cardline);border-radius:14px;box-shadow:var(--shadow)}.mapcard h2{padding-right:44px;overflow-wrap:anywhere}.mapcard .hint{margin:6px 0 0}.mapcard .x{position:absolute;top:12px;right:12px;width:34px;height:34px}
 .mapl{margin:12px -8px}.mapl button{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.mapl button:hover{background:var(--raise)}.mapl b{flex:1;font-weight:600;overflow-wrap:anywhere}.mapl span{color:var(--muted)}.mapl small{flex-basis:100%;font-size:13px;color:var(--muted)}
 @media (max-width:720px){.mapcard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:45%}.mapyr{flex:1 1 180px}.mapyr input{width:100%;min-width:0}.mapbar .sp{display:none}.mapfld:has(.mapcard:not([hidden])) .ctl{display:none}}
+
+/* ---------- a day, open questions ---------- */
+.dyc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px}.dyc .mapyr input{width:min(360px,60vw)}.dys button[aria-current=true]{background:var(--brand);color:#fff;border-color:transparent}.dys button[aria-current=true] i{color:inherit}
+.dayp .dyh{margin:40px 0 10px}.dye{margin:0;padding:0;list-style:none}.dye li{padding:5px 0;line-height:1.5}.dye b{font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}.dyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:4px 34px}.dyg h3{margin-top:14px}
+.row.dy.dead,.row.dy.unborn,.row.dy.unk{opacity:.62}.row.dy.dead .b,.row.dy.unborn .b{font-style:italic}
+.case{padding:18px 20px;margin:0 0 12px;border:1px solid var(--cardline);border-left:3px solid var(--c);border-radius:12px;background:var(--card)}.case header{display:flex;gap:14px;align-items:center}.page .case h3{margin:0;font:600 18px/1.25 var(--serif);color:var(--ink)}.case h3 .link{font:inherit;color:inherit;text-align:left}.case header .hint{margin:2px 0 0}.case h4{margin:14px 0 4px;font:600 13.5px var(--sans);color:var(--muted)}.case ul{margin:0;padding:0 0 0 18px}.case li{padding:2px 0;line-height:1.5}.case li small{display:block;color:var(--muted);font-size:13.5px}.case .plc{display:inline}
 </style>
 </head>
 <body>
@@ -736,6 +742,8 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
         <button data-act="lines" role="menuitem" data-need="file">Direct lines <kbd>L</kbd></button>
         <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
+        <button data-act="day" role="menuitem" data-need="file">A day in their life</button>
+        <button data-act="clues" role="menuitem" data-need="file">Open questions</button>
         <button data-act="checks" role="menuitem" data-need="file">Research checks</button>
         <button data-act="stats" role="menuitem" data-need="file">Statistics</button>
         <button data-act="book" role="menuitem" data-need="file">Family book…</button>
@@ -25945,6 +25953,8 @@ function act(a){
   else if (a === 'file' && D) openBrowse('file');
   else if (a === 'compare' && D) openCompare();
   else if (a === 'map' && D) openBrowse('map');
+  else if (a === 'day' && D) openDay(state.page?.k === 'person' ? state.page.id : state.focus);
+  else if (a === 'clues' && D) openClues();
   else if (a === 'patterns' && D) openBrowse('patterns');
   else if (a === 'book' && D) openBook();
   else if (a === 'film' && D) startFilm();
@@ -27165,7 +27175,7 @@ function showAncestors(){
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
 const PAGE_TABS = {start: 'Highlights', patterns: 'Patterns', people: 'People', surnames: 'Surnames', places: 'Places', map: 'Map', sources: 'Sources', file: 'The file'};
-const pageName = g => g.tab === 'map' ? 'map' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
@@ -27180,7 +27190,7 @@ function syncPage(scroll = 0){
   if (changed || scroll) pageEl.scrollTop = scroll;
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
 function closePage(){ if (!state.page) return false; step(() => { state.page = null; }); return true; }
@@ -27380,13 +27390,14 @@ function profileHTML(p){
     add('photos', 'Photos', im.length ? `<div class="gal wide">${im.map(m => `<img src="${esc(m.u)}" alt="${esc(m.t || '')}" title="${esc(m.t || '')}" loading="lazy">`).join('')}</div>` : `<p class="missing">${plural(p.media.length, 'file')} not linked. Use <button class="link" data-act="photos">Link photo folder</button> to show photos.</p>`); }
   add('notes', 'Notes', notes.length ? `<div class="prose nt">${notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : '');
   add('sources', 'Sources', srcs.length ? `<ol class="srcs">${srcs.map(t => `<li>${srcBtn(t)}</li>`).join('')}</ol>` : '');
+  const open = casesOf(p); add('open', 'Still to find', open.map(c => caseHTML(c)).join(''));
   add('record', 'In the file', recordHTML(p));
   return `<header class="hero-p s-${p.sex}"><div class="wrap">
       ${avatar(p, 'xxl')}
       <div class="who"><h1>${esc(p.name)}</h1>${aka.length ? `<p class="aka">also ${esc(aka.join(', '))}</p>` : ''}
         <p class="rel">${p.id === state.home ? 'Home person' : k ? esc(cap(k.text)) + (k.side ? ` <span class="side">${esc(k.side)}</span>` : '') : ''}${p.id !== state.home ? `<small>${esc(placeLine(p.id))}</small>` : ''}</p>
         <dl>${vital.map(([l, a, b]) => `<div><dt>${l}</dt><dd>${esc(a || '')}${b ? `${a ? '<br>' : ''}${placeBtn(b)}` : ''}</dd></div>`).join('')}</dl>
-        <div class="pa"><button class="btn primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${p.id !== state.home ? '<button class="btn" data-sethome>Set as home person</button>' : ''}</div></div>
+        <div class="pa"><button class="btn primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${lifeRange(p) ? `<button class="btn" data-day="0" data-who="${esc(p.id)}">A day in this life</button>` : ''}${p.id !== state.home ? '<button class="btn" data-sethome>Set as home person</button>' : ''}</div></div>
       ${ringsSVG(p.id)}
     </div></header>
     <nav class="pnav"><div class="wrap"><div class="chips">${secs.map(x => `<button data-sec="${x.id}">${x.title}</button>`).join('')}</div>${closeBtn()}</div></nav>
@@ -28518,6 +28529,151 @@ pageEl.addEventListener('click', async e => {
   }
 });
 pageEl.addEventListener('input', e => { if (e.target.id === 'mapYr'){ mp.yr = +e.target.value; mapPick(); showCard(); mapSoon(); } else if (e.target.id === 'mapWho'){ prefs.mapWho = e.target.value; savePrefs(); mapPick(); showCard(); mapSoon(); } });
+
+/* =====================================================================
+   A day in their life — one date, one person, and everyone around them
+   ===================================================================== */
+const dayD = s => ({y: Math.floor(s / 10000), m: Math.floor(s / 100) % 100, d: s % 100, sort: s, qual: null});
+const dayText = o => [o.d || '', o.m ? MONTH_FULL[o.m] : '', o.y].filter(Boolean).join(' ');
+const daySort = d => d.y * 10000 + (d.m || 0) * 100 + (d.m && d.d || 0);
+const loose = d => !d || d.y == null || ['before', 'after', 'range', '?', 'from', 'until'].includes(d.qual);
+// is date a certainly before / after b? null when the file is not exact enough to tell
+function dayCmp(a, b){ if (!a || !b || a.y == null || b.y == null) return null; if (a.y !== b.y) return a.y < b.y ? -1 : 1; if (!a.m || !b.m) return null; if (a.m !== b.m) return a.m < b.m ? -1 : 1; if (!a.d || !b.d) return null; return Math.sign(a.d - b.d); }
+function openDay(pid, sort){
+  const p = pid && P(pid); if (!p) return; if (!lifeRange(p)){ toast(`No dates are recorded for ${p.name}`); return; }
+  step(() => { state.page = {k: 'day', id: pid, key: sort || bestDay(p)}; });
+}
+function dayStops(p){ // the dated moments of a life
+  const seen = new Set(), out = []; for (const e of lifeItems(p)){ if (loose(e.date) || e.date.y < 1 || ['BURI', 'CREM', 'PROB', 'WILL'].includes(e.tag)) continue; const s = daySort(e.date); if (seen.has(s)) continue; seen.add(s); out.push({s, l: e.label}); } return out;
+}
+function bestDay(p){ const st = dayStops(p), r = lifeRange(p), full = x => x.s % 100 > 0; return (st.find(x => x.l === 'Marriage' && full(x)) || st.find(x => /^Birth of/.test(x.l) && full(x)) || st.find(x => x.l !== 'Birth' && x.l !== 'Death') || {s: Math.round((r.s + r.e) / 2) * 10000}).s; }
+// what the file says about someone on that day
+function onDay(p, t){
+  const b = birthOf(p), d = deathOf(p), r = lifeRange(p), cb = dayCmp(b, t), cd = dayCmp(d, t), y = t.y;
+  if (!r) return {st: 'unk', txt: 'no dates'};
+  if (cb === 1 || (!b && r.s > y)){ let mo = null; if (b && b.m && t.m && !b.qual) mo = (b.y - y) * 12 + b.m - t.m; return {st: 'unborn', mo, txt: mo != null && mo < 12 ? (mo <= 0 ? 'born later that month' : `born ${plural(mo, 'month')} later`) : b ? b.y === y ? 'born later that year' : `born ${loose(b) || b.qual ? 'about ' : ''}${plural(b.y - y, 'year')} later` : 'born later'}; }
+  if (cd === -1){ const n = y - d.y; return {st: 'dead', txt: n === 0 ? 'had died earlier that year' : loose(d) || d.qual ? `had died about ${plural(n, 'year')} before` : `had died ${plural(n, 'year')} before`}; }
+  if (!d && !r.open && y > r.e) return {st: 'unk', txt: 'no death recorded'};
+  if (!d && p.deceased && b && y - b.y > 90) return {st: 'unk', txt: 'no death recorded'};
+  const a = b ? ageBetween(b, t) : null; return {st: 'alive', age: a?.y ?? (b ? y - b.y : null), sure: !!d || r.open, txt: cd === 0 ? 'died that day' : cb === 0 ? 'born that day' : a ? (a.y === 0 ? 'under a year old' : `${a.approx ? 'about ' : ''}${a.y}`) : b ? `about ${Math.max(0, y - b.y)}` : 'alive'};
+}
+function placeOn(p, t){ // the last place the records name by then
+  let l = null; for (const e of lifeItems(p)){ if (e.minor || !e.place || loose(e.date)) continue; const c = dayCmp(e.date, t); if (c === 1) break; l = e.place; } return l;
+}
+const nearKin = pid => memo('near:' + pid, () => { // everyone connected, closest first
+  const m = new Map([[pid, 0]]); let gen = [pid]; for (let d = 1; d < 40 && gen.length; d++){ const next = [], go = id => { if (id && !m.has(id)){ m.set(id, d); next.push(id); } }; for (const id of gen){ const p = P(id), f = parentFamily(p); if (f){ go(f.husb); go(f.wife); } for (const c of childrenOf(p)) go(c.id); for (const x of p.fams) go(spouseIn(F(x), id)); } gen = next; } m.delete(pid); return m; });
+const townFolk = () => memo('townfolk', () => { const m = new Map(); for (const x of allEvents()) if (x.e.place && !loose(x.e.date)){ const k = placeKey(x.e.place); for (const id of [x.pid, x.pid2]) if (id) (m.get(k) || m.set(k, new Set()).get(k)).add(id); } return m; });
+function dayHTML(id, key){
+  const p = P(id), t = dayD(key), nm = esc(firstName(p)), me = onDay(p, t), r = lifeRange(p), stops = dayStops(p), when = t.d ? `on ${dayText(t)}` : t.m ? `in ${dayText(t)}` : `in ${t.y}`, here = placeOn(p, t);
+  const job = lifeItems(p).filter(e => e.tag === 'OCCU' && e.value && (loose(e.date) || dayCmp(e.date, t) !== 1)).at(-1)?.value;
+  const line = me.st === 'alive' ? `${nm} was ${me.txt === 'born that day' ? 'born that day' : me.txt === 'died that day' ? `${me.age ?? ''} years old and died that day` : /year old/.test(me.txt) ? me.txt : me.age != null ? `${me.txt} years old` : 'alive'}${here ? `. The last place recorded by then is ${esc(shortPlace(here))}` : ''}${job && (me.age ?? 0) > 13 ? `${here ? '; the work' : '. The work'} recorded is ${esc(job.toLowerCase())}` : ''}.` : `${nm} ${me.st === 'unborn' ? 'was ' : ''}${me.txt}.`;
+  // the people closest, group by group
+  const used = new Set([id]), f = parentFamily(p), par = [fatherOf(p), motherOf(p)].filter(Boolean), gp = par.flatMap(x => [fatherOf(x), motherOf(x)]).filter(Boolean), kids = childrenOf(p), sp = p.fams.map(x => ({f: F(x), p: spouseIn(F(x), id) && P(spouseIn(F(x), id))})).filter(x => x.p);
+  const row = (x, rel, extra) => { const o = onDay(x, t); return {x, rel: extra || rel, o}; }, grp = (title, list) => { const l = list.filter(x => x && !used.has(x.x.id) && used.add(x.x.id)).sort((a, b) => (birthOf(a.x)?.sort ?? 9e9) - (birthOf(b.x)?.sort ?? 9e9)); return l.length ? {title, l} : null; };
+  const groups = [grp('Grandparents', gp.map(x => row(x, word(x, 'grandfather', 'grandmother', 'grandparent')))), grp('Parents', par.map(x => row(x, word(x, 'father', 'mother', 'parent')))), grp('Brothers and sisters', siblingsOf(p).map(x => row(x, word(x, 'brother', 'sister', 'sibling')))),
+    grp(sp.length > 1 ? 'Partners' : 'Partner', sp.map(({f, p: x}) => { const c = dayCmp(f.marriage?.date, t), w = word(x, 'husband', 'wife', 'partner'); return row(x, w, c === 1 ? 'future ' + w : c === 0 ? 'married that day' : w); })), grp('Children', kids.map(x => row(x, word(x, 'son', 'daughter', 'child')))), grp('Grandchildren', kids.flatMap(childrenOf).map(x => row(x, word(x, 'grandson', 'granddaughter', 'grandchild'))))].filter(Boolean);
+  const card = ({x, rel, o}) => `<button class="row dy ${o.st} s-${x.sex}" data-go="${esc(x.id)}">${avatar(x, 'sm')}<span class="a"><b>${esc(x.name)}</b><small>${esc(cap(rel))}</small></span><span class="b">${o.st === 'alive' && o.age != null && /^\D*\d+$/.test(o.txt) ? `${esc(o.txt)} ${o.age === 1 ? 'year' : 'years'} old` : esc(o.txt)}</span></button>`;
+  const show = g => { const near = g.title === 'Grandchildren' || g.title === 'Children' ? g.l.filter(c => c.o.st !== 'unborn' || (c.o.mo != null && c.o.mo < 9)) : g.l, later = g.l.length - near.length; return `<div><h3>${g.title}</h3>${near.map(card).join('')}${later ? `<p class="hint">${near.length ? plural(later, 'more', 'more') + ' born later' : `${plural(later, word1(g.title), g.title.toLowerCase())} born later`}</p>` : ''}</div>`; };
+  const word1 = s => ({Children: 'child', Grandchildren: 'grandchild'})[s];
+  const expecting = [...new Map([...nearKin(id)].filter(([, d]) => d <= 4).flatMap(([x]) => childrenOf(P(x))).concat(kids).map(c => [c.id, c])).values()].map(c => ({c, o: onDay(c, t)})).filter(({o}) => o.st === 'unborn' && o.mo != null && o.mo <= 8 && t.m).map(({c, o}) => { const m = motherOf(c); return m && `${plink(m)} was expecting ${plink(c)}, ${o.mo <= 0 ? 'born later that month' : `born ${plural(o.mo, 'month')} later`}.`; }).filter(Boolean);
+  // what happened then
+  const evs = allEvents().filter(x => !loose(x.e.date) && x.e.date.y === t.y).map(x => ({...x, c: dayCmp(x.e.date, t)})), same = evs.filter(x => x.c === 0 && t.d), year = evs.filter(x => x.c !== 0 || !t.d).sort((a, b) => (nearKin(id).get(a.pid) ?? (a.pid === id ? 0 : 99)) - (nearKin(id).get(b.pid) ?? (b.pid === id ? 0 : 99)) || a.e.date.sort - b.e.date.sort);
+  const ev = x => { const a = P(x.pid), b = x.pid2 && P(x.pid2); return `<li><b>${esc(x.e.date.text)}</b> ${esc(x.e.label)}${x.e.value ? `, ${esc(x.e.value)}` : ''}: ${plink(a)}${b ? ` and ${plink(b)}` : ''}${x.e.place ? `, ${esc(shortPlace(x.e.place))}` : ''}</li>`; };
+  // neighbours: others whose last recorded place was the same town
+  const folk = here ? [...(townFolk().get(placeKey(here)) || [])].filter(x => !used.has(x)).map(x => ({x: P(x), o: onDay(P(x), t)})).filter(({x, o}) => { if (o.st !== 'alive') return false; const l = placeOn(x, t); return l && placeKey(l) === placeKey(here); }).sort((a, b) => (nearKin(id).get(a.x.id) ?? 99) - (nearKin(id).get(b.x.id) ?? 99)) : [];
+  const alive = [...nearKin(id).keys()].filter(x => onDay(P(x), t).st === 'alive'), gens = me.st === 'alive' ? [gp, par, [p], kids, kids.flatMap(childrenOf)].filter(l => l.some(x => onDay(x, t).st === 'alive')).length : 0;
+  const land = here && landOf(here), world = WORLD.filter(([a, b, , w]) => t.y >= a && t.y <= Math.max(a, b) && w.split(' ').some(x => x === 'W' || x === land || (x === 'E' && EUROPE.includes(land))));
+  const relRow = x => { const k = kinship(x.id, id), o = onDay(x, t); return `<button class="row s-${x.sex}" data-go="${esc(x.id)}">${avatar(x, 'sm')}<span class="a"><b>${esc(x.name)}</b><small>${esc(cap(k.label))}</small></span><span class="b">${o.age != null ? esc(o.txt) : ''}</span></button>`; };
+  const y0 = r.s, y1 = Math.max(r.s + 1, r.e), near = stops.reduce((m, s) => Math.abs(s.s - key) < Math.abs((m?.s ?? 9e9) - key) ? s : m, null);
+  return pageFrame('A day in their life', `<div class="wrap body dayp"><p class="bc"><button class="link" data-profile="${esc(id)}">${esc(p.name)}</button></p><h1>${esc(cap(dayText(t)))}</h1><p class="lead">${line}</p>
+    <div class="dyc"><label class="mapyr"><input type="range" id="dayYr" min="${y0}" max="${y1}" value="${clamp(t.y, y0, y1)}" aria-label="Year"><output id="dayYrT">${t.y}</output></label><span class="hint">or a day the file knows about:</span></div>
+    <div class="tags dys">${stops.map(s => `<button data-day="${s.s}" aria-current="${s.s === key}">${esc(s.l)} <i>${Math.floor(s.s / 10000)}</i></button>`).join('')}</div>
+    ${same.length ? `<h3>That day</h3><ul class="dye">${same.slice(0, 12).map(ev).join('')}</ul>` : ''}${world.length ? `<h3>In the world</h3><ul class="dye">${world.map(([a, b, l]) => `<li><b>${b ? `${a}–${b}` : a}</b> ${esc(l)}</li>`).join('')}</ul>` : ''}${expecting.length ? `<h3>On the way</h3><ul class="dye">${expecting.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    ${groups.length ? `<h2 class="dyh">The closest family</h2><div class="dyg">${groups.map(show).join('')}</div>` : ''}
+    ${folk.length ? `<h2 class="dyh">Also in ${esc(placeParts(here)[0])}</h2><p class="hint">${plural(folk.length, 'other person', 'other people')} whose last recorded place by then was the same. The file cannot say whether they knew each other.</p><div class="rows">${folk.slice(0, 12).map(({x, o}) => `<button class="row s-${x.sex}" data-go="${esc(x.id)}">${avatar(x, 'sm')}<span class="a"><b>${esc(x.name)}</b><small>${esc(nearKin(id).has(x.id) ? cap(kinship(x.id, id).label) : 'Not related in this file')}</small></span><span class="b">${o.age != null ? esc(o.txt) : ''}</span></button>`).join('')}</div>${folk.length > 12 ? `<p class="hint">and ${(folk.length - 12).toLocaleString()} more</p>` : ''}` : ''}
+    ${year.length ? `<h2 class="dyh">${t.d ? 'The rest of ' : 'In '}${t.y}</h2><ul class="dye">${year.slice(0, 14).map(ev).join('')}</ul>${year.length > 14 ? `<p class="hint">and ${plural(year.length - 14, 'more event')} in the file</p>` : ''}` : ''}
+    ${me.st === 'alive' && alive.length ? `<h2 class="dyh">If they had all come to dinner</h2><p class="hint">${plural(alive.length, 'relative')} ${alive.length === 1 ? 'was' : 'were'} alive ${when}, in-laws included${gens > 2 ? `, among them ${numw(gens)} generations from grandparents to grandchildren` : ''}. Closest first, with ages. People without a recorded death count for 60 years after their birth.</p><div class="rows">${rowsHTML(alive, x => relRow(P(x)))}</div>` : ''}</div>`);
+}
+pageEl.addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b && state.page) openDay(b.dataset.who || state.page.id, +b.dataset.day || null); });
+pageEl.addEventListener('input', e => { if (e.target.id === 'dayYr') $('#dayYrT').textContent = e.target.value; });
+pageEl.addEventListener('change', e => { if (e.target.id === 'dayYr') openDay(state.page.id, +e.target.value * 10000); });
+
+/* =====================================================================
+   Open questions — who is missing, what the file already hints at, and where to look
+   ===================================================================== */
+const parentAges = () => memo('parentages', () => { // how old parents were in this file; usual figures when there is too little to go by
+  const m = [], w = []; for (const p of D.people.values()){ const b = byYear(p); if (!b) continue; for (const [x, l] of [[fatherOf(p), m], [motherOf(p), w]]){ const y = x && byYear(x); if (y && b - y > 13 && b - y < 75) l.push(b - y); } }
+  const q = (l, d) => { if (l.length < 40) return d; l.sort((a, b) => a - b); return [l[Math.floor(l.length * .05)], l[Math.floor(l.length * .95)]]; }; return {M: q(m, [20, 55]), F: q(w, [17, 45])}; });
+const patronym = p => { const m = /^(.{2,}?)s?(son|sson|dotter|sdotter|sen|datter|sdatter|dóttir)$/i.exec(p.surname || ''); return m ? m[1].replace(/s$/i, '') : null; };
+const famByPlace = () => memo('famplaces', () => { const m = new Map(); for (const f of D.families.values()){ const ks = new Set(); for (const e of f.events) if (e.place) ks.add(placeKey(e.place)); for (const id of [f.husb, f.wife, ...f.children]) if (id) for (const e of P(id).events) if (e.place && !loose(e.date)) ks.add(placeKey(e.place)); for (const k of ks) (m.get(k) || m.set(k, []).get(k)).push(f); } return m; });
+// couples of the file who were in the right place at the right time; suggestions, never findings
+function couldBeParents(p){
+  const by = byYear(p), pl = p.birth?.place || p.events.find(e => e.place)?.place; if (!by || !pl) return []; const ages = parentAges(), out = [], pf = parentFamily(p), sur = norm(p.surname || ''), pat = patronym(p), key = placeKey(pl), down = memo('down:' + p.id, () => { const s = new Set([p.id]); let g = [p.id]; while (g.length){ const n = []; for (const x of g) for (const c of childrenOf(P(x))) if (!s.has(c.id)){ s.add(c.id); n.push(c.id); } g = n; } return s; });
+  for (const f of famByPlace().get(key) || []){
+    if (f === pf || f.children.includes(p.id) || [f.husb, f.wife].some(x => x && down.has(x)) || p.fams.includes(f.id)) continue; const h = f.husb && P(f.husb), w = f.wife && P(f.wife); if (!h && !w) continue; if (pf && ((pf.husb && f.husb && pf.husb !== f.husb) || (pf.wife && f.wife && pf.wife !== f.wife))) continue;
+    const why = []; let s = 0, no = false;
+    for (const [x, k] of [[h, 'M'], [w, 'F']]){ if (!x) continue; const y = byYear(x), d = deathOf(x); if (y){ const a = by - y; if (a < Math.min(16, ages[k][0]) || a > (k === 'F' ? 50 : 70)) no = true; else if (a >= ages[k][0] && a <= ages[k][1]) s++; } if (d && !loose(d) && d.y < by - (k === 'M' ? 1 : 0)) no = true; }
+    if (no) continue; const last = h && sur && norm(h.surname || '') === sur; if (last){ s += 3; why.push('same surname'); }
+    if (pat && h && norm(firstName(h)).startsWith(norm(pat).slice(0, 4))){ s += 3; why.push(`the surname suggests a father called ${pat}`); }
+    const sib = f.children.map(P).filter(c => byYear(c)), here = sib.filter(c => c.birth?.place && placeKey(c.birth.place) === key), near = here.filter(c => Math.abs(byYear(c) - by) <= 12);
+    if (sib.some(c => !loose(birthOf(c)) && !birthOf(c).qual && !loose(birthOf(p)) && !birthOf(p).qual && birthOf(c).m && birthOf(p).m && Math.abs((birthOf(c).y - by) * 12 + birthOf(c).m - birthOf(p).m) < 9 && !(birthOf(c).sort === birthOf(p).sort))) continue; // no room for another birth
+    if (near.length){ s += 2; why.push(`${near.length === 1 ? 'a child' : numw(near.length) + ' children'} born in ${placeParts(key)[0]} within 12 years`); }
+    if (sib.some(c => norm(firstName(c)) === norm(firstName(p)) && !(deathOf(c) && dayCmp(deathOf(c), birthOf(p)) === -1))){ s -= 3; why.push(`but already has a child called ${firstName(p)}`); }
+    const kn = new Set(childrenOf(p).map(c => norm(firstName(c)))), nm = [h, w].filter(x => x && kn.has(norm(firstName(x)))); if (nm.length){ s += 1; why.push(`${firstName(p)} named a child ${listJoin(nm.map(firstName))}`); }
+    if (s >= 4 && (last || why.some(x => x.startsWith('the surname')))) out.push({f, s, why});
+  }
+  return out.sort((a, b) => b.s - a.s).slice(0, 3);
+}
+const placeSources = () => memo('placesrc', () => { const m = new Map(); for (const x of allEvents()) if (x.e.place && x.e.sources.length && x.e.date?.y) for (const s of x.e.sources){ const k = placeKey(x.e.place); (m.get(k) || m.set(k, []).get(k)).push({s: D.cites.get(s)?.id || s, y: x.e.date.y}); } return m; });
+function whereToLook(place, y1, y2, skip = []){ // sources of this file that cover the place and time
+  const l = place && placeSources().get(placeKey(place)); if (!l) return []; return countBy(l.filter(x => x.y >= y1 - 15 && x.y <= y2 + 15 && !skip.includes(x.s)).map(x => x.s)).slice(0, 2).map(x => x[0]);
+}
+const srcTitle = id => D.sources.get(id)?.title || sourceIndex().get(id)?.title || id;
+const CASES = {parents: 'Missing parents', death: 'Unknown death', birth: 'Unknown birth'};
+function casesOf(p){ // the open questions about one person
+  const out = [], living = memo('living', livingPeople).has(p.id), b = byYear(p), pl = p.birth?.place, f = parentFamily(p), ages = parentAges(), nm = firstName(p), look = (ids, what) => ids.map(s => `<li>${what} <button class="link" data-src="${esc(s)}">${esc(srcTitle(s))}</button>.</li>`);
+  if (!hasParents(p) || !f.husb || !f.wife){
+    const miss = !hasParents(p) ? ['father', 'mother'] : f.husb ? ['mother'] : ['father'], clues = [], next = [], cand = couldBeParents(p), pat = miss.includes('father') && patronym(p);
+    if (b) clues.push(`${cap(listJoin(miss.map(m => { const a = ages[m === 'father' ? 'M' : 'F']; return `${m} probably born ${b - a[1]}–${b - a[0]}`; })))}, going by how old parents usually were.`); if (pl) clues.push(`${esc(nm)} was born in ${placeBtn(pl)}, so the family was there ${b ? `in ${b}` : 'then'}.`);
+    if (pat) clues.push(`The surname ${esc(p.surname)} may be a patronymic: look for a father called ${esc(pat)}.`);
+    const ks = childrenOf(p).filter(c => c.given), firstB = ks.find(c => c.sex === 'M'), firstG = ks.find(c => c.sex === 'F'), side = p.sex === 'F' ? ['mother’s father', 'mother’s mother'] : ['father’s father', 'father’s mother']; if (firstB || firstG) clues.push(`${[firstB && `The first known son is ${esc(firstName(firstB))}`, firstG && `${firstB ? 'the' : 'The'} first known daughter ${firstB ? '' : 'is '}${esc(firstName(firstG))}`].filter(Boolean).join(', ')}. First children were often named after grandparents.`);
+    const bs = [...new Set(p.events.filter(e => ['BIRT', 'CHR', 'BAPM'].includes(e.tag)).flatMap(e => e.sources).map(s => D.cites.get(s)?.id || s))];
+    next.push(...look(bs, `Read the birth or baptism again in`)); next.push(...look(whereToLook(pl, b || 0, b || 0, bs), bs.length ? 'Also try' : `Other records from there come from`)); if (!next.length) next.push(`<li>Look for the birth or baptism record${pl ? ` in ${esc(shortPlace(pl))}` : ''}${b ? `, ${b}` : ''}; it usually names the parents.</li>`);
+    const mar = p.fams.map(F).find(x => x.marriage?.date?.y); if (mar) next.push(`<li>The marriage record of ${mar.marriage.date.y}${mar.marriage.place ? ` in ${esc(shortPlace(mar.marriage.place))}` : ''} may name the parents too.</li>`);
+    out.push({k: 'parents', p, q: `Who ${miss.length > 1 ? 'were the parents' : `was the ${miss[0]}`} of ${p.name}?`, clues, next, cand, score: cand.length * 3 + clues.length + (bs.length ? 1 : 0)});
+  }
+  if (!deathOf(p) && !living && b){
+    const evs = lifeItems(p).filter(e => !loose(e.date) && !['BURI', 'CREM', 'PROB'].includes(e.tag) && !(e.tag === '_CB' && p.sex === 'M')), last = evs.at(-1), age = last ? last.date.y - b : 0, clues = [], next = [], sp = p.fams.map(x => ({f: F(x), s: spouseIn(F(x), p.id) && P(spouseIn(F(x), p.id))})).filter(x => x.s);
+    if (last) clues.push(`Last seen in ${last.date.y}${age > 0 ? `, aged about ${age}` : ''}: ${esc(last.label.toLowerCase())}${last.place ? ` in ${placeBtn(last.place)}` : ''}.`); for (const {s} of sp){ const w = deathOf(s); if (w && !loose(w)) clues.push(`${plink(s)}, ${word(p, 'his', 'her', 'the')} ${word(s, 'husband', 'wife', 'partner')}, died in ${w.y}; that record may say whether ${esc(nm)} was still alive.`); }
+    const y0 = last ? last.date.y : b, y1 = Math.max(y0 + 1, b + 100); next.push(...look(whereToLook(last?.place || pl, y0, y0 + 40), 'Records from there come from')); next.push(`<li>Search deaths and burials ${y0}–${y1}${last?.place ? ` in and around ${esc(shortPlace(last.place))}` : ''}.</li>`);
+    out.push({k: 'death', p, q: `When did ${p.name} die?`, clues, next, cand: [], score: clues.length + (last && last.date.y > b ? 1 : 0)});
+  }
+  if (!b){
+    const lo = [], hi = [], clues = [], next = []; const d = deathOf(p); for (const x of p.fams.map(F)) if (x.marriage?.date?.y){ hi.push(x.marriage.date.y - 16); lo.push(x.marriage.date.y - 45); clues.push(`Married in ${x.marriage.date.y}.`); }
+    const kb = childrenOf(p).map(byYear).filter(Boolean); if (kb.length){ const a = ages[p.sex === 'M' ? 'M' : 'F']; hi.push(Math.min(...kb) - Math.min(18, a[0])); lo.push(Math.max(...kb) - a[1] - 5); clues.push(`Children born ${yearsText(kb)}.`); } const sb = siblingsOf(p).map(byYear).filter(Boolean); if (sb.length){ hi.push(Math.min(...sb) + 25); lo.push(Math.max(...sb) - 25); clues.push(`Brothers and sisters born ${yearsText(sb)}.`); } if (d?.y){ hi.push(d.y); lo.push(d.y - 100); clues.push(`Died in ${d.y}.`); }
+    const y0 = Math.max(...lo), y1 = Math.min(...hi), ok = lo.length && y0 <= y1; if (ok) clues.unshift(`Probably born ${y0 === y1 ? 'about ' + y0 : `${y0}–${y1}`}.`); const at = pl || childrenOf(p).find(c => c.birth?.place)?.birth.place; if (at) next.push(...look(ok ? whereToLook(at, y0, y1) : [], 'Records from there come from')); next.push(`<li>Look for a birth or baptism${ok ? ` ${y0}–${y1}` : ''}${at ? ` in and around ${esc(shortPlace(at))}` : ''}.</li>`);
+    if (!living || d) out.push({k: 'birth', p, q: `When was ${p.name} born?`, clues, next, cand: [], score: ok ? 3 : 0});
+  }
+  return out;
+}
+const allCases = () => memo('cases:' + state.home, () => [...ancestorsDist(state.home)].flatMap(([id, v]) => casesOf(P(id)).map(c => ({...c, d: v.d}))).sort((a, b) => !!b.cand.length - !!a.cand.length || a.d - b.d || b.score - a.score));
+function caseHTML(c, full){
+  const cd = c.cand.map(({f, why}) => { const ps = [f.husb, f.wife].filter(Boolean).map(P); return `<li>${listJoin(ps.map(x => `${plink(x)} (${esc(lifespan(x) || 'no dates')})`))}<small>${esc(cap(why.join('; ')))}</small></li>`; }).join('');
+  return `<article class="case s-${c.p.sex}"><header>${full ? avatar(c.p, 'sm') : ''}<div><h3>${full ? `<button class="link" data-profile="${esc(c.p.id)}">${esc(c.q)}</button>` : esc(c.q)}</h3>${full ? `<p class="hint">${esc(cap(c.d ? bloodLabel(c.d, 0, c.p.sex) : 'home person'))} · ${esc(lifespan(c.p) || 'no dates')}</p>` : ''}</div></header>${c.clues.length ? `<h4>What the file tells</h4><ul>${c.clues.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${cd ? `<h4>Worth checking</h4><ul class="cand">${cd}</ul>` : ''}<h4>Where to look</h4><ul>${c.next.join('')}</ul></article>`;
+}
+function cluesHTML(tab){
+  const all = allCases(), n = countBy(all.map(c => c.k)), cnt = k => n.find(x => x[0] === k)?.[1] || 0, t = tab || 'parents', list = all.filter(c => c.k === t), hp = P(state.home), withC = list.filter(c => c.cand.length).length;
+  return `<nav class="pnav top"><div class="wrap"><div class="chips tabs">${Object.entries(CASES).map(([k, l]) => `<button data-clue="${k}" aria-current="${k === t}">${l} <i>${cnt(k).toLocaleString()}</i></button>`).join('')}</div>${closeBtn()}</div></nav><div class="wrap body"><h1>Open questions</h1><p class="lead">What is still missing about ${esc(firstName(hp))}’s ancestors, what this file already hints at, and where to look next.</p>
+    ${t === 'parents' && withC ? `<p class="hint">For ${plural(withC, 'person', 'people')}, the file has couples who were in the right place at the right time. They come first. These are suggestions to check, not findings: names and places repeat.</p>` : ''}<div class="pa cx-a">${all.length ? '<button class="btn sm" data-clueact="csv">Save as research list (CSV)</button>' : ''}<button class="btn sm" data-act="checks">Research checks</button></div>
+    <div class="rows cases">${list.length ? rowsHTML(list, c => caseHTML(c, true)) : `<p class="missing">Nothing open here.</p>`}</div></div>`;
+}
+function openClues(tab){ if (D) step(() => { state.page = {k: 'clues', tab: tab || Object.keys(CASES).find(k => allCases().some(c => c.k === k)) || 'parents'}; }); }
+const strip = h => { const x = document.createElement('div'); x.innerHTML = h.replace(/<small>/g, ' – <small>'); return x.textContent; };
+pageEl.addEventListener('click', async e => {
+  const t = e.target.closest('[data-clue]'); if (t){ openClues(t.dataset.clue); return; } if (!e.target.closest('[data-clueact]')) return;
+  const rows = [['Question', 'Person', 'Life', 'Relation', 'What the file tells', 'Worth checking', 'Where to look'], ...allCases().map(c => [c.q, c.p.name, lifespan(c.p), c.d ? bloodLabel(c.d, 0, c.p.sex) : 'home person', c.clues.map(strip).join(' '), c.cand.map(({f, why}) => `${[f.husb, f.wife].filter(Boolean).map(x => `${P(x).name} (${lifespan(P(x))})`).join(' and ')}: ${why.join('; ')}`).join(' | '), c.next.map(strip).join(' ')])];
+  if (await download(csvBlob(rows), 'Open questions.csv')) toast(`Saved ${plural(rows.length - 1, 'question')}`);
+});
 
 /* ---------- start ---------- */
 {
