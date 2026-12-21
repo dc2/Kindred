@@ -48,6 +48,8 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Nothing stays hidden.** Every profile ends with “In the file”: each line recorded about the person, including those Kindred has no other use for. “The file” shows which program made it, what it contains and how complete it is.
 
+**Compare two files.** See what a newer copy changed, or what a cousin's file adds: people only one of them has, grouped by where they join your tree, and everyone recorded differently, side by side. Neither file is changed.
+
 ![Browse highlights](docs/browse.png)
 
 ### And more
