@@ -552,7 +552,7 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .fc{display:flex;align-items:center;gap:10px;width:100%;max-width:270px;padding:10px 12px;border:1px solid var(--cardline);border-radius:12px;background:var(--card);text-align:left;cursor:pointer}
 button.fc:hover{border-color:var(--brand-ink)}
 .fc .t{display:flex;flex-direction:column;flex:1}.fc .n{font-weight:600;line-height:1.25;overflow-wrap:anywhere}.fc .y,.fc .r{font-size:13px;color:var(--muted);line-height:1.35}
-.fc.self{background:var(--brand);border-color:transparent;color:#fff}.fc.self .y{color:rgb(255 255 255/.8)}.fc.self .av{background:rgb(255 255 255/.15);color:#fff}
+.fc.self{background:var(--brand);border-color:transparent;color:#fff}.fc.self .y,.fc.self .r{color:rgb(255 255 255/.8)}.fc.self .av{background:rgb(255 255 255/.15);color:#fff}
 .fc.none{border-style:dashed;background:none;color:var(--muted);font-size:13px;cursor:default}
 .brk{position:relative;width:50%;height:15px;margin-bottom:13px;border:solid var(--line);border-width:0 1.5px 1.5px;border-radius:0 0 9px 9px}
 .brk:after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:1.5px solid var(--line)}.brk.off{visibility:hidden}
@@ -607,6 +607,18 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
   .tl.big:before{left:84px}.tl.big .ev{grid-template-columns:76px 1fr}.tl.big .ev:before{left:80px}.tl.big .ev.minor:before{left:81px}.tl.big .ev.world:before{left:82px}
   .jy li{flex-basis:50%}.meet{flex-direction:column;gap:12px;padding:18px}.row .w{width:78px}.lh select{flex:1 1 40%}
 }
+
+/* ---------- chain of hands ---------- */
+.pt{font-size:16px;line-height:36px}
+.ch{list-style:none;margin:0;padding:0}
+.ch li,.ch-ax{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 26px}.ch li{padding-bottom:6px}.ch .fc{align-self:start;min-height:62px}
+.ch-t{position:relative;min-height:62px}.ch-ax .ch-t{min-height:24px;grid-column:2}.ch-t i{position:absolute;transform:translateX(-50%);font-style:normal;font-size:12.5px;color:var(--muted)}
+.ch-t u{position:absolute;top:22px;height:18px;border-radius:9px;background:color-mix(in oklab,var(--c) 66%,var(--card))}.ch li:first-child u{background:var(--brand)}
+.ch-t s{position:absolute;top:31px;height:var(--hop,118px);background:linear-gradient(color-mix(in oklab,var(--accent) 34%,transparent),color-mix(in oklab,var(--accent) 16%,transparent));border-radius:4px}
+.ch li:not(:last-child){height:118px}.ch-n{grid-column:1/3;justify-self:start;z-index:1;margin:0;padding-right:8px;border-radius:6px;background:var(--bg);font-size:14px;color:var(--muted);padding-left:14px;position:relative}.ch-n b{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.steps button{padding:12px 14px;border:1px solid var(--cardline);border-radius:12px;background:var(--card);text-align:left;cursor:pointer}.steps button:hover,.steps [aria-current=true]{border-color:var(--brand-ink)}.steps [aria-current=true]{background:color-mix(in oklab,var(--brand) 10%,var(--card))}
+.steps b{display:block;font:600 22px/1.2 var(--serif)}.steps span,.steps small{display:block;font-size:13px;color:var(--muted)}.steps small{color:var(--ink)}
+@media (max-width:720px){.ch li,.ch-ax{grid-template-columns:118px minmax(0,1fr);gap:0 10px}.ch .fc .av{display:none}.ch .fc{padding:8px}.ch .fc .n{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -646,6 +658,7 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
         <button data-act="profile" role="menuitem" data-need="file">Open profile <kbd>P</kbd></button>
         <button data-act="browse" role="menuitem" data-need="file">Browse the file <kbd>B</kbd></button>
         <button data-act="relate" role="menuitem" data-need="file">How are they related?</button>
+        <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
         <button data-act="lines" role="menuitem" data-need="file">Direct lines <kbd>L</kbd></button>
         <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
         <button data-act="checks" role="menuitem" data-need="file">Research checks</button>
@@ -21898,7 +21911,7 @@ function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
     ${k(['/'], 'Search')}${k(['Backspace'], 'Back to where you were')}${k(['H'], 'Overview: return to the home person')}${k(['Enter'], 'Start from the selected person')}${k(['R'], 'Reset the tree')}${k(['↑'], 'Go to father')}${k(['⇧', '↑'], 'Go to mother')}${k(['↓'], 'Back down toward the home person, or to the first child')}
-    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4'], 'Tree, fan chart, timeline, pedigree')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
+    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4'], 'Tree, fan chart, timeline, pedigree')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
     ${k(['+', '−'], 'Zoom')}${k(['F'], 'Fit to screen')}${k(['C'], 'Center on person')}${k(['I'], 'Toggle details panel')}${k(['O'], 'Open a file')}
   </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. The trail at the top leads back to the home person from anywhere.</p>`);
 }
@@ -22000,6 +22013,7 @@ function act(a){
   else if (a === 'photos') $('#dirIn').click();
   else if (a === 'stats' && D) showStats();
   else if (a === 'relate' && D) openRelate();
+  else if (a === 'chain' && D) openChain();
   else if (a === 'checks' && D) showChecks();
   else if (a === 'lines' && D) showLines();
   else if (a === 'browse' && D) openBrowse();
@@ -22044,6 +22058,7 @@ document.addEventListener('keydown', e => {
     case 'h': case 'H': overview(); break;
     case 'l': case 'L': showLines(); break;
     case 'p': case 'P': state.page?.k === 'person' ? closePage() : openProfile(state.focus); break;
+    case 'k': case 'K': state.page?.k === 'chain' ? closePage() : openChain(); break;
     case 'b': case 'B': state.page?.k === 'browse' ? closePage() : openBrowse(); break;
     case 'a': case 'A': showAncestors(); break;
     case 'c': case 'C': $('[data-zoom=focus]').click(); break;
@@ -23207,7 +23222,7 @@ function showAncestors(){
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
 const PAGE_TABS = {start: 'Highlights', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources'};
-const pageName = g => g.k === 'person' ? 'profile' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const pageName = g => g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
@@ -23222,7 +23237,7 @@ function syncPage(scroll = 0){
   if (changed || scroll) pageEl.scrollTop = scroll;
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
 function closePage(){ if (!state.page) return false; step(() => { state.page = null; }); return true; }
@@ -23427,7 +23442,7 @@ function profileHTML(p){
       <div class="who"><h1>${esc(p.name)}</h1>${aka.length ? `<p class="aka">also ${esc(aka.join(', '))}</p>` : ''}
         <p class="rel">${p.id === state.home ? 'Home person' : k ? esc(cap(k.text)) + (k.side ? ` <span class="side">${esc(k.side)}</span>` : '') : ''}${p.id !== state.home ? `<small>${esc(placeLine(p.id))}</small>` : ''}</p>
         <dl>${vital.map(([l, a, b]) => `<div><dt>${l}</dt><dd>${esc(a || '')}${b ? `${a ? '<br>' : ''}${placeBtn(b)}` : ''}</dd></div>`).join('')}</dl>
-        <div class="pa"><button class="btn primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn" data-conn>Show the connection</button>' : ''}${p.id !== state.home ? '<button class="btn" data-sethome>Set as home person</button>' : ''}</div></div>
+        <div class="pa"><button class="btn primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${p.id !== state.home ? '<button class="btn" data-sethome>Set as home person</button>' : ''}</div></div>
       ${ringsSVG(p.id)}
     </div></header>
     <nav class="pnav"><div class="wrap"><div class="chips">${secs.map(x => `<button data-sec="${x.id}">${x.title}</button>`).join('')}</div>${closeBtn()}</div></nav>
@@ -23548,6 +23563,7 @@ pageEl.addEventListener('click', e => {
   const b = e.target.closest('button'); zoomImage(e); if (!b || !state.page) return;
   const d = b.dataset, pid = state.page.id;
   if (d.go){ hideTip(); if (d.go !== pid) goTo(d.go, {keepPanel: true}); }
+  else if (d.chain) openChain(d.chain);
   else if (d.tab) openBrowse(d.tab);
   else if (d.close != null) closePage();
   else if (d.sec) $('#sec-' + d.sec).scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
@@ -23577,6 +23593,69 @@ for (const el of [panel, pageEl]){
       showTip(e, `<div class="peek s-${p.sex}">${avatar(p, 'sm')}<div>${personTip(p, k ? cap(k.text) : '')}${n ? `<span>${plural(n, 'child', 'children')}</span>` : ''}</div></div>`); }, 220);
   });
   el.addEventListener('pointerleave', () => { clearTimeout(peekTimer); hideTip(); });
+}
+
+/* =====================================================================
+   Chain of hands — from the home person back through people who could have known each other
+   ===================================================================== */
+const KNOWN_AGE = 5; // old enough to remember someone
+// close relatives: these can be expected to have met if they lived at the same time
+function closeKin(p){
+  const out = new Set(), add = x => { if (x && x.id !== p.id) out.add(x.id); }, par = x => [fatherOf(x), motherOf(x)].filter(Boolean);
+  let up = [p]; for (let i = 0; i < 3; i++){ up = up.flatMap(par); up.forEach(add); if (i < 2) up.forEach(x => siblingsOf(x).forEach(add)); }
+  let down = [p]; for (let i = 0; i < 3; i++){ down = down.flatMap(childrenOf); down.forEach(add); }
+  const sib = siblingsOf(p); sib.forEach(add); const nib = sib.flatMap(childrenOf); nib.forEach(add); nib.flatMap(childrenOf).forEach(add);
+  for (const fid of p.fams){ const s = spouseIn(F(fid), p.id); if (s){ add(P(s)); par(P(s)).forEach(add); } }
+  for (const c of childrenOf(p)) for (const fid of c.fams){ const s = spouseIn(F(fid), c.id); if (s) add(P(s)); }
+  return out;
+}
+const sureLife = p => { const r = lifeRange(p); return r && !r.estS && !r.estE ? r : null; };
+// fewest hands from the home person to everyone else; among equals the chain whose shortest acquaintance is longest
+const handsFromHome = () => memo('hands:' + state.home, () => {
+  const m = new Map([[state.home, {d: 0, prev: null, low: Infinity}]]); let gen = sureLife(P(state.home)) ? [state.home] : [];
+  for (let d = 1; gen.length; d++){
+    const next = new Set();
+    for (const id of gen){
+      const a = sureLife(P(id)), low = m.get(id).low;
+      for (const o of closeKin(P(id))){
+        const b = sureLife(P(o)); if (!b) continue;
+        const both = Math.min(a.e, b.e) - Math.max(a.s, b.s); if (both < KNOWN_AGE) continue;
+        const v = Math.min(low, both), old = m.get(o);
+        if (!old || (old.d === d && v > old.low)){ m.set(o, {d, prev: id, low: v}); next.add(o); }
+      }
+    }
+    gen = [...next];
+  }
+  return m;
+});
+// the earliest-born person each number of hands can reach
+const handSteps = () => memo('steps:' + state.home, () => {
+  const best = []; for (const [id, v] of handsFromHome()){ const y = sureLife(P(id))?.s; if (v.d && (!best[v.d] || y < best[v.d].y)) best[v.d] = {d: v.d, id, y}; }
+  let low = Infinity; return best.filter(b => b && b.y < low && (low = b.y));
+});
+function openChain(pid){ if (D) step(() => { state.page = {k: 'chain', id: pid || handSteps().at(-1)?.id || state.home}; }); }
+function chainHTML(id){
+  const m = handsFromHome(), hp = P(state.home), hn = esc(firstName(hp)), steps = handSteps(), t = P(id);
+  const top = body => `<nav class="pnav top"><div class="wrap"><div class="chips"><b class="pt">Chain of hands</b></div>${closeBtn()}</div></nav><div class="wrap body">${body}</div>`;
+  if (!steps.length) return top(`<h1>No chain yet</h1><p class="lead">A chain needs birth and death years for ${plink(hp)} and close relatives. Choose another home person, or add the missing dates to the file.</p>`);
+  const path = []; for (let x = m.has(id) ? id : null; x; x = m.get(x).prev) path.unshift(x);
+  const ladder = `<h3>How far back can hands reach?</h3><div class="steps">${steps.map(s => `<button data-chain="${esc(s.id)}" aria-current="${s.id === id}"><b>${s.y}</b><span>${plural(s.d, 'handshake')}</span><small>${esc(P(s.id).name)}</small></button>`).join('')}</div>`;
+  if (path.length < 2) return top(`<h1>${id === state.home ? `It starts with ${hn}` : `No chain to ${esc(t.name)}`}</h1><p class="lead">${id === state.home ? 'Pick a year below.' : `The dates in the file do not link ${hn} to ${esc(firstName(t))} through relatives who lived at the same time.`}</p>${ladder}`);
+  const ps = path.map(P), rs = ps.map(sureLife), a = Math.min(...rs.map(r => r.s)), b = Math.max(...rs.map(r => r.e)), X = y => ((y - a) / Math.max(1, b - a) * 100).toFixed(2), n = path.length - 1;
+  const st = b - a > 260 ? 100 : b - a > 110 ? 50 : 20, ticks = []; for (let y = Math.ceil(a / st) * st; y <= b; y += st) ticks.push(y);
+  const say = `${esc(firstName(ps[0]))} could have met ${plink(ps[1])}${n > 1 ? `, who could have met ${plink(ps[2])}` : ''}${n > 3 ? `, then ${ps.slice(3, -1).map(plink).join(', then ')}` : ''}${n > 2 ? ` and finally ${plink(ps[n])}` : ''}.`;
+  const rows = ps.map((p, i) => {
+    const r = rs[i], q = ps[i + 1], o = rs[i + 1]; let note = '', band = '';
+    if (q){
+      const s = Math.max(r.s, o.s), e = Math.min(r.e, o.e), young = r.s > o.s ? [p, r] : [q, o], old = r.s > o.s ? [q, o] : [p, r], rel = kinship(q.id, p.id).label;
+      band = `<s style="left:${X(s)}%;width:${X(a + e - s)}%"></s>`;
+      note = `<p class="ch-n"><b>${esc(cap(rel))}.</b> ${old[1].open && young[1].open ? `${plural(e - s, 'year')} of life in common so far.` : old[1].e <= young[1].e ? `${esc(firstName(young[0]))} was about ${old[1].e - young[1].s} when ${esc(firstName(old[0]))} died in ${old[1].e}.` : `${plural(e - s, 'year')} of life in common.`}</p>`;
+    }
+    return `<li class="s-${p.sex}">${fcard(p, i ? '' : 'Home person', i ? '' : 'self')}<div class="ch-t">${band}<u style="left:${X(r.s)}%;width:${Math.max(.6, (r.e - r.s) / Math.max(1, b - a) * 100).toFixed(2)}%"></u></div>${note}</li>`;
+  }).join('');
+  return top(`<h1>${plural(n, 'handshake')} to ${Math.min(rs[n].s, a)}</h1><p class="lead">From ${esc(hp.name)} to ${plink(t)}, ${esc(lifespan(t))}. Each pair are close relatives whose lives overlapped by at least ${numw(KNOWN_AGE)} years, so they could have met; the file cannot say whether they did.</p>
+    <div class="prose"><p>${say}</p></div>
+    <div class="ch-ax"><div class="ch-t">${ticks.map(y => `<i style="left:${X(y)}%">${y}</i>`).join('')}</div></div><ol class="ch">${rows}</ol>${ladder}<p class="hint">Any profile has a button to show the chain to that person.</p>`);
 }
 
 /* ---------- start ---------- */
