@@ -39,6 +39,6 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await ev(`$('#sec-family').scrollIntoView()`); await sleep(100); await shot('13-phone-family'); await ev(`$('#sec-lifetimes').scrollIntoView()`); await sleep(100); await shot('14-phone-lifetimes');
   await ev(`openBrowse()`); await sleep(200); await shot('15-phone-browse'); await check('a page opens at its top', `pageEl.scrollTop === 0`); await check('nothing wider than the phone', `pageEl.scrollWidth <= innerWidth && document.documentElement.scrollWidth <= innerWidth`);
   await ev(`loadText(['0 HEAD','0 @I1@ INDI','1 NAME Alone //','0 @I2@ INDI','1 BIRT','2 PLAC , ,','0 TRLR'].join('\\n'), 'bare.ged', {save: false})`); await sleep(300);
-  await ev(`openProfile('@I1@'); openProfile('@I2@'); for (const t in PAGE_TABS) openBrowse(t)`); await check('an almost empty file works', `state.page.tab === 'sources'`);
+  await ev(`openProfile('@I1@'); openProfile('@I2@'); for (const t in PAGE_TABS) openBrowse(t)`); await check('an almost empty file works', `state.page.tab === Object.keys(PAGE_TABS).at(-1)`);
   await ev(`closeFile()`); await check('closing the file closes the page', `pageEl.hidden`);
 };

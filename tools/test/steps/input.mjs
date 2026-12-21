@@ -5,7 +5,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   const click = async (x, y, n = 1) => { for (let i = 1; i <= n; i++){ await mouse('mousePressed', x, y, {clickCount: i}); await mouse('mouseReleased', x, y, {clickCount: i}); } };
   const at = expr => ev(`(()=>{ const r = stage.getBoundingClientRect(), p = ${expr}; return [r.left + p[0], r.top + p[1]]; })()`);
   await ev(`setDepth('all')`); await sleep(400);
-  await ev(`globalThis.far = [...cardEls.values()].find(c => c.n.y === -9 * ROWH && c.x * cam.k + cam.x > 300)`);
+  await ev(`globalThis.far = [...cardEls.values()].find(c => c.n.y === -9 * ROWH && hasParents(P(c.pid)) && c.x * cam.k + cam.x > 300)`);
   let p = await at(`[cam.x + far.x * cam.k, cam.y + far.y * cam.k]`);
   await mouse('mouseMoved', ...p, {button: 'none'}); await sleep(100);
   await check('tooltip on a far-away person', `!tip.hidden && tip.textContent.startsWith(P(far.pid).name)`);

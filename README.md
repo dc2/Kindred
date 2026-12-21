@@ -44,6 +44,10 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Browse** lists people, surnames, places and sources, all linked to each other. Open a village to see everyone who was born, married or died there, or a church book to see who it documents. **Highlights** shows records, coming anniversaries and someone new to meet.
 
+**Find anything.** The search box looks through names, places, notes, occupations and events. Under People you can combine filters, such as farmers born between 1800 and 1850 in Sweden, then highlight them in a chart or save the list as CSV.
+
+**Nothing stays hidden.** Every profile ends with “In the file”: each line recorded about the person, including those Kindred has no other use for. “The file” shows which program made it, what it contains and how complete it is.
+
 ![Browse highlights](docs/browse.png)
 
 ### And more
