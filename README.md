@@ -99,6 +99,8 @@ Every person has a **profile** with a life story written from the records, a fam
 
 Press `?` in the app for all of them.
 
+Right-click anything (a person, a place, the chart, the map, a photo) for what you can do with it. Shift and right-click opens the browser's own menu.
+
 ## Privacy
 
 Your GEDCOM file is read inside the browser and is never uploaded. The last file you opened, your stars and your settings are kept in the browser's own storage, so Kindred can pick up where you left off. **Close file** in the menu removes the stored file.
