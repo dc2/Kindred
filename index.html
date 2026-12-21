@@ -659,6 +659,7 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 @media (max-width:720px){.book{padding:0 20px 40px}.bk-cover{min-height:70vh}.bk-cover h1{font-size:38px}.bk-i>div{columns:1}}
 @media print{@page{size:A4;margin:22mm 20mm}html,body{background:#fff!important;height:auto!important;overflow:visible!important}
   .book{max-width:none;margin:0;padding:0;box-shadow:none;font-size:11pt}.bk-cover{display:block;min-height:0;padding-top:80mm;break-after:page}.bk-toc,.bk-c{break-after:page}.bk-c:last-child{break-after:auto}.bk-c>header{padding-top:0}.bk-p{content-visibility:visible;break-inside:avoid;orphans:3;widows:3}.bk-p h3{break-after:avoid}}
+
 </style>
 </head>
 <body>
@@ -24046,7 +24047,7 @@ const book = {gens: 6, hide: true, src: true}, BOOK_MAX = 2000;
 function openBook(id = state.focus){ if (D) step(() => { state.page = {k: 'book', id}; }); }
 const elderWord = g => g === 0 ? 'Where it begins' : g === 1 ? 'Parents' : g === 2 ? 'Grandparents' : g === 3 ? 'Great-grandparents' : `${g - 2}× great-grandparents`;
 function bookOf(id){
-  const living = book.hide ? livingPeople() : new Set(), {gens} = slotTree(id, book.gens - 1), no = new Map(), srcs = new Map(), root = P(id);
+  const living = book.hide ? livingPeople() : new Set(), {gens} = slotTree(id, (book.use || book.gens) - 1), no = new Map(), srcs = new Map(), root = P(id);
   for (const gen of gens) for (const s of gen) if (!no.has(s.pid)) no.set(s.pid, s.n);
   const text = html => tidy(html.replace(/<button class="link" data-go="([^"]*)">([^<]*)<\/button>/g, (_, i, n) => { const pid = [i, i.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')].find(x => D.people.has(x)); return living.has(pid) ? '(living)' : no.has(pid) && pid !== id ? `${n}<sup>${no.get(pid)}</sup>` : n; }));
   const tidy = t => t.replace(/(: |, )\(living\)((, | and )\(living\))*\./g, '.'); // nothing but living children: the number says enough
@@ -24079,9 +24080,9 @@ function bookOf(id){
 }
 function bookHTML(id){
   let max = 1, n = 1; for (const gen of slotTree(id, PED.max).gens.slice(1)){ n += gen.length; if (n > BOOK_MAX) break; max++; }
-  book.gens = clamp(book.gens, 1, Math.max(1, max)); const b = bookOf(id), alive = livingPeople().has(id);
+  book.use = clamp(book.gens, 1, Math.max(1, max)); const b = bookOf(id), alive = livingPeople().has(id);
   return pageFrame('Family book', `<div class="wrap body bk-tools"><h1>A book about ${esc(firstName(P(id)))}’s family</h1><p class="lead">${plural(b.count, 'life story', 'life stories')}, one chapter for each generation, with an index of names.</p>
-      <div class="bk-o"><label>Generations <select id="bkGens">${Array.from({length: max}, (_, i) => `<option${i + 1 === book.gens ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label>
+      <div class="bk-o"><label>Generations <select id="bkGens">${Array.from({length: max}, (_, i) => `<option${i + 1 === book.use ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label>
       <label class="chk"><input type="checkbox" id="bkHide"${book.hide ? ' checked' : ''}><span><b>Leave out the details of living people</b><br>${alive ? `Only ${esc(firstName(P(id)))}’s name on the cover stays. ` : ''}Notes are left out too, because they may mention someone living.</span></label>
       <label class="chk"><input type="checkbox" id="bkSrc"${book.src ? ' checked' : ''}><span><b>List sources</b></span></label></div>
       <div class="pa"><button class="btn primary" data-book="print">Print or save as PDF</button><button class="btn" data-book="save">Download as a web page</button></div></div><article class="book">${b.html}</article>`);

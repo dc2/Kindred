@@ -50,6 +50,8 @@ Every person has a **profile** with a life story written from the records, a fam
 
 - **Never get lost.** A trail shows the line from the home person to where you are. **Back** undoes any step, and **Overview** takes you home.
 - **Chain of hands.** How few people separate you from the 1400s? See a chain of close relatives whose lives overlapped, so each could have met the next.
+- **Family patterns.** Names and trades passed down, twins, children named after a lost brother or sister, and how ages and family sizes changed by century.
+- **Family book.** Your ancestors told chapter by chapter, with an index of names, to print, save as PDF or download as a web page. Living people are left out unless you choose otherwise.
 - **Share safely.** Save a copy of your GEDCOM file without the details of living people. Read the copy through before you pass it on.
 - **How are they related?** Pick two people to see the relationship and the path between them, including in-laws and step-family.
 - **Direct lines and ancestor list.** Follow the father's, mother's or longest line, and save numbered ancestors as CSV.
