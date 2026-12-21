@@ -48,6 +48,10 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Nothing stays hidden.** Every profile ends with “In the file”: each line recorded about the person, including those Kindred has no other use for. “The file” shows which program made it, what it contains and how complete it is.
 
+**A map of places.** See where everyone lived and how the family moved, for all years or one time, for everyone, your ancestors or a single life. It uses the coordinates in your file and knows countries and larger towns by name, so older files work too. The map is part of the page: your places are never sent to a map service.
+
+![Map of places](docs/map.png)
+
 **Compare two files.** See what a newer copy changed, or what a cousin's file adds: people only one of them has, grouped by where they join your tree, and everyone recorded differently, side by side. Neither file is changed.
 
 ![Browse highlights](docs/browse.png)

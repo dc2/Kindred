@@ -438,6 +438,17 @@ const SRC = [
   ['@S6@', 'Lindqvist family papers', 'Letters, photographs and recorded recollections kept by the family'],
 ];
 for (const [id, title, publ] of SRC) { line(0, `${id} SOUR`); line(1, 'TITL', title); line(1, 'PUBL', publ); }
+// where the towns are, as shared place records; Fläckebo and Bourgoin have none, to show places known only by region
+const AT = {
+  'Västerås, Västmanland, Sweden': [59.6099, 16.5448], 'Sala, Västmanland, Sweden': [59.9199, 16.6066], 'Köping, Västmanland, Sweden': [59.514, 15.9926], 'Arboga, Västmanland, Sweden': [59.3939, 15.8388],
+  'Bremen, Germany': [53.0793, 8.8017], 'Verden, Lower Saxony, Germany': [52.9234, 9.2349], 'Oldenburg, Lower Saxony, Germany': [53.1435, 8.2146], 'Achim, Lower Saxony, Germany': [53.0131, 9.0332],
+  'Lyon, Rhône, France': [45.764, 4.8357], 'Villeurbanne, Rhône, France': [45.7719, 4.8902], 'Vienne, Isère, France': [45.5242, 4.8781], 'Givors, Rhône, France': [45.5852, 4.7717],
+  'Genova, Liguria, Italy': [44.4056, 8.9463], 'Chiavari, Liguria, Italy': [44.3177, 9.3224], 'Savona, Liguria, Italy': [44.3091, 8.4772], 'Rapallo, Liguria, Italy': [44.3496, 9.2279],
+  'Montréal, Québec, Canada': [45.5019, -73.5674], 'Laval, Québec, Canada': [45.6066, -73.7124], 'Trois-Rivières, Québec, Canada': [46.3432, -72.5419], 'Sherbrooke, Québec, Canada': [45.4042, -71.8929],
+  'Minneapolis, Hennepin, Minnesota, USA': [44.9778, -93.265], 'Stillwater, Washington, Minnesota, USA': [45.0565, -92.8221], 'Lindström, Chisago, Minnesota, USA': [45.3894, -92.8480], 'St. Paul, Ramsey, Minnesota, USA': [44.9537, -93.09], 'Duluth, St. Louis, Minnesota, USA': [46.7867, -92.1005],
+  'Milwaukee, Wisconsin, USA': [43.0389, -87.9065], 'Watertown, Wisconsin, USA': [43.1947, -88.729], 'San Antonio, Bexar, Texas, USA': [29.4241, -98.4936],
+};
+for (const [pl, [lat, lon]] of Object.entries(AT)) { line(0, '_PLAC', pl); line(1, 'MAP'); line(2, 'LATI', `${lat < 0 ? 'S' : 'N'}${Math.abs(lat)}`); line(2, 'LONG', `${lon < 0 ? 'W' : 'E'}${Math.abs(lon)}`); }
 line(0, 'TRLR');
 
 const ged = L.join('\n') + '\n';
