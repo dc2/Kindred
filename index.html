@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kindred — GEDCOM viewer</title>
-<meta name="claude:search" content="A family tree viewer for GEDCOM genealogy files. Open a file to browse it as a tree, fan chart, timeline or pedigree chart, search people, trace how two relatives are connected, follow direct lines over many generations and export images or an ancestor list. Calm green botanical look, light and dark.">
+<meta name="claude:search" content="A family tree viewer for GEDCOM genealogy files. Open a file to browse it as a tree, fan chart, timeline or pedigree chart, read a profile page with a written life story for each person, look through surnames, places and sources, trace how two relatives are connected and export images or an ancestor list. Calm green botanical look, light and dark.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -484,6 +484,109 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
   .dlines button{grid-template-columns:1fr}.dlines .y{grid-column:1}
   .bar{gap:6px;padding:8px}.bar .seg button{padding:0 6px;font-size:12.5px}.bar>.btn,.bar .menu-wrap .btn{width:36px}
 }
+
+/* ---------- pages: profile and browse ---------- */
+.page{position:absolute;inset:0;z-index:12;overflow:auto;background:var(--bg);outline:none;overscroll-behavior:contain}
+.paged #panelBtn{display:none}
+.page .wrap{width:min(1080px,100%);margin:0 auto;padding:0 28px}
+.page h1{font:600 clamp(32px,4.4vw,48px)/1.06 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.page h2{font:600 25px/1.15 var(--serif);letter-spacing:-.01em;margin:0}
+.page h3{font:600 14px/1.3 var(--sans);color:var(--muted);margin:26px 0 10px}
+.page .lead{font-size:17px;color:var(--muted);margin:8px 0 22px;max-width:62ch}
+.page .hint,.hint{font-size:13.5px;color:var(--muted)}
+.av.xxl{width:132px;height:132px;font-size:44px}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.btn[data-world][aria-pressed=true],.btn[data-pstar][aria-pressed=true]{color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,var(--card));border-color:color-mix(in oklab,var(--brand) 40%,var(--cardline))}
+#browseBtn{padding:0 14px}#browseBtn[aria-pressed=true]{color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,var(--card))}
+
+.hero-p{background:linear-gradient(to bottom,color-mix(in oklab,var(--c) 13%,var(--card)),var(--card));padding:38px 0 26px}
+.hero-p .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:30px;align-items:start}
+.hero-p .aka{margin:4px 0 0;font-style:italic;color:var(--muted)}
+.hero-p .rel{margin:10px 0 0;font-weight:600;color:var(--brand-ink)}
+.hero-p .rel small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.side{font-size:12px;font-weight:600;color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,transparent);padding:2px 8px;border-radius:999px}
+.hero-p dl{display:flex;flex-wrap:wrap;gap:14px 36px;margin:20px 0}
+.hero-p dt{font-size:13px;color:var(--muted)}.hero-p dd{margin:0;font-weight:600;max-width:260px}.hero-p dd .plc{font-weight:400;font-size:14px}
+.pa{display:flex;flex-wrap:wrap;gap:8px}
+.rings{border:0;background:none;padding:0;cursor:pointer;width:220px;border-radius:16px}
+.rings svg{display:block;width:100%}.rings path{stroke:var(--card);stroke-width:1.5}.rings .e{fill:color-mix(in oklab,var(--ink) 5%,transparent)}
+.rings:hover{filter:saturate(1.2)}
+
+.pnav{position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1px solid var(--cardline)}
+.pnav .wrap{display:flex;align-items:center;gap:10px;height:54px}
+.chips{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:36px;padding:0 12px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.chips button:hover{background:var(--raise);color:var(--ink)}
+.chips [aria-current=true]{background:color-mix(in oklab,var(--brand) 12%,transparent);color:var(--brand-ink)}
+.chips i,.tags i{font-style:normal;font-weight:500;font-size:12.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.page .body{padding-top:30px;padding-bottom:60px}
+.sec{scroll-margin-top:72px;margin-bottom:44px}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:16px}.sh h2{margin-right:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px 44px;align-items:start}.two.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prose{font:400 18px/1.62 var(--serif);max-width:64ch}.prose p{margin:0 0 .8em}.prose .link{font:inherit;font-weight:600;display:inline}
+.prose.nt{font:400 16px/1.6 var(--sans)}.prose.nt p{white-space:pre-line}
+.facts{background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:16px 20px}
+.facts h3{margin:0 0 8px}.facts ul{list-style:none;margin:0;padding:0}.facts li{padding:9px 0;border-top:1px solid var(--cardline);font-size:14.5px}.facts li:first-child{border:0;padding-top:0}
+
+.fr{display:grid;gap:0 14px;justify-items:center}.fr.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.fr.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fc{display:flex;align-items:center;gap:10px;width:100%;max-width:270px;padding:10px 12px;border:1px solid var(--cardline);border-radius:12px;background:var(--card);text-align:left;cursor:pointer}
+button.fc:hover{border-color:var(--brand-ink)}
+.fc .t{display:flex;flex-direction:column;flex:1}.fc .n{font-weight:600;line-height:1.25;overflow-wrap:anywhere}.fc .y,.fc .r{font-size:13px;color:var(--muted);line-height:1.35}
+.fc.self{background:var(--brand);border-color:transparent;color:#fff}.fc.self .y{color:rgb(255 255 255/.8)}.fc.self .av{background:rgb(255 255 255/.15);color:#fff}
+.fc.none{border-style:dashed;background:none;color:var(--muted);font-size:13px;cursor:default}
+.brk{position:relative;width:50%;height:15px;margin-bottom:13px;border:solid var(--line);border-width:0 1.5px 1.5px;border-radius:0 0 9px 9px}
+.brk:after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:1.5px solid var(--line)}.brk.off{visibility:hidden}
+.g1 .brk{width:50%}
+.union{margin-top:18px;padding:16px;border:1px solid var(--cardline);border-radius:16px;background:color-mix(in oklab,var(--card) 45%,transparent)}
+.uh{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.un{font-size:14px;color:var(--muted)}
+.uk{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px}.union .uk{margin-top:12px;padding-top:12px;border-top:1px dashed var(--cardline)}
+
+.plc{border:0;background:none;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit}.plc:hover{color:var(--brand-ink);text-decoration:underline}
+.cite{border:0;background:color-mix(in oklab,var(--brand) 10%,transparent);color:var(--brand-ink);font:600 11px/16px var(--sans);min-width:16px;height:16px;padding:0 4px;margin-left:5px;border-radius:5px;cursor:pointer;vertical-align:2px}.cite:hover{background:var(--brand);color:#fff}
+.ev.world{color:var(--muted);font-size:14px}.ev.world .when{font-style:italic}.ev.world .what{font-style:italic}.ev.world:before{border:0;background:var(--line);width:6px;height:6px;left:82px;top:15px}
+.tl.big{max-width:760px}.tl.big:before{left:124px}.tl.big .ev{grid-template-columns:116px 1fr}.tl.big .ev:before{left:120px}.tl.big .ev.minor:before{left:121px}.tl.big .ev.world:before{left:122px}
+
+.lt{--n:150px;--o:130px}
+.lt-row{display:grid;grid-template-columns:var(--n) minmax(0,1fr) var(--o);gap:14px;align-items:center;width:100%;min-height:32px;border:0;background:none;padding:0;text-align:left}
+button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
+.lt-n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lt-n em{font-style:normal;font-weight:400;font-size:13px;color:var(--muted);margin-left:7px}
+.lt-t{position:relative;height:32px}.lt-t b{position:absolute;top:0;bottom:0;background:color-mix(in oklab,var(--brand) 9%,transparent)}
+.lt-t u{position:absolute;top:9px;height:14px;border-radius:7px;background:color-mix(in oklab,var(--c) 62%,var(--card))}.lt-t u.est{opacity:.45}.self .lt-t u{background:var(--brand)}
+.lt-t i{position:absolute;bottom:4px;transform:translateX(-50%);font-style:normal;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.lt-o{font-size:13px;color:var(--muted);white-space:nowrap}
+
+.jy{list-style:none;display:flex;flex-wrap:wrap;gap:26px 0;margin:0;padding:0}
+.jy li{position:relative;flex:0 1 210px;padding:20px 18px 0 0}.jy li:before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:var(--line)}.jy li:last-child:before{right:auto;width:10px}
+.jy li:after{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--card);border:2.5px solid var(--brand-ink)}
+.jy button{border:0;background:none;padding:0;text-align:left;cursor:pointer}.jy b{display:block;font:600 17px/1.2 var(--serif)}.jy button:hover b{text-decoration:underline}.jy span,.jy em{display:block;font-size:13px;color:var(--muted);font-style:normal}.jy em{color:var(--ink);margin-top:3px}
+.gal.wide{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+
+.lh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.lh input,.lh select{height:42px;padding:0 13px;border:1px solid var(--cardline);border-radius:10px;background:var(--card);color:var(--ink);font:16px var(--sans)}.lh input{flex:1 1 240px}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:auto minmax(0,1.3fr) minmax(0,1fr);gap:13px;align-items:center;width:100%;padding:8px 12px;border:0;border-radius:10px;background:none;text-align:left;cursor:pointer}
+.row:hover{background:var(--card)}
+.row .a{display:flex;flex-direction:column}.row b{font-weight:600;line-height:1.3;overflow-wrap:anywhere}.row small{font-size:13px;color:var(--muted)}.row .b{font-size:14px;color:var(--muted);text-align:right}
+.row .w{width:104px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .av svg,.res .av svg{width:18px;height:18px}.row:not([class*=s-]) .av,.res.lst .av{--c:var(--brand-ink)}
+.two .row{grid-template-columns:auto minmax(0,1fr) auto;padding:7px 8px;margin:0 -8px;width:calc(100% + 16px)}.two .row .w{width:56px}.two h2{margin:26px 0 10px}
+.more-btn{justify-self:center;margin:12px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags>*{border:1px solid var(--cardline);border-radius:999px;background:var(--card);padding:5px 13px;font-size:14px}.tags button{cursor:pointer}.tags button:hover{border-color:var(--brand-ink)}
+.bc{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.hist{margin:0 0 26px}.hist>div{display:flex;align-items:flex-end;gap:2px;height:84px;border-bottom:1.5px solid var(--line)}.hist i{flex:1;background:var(--brand-ink);opacity:.72;border-radius:3px 3px 0 0}.hist i:hover{opacity:1}
+.hist figcaption{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding-top:5px}
+.meet{display:flex;gap:24px;padding:24px 26px;border-radius:18px;border:1px solid var(--cardline);background:linear-gradient(120deg,color-mix(in oklab,var(--c) 13%,var(--card)),var(--card) 60%)}.meet h3{margin:0 0 4px}.meet .hint{margin:4px 0 10px}
+.peek{display:flex;gap:10px;align-items:flex-start}
+@media (max-width:1180px){#browseBtn{width:40px;padding:0}#browseBtn span{display:none}}
+@media (max-width:900px){.rings{display:none}.hero-p .wrap{grid-template-columns:auto minmax(0,1fr)}}
+@media (max-width:720px){
+  .search{flex:1 1 calc(100% - 50px)}#browseBtn{order:6;width:40px;flex:none}
+  .page .wrap{padding-left:16px;padding-right:16px}.hero-p{padding:22px 0 18px}.hero-p .wrap{grid-template-columns:1fr;gap:12px}.av.xxl{width:76px;height:76px;font-size:26px}
+  .two,.two.even{grid-template-columns:minmax(0,1fr)}.prose{font-size:17px}
+  .fr{gap:0 6px}.fr .fc:not(.self){flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:5px}.fr .fc .n{font-size:13px}.fr .fc .y,.fr .fc .r{font-size:12px}
+  .lt{--n:84px;--o:0px}.lt-row{gap:8px}.lt-row,.lt-t{height:37px}.lt-t u{top:11px}.lt-n em{display:block;margin:0;line-height:1}.lt-o{display:none}
+  .tl.big:before{left:84px}.tl.big .ev{grid-template-columns:76px 1fr}.tl.big .ev:before{left:80px}.tl.big .ev.minor:before{left:81px}.tl.big .ev.world:before{left:82px}
+  .jy li{flex-basis:50%}.meet{flex-direction:column;gap:12px;padding:18px}.row .w{width:78px}.lh select{flex:1 1 40%}
+}
 </style>
 </head>
 <body>
@@ -501,6 +604,9 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
       <kbd>/</kbd>
       <div class="results" id="results" role="listbox" hidden></div>
     </div>
+    <button class="btn" id="browseBtn" data-act="browse" title="Browse people, surnames, places and sources (B)" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg><span>Browse</span>
+    </button>
     <div class="seg" id="viewSeg" role="tablist" hidden>
       <button role="tab" data-view="tree" aria-selected="true">Tree</button>
       <button role="tab" data-view="fan" aria-selected="false">Fan chart</button>
@@ -517,6 +623,8 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
       <div class="menu" id="menu" role="menu" hidden>
         <button data-act="open" role="menuitem">Open GEDCOM file… <kbd>O</kbd></button>
         <button data-act="photos" role="menuitem" data-need="file">Link photo folder…</button>
+        <button data-act="profile" role="menuitem" data-need="file">Open profile <kbd>P</kbd></button>
+        <button data-act="browse" role="menuitem" data-need="file">Browse the file <kbd>B</kbd></button>
         <button data-act="relate" role="menuitem" data-need="file">How are they related?</button>
         <button data-act="lines" role="menuitem" data-need="file">Direct lines <kbd>L</kbd></button>
         <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
@@ -614,7 +722,7 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
             <div class="fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your file is read in this browser and never uploaded. You can also drop it anywhere on this page.</div>
             <div class="feat">
               <div><b>Deep trees</b><span>Open the tree generation by generation, and always find the way back.</span></div>
-              <div><b>Pedigree and fan</b><span>Twenty generations and more, coloured by grandparent line.</span></div>
+              <div><b>A page for everyone</b><span>Story, family, life events, journeys and the lives around each person.</span></div>
               <div><b>How you’re related</b><span>Cousins, in-laws and step-family named and traced, plus timelines, colour lenses and research checks.</span></div>
             </div>
           </div>
@@ -627,6 +735,7 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
       <button class="btn icon x" id="panelClose" title="Close details" aria-label="Close details"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div id="panelBody"></div>
     </aside>
+    <article class="page" id="page" tabindex="-1" aria-label="Profile and lists" hidden></article>
   </main>
 </div>
 
@@ -20040,9 +20149,10 @@ function citations(n, ctx){
   const out = [];
   for (const k of n.kids || []){
     if (k.tag !== 'SOUR') continue;
-    const s = isPtr(k.value) ? (ctx.sources.get(k.value.trim()) || {title: k.value.replace(/@/g, '')}).title : k.value.trim();
-    const page = sub(k, 'PAGE');
-    if (s) out.push(page ? `${s}, ${page}` : s);
+    const ptr = isPtr(k.value) ? k.value.trim() : '';
+    const s = ptr ? (ctx.sources.get(ptr) || {title: k.value.replace(/@/g, '')}).title : k.value.trim();
+    const page = sub(k, 'PAGE'), text = page ? `${s}, ${page}` : s;
+    if (s){ out.push(text); ctx.cites.set(text, {id: ptr || s, title: s, page}); }
   }
   return out;
 }
@@ -20104,7 +20214,7 @@ function buildFamily(r, ctx){
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[łŁ]/g, 'l').replace(/[øØ]/g, 'o').toLowerCase();
 
 function buildData(recs){
-  const ctx = {notes: new Map(), sources: new Map(), objects: new Map()};
+  const ctx = {notes: new Map(), sources: new Map(), objects: new Map(), cites: new Map()};
   let head = null;
   for (const r of recs){
     if (r.tag === 'HEAD') head = r;
@@ -20153,7 +20263,7 @@ function buildData(recs){
   }
   let home = null;
   if (head) for (const t of ['_ROOT', '_HOME', '_HOMEPERSON']){ const v = sub(head, t); if (v && people.has(v)) { home = v; break; } }
-  return {people, families, index, home: home || firstId, sources: ctx.sources,
+  return {people, families, index, home: home || firstId, sources: ctx.sources, cites: ctx.cites,
     source: head ? (sub(subNode(head, 'SOUR') || {kids: null}, 'NAME') || sub(head, 'SOUR')) : '',
     version: head ? sub(subNode(head, 'GEDC') || {kids: null}, 'VERS') : ''};
 }
@@ -20426,12 +20536,13 @@ const IC = {
 const app = $('#app'), stage = $('#stage'), world = $('#world'), cardsEl = $('#cards');
 const fanLayer = $('#fanLayer');
 const panel = $('#panel'), panelBody = $('#panelBody');
+const pageEl = $('#page');
 const q = $('#q'), results = $('#results');
 const tip = $('#tip'), dlg = $('#dlg');
 
 const prefs = Object.assign({view: 'tree', fanGens: 6, fanSpan: 270, panel: innerWidth > 980, lens: 'default', tlGroup: true}, ls.get('kindred.prefs', {}));
 const savePrefs = () => ls.set('kindred.prefs', prefs);
-const state = {tt: null, home: null, focus: null, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', media: new Map(), urls: new Map(), tok: new Map(), untok: new Map()};
+const state = {page: null, tt: null, home: null, focus: null, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', media: new Map(), urls: new Map(), tok: new Map(), untok: new Map()};
 
 /* ---------- camera ---------- */
 const cam = {x: 0, y: 0, k: 1};
@@ -21243,7 +21354,8 @@ function hideTip(){ tip.hidden = true; }
 
 /* ---------- details panel ---------- */
 const rowHTML = (p, rel) => `<button class="pr s-${p.sex}" data-go="${esc(p.id)}">${avatar(p, 'sm')}<span class="t"><span class="n">${esc(p.name)}</span><span class="y">${esc(lifespan(p))}</span></span>${rel ? `<span class="rel">${esc(rel)}</span>` : ''}</button>`;
-function timeline(p){
+// everything that happened in someone's life, in order, including births and deaths around them
+function lifeItems(p){
   const bd = p.birth?.date || p.birthAlt?.date, dd = p.death?.date || p.deathAlt?.date;
   const items = p.events.map((e, i) => ({...e, i}));
   const inLife = d => d && d.sort != null && (!bd || d.sort >= bd.sort) && (!dd || d.sort <= dd.sort + 10000);
@@ -21266,14 +21378,29 @@ function timeline(p){
   for (const it of items) if (it.k === undefined) it.k = it.date?.sort ?? Infinity;
   const rank = t => t === 'BIRT' ? 0 : (t === 'CHR' || t === 'BAPM') ? 1 : t === 'DEAT' ? 8 : (t === 'BURI' || t === 'CREM') ? 9 : 5;
   items.sort((a, b) => a.k - b.k || rank(a.tag) - rank(b.tag) || a.i - b.i);
+  return items;
+}
+const srcsOf = p => [...new Set([...p.sources, ...p.events.flatMap(e => e.sources), ...p.fams.flatMap(id => F(id).events.flatMap(e => e.sources))])];
+const placeBtn = pl => `<button class="plc" data-place="${esc(placeKey(pl))}" title="Everyone in ${esc(shortPlace(pl))}">${esc(pl)}</button>`;
+const srcBtn = (t, label) => `<button class="${label ? 'cite' : 'plc'}" data-src="${esc(D.cites.get(t)?.id || t)}" title="${esc(t)}">${esc(label || t)}</button>`;
+function timeline(p, world){
+  const bd = p.birth?.date || p.birthAlt?.date, items = lifeItems(p), srcs = srcsOf(p);
+  if (world) for (const w of worldEvents(p)){
+    let at = items.findIndex(e => (e.date?.sort ?? -Infinity) >= w.date.sort && e.tag !== 'BIRT');
+    if (at < 0) at = items.length;
+    while (at > 0 && ['BURI', 'CREM', 'DEAT'].includes(items[at - 1].tag)) at--;
+    items.splice(at, 0, w);
+  }
   return items.map(e => {
     const age = bd && e.date && e.tag !== 'BIRT' ? ageBetween(bd, e.date) : null;
+    if (e.world) return `<li class="ev world"><div class="when">${esc(e.date.text)}</div><div class="what">${esc(e.label)}${age ? `<span class="age">${age.approx ? 'c. ' : ''}age ${age.y}</span>` : ''}</div></li>`;
     const who = e.who ? P(e.who) : e.with ? P(e.with) : null;
     const whoTxt = who ? `${e.with ? ' with ' : ' '}<button class="link" data-go="${esc(who.id)}">${esc(who.name)}</button>` : '';
     return `<li class="ev${e.minor ? ' minor' : ''}"><div class="when">${e.date ? esc(e.date.text) : ''}</div><div class="what">` +
       `<b>${esc(e.label)}</b>${e.value ? `<span class="val">: ${esc(e.value)}</span>` : ''}${whoTxt}` +
       `${age && age.y >= 0 ? `<span class="age">${age.approx ? 'c. ' : ''}age ${age.y}</span>` : ''}` +
-      `${e.place ? `<div class="where">${esc(e.place)}</div>` : ''}${e.cause ? `<div class="where">Cause: ${esc(e.cause)}</div>` : ''}` +
+      `${(e.sources || []).map(t => srcBtn(t, String(srcs.indexOf(t) + 1))).join('')}` +
+      `${e.place ? `<div class="where">${placeBtn(e.place)}</div>` : ''}${e.cause ? `<div class="where">Cause: ${esc(e.cause)}</div>` : ''}` +
       `${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}</div></li>`;
   }).join('');
 }
@@ -21291,8 +21418,8 @@ function renderPanel(){
       (k.path ? `<button class="link" data-showkin>Show the connection</button>` : '') + `<button class="link" data-relate>Compare with someone…</button></div>`;
   }
   h += `<p class="place">${esc(placeLine(p.id))}</p>`;
-  const acts = (state.focus !== state.root ? `<button class="btn" data-reroot><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Start from here</button>` : '') + (state.focus !== state.home ? `<button class="btn" data-home>Set as home person</button>` : '');
-  if (acts) h += `<div class="pact">${acts}</div>`;
+  const acts = `<button class="btn primary" data-profile="${esc(p.id)}" title="Open the full profile (P)">Open profile</button>` + (state.focus !== state.root ? `<button class="btn" data-reroot><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Start from here</button>` : '') + (state.focus !== state.home ? `<button class="btn" data-home>Set as home person</button>` : '');
+  h += `<div class="pact">${acts}</div>`;
   const story = storyOf(p);
   if (story) h += `<section class="psec story"><h3>Story</h3>${story}</section>`;
   const tl = timeline(p);
@@ -21333,8 +21460,8 @@ function renderPanel(){
   }
   const notes = p.notes.concat(p.fams.flatMap(fid => F(fid).notes));
   if (notes.length) h += `<section class="psec notes"><h3>Notes</h3>${notes.map(n => `<p>${esc(n)}</p>`).join('')}</section>`;
-  const srcs = [...new Set(p.sources.concat(p.events.flatMap(e => e.sources)))];
-  if (srcs.length) h += `<section class="psec"><h3>Sources <span>${srcs.length}</span></h3><ol class="srcs">${srcs.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>`;
+  const srcs = srcsOf(p);
+  if (srcs.length) h += `<section class="psec"><h3>Sources <span>${srcs.length}</span></h3><ol class="srcs">${srcs.map(s => `<li>${srcBtn(s)}</li>`).join('')}</ol></section>`;
   if (p.media.length){
     const shown = [], miss = [];
     for (const m of p.media){ const u = IMG_EXT.test(m.file) || /^data:image/.test(m.file) ? mediaURL(m.file) : null; if (u) shown.push({u, t: m.title}); else miss.push(m); }
@@ -21354,9 +21481,12 @@ panel.addEventListener('click', e => {
   if (e.target.closest('[data-showkin]')){ const k = kinship(state.focus, state.root), p = P(state.focus); if (k && k.path) showPath(k.path, `${p.given || p.name} is ${k.text}`); return; }
   if (e.target.closest('[data-relate]')){ openRelate(state.root, state.focus); return; }
   if (e.target.closest('[data-star]')){ quick.toggle(state.focus); return; }
+  zoomImage(e);
+});
+function zoomImage(e){
   const img = e.target.closest('.gal img');
   if (img){ const lb = document.createElement('div'); lb.className = 'lightbox'; lb.innerHTML = `<img src="${esc(img.src)}" alt="">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb); }
-});
+}
 function setPanel(open){
   prefs.panel = open; savePrefs();
   app.classList.toggle('no-panel', !open);
@@ -21369,17 +21499,18 @@ $('#panelBtn').onclick = () => setPanel(!prefs.panel);
 // Every step (someone selected, a branch opened, another view…) leaves a snapshot to return to.
 // Expansion sets are never changed in place, so a snapshot can simply keep a reference to them.
 const nav = {id: '', list: [], i: -1, deep: 0};
-const sameStep = (a, b) => a && a.view === b.view && a.root === b.root && a.focus === b.focus && a.exp === b.exp && a.hl === b.hl;
-const snapNow = () => ({view: prefs.view, root: state.root, focus: state.focus, exp: state.exp, hl: state.hl, cam: camGoal()});
+const sameStep = (a, b) => a && a.view === b.view && a.root === b.root && a.focus === b.focus && a.exp === b.exp && a.hl === b.hl && samePage(a.page, b.page);
+const snapNow = () => ({view: prefs.view, root: state.root, focus: state.focus, exp: state.exp, hl: state.hl, page: state.page, cam: camGoal()});
+const keepSpot = () => { const s = nav.list[nav.i]; if (s){ s.cam = camGoal(); s.scroll = pageEl.scrollTop; } };
 function resetNav(){
   nav.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7); nav.list = D ? [snapNow()] : []; nav.i = nav.list.length - 1; nav.deep = 0;
   if (D) try { history.replaceState({kn: nav.id, i: 0}, '', hashFor()); } catch (e) {}
-  drawTrail();
+  syncPage(); drawTrail();
 }
 const hashFor = () => '#' + state.tok.get(state.focus);
 // run something that moves around, as one step that Back can undo
 function step(fn){
-  if (nav.deep++ === 0 && nav.i >= 0) nav.list[nav.i].cam = camGoal();
+  if (nav.deep++ === 0 && nav.i >= 0) keepSpot();
   try { return fn(); }
   finally {
     if (--nav.deep === 0 && D){
@@ -21389,21 +21520,21 @@ function step(fn){
         if (nav.i >= 200) nav.list[nav.i - 200] = null;
         try { history.pushState({kn: nav.id, i: nav.i}, '', hashFor()); } catch (e) {}
       }
-      saveSpot(); drawTrail();
+      saveSpot(); syncPage(); drawTrail();
     }
   }
 }
 function saveSpot(){ ls.set('kindred.focus.' + state.fileKey, state.focus); ls.set('kindred.root.' + state.fileKey, state.root); }
 function restoreStep(i){
   const s = nav.list[i]; if (!s || i === nav.i || !D) return;
-  if (nav.i >= 0 && nav.list[nav.i]) nav.list[nav.i].cam = camGoal();
+  if (nav.i >= 0) keepSpot();
   const same = s.view === prefs.view && s.root === state.root && s.exp === state.exp;
   nav.i = i; 
   if (s.view !== prefs.view){ prefs.view = s.view; savePrefs(); hideTip(); clearLayers(); }
-  state.root = s.root; state.focus = s.focus; state.exp = s.exp; state.hl = s.hl;
+  state.root = s.root; state.focus = s.focus; state.exp = s.exp; state.hl = s.hl; state.page = s.page;
   render({instant: true});
   animateCam(s.cam, same ? MOVE : 0);
-  renderPanel(); saveSpot(); drawTrail();
+  renderPanel(); saveSpot(); syncPage(s.scroll); drawTrail();
 }
 let backTimer = 0;
 function goBack(){
@@ -21427,7 +21558,7 @@ function towardHome(){ const t = trailPath(); return t.length > 1 ? t[t.length -
 function overview(){
   if (!D) return;
   step(() => {
-    state.hl = null; state.root = state.focus = state.home; state.exp = autoExpansion(state.root);
+    state.page = null; state.hl = null; state.root = state.focus = state.home; state.exp = autoExpansion(state.root);
     render({fit: true}); renderPanel();
   });
 }
@@ -21435,7 +21566,7 @@ function drawTrail(){
   const bar = $('#trail'); bar.hidden = !D; if (!D) return;
   const prev = nav.i > 0 && nav.list[nav.i - 1], b = $('#backBtn'), hp = P(state.home);
   b.disabled = !prev;
-  b.title = prev ? `Back to ${P(prev.focus).name}${prev.view !== prefs.view ? ` (${VIEW_NAMES[prev.view]})` : ''} — Backspace or Alt+←` : 'Nothing to go back to yet';
+  b.title = prev ? `Back to ${P(prev.focus).name}${prev.page ? ` (${pageName(prev.page)})` : prev.view !== prefs.view || state.page ? ` (${VIEW_NAMES[prev.view]})` : ''} — Backspace or Alt+←` : 'Nothing to go back to yet';
   $('#homeBtn').title = `Return to the overview of ${hp.name}’s family (H)`;
   const t = trailPath(), next = towardHome(), nb = $('#downBtn');
   let g = 1;
@@ -21525,7 +21656,7 @@ function reroot(pid, opts = {}){
   if (!D || !D.people.has(pid)) return;
   step(() => {
     const changed = pid !== state.focus;
-    state.root = state.focus = pid;
+    state.page = null; state.root = state.focus = pid;
     state.exp = autoExpansion(pid);
     if (changed) quick.visit(pid);
     render({anchor: cardEls.has(pid) ? pid : null, reroot: true, refit: true});
@@ -21546,7 +21677,9 @@ const fanNeeds = pid => { const v = ancestorsDist(state.root).get(pid); return v
 // go to a relative: open just the line that leads to them, and only re-centre if there is none
 function goTo(pid, opts = {}){
   if (!D || !D.people.has(pid)) return;
+  const paged = state.page && !opts.chart; // while reading, a name leads to that person's profile
   step(() => {
+    state.page = null;
     if (!shows(pid)){
       if (prefs.view === 'tree'){
         const k = kinship(pid, state.root);
@@ -21556,6 +21689,7 @@ function goTo(pid, opts = {}){
       if (!shows(pid)) reroot(pid, opts);
     }
     select(pid, opts);
+    if (paged) state.page = {k: 'person', id: pid};
   });
 }
 // how many generations up and down are open, out of how many there are
@@ -21590,7 +21724,7 @@ function showDepth(){
 for (const b of document.querySelectorAll('[data-depth]')) b.onclick = () => { const [k, d] = b.dataset.depth.split(':'); setDepth(k, +d); };
 function render(opts = {}){
   app.dataset.view = prefs.view;
-  for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', b.dataset.view === prefs.view);
+  for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', !state.page && b.dataset.view === prefs.view);
   for (const [id, v] of [['genTree', 'tree'], ['genFan', 'fan'], ['genTime', 'time'], ['genPed', 'ped']]) $('#' + id).hidden = prefs.view !== v;
   $('#lensSel').value = prefs.lens || 'default';
   for (const b of document.querySelectorAll('#spanSeg button')) b.setAttribute('aria-selected', +b.dataset.span === prefs.fanSpan);
@@ -21617,9 +21751,10 @@ function clearLayers(){
   scheduleMinimap(); applyCam();
 }
 function setView(v){
-  if (v === prefs.view || !D) return;
+  if (!D) return;
+  if (v === prefs.view){ closePage(); return; }
   step(() => {
-    prefs.view = v; savePrefs();
+    state.page = null; prefs.view = v; savePrefs();
     hideTip(); clearLayers();
     // the ancestor charts start from the selected person unless they already contain them
     if ((v === 'fan' || v === 'ped') && !ancestorsDist(state.root).has(state.focus)){ state.root = state.focus; state.exp = autoExpansion(state.root); }
@@ -21678,16 +21813,18 @@ function hl(text, toks){
 function showResults(){
   const toks = norm(q.value).split(/[\s,]+/).filter(Boolean);
   if (!q.value.trim()){ if (D) showQuick(); else results.hidden = true; return; }
-  hits = search(q.value); sel = 0;
-  results.innerHTML = hits.length ? hits.map((p, i) =>
-    `<button class="res s-${p.sex}" role="option" data-i="${i}" aria-selected="${i === 0}">${avatar(p, 'sm')}<span class="t"><span class="n">${hl(p.name, toks)}</span><span class="y">${esc([lifespan(p), shortPlace(p.birth?.place)].filter(Boolean).join(' · '))}</span></span></button>`).join('')
-    : `<div class="empty">No one matches “${esc(q.value)}”.</div>`;
+  const people = search(q.value), extra = searchLists(toks);
+  hits = [...people.slice(0, 5), ...extra, ...people.slice(5)]; sel = 0;
+  results.innerHTML = hits.length ? hits.map((p, i) => { const at = `class="res${p.open ? ' lst' : ` s-${p.sex}`}" role="option" data-i="${i}" aria-selected="${i === 0}"`;
+    return p.open ? `<button ${at}><span class="av sm">${p.icon}</span><span class="t"><span class="n">${hl(p.name, toks)}</span><span class="y">${esc(p.sub)}</span></span></button>`
+      : `<button ${at}>${avatar(p, 'sm')}<span class="t"><span class="n">${hl(p.name, toks)}</span><span class="y">${esc([lifespan(p), shortPlace(p.birth?.place)].filter(Boolean).join(' · '))}</span></span></button>`; }).join('')
+    : `<div class="empty">Nothing matches “${esc(q.value)}”.</div>`;
   results.hidden = false;
 }
 function choose(i){
   const p = hits[i]; if (!p) return;
   results.hidden = true; q.value = ''; q.blur();
-  goTo(p.id);
+  if (p.open) p.open(); else goTo(p.id);
 }
 q.addEventListener('input', showResults);
 q.addEventListener('focus', () => showResults());
@@ -21741,7 +21878,7 @@ function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
     ${k(['/'], 'Search')}${k(['Backspace'], 'Back to where you were')}${k(['H'], 'Overview: return to the home person')}${k(['Enter'], 'Start from the selected person')}${k(['R'], 'Reset the tree')}${k(['↑'], 'Go to father')}${k(['⇧', '↑'], 'Go to mother')}${k(['↓'], 'Back down toward the home person, or to the first child')}
-    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4'], 'Tree, fan chart, timeline, pedigree')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
+    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4'], 'Tree, fan chart, timeline, pedigree')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
     ${k(['+', '−'], 'Zoom')}${k(['F'], 'Fit to screen')}${k(['C'], 'Center on person')}${k(['I'], 'Toggle details panel')}${k(['O'], 'Open a file')}
   </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. The trail at the top leads back to the home person from anywhere.</p>`);
 }
@@ -21768,7 +21905,7 @@ async function loadText(text, name, opts = {}){
   try { data = buildData(parseTree(text)); }
   catch (e){ busy(null); toast('Could not read this file: ' + e.message); return false; }
   if (!data.people.size){ busy(null); toast('No people found — is this a GEDCOM file?'); return false; }
-  D = data;
+  D = data; state.page = null;
   state.fileName = name; state.fileKey = name + ':' + text.length;
   buildTokens();
   if (opts.save !== false && text.length < 80e6) idb.put({name, text});
@@ -21784,7 +21921,7 @@ async function loadText(text, name, opts = {}){
   state.exp = autoExpansion(state.root);
   $('#fileName').textContent = name;
   $('#fileCount').textContent = `${D.people.size.toLocaleString()} people`;
-  for (const id of ['fileChip', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'lensBox']) $('#' + id).hidden = false;
+  for (const id of ['fileChip', 'browseBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'lensBox']) $('#' + id).hidden = false;
   $('#welcome').hidden = true;
   lensCache = null; state.hl = null; state.tt = null;
   clearLayers();
@@ -21802,11 +21939,11 @@ async function loadFile(file){
   catch (e){ busy(null); toast('Could not open this file: ' + e.message); }
 }
 function closeFile(){
-  D = null; state.focus = null; resetNav();
+  D = null; state.focus = null; state.page = null; resetNav();
   idb.del();
   state.hl = null; lensCache = null; clearLayers(); setTT(false);
   stage.classList.remove('dimmed'); rail.hidden = genHead.hidden = true;
-  for (const id of ['fileChip', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'genTree', 'genFan', 'genTime', 'genPed', 'lensBox', 'legend', 'hlPill']) $('#' + id).hidden = true;
+  for (const id of ['fileChip', 'browseBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'genTree', 'genFan', 'genTime', 'genPed', 'lensBox', 'legend', 'hlPill']) $('#' + id).hidden = true;
   app.classList.add('no-panel');
   $('#welcome').hidden = false;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -21820,7 +21957,7 @@ $('#dirIn').addEventListener('change', e => {
   if (!D) return;
   const used = [...D.people.values()].filter(p => photoOf(p)).length;
   toast(`Linked ${n} image${n === 1 ? '' : 's'} · ${used} ${used === 1 ? 'person has' : 'people have'} a photo`);
-  render({instant: true}); renderPanel();
+  render({instant: true}); renderPanel(); refreshPage();
 });
 let dragDepth = 0;
 addEventListener('dragenter', e => { if ([...e.dataTransfer.types].includes('Files')){ dragDepth++; $('#drop').hidden = false; } });
@@ -21845,6 +21982,8 @@ function act(a){
   else if (a === 'relate' && D) openRelate();
   else if (a === 'checks' && D) showChecks();
   else if (a === 'lines' && D) showLines();
+  else if (a === 'browse' && D) openBrowse();
+  else if (a === 'profile' && D) openProfile(state.focus);
   else if (a === 'list' && D) showAncestors();
   else if (a === 'export' && D) openExport();
   else if (a === 'sample') loadSample();
@@ -21860,10 +21999,12 @@ document.addEventListener('keydown', e => {
   const typing = e.target.closest && e.target.closest('input,textarea,select,[contenteditable]');
   if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)){ if (D){ e.preventDefault(); q.focus(); q.select(); } return; }
   if (typing || dlg.open || e.metaKey || e.ctrlKey) return;
-  if (e.key === 'Escape'){ closeMenu(); if (clearHL()) return; if (state.tt){ setTT(false); return; } if (innerWidth <= 980 && prefs.panel) setPanel(false); return; }
+  if (e.key === 'Escape'){ closeMenu(); if (closePage()) return; if (clearHL()) return; if (state.tt){ setTT(false); return; } if (innerWidth <= 980 && prefs.panel) setPanel(false); return; }
   if (e.key === 'o' || e.key === 'O'){ $('#fileIn').click(); return; }
   if (e.key === '?'){ showKeys(); return; }
   if (!D || e.altKey) return;
+  // on a page the arrows scroll, and keys that only steer the chart do nothing
+  if (state.page && (/^Arrow/.test(e.key) || e.key === 'Enter' || 'fFcCmMtTrRiIeE+=-_'.includes(e.key))) return;
   const p = P(state.focus);
   const go = x => { if (x){ e.preventDefault(); goTo(x.id); } };
   switch (e.key){
@@ -21882,6 +22023,8 @@ document.addEventListener('keydown', e => {
     case 'Backspace': e.preventDefault(); goBack(); break;
     case 'h': case 'H': overview(); break;
     case 'l': case 'L': showLines(); break;
+    case 'p': case 'P': state.page?.k === 'person' ? closePage() : openProfile(state.focus); break;
+    case 'b': case 'B': state.page?.k === 'browse' ? closePage() : openBrowse(); break;
     case 'a': case 'A': showAncestors(); break;
     case 'c': case 'C': $('[data-zoom=focus]').click(); break;
     case 'm': case 'M': toggleMinimap(); break;
@@ -22111,6 +22254,7 @@ function revealPath(path, only){
 function showPath(path, label, opts = {}){
   if (!path || path.length < 2) return;
   step(() => {
+    state.page = null;
     if (prefs.view !== 'tree') setView('tree');
     state.hover = null; state.hl = null;
     revealPath(path, opts.only);
@@ -22573,7 +22717,8 @@ function storyOf(p){
   if (occ.length) out.push(`${cap(he)} worked as ${occ.map(o => `${article(o)} ${esc(o)}`).join(' and later as ')}.`);
   const grad = p.events.find(e => (e.tag === 'GRAD' || e.tag === 'EDUC') && (e.value || e.place));
   if (grad) out.push(`${cap(he)} ${grad.tag === 'GRAD' ? 'graduated' : 'studied'}${grad.value ? ` (${esc(grad.value.toLowerCase())})` : ''}${grad.date ? ' ' + when(grad.date) : ''}${at(grad.place)}.`);
-  // migration
+  // moves and marriages are told in the order they happened
+  const adult = [];
   const em = p.events.find(e => e.tag === 'EMIG'), im = p.events.find(e => e.tag === 'IMMI');
   if (em || im){
     const d = (em || im).date, a = atAge(d);
@@ -22582,7 +22727,7 @@ function storyOf(p){
     if (em && im) m += `${im.place ? `, arriving in ${esc(im.place)}` : ''}${im.date ? ' ' + when(im.date) : ''}`;
     else if (im) m += `${im.place ? ` to ${esc(im.place)}` : ''}${d ? ' ' + when(d) : ''}`;
     else if (d) m += ' ' + when(d);
-    out.push(m + '.');
+    adult.push({k: d?.sort ?? 0, t: m + '.'});
   }
   // partners and children
   const fams = p.fams.map(F).sort((a, b) => (a.marriage?.date?.sort ?? 9e9) - (b.marriage?.date?.sort ?? 9e9));
@@ -22603,8 +22748,9 @@ function storyOf(p){
       const a = ageAt(sp.death.date);
       t += ` ${esc((sp.given || sp.name).split(' ')[0])} died ${when(sp.death.date)}${a != null ? `, when ${he} was ${a}` : ''}.`;
     }
-    if (t) out.push(t.trim());
+    if (t) adult.push({k: md?.sort ?? (adult.length ? adult[adult.length - 1].k : 0), t: t.trim()});
   });
+  out.push(...adult.sort((a, b) => a.k - b.k).map(x => x.t));
   // children who died first
   if (dd){
     const kids = fams.flatMap(fm => fm.children.map(P));
@@ -22784,7 +22930,7 @@ const quick = {
     for (const c of live.values()) if (c.pid === id) c.el.innerHTML = cardHTML(c.n, P(id));
     if (pedState) for (const s of pedState.gens.flat()) if (s.pid === id) s.wk = 0;
     applyCam();
-    renderPanel();
+    renderPanel(); refreshPage();
     toast(on ? `Starred ${P(id).name} — find them under search` : `Removed ${P(id).name} from starred`);
   },
   visit(id){
@@ -22924,7 +23070,7 @@ function openExport(){
    ===================================================================== */
 function setHome(pid){
   state.home = pid; ls.set('kindred.home.' + state.fileKey, pid); homeMemo = null;
-  buildRail(); if (prefs.view === 'ped') renderPed(); renderPanel(); drawTrail(); applyCam();
+  buildRail(); if (prefs.view === 'ped') renderPed(); renderPanel(); refreshPage(); drawTrail(); applyCam();
   toast(`${P(pid).name} is now the home person — Overview returns here`);
 }
 // every ancestor of the home person: their numbers and how much of the ancestry they make up
@@ -22975,6 +23121,384 @@ function showAncestors(){
     for (const gen of gens) for (const s of gen){ const p = P(s.pid); out.push([s.n, base + s.g, s.g ? bloodLabel(s.g, 0, p.sex) : '', p.given, surnameOf(p), (p.birth?.date || p.birthAlt?.date)?.text, p.birth?.place, (p.death?.date || p.deathAlt?.date)?.text, p.death?.place]); }
     if (await download(new Blob(['\ufeff' + out.map(r => r.map(cell).join(',')).join('\r\n')], {type: 'text/csv'}), `Ancestors of ${rp.name}.csv`)) toast(`Saved ${out.length - 1} people`);
   };
+}
+
+/* =====================================================================
+   Pages — a profile for everyone, and lists to browse the file by
+   A page lies over the chart and is part of the history like any other step.
+   ===================================================================== */
+const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
+const PAGE_TABS = {start: 'Highlights', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources'};
+const pageName = g => g.k === 'person' ? 'profile' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+let shownPage = null, shownData = null;
+function syncPage(scroll = 0){
+  const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
+  app.classList.toggle('paged', !!g); pageEl.hidden = !g;
+  $('#browseBtn').setAttribute('aria-pressed', g?.k === 'browse');
+  for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', !g && b.dataset.view === prefs.view);
+  shownPage = g; shownData = D;
+  if (!g){ if (changed) pageEl.innerHTML = ''; return; }
+  if (changed){ hideTip(); drawPage(); pageEl.focus({preventScroll: true}); }
+  // a long list first has to grow back to where it was
+  while (scroll > pageEl.scrollHeight - pageEl.clientHeight && pageEl.querySelector('[data-more]')) moreRows();
+  if (changed || scroll) pageEl.scrollTop = scroll;
+}
+function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
+function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
+function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
+function closePage(){ if (!state.page) return false; step(() => { state.page = null; }); return true; }
+
+// lists are worked out once per file
+let bookD = null, bookMemo = {};
+function memo(name, make){ if (bookD !== D){ bookD = D; bookMemo = {}; } return bookMemo[name] ??= make(); }
+const placeParts = pl => pl.split(',').map(s => s.trim()).filter(Boolean);
+const placeKey = pl => placeParts(pl).join(', ');
+// every event with the people it belongs to
+const allEvents = () => memo('events', () => {
+  const out = [];
+  for (const p of D.people.values()) for (const e of p.events) out.push({e, pid: p.id});
+  for (const f of D.families.values()) for (const e of f.events){ const a = f.husb || f.wife; if (a) out.push({e, pid: a, pid2: f.husb && f.wife ? f.wife : null}); }
+  return out;
+});
+const placeIndex = () => memo('places', () => {
+  const m = new Map();
+  for (const x of allEvents()){
+    if (!x.e.place) continue;
+    const parts = placeParts(x.e.place);
+    for (let i = parts.length - 1, up = null; i >= 0; i--){
+      const key = parts.slice(i).join(', ');
+      let n = m.get(key); if (!n){ m.set(key, n = {key, name: parts[i], up, kids: new Set(), evs: [], pids: new Set()}); if (up) m.get(up).kids.add(key); }
+      n.evs.push(x); n.pids.add(x.pid); if (x.pid2) n.pids.add(x.pid2);
+      up = key;
+    }
+  }
+  return m;
+});
+const surnameIndex = () => memo('surnames', () => { const m = new Map(); for (const p of D.people.values()) if (p.surname){ const a = m.get(p.surname); a ? a.push(p) : m.set(p.surname, [p]); } return m; });
+const sourceIndex = () => memo('sources', () => {
+  const m = new Map();
+  for (const [id, s] of D.sources) m.set(id, {id, ...s, cites: []});
+  const add = (t, pid, what) => { const c = D.cites.get(t), id = c?.id || t; let s = m.get(id); if (!s) m.set(id, s = {id, title: c?.title || t, cites: []}); s.cites.push({pid, what, page: c?.page || ''}); };
+  for (const p of D.people.values()) for (const t of p.sources) add(t, p.id, 'Person');
+  for (const x of allEvents()) for (const t of x.e.sources) add(t, x.pid, x.e.label + (x.e.date ? ` ${x.e.date.short}` : ''));
+  return m;
+});
+const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many || one + 's'}`;
+const firstName = p => (p.given || p.name).split(' ')[0];
+const birthOf = p => p.birth?.date || p.birthAlt?.date, deathOf = p => p.death?.date || p.deathAlt?.date;
+const minMax = ys => { let a = Infinity, b = -Infinity; for (const y of ys) if (y){ a = Math.min(a, y); b = Math.max(b, y); } return a === Infinity ? null : [a, b]; };
+const yearsText = ys => { const r = minMax(ys); return r ? r[0] === r[1] ? String(r[0]) : `${r[0]}–${r[1]}` : ''; };
+const countBy = arr => { const m = new Map(); for (const v of arr) if (v) m.set(v, (m.get(v) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
+
+/* ---------- lists that grow while scrolling ---------- */
+let moreFn = null;
+const PAGE_ROWS = 120;
+function rowsHTML(items, row, from = 0){
+  const rest = items.length - from - PAGE_ROWS;
+  moreFn = rest > 0 ? () => rowsHTML(items, row, from + PAGE_ROWS) : null;
+  return items.slice(from, from + PAGE_ROWS).map(row).join('') + (rest > 0 ? `<button class="btn more-btn" data-more>Show more (${rest.toLocaleString()} left)</button>` : '');
+}
+function moreRows(){ const b = pageEl.querySelector('[data-more]'); if (b && moreFn){ b.outerHTML = moreFn(); watchMore(); } else b?.remove(); }
+const moreSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) moreRows(); }, {root: pageEl, rootMargin: '600px'});
+function watchMore(){ moreSeen.disconnect(); const b = pageEl.querySelector('[data-more]'); if (b) moreSeen.observe(b); }
+
+/* ---------- small pictures ---------- */
+// how many per decade (or per 50 years when the span is long)
+function histogram(ys, what){
+  ys = ys.filter(Boolean); const r = minMax(ys); if (!r || ys.length < 3) return '';
+  const st = r[1] - r[0] > 320 ? 25 : 10, a = Math.floor(r[0] / st) * st, n = Math.floor((r[1] - a) / st) + 1, c = Array(n).fill(0);
+  if (n < 3) return '';
+  for (const y of ys) c[Math.floor((y - a) / st)]++;
+  const max = Math.max(...c);
+  return `<figure class="hist"><div>${c.map((v, i) => `<i style="height:${v ? Math.max(4, v / max * 100).toFixed(1) : 0}%" data-tip="${a + i * st}–${a + (i + 1) * st - 1}: ${plural(v, what)}"></i>`).join('')}</div><figcaption><span>${a}</span><span>${plural(ys.length, what)} by ${st === 10 ? 'decade' : 'quarter-century'}</span><span>${a + n * st}</span></figcaption></figure>`;
+}
+// someone's ancestors as rings, coloured by grandparent line
+function ringsSVG(pid){
+  const G = 6, R = g => 30 + (g - 1) * 25, span = Math.PI * 1.5, {gens} = slotTree(pid, G);
+  if (gens.length < 2) return '';
+  let out = '';
+  for (let g = 1; g <= G; g++) for (let i = 0; i < (g < 5 ? 2 ** g : 0); i++) out += g < 4 ? `<path class="e" d="${ringPath(R(g), R(g + 1) - 2, -span / 2 + span * i / 2 ** g, -span / 2 + span * (i + 1) / 2 ** g)}"/>` : '';
+  for (const s of gens.slice(1).flat()){ const w = span / 2 ** s.g, t = -span / 2 + (s.n - 2 ** s.g) * w; out += `<path d="${ringPath(R(s.g), R(s.g + 1) - 2, t, t + w)}" style="fill:color-mix(in oklab,var(--b${branchOf(s)}) ${100 - s.g * 9}%,var(--card))"/>`; }
+  return `<button class="rings" data-fan title="Open the fan chart" aria-label="Open the fan chart"><svg viewBox="-184 -184 368 316" aria-hidden="true">${out}<circle r="25" style="fill:var(--brand)"/></svg></button>`;
+}
+
+/* ---------- what was going on in the world ---------- */
+// [from, to, what, where]; E stands for all of Europe, W for everywhere
+const WORLD = [
+  [1492, 0, 'Columbus reaches the Americas', 'W'], [1517, 0, 'Luther publishes his Ninety-five Theses', 'E'], [1523, 0, 'Gustav Vasa becomes king of Sweden', 'SE'],
+  [1562, 1598, 'French Wars of Religion', 'FR'], [1618, 1648, 'Thirty Years’ War', 'DE SE AT CZ'], [1632, 0, 'King Gustavus Adolphus falls at Lützen', 'SE'],
+  [1666, 0, 'Great Fire of London', 'GB'], [1700, 1721, 'Great Northern War', 'SE DK NO FI PL RU'], [1753, 0, 'Sweden changes to the Gregorian calendar', 'SE FI'],
+  [1756, 1763, 'Seven Years’ War', 'E US CA'], [1775, 1783, 'American Revolutionary War', 'US'], [1789, 0, 'The French Revolution begins', 'E'], [1803, 1815, 'Napoleonic Wars', 'E'],
+  [1809, 0, 'Sweden loses Finland to Russia', 'SE FI'], [1816, 0, 'The “year without a summer”', 'E US CA'], [1845, 1852, 'Great Famine in Ireland', 'IE'], [1848, 0, 'Revolutions across Europe', 'DE FR IT AT DK HU PL'],
+  [1861, 0, 'Kingdom of Italy proclaimed', 'IT'], [1861, 1865, 'American Civil War', 'US'], [1867, 0, 'Canadian Confederation', 'CA'], [1867, 1869, 'Famine years in Sweden', 'SE'], [1869, 0, 'First transcontinental railroad in the United States', 'US'],
+  [1870, 1871, 'Franco-Prussian War', 'FR DE'], [1871, 0, 'German Empire founded', 'DE'], [1876, 0, 'Bell patents the telephone', 'US CA GB'], [1892, 0, 'Ellis Island opens', 'US'], [1905, 0, 'Sweden and Norway end their union', 'SE NO'],
+  [1912, 0, 'The Titanic sinks', 'W'], [1914, 1918, 'First World War', 'W'], [1918, 1920, 'Influenza pandemic', 'W'], [1919, 0, 'Women vote in Germany for the first time', 'DE'], [1920, 0, 'Women’s right to vote in the US Constitution', 'US'], [1921, 0, 'Women vote in a Swedish general election for the first time', 'SE'],
+  [1929, 0, 'Wall Street Crash; the Great Depression follows', 'W'], [1939, 1945, 'Second World War', 'W'], [1946, 0, 'Italy votes to become a republic', 'IT'], [1961, 0, 'The Berlin Wall is built', 'DE'], [1969, 0, 'First people on the Moon', 'W'],
+  [1989, 0, 'The Berlin Wall falls', 'W'], [1995, 0, 'Sweden joins the European Union', 'SE'], [2001, 0, 'September 11 attacks', 'US'], [2002, 0, 'Euro notes and coins arrive', 'DE FR IT IE AT FI NL BE ES'], [2020, 0, 'COVID-19 pandemic', 'W'],
+];
+const LANDS = {SE: 'sweden sverige', DE: 'germany deutschland prussia preussen', FR: 'france', IT: 'italy italia', US: 'usa us united states|united states of america|u.s.a.', CA: 'canada', GB: 'england scotland wales uk united kingdom|great britain', IE: 'ireland eire', NO: 'norway norge', DK: 'denmark danmark', FI: 'finland suomi', NL: 'netherlands nederland', BE: 'belgium belgique', AT: 'austria osterreich', CH: 'switzerland schweiz', PL: 'poland polska', CZ: 'czechia bohemia czech republic', HU: 'hungary magyarorszag', RU: 'russia', ES: 'spain espana'};
+const EUROPE = 'SE DE FR IT GB IE NO DK FI NL BE AT CH PL CZ HU RU ES'.split(' ');
+const landOf = pl => { const c = norm(countryOf(pl) || ''); if (!c) return null; for (const k in LANDS) if (LANDS[k].split('|').some(x => x.trim() === c || (' ' + x + ' ').includes(' ' + c + ' '))) return k; return null; };
+function worldEvents(p){
+  const r = lifeRange(p); if (!r || r.estS) return [];
+  // only what happened where they were living at the time, as far as the records tell
+  const stays = lifeItems(p).filter(e => !e.minor && e.date?.y && landOf(e.place)).map(e => ({y: e.date.y, l: landOf(e.place)}));
+  const landIn = y => { let l = stays[0]?.l; for (const s of stays) if (s.y <= y) l = s.l; return l; };
+  return WORLD.filter(([a, , , w]) => { if (a <= r.s || a > r.e || (r.estE && a >= r.s + 45)) return false; const l = landIn(a); return w.split(' ').some(x => x === 'W' || x === l || (x === 'E' && EUROPE.includes(l))); })
+    .map(([a, b, label]) => ({world: true, tag: '_W', label, date: {y: a, m: 0, d: 0, sort: a * 10000, text: b ? `${a}–${b}` : String(a), qual: null}}));
+}
+
+/* ---------- profile ---------- */
+const fcard = (p, rel, cls = '') => `<button class="fc s-${p.sex} ${cls}" data-go="${esc(p.id)}">${avatar(p, 'sm')}<span class="t"><span class="n">${esc(p.name)}</span><span class="y">${esc(lifespan(p))}</span>${rel ? `<span class="r">${esc(rel)}</span>` : ''}</span></button>`;
+function familyHTML(p){
+  const fa = fatherOf(p), mo = motherOf(p), gp = [fa, mo].flatMap(x => x ? [fatherOf(x), motherOf(x)] : [null, null]);
+  const cell = (x, rel) => x ? fcard(x, rel) : `<span class="fc none">${rel} not recorded</span>`;
+  const brk = on => `<span class="brk${on ? '' : ' off'}"></span>`;
+  let h = '';
+  if (fa || mo){
+    if (gp.some(Boolean)) h += `<div class="fr g4">${gp.map((x, i) => (i < 2 ? fa : mo) ? cell(x, i % 2 ? 'Grandmother' : 'Grandfather') : '<span></span>').join('')}</div><div class="fr g2">${brk(gp[0] || gp[1])}${brk(gp[2] || gp[3])}</div>`;
+    h += `<div class="fr g2">${cell(fa, 'Father')}${cell(mo, 'Mother')}</div><div class="fr g1">${brk(true)}</div>`;
+  }
+  h += `<div class="fr me">${fcard(p, '', 'self')}</div>`;
+  for (const fid of p.fams){
+    const f = F(fid), sp = spouseIn(f, p.id) && P(spouseIn(f, p.id)), m = f.marriage;
+    const note = [m ? `Married${m.date ? ' ' + m.date.text : ''}${m.place ? ' in ' + shortPlace(m.place) : ''}` : '', f.divorced ? 'divorced' : ''].filter(Boolean).join(' · ');
+    h += `<div class="union"><div class="uh">${sp ? fcard(sp, word(sp, 'Husband', 'Wife', 'Partner')) : '<span class="fc none">Partner not recorded</span>'}${note ? `<span class="un">${esc(note)}</span>` : ''}</div>${f.children.length ? `<div class="uk">${f.children.map(c => fcard(P(c), word(P(c), 'Son', 'Daughter', 'Child'))).join('')}</div>` : ''}</div>`;
+  }
+  const sib = siblingsOf(p);
+  if (sib.length) h += `<h3>${plural(sib.length, 'sibling')}</h3><div class="uk">${sib.map(s => fcard(s, word(s, 'Brother', 'Sister', 'Sibling'))).join('')}</div>`;
+  return fa || mo || p.fams.length ? h : '';
+}
+// the lives around this one on a shared scale
+function lifetimesHTML(p){
+  const me = lifeRange(p); if (!me) return '';
+  const rows = [], seen = new Set([p.id]), add = (x, rel) => { if (x && !seen.has(x.id)){ seen.add(x.id); const r = lifeRange(x); if (r) rows.push({x, rel, ...r}); } };
+  add(fatherOf(p), 'Father'); add(motherOf(p), 'Mother');
+  for (const s of siblingsOf(p)) add(s, word(s, 'Brother', 'Sister', 'Sibling'));
+  rows.sort((a, b) => a.s - b.s); const k = rows.length; rows.push({x: p, rel: '', ...me, self: true});
+  for (const fid of p.fams){ const sp = spouseIn(F(fid), p.id); if (sp) add(P(sp), word(P(sp), 'Husband', 'Wife', 'Partner')); for (const c of F(fid).children) add(P(c), word(P(c), 'Son', 'Daughter', 'Child')); }
+  if (rows.length < 2) return '';
+  const a = Math.min(...rows.map(r => r.s)), b = Math.max(...rows.map(r => r.e)), w = Math.max(1, b - a), X = y => ((y - a) / w * 100).toFixed(2);
+  const st = w > 160 ? 50 : w > 70 ? 20 : 10, ticks = []; for (let y = Math.ceil(a / st) * st; y <= b; y += st) ticks.push(y);
+  return `<div class="lt"><div class="lt-row ax"><span></span><div class="lt-t">${ticks.map(y => `<i style="left:${X(y)}%">${y}</i>`).join('')}</div><span></span></div>` + rows.map(r => {
+    const o = Math.min(r.e, me.e) - Math.max(r.s, me.s), sure = !r.estS && !r.estE && !me.estS && !me.estE;
+    return `<button class="lt-row s-${r.x.sex}${r.self ? ' self' : ''}" data-go="${esc(r.x.id)}"><span class="lt-n">${esc(firstName(r.x))}<em>${esc(r.rel)}</em></span><div class="lt-t"><b style="left:${X(me.s)}%;width:${X(a + me.e - me.s)}%"></b><u class="${r.estS || r.estE ? 'est' : ''}" style="left:${X(r.s)}%;width:${Math.max(.8, (r.e - r.s) / w * 100).toFixed(2)}%"></u></div><span class="lt-o">${r.self ? esc(lifespan(p)) : sure ? (o > 0 ? `${plural(o, 'shared year')}` : 'no shared years') : ''}</span></button>`;
+  }).join('') + '</div>';
+}
+function journeyHTML(p){
+  const stops = [];
+  for (const e of lifeItems(p)){
+    if (!e.place || e.minor) continue;
+    const key = placeKey(e.place), last = stops[stops.length - 1], x = {l: e.label, y: e.date?.y};
+    if (last && last.key === key) last.ev.push(x); else stops.push({key, ev: [x]});
+  }
+  if (new Set(stops.map(s => s.key)).size < 2) return '';
+  return `<ol class="jy">${stops.map(s => { const pp = placeParts(s.key); return `<li><button data-place="${esc(s.key)}"><b>${esc(pp[0])}</b><span>${esc(pp.slice(1).join(', '))}</span><em>${esc([yearsText(s.ev.map(e => e.y)), [...new Set(s.ev.map(e => e.l))].join(', ')].filter(Boolean).join(' · '))}</em></button></li>`; }).join('')}</ol>`;
+}
+// things worth knowing that no single record says
+function factsOf(p){
+  const out = [], bd = birthOf(p), dd = deathOf(p), nm = esc(firstName(p)), fa = fatherOf(p), mo = motherOf(p), me = lifeRange(p);
+  const ageThen = x => { const a = x && ageBetween(birthOf(x), bd); return a && a.y >= 12 ? a.y : null; };
+  const af = ageThen(fa), am = ageThen(mo);
+  if (af || am) out.push(`${[af && `Father ${plink(fa)} was ${af}`, am && `mother ${plink(mo)} was ${am}`].filter(Boolean).join(' and ').replace(/^m/, 'M')} when ${nm} was born.`);
+  const gps = [fa, mo].filter(Boolean).flatMap(x => [fatherOf(x), motherOf(x)]).filter(Boolean).map(x => ({x, r: lifeRange(x)})).filter(o => o.r && !o.r.estS && !o.r.estE);
+  if (bd?.y && gps.length > 1){ const n = gps.filter(o => o.r.e > bd.y).length; out.push(`${n === gps.length ? (n === 2 ? 'Both' : `All ${numw(n)}`) : cap(numw(n)) + ' of the ' + numw(gps.length)} grandparents with known dates ${n === 1 ? 'was' : 'were'} alive when ${nm} was born.`); }
+  if (me && !me.estS && !me.estE && !me.open){
+    const sib = siblingsOf(p).map(s => ({s, r: lifeRange(s)})).filter(o => o.r && !o.r.estS && !o.r.estE && !o.r.open), age = me.e - me.s;
+    if (sib.length > 1 && sib.every(o => o.r.e - o.r.s < age)) out.push(`Lived the longest of ${numw(sib.length + 1)} brothers and sisters with known dates.`);
+  }
+  for (const fid of p.fams){ const sp = spouseIn(F(fid), p.id) && P(spouseIn(F(fid), p.id)), a = sp && !F(fid).divorced && deathOf(sp); if (a && dd && !a.qual && !dd.qual && dd.y - a.y > 1) out.push(`Outlived ${plink(sp)} by ${dd.y - a.y} years.`); }
+  let gen = [p.id], g = 0, n = 0; const seen = new Set(gen);
+  while (gen.length){ const next = []; for (const id of gen) for (const c of childrenOf(P(id))) if (!seen.has(c.id)){ seen.add(c.id); next.push(c.id); } if (next.length){ g++; n += next.length; } gen = next; }
+  if (g > 1) out.push(`Has ${plural(n, 'descendant')} over ${numw(g)} generations in this file.`);
+  const r = reach(p.id); if (r.g > 1) out.push(`${plural(r.n, 'ancestor')} known, going back ${plural(r.g, 'generation')}.`);
+  let nk = null; const f1 = p.given && norm(firstName(p));
+  if (f1) for (const [id, v] of ancestorsDist(p.id)) if (v.d > 1 && P(id).given && norm(firstName(P(id))) === f1 && (!nk || v.d < nk.d)) nk = {id, d: v.d};
+  if (nk) out.push(`Shares a first name with ${plink(P(nk.id))}, ${nm}’s ${esc(bloodLabel(nk.d, 0, P(nk.id).sex))}.`);
+  if (bd && bd.m && bd.d && !bd.qual){
+    const same = (memo('birthdays', () => { const m = new Map(); for (const x of D.people.values()){ const d = x.birth?.date; if (d && d.m && d.d && !d.qual){ const k = d.m * 100 + d.d; m.has(k) ? m.get(k).push(x) : m.set(k, [x]); } } return m; }).get(bd.m * 100 + bd.d) || []).filter(x => x.id !== p.id);
+    if (same.length) out.push(`Shares a birthday, ${bd.d} ${MONTH_FULL[bd.m]}, with ${listJoin(same.slice(0, 2).map(plink))}${same.length > 2 ? ` and ${same.length - 2} more` : ''}.`);
+  }
+  return out;
+}
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
+const TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.6-3.5 3-5 6-5s5.4 1.5 6 5M16 5a3.5 3.5 0 0 1 0 6M18 14.500c1.6.7 2.6 2.2 3 4.5"/></svg>';
+const XIC = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const closeBtn = () => `<button class="btn icon" data-close title="Back to the ${VIEW_NAMES[prefs.view]} (Esc)" aria-label="Close this page">${XIC}</button>`;
+function profileHTML(p){
+  const bd = birthOf(p), dd = deathOf(p), age = ageBetween(bd, dd), star = quick.isStar(p.id), occ = [...new Set(p.events.filter(e => e.tag === 'OCCU' && e.value).map(e => e.value))];
+  const aka = p.names.slice(1).map(n => n.full + (n.type ? ` (${n.type.toLowerCase()})` : '')).concat(p.nick ? [`“${p.nick}”`] : []);
+  const k = p.id !== state.home ? kinship(p.id, state.home) : null;
+  const vital = [['Born', bd?.text, p.birth?.place || p.birthAlt?.place], ['Died', dd ? dd.text + (age ? `, ${age.approx ? 'about ' : ''}${age.y} years old` : '') : p.deceased ? 'date not recorded' : '', p.death?.place || p.deathAlt?.place], ['Occupation', occ.join(', '), '']].filter(v => v[1] || v[2]);
+  const secs = [], add = (id, title, html, extra = '') => { if (html) secs.push({id, title, html: `<section class="sec" id="sec-${id}"><div class="sh"><h2>${title}</h2>${extra}</div>${html}</section>`}); };
+  const facts = factsOf(p), story = storyOf(p), srcs = srcsOf(p), notes = p.notes.concat(p.fams.flatMap(id => F(id).notes)), world = prefs.world !== false;
+  const side = facts.length ? `<aside class="facts"><h3>Worth knowing</h3><ul>${facts.map(f => `<li>${f}</li>`).join('')}</ul></aside>` : '';
+  add('story', 'Story', story || side ? `<div class="two"><div class="prose">${story || '<p class="missing">Too little is recorded to tell a story yet.</p>'}</div>${side}</div>` : '', story ? '<button class="btn sm" data-copy>Copy text</button>' : '');
+  add('family', 'Family', familyHTML(p));
+  const tl = timeline(p, world), hasWorld = worldEvents(p).length;
+  add('life', 'Life', tl ? `<ol class="tl big">${tl}</ol>` : '', hasWorld ? `<button class="btn sm" data-world aria-pressed="${world}" title="Show what happened in the world during this life">World events</button>` : '');
+  add('lifetimes', 'Lives around ' + esc(firstName(p)), lifetimesHTML(p), '<span class="hint">The shaded band is this life</span>');
+  add('places', 'Journey', journeyHTML(p));
+  if (p.media.length){ const im = p.media.map(m => ({u: IMG_EXT.test(m.file) || /^data:image/.test(m.file) ? mediaURL(m.file) : null, t: m.title})).filter(m => m.u);
+    add('photos', 'Photos', im.length ? `<div class="gal wide">${im.map(m => `<img src="${esc(m.u)}" alt="${esc(m.t || '')}" title="${esc(m.t || '')}" loading="lazy">`).join('')}</div>` : `<p class="missing">${plural(p.media.length, 'file')} not linked. Use <button class="link" data-act="photos">Link photo folder</button> to show photos.</p>`); }
+  add('notes', 'Notes', notes.length ? `<div class="prose nt">${notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : '');
+  add('sources', 'Sources', srcs.length ? `<ol class="srcs">${srcs.map(t => `<li>${srcBtn(t)}</li>`).join('')}</ol>` : '');
+  return `<header class="hero-p s-${p.sex}"><div class="wrap">
+      ${avatar(p, 'xxl')}
+      <div class="who"><h1>${esc(p.name)}</h1>${aka.length ? `<p class="aka">also ${esc(aka.join(', '))}</p>` : ''}
+        <p class="rel">${p.id === state.home ? 'Home person' : k ? esc(cap(k.text)) + (k.side ? ` <span class="side">${esc(k.side)}</span>` : '') : ''}${p.id !== state.home ? `<small>${esc(placeLine(p.id))}</small>` : ''}</p>
+        <dl>${vital.map(([l, a, b]) => `<div><dt>${l}</dt><dd>${esc(a || '')}${b ? `${a ? '<br>' : ''}${placeBtn(b)}` : ''}</dd></div>`).join('')}</dl>
+        <div class="pa"><button class="btn primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn" data-conn>Show the connection</button>' : ''}${p.id !== state.home ? '<button class="btn" data-sethome>Set as home person</button>' : ''}</div></div>
+      ${ringsSVG(p.id)}
+    </div></header>
+    <nav class="pnav"><div class="wrap"><div class="chips">${secs.map(x => `<button data-sec="${x.id}">${x.title}</button>`).join('')}</div>${closeBtn()}</div></nav>
+    <div class="wrap body">${secs.map(x => x.html).join('')}<p class="pfoot">${esc(p.id.replace(/@/g, ''))}${p.uid ? ' · ' + esc(p.uid) : ''}</p></div>`;
+}
+
+/* ---------- browse ---------- */
+const listQ = {people: '', surnames: '', places: '', sources: '', sort: 'name', only: ''};
+const FILTERS = {'': 'Everyone', anc: 'Ancestors of the home person', star: 'Starred', living: 'Possibly living', nodates: 'Without any dates'};
+const SORTS = {name: 'Surname', given: 'Given name', born: 'Oldest first', young: 'Youngest first', age: 'Longest life'};
+const personRow = (p, extra) => `<button class="row s-${p.sex}" data-go="${esc(p.id)}">${avatar(p, 'sm')}<span class="a"><b>${esc(p.name)}</b><small>${esc(lifespan(p) || 'no dates')}</small></span><span class="b">${esc(extra ?? shortPlace(p.birth?.place))}</span></button>`;
+const linkRow = (attr, key, icon, name, sub, right) => `<button class="row" data-${attr}="${esc(key)}"><span class="av sm">${icon}</span><span class="a"><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="b">${esc(right)}</span></button>`;
+const listBox = (tab, hint, extra = '') => `<div class="lh"><input type="search" id="listQ" data-tab="${tab}" value="${esc(listQ[tab])}" placeholder="${hint}" aria-label="${hint}" autocomplete="off" spellcheck="false">${extra}</div><div class="rows" id="rows"></div>`;
+function browseHTML(g){
+  const n = {people: D.people.size, surnames: surnameIndex().size, places: placeIndex().size, sources: sourceIndex().size};
+  const body = g.key != null ? (g.tab === 'surnames' ? surnamePage(g.key) : g.tab === 'places' ? placePage(g.key) : sourcePage(g.key)) : g.tab === 'start' ? startPage()
+    : g.tab === 'people' ? listBox('people', 'Filter by name, place or year', `<select id="onlySel" aria-label="Show">${Object.entries(FILTERS).map(([v, l]) => `<option value="${v}"${v === listQ.only ? ' selected' : ''}>${l}</option>`).join('')}</select><select id="sortSel" aria-label="Sort by">${Object.entries(SORTS).map(([v, l]) => `<option value="${v}"${v === listQ.sort ? ' selected' : ''}>${l}</option>`).join('')}</select><span class="hint" id="listN"></span>`)
+    : listBox(g.tab, `Filter ${g.tab}`).replace('<div class="rows" id="rows"></div>', () => `<div class="rows" id="rows">${listRows(g.tab)}</div>`);
+  return `<nav class="pnav top"><div class="wrap"><div class="chips tabs">${Object.entries(PAGE_TABS).map(([t, l]) => `<button data-tab="${t}" aria-current="${t === g.tab}">${l}${n[t] != null ? ` <i>${n[t].toLocaleString()}</i>` : ''}</button>`).join('')}</div>${closeBtn()}</div></nav><div class="wrap body">${body}</div>`;
+}
+function drawPeople(){
+  const anc = listQ.only === 'anc' ? ancestorsDist(state.home) : null, NOW = new Date().getFullYear(), toks = norm(listQ.people).split(/[\s,]+/).filter(Boolean);
+  const keys = toks.length ? new Set(D.index.filter(e => toks.every(t => e.key.includes(t))).map(e => e.id)) : null;
+  const ok = {'': () => true, anc: p => anc.has(p.id) && p.id !== state.home, star: p => quick.isStar(p.id), living: p => !p.deceased && (byYear(p) || 0) > NOW - 105, nodates: p => !birthOf(p) && !deathOf(p)}[listQ.only];
+  const lenOf = p => ageBetween(p.birth?.date, p.death?.date)?.y ?? -1, cmp = new Intl.Collator().compare;
+  const by = {name: (a, b) => cmp(a.surname || '~', b.surname || '~') || cmp(a.given, b.given), given: (a, b) => cmp(a.given || '~', b.given || '~') || cmp(a.surname, b.surname),
+    born: (a, b) => (byYear(a) || 9e9) - (byYear(b) || 9e9), young: (a, b) => (byYear(b) || -9e9) - (byYear(a) || -9e9), age: (a, b) => lenOf(b) - lenOf(a)}[listQ.sort];
+  const list = [...D.people.values()].filter(p => (!keys || keys.has(p.id)) && ok(p)).sort(by);
+  $('#rows').innerHTML = list.length ? rowsHTML(list, p => personRow(p, listQ.sort === 'age' && lenOf(p) >= 0 ? `${lenOf(p)} years` : undefined)) : '<p class="missing">No one matches.</p>';
+  $('#listN').textContent = plural(list.length, 'person', 'people'); watchMore();
+}
+function listRows(tab){
+  const t = norm(listQ[tab]), hit = x => !t || norm(x).includes(t);
+  if (tab === 'surnames'){
+    const a = [...surnameIndex()].filter(x => hit(x[0])).sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]));
+    return a.length ? rowsHTML(a, ([s, ps]) => linkRow('sur', s, TAG, s, [yearsText(ps.map(byYear)), countBy(ps.map(p => countryOf(p.birth?.place))).slice(0, 2).map(x => x[0]).join(', ')].filter(Boolean).join(' · '), plural(ps.length, 'person', 'people'))) : '<p class="missing">No surname matches.</p>';
+  }
+  if (tab === 'places'){
+    const idx = placeIndex(), a = [...idx.values()].filter(n => t ? hit(n.key) : !n.up).sort((x, y) => y.pids.size - x.pids.size);
+    return (t ? '' : '<p class="hint">Countries first. Open one to see its regions and towns.</p>') + (a.length ? rowsHTML(a, placeRow) : '<p class="missing">No place matches.</p>');
+  }
+  const a = [...sourceIndex().values()].filter(s => hit(s.title + ' ' + (s.author || '') + ' ' + (s.publ || ''))).sort((x, y) => y.cites.length - x.cites.length);
+  return a.length ? rowsHTML(a, s => linkRow('src', s.id, BOOK, s.title, [s.author, s.publ].filter(Boolean).join(' · '), plural(s.cites.length, 'citation'))) : '<p class="missing">No sources in this file.</p>';
+}
+const BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v16H7.500A1.5 1.5 0 0 1 6 18.500zM6 17h12"/></svg>';
+const placeRow = n => linkRow('place', n.key, PIN, n.name, [n.up, yearsText(n.evs.map(x => x.e.date?.y))].filter(Boolean).join(' · '), plural(n.pids.size, 'person', 'people'));
+const crumbTo = (tab, label, html = '') => `<p class="bc"><button class="link" data-tab="${tab}">${label}</button>${html}</p>`;
+function surnamePage(s){
+  const ps = (surnameIndex().get(s) || []).slice().sort((a, b) => (byYear(a) || 9e9) - (byYear(b) || 9e9)), first = ps.find(byYear);
+  const places = countBy(ps.map(p => p.birth?.place && placeKey(p.birth.place))).slice(0, 8), given = countBy(ps.map(p => p.given && firstName(p))).slice(0, 8), anc = ancestorsDist(state.home), mine = ps.filter(p => anc.has(p.id) && p.id !== state.home);
+  return `${crumbTo('surnames', 'Surnames')}<h1>${esc(s)}</h1><p class="lead">${plural(ps.length, 'person', 'people')}${first ? `, from ${plink(first)} (${esc(lifespan(first))}) onward` : ''}. ${mine.length ? `${plural(mine.length, 'is', 'are')} direct ancestor${mine.length > 1 ? 's' : ''} of ${esc(firstName(P(state.home)))}.` : ''}</p>${histogram(ps.map(byYear), 'birth')}
+    <div class="two even"><div><h3>Birthplaces</h3><div class="tags">${places.map(([k, n]) => `<button data-place="${esc(k)}">${esc(shortPlace(k))} <i>${n}</i></button>`).join('') || '<span class="missing">None recorded.</span>'}</div></div><div><h3>Given names</h3><div class="tags">${given.map(([k, n]) => `<span>${esc(k)} <i>${n}</i></span>`).join('')}</div></div></div>
+    <h3>Everyone, oldest first</h3><div class="rows">${rowsHTML(ps, p => personRow(p))}</div>`;
+}
+function placePage(key){
+  const n = placeIndex().get(key); if (!n) return `${crumbTo('places', 'Places')}<h1>${esc(key)}</h1><p class="missing">Nothing recorded here.</p>`;
+  const up = []; for (let u = n.up; u; u = placeIndex().get(u).up) up.unshift(u);
+  const kids = [...n.kids].map(k => placeIndex().get(k)).sort((a, b) => b.pids.size - a.pids.size), sur = countBy([...n.pids].map(id => P(id).surname)).slice(0, 10);
+  const evs = n.evs.slice().sort((a, b) => (a.e.date?.sort ?? 9e9) - (b.e.date?.sort ?? 9e9));
+  return `${crumbTo('places', 'Places', up.map(u => ` › <button class="link" data-place="${esc(u)}">${esc(placeIndex().get(u).name)}</button>`).join(''))}<h1>${esc(n.name)}</h1><p class="lead">${plural(n.pids.size, 'person', 'people')} and ${plural(n.evs.length, 'event')}${yearsText(n.evs.map(x => x.e.date?.y)) ? `, ${yearsText(n.evs.map(x => x.e.date?.y))}` : ''}.</p>${histogram(n.evs.map(x => x.e.date?.y), 'event')}
+    ${kids.length ? `<h3>Within ${esc(n.name)}</h3><div class="tags">${kids.slice(0, 40).map(k => `<button data-place="${esc(k.key)}">${esc(k.name)} <i>${k.pids.size}</i></button>`).join('')}</div>` : ''}
+    <h3>Families here</h3><div class="tags">${sur.map(([s, c]) => `<button data-sur="${esc(s)}">${esc(s)} <i>${c}</i></button>`).join('')}</div>
+    <h3>What happened here</h3><div class="rows">${rowsHTML(evs, x => { const p = P(x.pid), q2 = x.pid2 && P(x.pid2); return `<button class="row ev-row s-${p.sex}" data-go="${esc(p.id)}"><span class="w">${esc(x.e.date?.text || 'undated')}</span><span class="a"><b>${esc(p.name)}${q2 ? ` and ${esc(q2.name)}` : ''}</b><small>${esc(x.e.label)}${x.e.value ? `: ${esc(x.e.value)}` : ''}</small></span><span class="b">${kids.length ? esc(placeParts(x.e.place)[0]) : ''}</span></button>`; })}</div>`;
+}
+function sourcePage(id){
+  const s = sourceIndex().get(id); if (!s) return `${crumbTo('sources', 'Sources')}<p class="missing">This source is not in the file.</p>`;
+  const cites = s.cites.slice().sort((a, b) => (byYear(P(a.pid)) || 9e9) - (byYear(P(b.pid)) || 9e9));
+  return `${crumbTo('sources', 'Sources')}<h1>${esc(s.title)}</h1><p class="lead">${esc([s.author, s.publ].filter(Boolean).join('. '))}</p><p class="hint">Cited ${plural(cites.length, 'time')} for ${plural(new Set(cites.map(c => c.pid)).size, 'person', 'people')}.</p>
+    <div class="rows">${rowsHTML(cites, c => personRow(P(c.pid), [c.what, c.page].filter(Boolean).join(' · ')))}</div>`;
+}
+/* ---------- highlights ---------- */
+let meetAt = 0;
+function startPage(){
+  const now = new Date(), day = Math.floor(now / 864e5), recs = memo('records', recordsOf), NOW = now.getFullYear();
+  const pool = memo('meet', () => { const a = [...ancestorsDist(state.home).keys()].map(P); const f = l => l.filter(p => p.deceased && birthOf(p) && p.events.length > 3); const x = f(a); return x.length ? x : f([...D.people.values()]); });
+  const m = pool.length ? pool[(day * 7919 + meetAt * 104729) % pool.length] : null, ps = [...D.people.values()], span = minMax(ps.flatMap(p => [byYear(p), deathOf(p)?.y]));
+  const soon = memo('days', () => { const out = []; for (const x of allEvents()){ const d = x.e.date; if (['BIRT', 'DEAT', 'MARR'].includes(x.e.tag) && d && d.m && d.d && !d.qual) out.push({...x, d}); } return out; })
+    .map(x => { let t = Date.UTC(NOW, x.d.m - 1, x.d.d) - Date.UTC(NOW, now.getMonth(), now.getDate()), y = NOW; if (t < 0){ y++; t = Date.UTC(y, x.d.m - 1, x.d.d) - Date.UTC(NOW, now.getMonth(), now.getDate()); } return {...x, in: t / 864e5, n: y - x.d.y}; })
+    .filter(x => x.in <= 30 && x.n > 0).sort((a, b) => a.in - b.in || (b.n % 50 === 0) - (a.n % 50 === 0) || a.n - b.n).slice(0, 8);
+  const evName = {BIRT: 'born', DEAT: 'died', MARR: 'married'}, st = quick.stars().map(P), rc = quick.recent().map(P).slice(0, 6), k = m && m.id !== state.home ? kinship(m.id, state.home) : null;
+  return `<h1>${esc(state.fileName.replace(/\.(ged|gedcom|txt)$/i, ''))}</h1><p class="lead">${plural(D.people.size, 'person', 'people')} in ${plural(D.families.size, 'family', 'families')}${span ? ` over ${span[1] - span[0]} years, ${span[0]} to ${span[1]}` : ''}.</p>${histogram(ps.map(byYear), 'birth')}
+    ${m ? `<section class="meet s-${m.sex}">${avatar(m, 'xl')}<div><h3>Someone to meet</h3><h2>${esc(m.name)}</h2><p class="hint">${esc([lifespan(m), k ? k.text : ''].filter(Boolean).join(' · '))}</p><div class="prose">${storyOf(m).split('</p>')[0]}</p></div><div class="pa"><button class="btn primary" data-profile="${esc(m.id)}">Read the whole story</button><button class="btn" data-meet>Someone else</button></div></div></section>` : ''}
+    <div class="two even">${recs.length ? `<div><h2>Records</h2><div class="rows">${recs.map(r => `<button class="row s-${r.p.sex}" data-go="${esc(r.p.id)}">${avatar(r.p, 'sm')}<span class="a"><small>${esc(r.t)}</small><b>${esc(r.p.name)}${r.q ? ` and ${esc(r.q.name)}` : ''}</b></span><span class="b">${esc(r.v)}</span></button>`).join('')}</div></div>` : ''}
+    <div>${soon.length ? `<h2>Coming anniversaries</h2><div class="rows">${soon.map(x => `<button class="row s-${P(x.pid).sex}" data-go="${esc(x.pid)}"><span class="w">${x.in === 0 ? 'Today' : `${x.d.d} ${MN[x.d.m]}`}</span><span class="a"><b>${esc(P(x.pid).name)}${x.pid2 ? ` and ${esc(P(x.pid2).name)}` : ''}</b><small>${evName[x.e.tag]} ${x.d.y}</small></span><span class="b">${plural(x.n, 'year')} ago</span></button>`).join('')}</div>` : ''}
+      ${st.length ? `<h2>Starred</h2><div class="rows">${st.map(p => personRow(p)).join('')}</div>` : ''}${rc.length ? `<h2>Recently viewed</h2><div class="rows">${rc.map(p => personRow(p)).join('')}</div>` : ''}</div></div>`;
+}
+function recordsOf(){
+  const out = [], ps = [...D.people.values()], best = (t, arr, score, txt, dir = 1) => { let m = null; for (const x of arr){ const v = score(x); if (v != null && (!m || (v - m.v) * dir > 0)) m = {x, v}; } if (m) out.push({t, p: m.x.husb !== undefined ? P(m.x.husb || m.x.wife) : m.x, q: m.x.husb && m.x.wife ? P(m.x.wife) : null, v: txt(m.v)}); };
+  best('Earliest birth', ps, byYear, v => String(v), -1);
+  best('Longest life', ps, p => { const a = ageBetween(p.birth?.date, p.death?.date); return a && !a.approx ? a.y : null; }, v => `${v} years`);
+  best('Largest family', ps, p => childrenOf(p).length || null, v => plural(v, 'child', 'children'));
+  best('Longest marriage', [...D.families.values()], f => {
+    const a = f.marriage?.date; if (!f.husb || !f.wife || !a?.y || a.qual || f.divorced) return null;
+    const ends = [P(f.husb), P(f.wife)].map(deathOf).filter(Boolean); if (!ends.length || ends.some(d => d.qual || d.y == null) || [P(f.husb), P(f.wife)].some(p => p.deceased && !deathOf(p))) return null;
+    const v = Math.min(...ends.map(d => d.y)) - a.y; return v > 0 && v < 90 ? v : null; }, v => `${v} years`);
+  best('Most places in one life', ps, p => { const n = new Set(p.events.map(e => e.place).filter(Boolean)).size; return n > 1 ? n : null; }, v => plural(v, 'place'));
+  best('Most marriages', ps, p => p.fams.length > 1 ? p.fams.length : null, v => plural(v, 'partner'));
+  return out;
+}
+// places and surnames offered under the search box
+function searchLists(toks){
+  const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
+  if (!toks.length || toks.join('').length < 2) return out;
+  for (const [s, ps] of surnameIndex()) if (all(s)) out.push({w: ps.length, name: s, sub: `Surname · ${plural(ps.length, 'person', 'people')}`, icon: TAG, open: () => openBrowse('surnames', s)});
+  const sur = out.sort((a, b) => b.w - a.w).slice(0, 2), pl = [];
+  for (const n of placeIndex().values()) if (all(n.name)) pl.push({w: n.pids.size, name: n.name, sub: `Place${n.up ? ' in ' + n.up : ''} · ${plural(n.pids.size, 'person', 'people')}`, icon: PIN, open: () => openBrowse('places', n.key)});
+  return sur.concat(pl.sort((a, b) => b.w - a.w).slice(0, 3));
+}
+
+/* ---------- what clicks on pages do ---------- */
+document.addEventListener('click', e => {
+  if (!D) return;
+  const b = e.target.closest('[data-place],[data-sur],[data-src],[data-profile]'); if (!b) return;
+  hideTip(); const d = b.dataset;
+  if (d.place != null) openBrowse('places', d.place); else if (d.sur != null) openBrowse('surnames', d.sur); else if (d.src != null) openBrowse('sources', d.src); else openProfile(d.profile);
+});
+pageEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); zoomImage(e); if (!b || !state.page) return;
+  const d = b.dataset, pid = state.page.id;
+  if (d.go){ hideTip(); if (d.go !== pid) goTo(d.go, {keepPanel: true}); }
+  else if (d.tab) openBrowse(d.tab);
+  else if (d.close != null) closePage();
+  else if (d.sec) $('#sec-' + d.sec).scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+  else if (d.show != null) goTo(pid, {chart: true});
+  else if (d.fan != null){ if (prefs.view === 'fan' && state.root === pid) closePage(); else step(() => { reroot(pid); setView('fan'); }); }
+  else if (d.pstar != null) quick.toggle(pid);
+  else if (d.conn != null){ const k = kinship(pid, state.home); if (k?.path) showPath(k.path, `${firstName(P(pid))} is ${k.text}`); }
+  else if (d.sethome != null) setHome(pid);
+  else if (d.world != null){ prefs.world = prefs.world === false; savePrefs(); refreshPage(); }
+  else if (d.meet != null){ meetAt++; refreshPage(); }
+  else if (d.more != null) moreRows();
+  else if (d.copy != null) navigator.clipboard.writeText([P(pid).name, ...[...pageEl.querySelectorAll('#sec-story .prose p')].map(x => x.textContent)].join('\n\n')).then(() => toast('Story copied'), () => toast('The browser did not allow copying'));
+});
+pageEl.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'sortSel') listQ.sort = t.value; else if (t.id === 'onlySel') listQ.only = t.value; else if (t.id === 'listQ') listQ[t.dataset.tab] = t.value; else return;
+  if (state.page.tab === 'people') drawPeople(); else { $('#rows').innerHTML = listRows(state.page.tab); watchMore(); }
+});
+// rest the pointer on a name to see who it is
+let peekTimer = 0;
+for (const el of [panel, pageEl]){
+  el.addEventListener('pointerover', e => {
+    clearTimeout(peekTimer);
+    const h = e.target.closest('[data-tip]'); if (h){ showTip(e, `<b>${esc(h.dataset.tip)}</b>`); return; }
+    const b = e.target.closest('.link[data-go],.lt-row[data-go]'); if (!b || e.pointerType !== 'mouse'){ hideTip(); return; }
+    peekTimer = setTimeout(() => { const p = P(b.dataset.go); if (!p || !b.isConnected) return; const k = p.id !== state.home && kinship(p.id, state.home), n = childrenOf(p).length;
+      showTip(e, `<div class="peek s-${p.sex}">${avatar(p, 'sm')}<div>${personTip(p, k ? cap(k.text) : '')}${n ? `<span>${plural(n, 'child', 'children')}</span>` : ''}</div></div>`); }, 220);
+  });
+  el.addEventListener('pointerleave', () => { clearTimeout(peekTimer); hideTip(); });
 }
 
 /* ---------- start ---------- */

@@ -33,4 +33,7 @@ export const run = async (what, {ev: ev0, shot, sleep}) => {
   if (what === 'sample') return go('sample', views);
   console.log('load stress ms:', await ev(`(async () => { const s = __stress(); prefs.view = 'tree'; clearLayers(); const t = performance.now(); await loadText(s, 'stress.ged', {save: false}); return Math.round(performance.now() - t) + ' for ' + D.people.size; })()`));
   await go('stress', views);
+  // pages: first visit builds the lists, later ones reuse them
+  for (const [n, x] of [['highlights', `openBrowse()`], ['people', `openBrowse('people')`], ['places', `openBrowse('places')`], ['places again', `openBrowse('surnames'); openBrowse('places')`], ['profile', `openProfile(D.home)`], ['search', `q.value = 'an'; showResults()`]])
+    console.log(`stress page ${n}:`, await ev(`(() => { const t = performance.now(); ${x}; pageEl.getBoundingClientRect(); return Math.round(performance.now() - t) + ' ms'; })()`));
 };

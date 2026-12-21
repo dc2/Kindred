@@ -1,0 +1,44 @@
+// Profile and Browse: content, links between them, and the way back.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  const key = k => ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'${k}',bubbles:true}))`), click = s => ev(`pageEl.querySelector(${JSON.stringify(s)}).click()`);
+  await ev(`globalThis.em = [...D.people.values()].find(p => p.events.some(e => e.tag === 'EMIG') && p.fams.length && childrenOf(p).length > 2 && fatherOf(p) && motherOf(p)); 0`);
+  await ev(`openProfile(em.id)`); await sleep(400); await shot('1-profile');
+  await check('profile of the right person, chart follows', `pageEl.querySelector('h1').textContent === em.name && state.focus === em.id && !pageEl.hidden`);
+  console.log('sections:', await ev(`[...pageEl.querySelectorAll('[data-sec]')].map(b => b.textContent).join(', ')`)); console.log('facts:', await ev(`factsOf(em).map(x => x.replace(/<[^>]+>/g, '')).join(' | ')`));
+  for (const [i, s] of ['family', 'life', 'lifetimes', 'places'].entries()){ await ev(`$('#sec-${s}').scrollIntoView()`); await sleep(150); await shot(`2-${i}-${s}`); }
+  await check('world events only inside the life', `worldEvents(em).every(w => w.date.y > lifeRange(em).s && w.date.y <= lifeRange(em).e)`);
+  await check('events fit where they lived', `!worldEvents(em).some(w => w.label === 'American Civil War')`);
+  await check('story in order', `storyOf(em).indexOf('married') < storyOf(em).indexOf('emigrated')`);
+  const y = await ev(`pageEl.scrollTop`);
+  await click('.fc[data-go]'); await sleep(350); await check('a relative opens their profile', `state.page.k === 'person' && state.page.id !== em.id && pageEl.scrollTop === 0`);
+  await key('Backspace'); await sleep(500); await check('Back returns to the same spot', `state.page.id === em.id && Math.abs(pageEl.scrollTop - ${y}) < 3`);
+  await click('.hero-p .plc'); await sleep(200); await check('a place opens', `state.page.tab === 'places' && pageEl.querySelector('h1').textContent === placeParts(em.birth.place)[0]`); await shot('3-place');
+  await click('[data-sur]'); await sleep(200); await check('a family opens', `state.page.tab === 'surnames'`); await shot('4-surname');
+  await key('Escape'); await check('Esc closes the page', `pageEl.hidden && state.page === null`);
+  await key('b'); await sleep(300); await check('B opens Browse', `state.page.tab === 'start'`); await shot('5-highlights'); await ev(`pageEl.scrollTop = 600`); await sleep(100); await shot('5b-highlights');
+  await click('[data-tab=people]'); await sleep(200); await shot('6-people');
+  await ev(`pageEl.scrollTop = 1e6`); await sleep(200); await ev(`pageEl.scrollTop = 1e6`); await sleep(200);
+  const n = await ev(`pageEl.querySelectorAll('.row').length`), far = await ev(`pageEl.scrollTop`); await check('the list grows', `${n} > 240`);
+  await ev(`[...pageEl.querySelectorAll('.row')].at(-5).click()`); await sleep(300); await ev(`goBack()`); await sleep(500);
+  await check('Back finds the place in a long list', `state.page.tab === 'people' && Math.abs(pageEl.scrollTop - ${far}) < 3`);
+  await ev(`$('#listQ').value = 'berg 18'; $('#listQ').dispatchEvent(new Event('input', {bubbles: true}))`); await check('filter', `[...pageEl.querySelectorAll('.row b')].length > 0 && drawPeople() === undefined`);
+  for (const o of ['anc', 'star', 'living', 'nodates']) await ev(`listQ.people = ''; listQ.only = '${o}'; drawPeople()`); await ev(`listQ.only = ''`);
+  for (const o of ['given', 'born', 'young', 'age']) await ev(`listQ.sort = '${o}'; drawPeople()`);
+  await click('[data-tab=sources]'); await sleep(150); await shot('7-sources'); await click('[data-src]'); await sleep(150); await check('a source lists its citations', `pageEl.querySelectorAll('.row').length > 0`); await shot('8-source');
+  await click('.row[data-go]'); await sleep(300); await click('[data-show]'); await sleep(400); await check('Show in tree', `pageEl.hidden && cardEls.has(state.focus)`); await shot('9-panel');
+  await ev(`openProfile(em.id)`); await sleep(200); await click('[data-fan]'); await sleep(400); await check('rings open the fan chart', `pageEl.hidden && prefs.view === 'fan' && state.root === em.id`);
+  await ev(`goBack()`); await sleep(500); await check('and Back returns to the profile', `!pageEl.hidden && state.page.id === em.id`);
+  await click('[data-conn]'); await sleep(400); await check('Show the connection', `pageEl.hidden && !!state.hl`);
+  await ev(`q.value = 'arboga'; showResults()`); await check('search finds places', `hits.some(h => h.open && h.name === 'Arboga')`); await shot('10-search'); await ev(`choose(hits.findIndex(h => h.open))`); await sleep(200); await check('and opens them', `state.page?.tab === 'places'`);
+  await ev(`setView('tree')`); await sleep(300); await check('a view tab leaves the page', `pageEl.hidden`);
+  // every profile must render, whatever is missing
+  console.log('all profiles:', await ev(`(()=>{ const t = performance.now(); let bad = 0; for (const p of D.people.values()){ const h = profileHTML(p); if (/undefined|NaN|\\[object/.test(h)) bad++; } return bad + ' bad of ' + D.people.size + ', ' + ((performance.now() - t) / D.people.size).toFixed(1) + ' ms each'; })()`));
+  await ev(`document.documentElement.dataset.theme = 'dark'; openProfile(em.id)`); await sleep(300); await shot('11-dark');
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await ev(`document.documentElement.dataset.theme = 'light'`); await sleep(300); await shot('12-phone');
+  await ev(`$('#sec-family').scrollIntoView()`); await sleep(100); await shot('13-phone-family'); await ev(`$('#sec-lifetimes').scrollIntoView()`); await sleep(100); await shot('14-phone-lifetimes');
+  await ev(`openBrowse()`); await sleep(200); await shot('15-phone-browse'); await check('a page opens at its top', `pageEl.scrollTop === 0`); await check('nothing wider than the phone', `pageEl.scrollWidth <= innerWidth && document.documentElement.scrollWidth <= innerWidth`);
+  await ev(`loadText(['0 HEAD','0 @I1@ INDI','1 NAME Alone //','0 @I2@ INDI','1 BIRT','2 PLAC , ,','0 TRLR'].join('\\n'), 'bare.ged', {save: false})`); await sleep(300);
+  await ev(`openProfile('@I1@'); openProfile('@I2@'); for (const t in PAGE_TABS) openBrowse(t)`); await check('an almost empty file works', `state.page.tab === 'sources'`);
+  await ev(`closeFile()`); await check('closing the file closes the page', `pageEl.hidden`);
+};
