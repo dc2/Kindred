@@ -1,0 +1,36 @@
+// Timings on the sample (17 generations) and on a synthetic full pedigree (13 generations, 8,191 people, plus one line to G20).
+// Frame cost = script + style + layout for one camera move, forced synchronously; paint shows up in the rAF pace.
+export const run = async (what, {ev: ev0, shot, sleep}) => {
+  const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(300);
+  await ev(`globalThis.__stress = () => { const L = ['0 HEAD', '1 CHAR UTF-8'], N = 13, seg = []; const S = ['Berg','Holm','Lund','Dahl','Ekman','Moreau','Ricci','Lange'];
+    const ind = (n, g, par) => { L.push('0 @I' + n + '@ INDI', '1 NAME ' + (n % 2 ? 'Anna' : 'Johan') + ' Nr' + n + ' /' + S[(n >> Math.max(0, g - 3)) % 8] + '/', '1 SEX ' + (n % 2 ? 'F' : 'M'), '1 BIRT', '2 DATE ' + (1990 - 30 * (g - 1)), '2 PLAC Sala, Sweden', '1 DEAT', '2 DATE ' + (2050 - 30 * (g - 1))); if (par) L.push('1 FAMC @F' + n + '@'); if (n > 1) L.push('1 FAMS @F' + (n >> 1) + '@'); };
+    for (let n = 1; n < 2 ** N; n++) ind(n, Math.floor(Math.log2(n)) + 1, n < 2 ** (N - 1) || n === 2 ** (N - 1));
+    let n = 2 ** N; for (let g = N + 1; g <= 20; g++){ ind(n, g, g < 20); ind(n + 1, g, false); n *= 2; }
+    for (let n = 1; n < 2 ** (N - 1); n++) L.push('0 @F' + n + '@ FAM', '1 HUSB @I' + 2 * n + '@', '1 WIFE @I' + (2 * n + 1) + '@', '1 CHIL @I' + n + '@');
+    n = 2 ** (N - 1); for (let g = N + 1; g <= 20; g++){ L.push('0 @F' + n + '@ FAM', '1 HUSB @I' + 2 * n + '@', '1 WIFE @I' + (2 * n + 1) + '@', '1 CHIL @I' + n + '@'); n *= 2; }
+    L.push('0 TRLR'); return L.join('\\n'); }`);
+  await ev(`globalThis.__all = () => { for (const id of D.people.keys()){ state.exp.up.add(id); state.exp.down.add(id); } }`);
+  await ev(`globalThis.__pan = async () => { const flush = typeof flushCam === 'function' ? flushCam : () => {}; let worst = 0, sum = 0; const N = 40;
+    for (let i = 0; i < N; i++){ const t = performance.now(); cam.x -= 37; cam.y += i % 2 ? 9 : -9; applyCam(); flush(); stage.getBoundingClientRect(); const d = performance.now() - t; sum += d; worst = Math.max(worst, d); }
+    let frames = 0; const t0 = performance.now(); while (performance.now() - t0 < 700){ cam.x += 11; applyCam(); await new Promise(requestAnimationFrame); frames++; }
+    return (sum / N).toFixed(2) + ' ms avg, ' + worst.toFixed(1) + ' ms worst, ' + Math.round(frames / .7) + ' fps'; }`);
+  const go = async (name, views) => {
+    for (const v of views){
+      if (await ev(`prefs.view`) !== v) await ev(`setView('${v}')`);
+      if (v === 'tree') await ev(`__all()`);
+      if (v === 'fan') await ev(`prefs.fanGens = typeof FAN_MAX === 'number' ? FAN_MAX : 8`);
+      const t = await ev(`(() => { const t = performance.now(); render({initial: true, instant: true}); stage.getBoundingClientRect(); return Math.round(performance.now() - t); })()`);
+      const n = await ev(`document.querySelectorAll('#cards .card, .fseg[data-pid], .tlbar').length`);
+      console.log(`${name} ${v}: render ${t} ms, ${n} elements`);
+      for (const [z, k] of [['fit', null], ['reading size', .9]]){
+        await ev(k ? `Object.assign(cam, camFor(0, 0, ${k})); applyCam()` : `Object.assign(cam, fitBounds(lastBounds)); applyCam()`); await sleep(150);
+        console.log(`   pan at ${z}:`, await ev(`__pan()`));
+        await shot(`${name}-${v}-${z.split(' ')[0]}`);
+      }
+    }
+  };
+  const views = await ev(`[...document.querySelectorAll('#viewSeg button')].map(b => b.dataset.view)`);
+  if (what === 'sample') return go('sample', views);
+  console.log('load stress ms:', await ev(`(async () => { const s = __stress(); prefs.view = 'tree'; clearLayers(); const t = performance.now(); await loadText(s, 'stress.ged', {save: false}); return Math.round(performance.now() - t) + ' for ' + D.people.size; })()`));
+  await go('stress', views);
+};

@@ -309,6 +309,50 @@ addAncestors(claire, 'fr', 'it', 2);
 const gm = erik.famc?.wife;
 if (gm) { gm.given = 'Margit'; gm.notes.push('Her recollections, recorded on cassette in 1998, are the main source for the family stories of the Swedish and German lines.'); }
 
+// ---------- deep ancestry: generations 9 to 17, counting Maja as generation 1 ----------
+// Appended after everything else so the people above keep their ids and details.
+// Real pedigrees thin out going back, so each generation keeps a set number of researched couples.
+const COUPLES = [34, 30, 28, 25, 22, 19, 15, 11, 8];
+const MERGE = new Set([2, 4, 6]); // here one line runs into an existing family: cousins married
+{
+  const merged = new Set();
+  const climb = (p, g) => { if (!p) return []; if (g === 0) return [p]; const f = p.famc; return f ? [...climb(f.husb, g - 1), ...climb(f.wife, g - 1)] : []; };
+  let gen = climb(maja, 7);
+  COUPLES.forEach((n, i) => {
+    const pool = gen.slice(), next = [], made = [];
+    for (let k = 0; k < n && pool.length; k++){
+      const child = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
+      if (child.famc) continue;
+      const by = child.birth.date.y, reg = child.region;
+      const join = MERGE.has(i) && k > 4 && child.sex === 'f' && made.find((f) => f.husb && f.wife && f.husb.region === reg && f.wife.birth.date.y + 18 < by && f.wife.birth.date.y + 42 > by && f.husb.birth.date.y + 20 < by);
+      if (join && !merged.has(i)){
+        merged.add(i);
+        child.surname = join.husb.surname; child.famc = join; join.children.push(child);
+        for (const p of [join.husb, join.wife]) if (p.deathYear < by) { p.deathYear = by + 2; if (p.death) p.death.date = { y: by + 2, q: 'ABT' }; p.events = p.events.filter((e) => e.tag !== 'BURI'); }
+        join.children.sort((a, b) => a.birth.date.y - b.birth.date.y);
+        continue;
+      }
+      const parent = (sex, y, surname) => {
+        const p = newPerson({ sex, given: given(reg, sex, y), surname, region: reg, birth: { date: date(y), place: place(reg, y), src: y < 1650 ? '@S7@' : R[reg].src } });
+        lifeEvents(p, by);
+        return p;
+      };
+      const fy = by - ri(25, 38), my = Math.min(by - ri(19, 34), fy + ri(-2, 8));
+      const only = i > 1 && chance(0.12) ? pick(['m', 'f']) : null;
+      const father = only === 'f' ? null : parent('m', fy, child.surname);
+      const mother = only === 'm' ? null : parent('f', my, pick(R[reg].s.filter((x) => x !== child.surname)));
+      const fam = newFam({ husb: father, wife: mother });
+      if (father && mother && chance(0.75)) fam.marr = { date: date(by - ri(0, 3)), place: place(reg, by) };
+      for (const p of [father, mother]) if (p){ p.fams.push(fam); next.push(p); }
+      child.famc = fam; fam.children.push(child);
+      if (father && mother) for (let j = ri(0, 2); j > 0; j--){ const sy = by + ri(1, 6); if (sy < my + 44) makeChild(fam, father, sy, chance(0.5) ? 'm' : 'f'); }
+      fam.children.sort((a, b) => a.birth.date.y - b.birth.date.y);
+      made.push(fam);
+    }
+    gen = next;
+  });
+}
+
 // ---------- write GEDCOM ----------
 const L = [];
 const line = (lvl, tag, val) => L.push(`${lvl} ${tag}${val !== undefined && val !== '' ? ' ' + val : ''}`);
@@ -372,6 +416,7 @@ const SRC = [
   ['@S3@', 'Registres paroissiaux et d’état civil, Rhône and Isère', 'Departmental archives'],
   ['@S4@', 'United States Federal Census, 1900', 'Population schedules'],
   ['@S5@', 'Atti di nascita, Liguria', 'Civil birth registers'],
+  ['@S7@', 'Land and tax registers', 'Transcriptions of estate and tithe records before 1650'],
   ['@S6@', 'Lindqvist family papers', 'Letters, photographs and recorded recollections kept by the family'],
 ];
 for (const [id, title, publ] of SRC) { line(0, `${id} SOUR`); line(1, 'TITL', title); line(1, 'PUBL', publ); }

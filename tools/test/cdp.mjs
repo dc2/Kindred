@@ -6,13 +6,13 @@ rmSync(out + '/cprof', {recursive: true, force: true});
 const chrome = spawn('chromium', ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=0', `--user-data-dir=${out}/cprof`, `--window-size=${W},${H}`, 'about:blank'], {stdio: 'ignore'});
 process.on('exit', () => chrome.kill()); process.on('SIGTERM', () => process.exit(1));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-let ws;
+let ws, broken = false;
 // port 0 lets Chromium pick a free port, so several runs can go side by side
 for (let i = 0; i < 50; i++){ try { const port = readFileSync(out + '/cprof/DevToolsActivePort', 'utf8').split('\n')[0]; const r = await fetch(`http://127.0.0.1:${port}/json`); const t = (await r.json()).find(x => x.type === 'page'); ws = new WebSocket(t.webSocketDebuggerUrl); break; } catch { await sleep(200); } }
 await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map();
 ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)){ pend.get(d.id)(d); pend.delete(d.id); }
-  if (d.method === 'Runtime.exceptionThrown') console.log('EXCEPTION', d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text);
+  if (d.method === 'Runtime.exceptionThrown') broken = true, console.log('EXCEPTION', d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text);
   if (d.method === 'Runtime.consoleAPICalled' && ['error','warning'].includes(d.params.type)) console.log('CONSOLE', d.params.args.map(a => a.value ?? a.description).join(' ')); };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({id: i, method, params})); });
 const ev = async expr => { const r = await send('Runtime.evaluate', {expression: expr, awaitPromise: true, returnByValue: true}); if (r.result.exceptionDetails) console.log('EVAL ERR', expr.slice(0, 80), r.result.exceptionDetails.exception?.description); return r.result.result?.value; };
@@ -21,6 +21,7 @@ await send('Runtime.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', {width: +W, height: +H, deviceScaleFactor: 1, mobile: +W < 600});
 globalThis.ctx = {send, ev, shot, sleep};
 await send('Page.navigate', {url}); await sleep(1500);
+if (broken){ console.log('page failed to load, steps skipped'); process.exit(1); }
 const steps = (await import(process.env.STEPS)).default;
 try { await steps(globalThis.ctx); } finally { chrome.kill(); }
 process.exit(0);

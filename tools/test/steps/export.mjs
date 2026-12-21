@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 export default async ({ev: ev0, shot, sleep}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(1500);
   const dir = process.argv[3];
   await ev(`$('#lensSel').value='country'; $('#lensSel').dispatchEvent(new Event('change'))`); await sleep(400);
-  for (const v of ['tree', 'fan', 'time']){
+  for (const v of ['tree', 'fan', 'time', 'ped']){
     await ev(`setView('${v}')`); await sleep(1400);
     if (v === 'fan') { await ev(`setTT(true); state.tt.year = 1900; applyTT()`); await sleep(400); }
     const svg = await ev(`exportSVG().text`);

@@ -1,5 +1,5 @@
 export default async ({ev: ev0, shot, sleep}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(1500);
-  const ids = await ev(`[...cardEls.values()].map(c=>c.el.dataset.pid).filter(id=>id!==state.root).slice(0,5)`);
+  const ids = await ev(`[...cardEls.values()].map(c=>c.pid).filter(id=>id!==state.root).slice(0,5)`);
   for (const id of ids){ await ev(`goTo('${id}')`); await sleep(150); }
   await ev(`document.querySelector('#panel [data-star]').click()`); await sleep(300);
   await ev(`goTo('${ids[1]}')`); await sleep(200);
