@@ -623,6 +623,17 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 /* ---------- safe sharing ---------- */
 .kpis.share{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
 .chk{display:flex;gap:11px;align-items:flex-start;margin:16px 0;font-size:14px;color:var(--muted);cursor:pointer}.chk b{color:var(--ink)}.chk input{flex:none;width:16px;height:16px;margin:3px 0 0;accent-color:var(--brand-ink)}
+
+/* ---------- family film: always night ---------- */
+.film{position:relative;height:100%;min-height:420px;overflow:hidden;color-scheme:dark;color:#eef4ee;background:radial-gradient(120% 90% at 50% 100%,#1d3a33 0,#0e1c1d 48%,#080f14 100%)}
+.film canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.film .btn:not(.primary){background:#14242a;border-color:#34494c;color:#eef4ee}
+.fm-top{position:absolute;left:28px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.fm-top .btn{pointer-events:auto}
+.fm-top b{display:block;font:600 clamp(48px,7vw,84px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 2px 24px #080f14}.fm-top span{color:#b8c9c0;text-shadow:0 1px 8px #080f14}
+.fm-say{position:absolute;left:28px;bottom:78px;pointer-events:none;font:500 17px/1.4 var(--serif);text-shadow:0 1px 10px #080f14,0 0 3px #080f14}.fm-say p{margin:0;opacity:.6}.fm-say p:last-child{opacity:1}.fm-say i{font:600 13px var(--sans);color:#b8c9c0;margin-right:6px}
+.fm-world{position:absolute;right:28px;bottom:78px;margin:0;max-width:40%;text-align:right;font-style:italic;color:#b8c9c0;pointer-events:none;text-shadow:0 1px 8px #080f14}
+.fm-bar{position:absolute;left:28px;right:28px;bottom:20px;display:flex;gap:14px;align-items:center}.fm-bar input{flex:1;accent-color:#7fd6a2}
+@media (max-width:720px){.fm-top{left:16px;right:16px}.fm-bar{left:16px;right:16px;gap:9px}.fm-say{left:16px;right:16px;font-size:15px}.fm-world{right:16px;bottom:auto;top:84px;max-width:60%;font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -662,6 +673,7 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
         <button data-act="profile" role="menuitem" data-need="file">Open profile <kbd>P</kbd></button>
         <button data-act="browse" role="menuitem" data-need="file">Browse the file <kbd>B</kbd></button>
         <button data-act="relate" role="menuitem" data-need="file">How are they related?</button>
+        <button data-act="film" role="menuitem" data-need="file">Family film <kbd>V</kbd></button>
         <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
         <button data-act="lines" role="menuitem" data-need="file">Direct lines <kbd>L</kbd></button>
         <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
@@ -21916,7 +21928,7 @@ function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
     ${k(['/'], 'Search')}${k(['Backspace'], 'Back to where you were')}${k(['H'], 'Overview: return to the home person')}${k(['Enter'], 'Start from the selected person')}${k(['R'], 'Reset the tree')}${k(['↑'], 'Go to father')}${k(['⇧', '↑'], 'Go to mother')}${k(['↓'], 'Back down toward the home person, or to the first child')}
-    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4'], 'Tree, fan chart, timeline, pedigree')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
+    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4'], 'Tree, fan chart, timeline, pedigree')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['V'], 'Family film (Space plays and pauses)')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
     ${k(['+', '−'], 'Zoom')}${k(['F'], 'Fit to screen')}${k(['C'], 'Center on person')}${k(['I'], 'Toggle details panel')}${k(['O'], 'Open a file')}
   </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. The trail at the top leads back to the home person from anywhere.</p>`);
 }
@@ -22019,6 +22031,7 @@ function act(a){
   else if (a === 'stats' && D) showStats();
   else if (a === 'relate' && D) openRelate();
   else if (a === 'chain' && D) openChain();
+  else if (a === 'film' && D) openFilm();
   else if (a === 'checks' && D) showChecks();
   else if (a === 'lines' && D) showLines();
   else if (a === 'browse' && D) openBrowse();
@@ -22064,6 +22077,8 @@ document.addEventListener('keydown', e => {
     case 'h': case 'H': overview(); break;
     case 'l': case 'L': showLines(); break;
     case 'p': case 'P': state.page?.k === 'person' ? closePage() : openProfile(state.focus); break;
+    case ' ': if (state.page?.k === 'film' && document.activeElement?.tagName !== 'BUTTON'){ e.preventDefault(); playFilm(!film.on); } break;
+    case 'v': case 'V': state.page?.k === 'film' ? closePage() : openFilm(); break;
     case 'k': case 'K': state.page?.k === 'chain' ? closePage() : openChain(); break;
     case 'b': case 'B': state.page?.k === 'browse' ? closePage() : openBrowse(); break;
     case 'a': case 'A': showAncestors(); break;
@@ -23228,7 +23243,7 @@ function showAncestors(){
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
 const PAGE_TABS = {start: 'Highlights', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources'};
-const pageName = g => g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const pageName = g => g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'film' ? 'family film' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
@@ -23243,7 +23258,7 @@ function syncPage(scroll = 0){
   if (changed || scroll) pageEl.scrollTop = scroll;
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'film' ? filmHTML() : browseHTML(g); film.on = false; if (g.k === 'film') startFilm(); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
 function closePage(){ if (!state.page) return false; step(() => { state.page = null; }); return true; }
@@ -23530,6 +23545,7 @@ function startPage(){
     .filter(x => x.in <= 30 && x.n > 0).sort((a, b) => a.in - b.in || (b.n % 50 === 0) - (a.n % 50 === 0) || a.n - b.n).slice(0, 8);
   const evName = {BIRT: 'born', DEAT: 'died', MARR: 'married'}, st = quick.stars().map(P), rc = quick.recent().map(P).slice(0, 6), k = m && m.id !== state.home ? kinship(m.id, state.home) : null;
   return `<h1>${esc(state.fileName.replace(/\.(ged|gedcom|txt)$/i, ''))}</h1><p class="lead">${plural(D.people.size, 'person', 'people')} in ${plural(D.families.size, 'family', 'families')}${span ? ` over ${span[1] - span[0]} years, ${span[0]} to ${span[1]}` : ''}.</p>${histogram(ps.map(byYear), 'birth')}
+    <div class="pa" style="margin:0 0 26px"><button class="btn" data-act="film">Watch the family film</button><button class="btn" data-act="chain">Follow the chain of hands</button></div>
     ${m ? `<section class="meet s-${m.sex}">${avatar(m, 'xl')}<div><h3>Someone to meet</h3><h2>${esc(m.name)}</h2><p class="hint">${esc([lifespan(m), k ? k.text : ''].filter(Boolean).join(' · '))}</p><div class="prose">${storyOf(m).split('</p>')[0]}</p></div><div class="pa"><button class="btn primary" data-profile="${esc(m.id)}">Read the whole story</button><button class="btn" data-meet>Someone else</button></div></div></section>` : ''}
     <div class="two even">${recs.length ? `<div><h2>Records</h2><div class="rows">${recs.map(r => `<button class="row s-${r.p.sex}" data-go="${esc(r.p.id)}">${avatar(r.p, 'sm')}<span class="a"><small>${esc(r.t)}</small><b>${esc(r.p.name)}${r.q ? ` and ${esc(r.q.name)}` : ''}</b></span><span class="b">${esc(r.v)}</span></button>`).join('')}</div></div>` : ''}
     <div>${soon.length ? `<h2>Coming anniversaries</h2><div class="rows">${soon.map(x => `<button class="row s-${P(x.pid).sex}" data-go="${esc(x.pid)}"><span class="w">${x.in === 0 ? 'Today' : `${x.d.d} ${MN[x.d.m]}`}</span><span class="a"><b>${esc(P(x.pid).name)}${x.pid2 ? ` and ${esc(P(x.pid2).name)}` : ''}</b><small>${evName[x.e.tag]} ${x.d.y}</small></span><span class="b">${plural(x.n, 'year')} ago</span></button>`).join('')}</div>` : ''}
@@ -23759,6 +23775,134 @@ function openShare(){
     if (b.dataset.sh === 'look'){ dlg.close(); await loadText(r.text.slice(1), name, {save: false}); toast('This is the safe copy. Open your own file again to go on with it.'); return; }
     if (await download(new Blob([r.text], {type: 'text/plain'}), name)) toast(`Saved ${name}`);
   });
+}
+
+/* =====================================================================
+   Family film — everyone's life as a light, from the first birth to today
+   ===================================================================== */
+const film = {year: null, on: false, raf: 0, last: 0, rate: 1, D: null, home: null};
+const FILM_COL = ['#f4e7c1', '#7fd6a2', '#6fcfe0', '#ffa877', '#d79be0'], FILM_SPAN = 150; // years visible at once
+function filmData(){
+  return memo('film:' + state.home, () => {
+    const ex = expansionTo(state.home, Infinity, Infinity, TREE_MAX); for (const id of ex.up) ex.sib.add(id);
+    const seen = new Map(), slots = homeSlots().by, NOW = new Date().getFullYear();
+    let x1 = Infinity, x2 = -Infinity;
+    for (const n of layoutTree(state.home, ex).nodes){
+      if (n.dup || seen.has(n.pid)) continue;
+      const r = lifeRange(P(n.pid)); if (!r) continue;
+      seen.set(n.pid, {pid: n.pid, x: n.x, s: r.s, e: r.open ? Infinity : r.e, anc: slots.has(n.pid) || n.pid === state.home, col: slots.has(n.pid) ? branchOf(slots.get(n.pid).slots[0]) : -1});
+      x1 = Math.min(x1, n.x); x2 = Math.max(x2, n.x);
+    }
+    // relatives the tree leaves out (cousins, their families) go next to their closest placed relative
+    const gap = (x2 - x1) / Math.max(400, seen.size) || 1;
+    for (let q = [...seen.keys()], i = 0; i < q.length; i++){
+      const p = P(q[i]), at = seen.get(q[i]).x; let n = 0;
+      const place = o => { if (!o || seen.has(o.id)) return; const r = lifeRange(o); if (!r) return; n++; const x = at + gap * (n % 2 ? 1 : -1) * Math.ceil(n / 2); seen.set(o.id, {pid: o.id, x, s: r.s, e: r.open ? Infinity : r.e, anc: false, col: -1}); q.push(o.id); x1 = Math.min(x1, x); x2 = Math.max(x2, x); };
+      childrenOf(p).forEach(place); p.fams.forEach(f => { const s = spouseIn(F(f), p.id); if (s) place(P(s)); }); siblingsOf(p).forEach(place); place(fatherOf(p)); place(motherOf(p));
+    }
+    const ps = [...seen.values()].sort((a, b) => a.s - b.s);
+    // relatives take the colour of the ancestor they belong to
+    for (let i = 0, again = true; again && i < 40; i++){ again = false; for (const o of ps) if (o.col < 0){ const p = P(o.pid), k = [fatherOf(p), motherOf(p), ...siblingsOf(p), ...p.fams.map(f => spouseIn(F(f), p.id)).filter(Boolean).map(P), ...childrenOf(p)].filter(Boolean).map(x => seen.get(x.id)).find(x => x && x.col >= 0); if (k){ o.col = k.col; again = true; } } }
+    const w = Math.max(1, x2 - x1); for (const o of ps){ o.x = (o.x - x1) / w; if (o.col < 0) o.col = 0; }
+    const kids = [], weds = [], evs = [];
+    for (const f of D.families.values()){
+      const a = seen.get(f.husb), b = seen.get(f.wife);
+      for (const c of f.children){ const k = seen.get(c); if (k && (a || b)) kids.push({k, a: a || b, b: b || a}); }
+      if (a && b){ const y = f.marriage?.date?.y ?? null; weds.push({a, b, y: y ?? Math.min(Infinity, ...f.children.map(c => seen.get(c)?.s ?? Infinity))}); if (y && (a.anc || b.anc)) evs.push({y, t: `${P(f.husb).name} and ${P(f.wife).name} marry`}); }
+    }
+    for (const o of ps) if (o.anc && !lifeRange(P(o.pid)).estS){ const p = P(o.pid), pl = placeParts(p.birth?.place || '')[0]; evs.push({y: o.s, t: `${p.name} is born${pl ? ' in ' + pl : ''}`}); const em = p.events.find(e => e.tag === 'EMIG' && e.date?.y); if (em) evs.push({y: em.date.y, t: `${p.name} leaves ${placeParts(em.place || '')[0] || 'home'}`, big: true}); }
+    evs.sort((a, b) => a.y - b.y || !!b.big - !!a.big);
+    return {ps, kids, weds, evs, by: seen, y0: ps.length ? ps[0].s - 5 : NOW - 100, y1: NOW, world: WORLD.filter(w => /\bW\b|\bE\b/.test(w[3]))};
+  });
+}
+function openFilm(){ if (D) step(() => { state.page = {k: 'film'}; }); }
+function filmHTML(){
+  const F0 = filmData();
+  return `<div class="film"><canvas id="filmCv" aria-label="Lives of the family through time"></canvas>
+    <div class="fm-top"><div><b id="fmYear"></b><span id="fmAlive"></span></div>${closeBtn()}</div><div class="fm-say" id="fmSay" aria-hidden="true"></div><p class="fm-world" id="fmWorld" aria-hidden="true"></p>
+    <div class="fm-bar"><button class="btn primary" id="fmPlay"></button><input type="range" id="fmRange" min="${F0.y0}" max="${F0.y1}" step="1" aria-label="Year"><button class="btn" id="fmRate" title="Speed">1×</button></div></div>`;
+}
+function startFilm(){
+  const F0 = filmData();
+  if (film.D !== D || film.home !== state.home){ film.D = D; film.home = state.home; film.year = F0.y0; film.rate = 1; }
+  $('#fmRate').textContent = film.rate + '×';
+  $('#fmPlay').onclick = () => playFilm(!film.on);
+  $('#fmRate').onclick = () => { film.rate = {1: 2, 2: 4, 4: .5, .5: 1}[film.rate]; $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×'; };
+  $('#fmRange').oninput = e => { film.year = +e.target.value; playFilm(false); drawFilm(); };
+  const cv = $('#filmCv');
+  cv.onpointermove = e => { const o = filmAt(e); cv.style.cursor = o ? 'pointer' : ''; o ? showTip(e, personTip(P(o.pid), o.pid !== state.home ? cap(kinship(o.pid, state.home).text) : '')) : hideTip(); };
+  cv.onclick = e => { const o = filmAt(e); if (o){ playFilm(false); openProfile(o.pid); } };
+  new ResizeObserver((_, ro) => cv.isConnected ? drawFilm() : ro.disconnect()).observe(cv);
+  playFilm(false); drawFilm();
+}
+function playFilm(on){
+  cancelAnimationFrame(film.raf); film.on = on;
+  const b = $('#fmPlay'), F0 = filmData(); if (on && film.year >= F0.y1) film.year = F0.y0;
+  if (b) b.textContent = on ? 'Pause' : film.year <= F0.y0 ? 'Play the film' : film.year >= F0.y1 ? 'Play again' : 'Play';
+  if (!on) return;
+  film.last = performance.now();
+  const run = t => {
+    if (!film.on || state.page?.k !== 'film' || !D){ film.on = false; return; }
+    const F1 = filmData(), speed = clamp((F1.y1 - F1.y0) / 75, 2, 12) * film.rate; // about a minute and a quarter
+    film.year = Math.min(F1.y1, film.year + Math.min(100, t - film.last) / 1000 * speed); film.last = t;
+    drawFilm();
+    if (film.year >= F1.y1) playFilm(false); else film.raf = requestAnimationFrame(run);
+  };
+  film.raf = requestAnimationFrame(run);
+}
+// the present is near the bottom; the past rises and grows faint
+function filmView(){ const c = $('#filmCv'), w = c.clientWidth, h = c.clientHeight, px = Math.min(28, w * .06); return {c, w, h, X: o => px + o.x * (w - 2 * px), Y: y => h - 150 - (film.year - y) * (h - 210) / FILM_SPAN}; }
+function filmAt(e){
+  const v = filmView(), r = v.c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let best = null, bd = 14;
+  for (const o of filmData().ps){ if (o.s > film.year) break; const y = v.Y(o.s); if (Math.abs(y - my) > 14) continue; const d = Math.hypot(v.X(o) - mx, y - my); if (d < bd){ bd = d; best = o; } }
+  return best;
+}
+const filmGlow = {};
+function glowOf(i){ // one soft light per colour, drawn once
+  if (filmGlow[i]) return filmGlow[i];
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 64;
+  const g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, FILM_COL[i]); g.addColorStop(.25, FILM_COL[i] + '66'); g.addColorStop(1, FILM_COL[i] + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return filmGlow[i] = c;
+}
+function drawFilm(){
+  if (!$('#filmCv') || !D) return;
+  const F0 = filmData(), v = filmView(), {c, w, h, X, Y} = v, yr = film.year, r = Math.min(devicePixelRatio || 1, 3); if (!w || !h) return;
+  if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)){ c.width = Math.round(w * r); c.height = Math.round(h * r); }
+  const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  const top = yr - FILM_SPAN * 1.15, dim = y => clamp((y - top) / 50, 0, 1), grow = y => clamp((yr - y) / 2.5, 0, 1);
+  g.font = `500 12px ${FF}`; g.textAlign = 'left';
+  for (let y = Math.ceil(Math.max(top, F0.y0) / 25) * 25; y <= yr; y += 25){ g.globalAlpha = .12 * dim(y); g.fillStyle = '#fff'; g.fillRect(0, Y(y), w, 1); if (Y(y) > 150){ g.globalAlpha = .5 * dim(y); g.fillText(y, 10, Y(y) - 5); } }
+  let near = 0; for (const o of F0.ps) if (o.s >= top && o.s <= yr && yr <= o.e) near++;
+  const crowd = near > 500; g.lineWidth = crowd ? 1 / r : 1.2; g.lineCap = crowd ? 'butt' : 'round'; // hairlines are far cheaper to draw
+  const paths = new Map(), pathFor = (col, al) => { const q = Math.ceil(al * 12), key = col + q; let e = paths.get(key); if (!e) paths.set(key, e = {col, al: q / 12, p: new Path2D()}); return e.p; };
+  for (const {k, a, b} of F0.kids){
+    if (k.s > yr || k.s < top || (crowd && !k.anc && yr > k.e)) continue;
+    const t = grow(k.s), x1 = (X(a) + X(b)) / 2, y1 = Y(Math.max(a.s, b.s)), x2 = X(k), y2 = Y(k.s), my = (y1 + y2) / 2;
+    const q = pathFor(FILM_COL[k.col], dim(k.s) * t * (yr < k.e ? .55 : .2) * (k.anc ? 1 : .6)); q.moveTo(x1, y1); crowd ? q.lineTo(x2, y2) : q.bezierCurveTo(x1, my, x2, my, x2, y2);
+  }
+  for (const {a, b, y} of F0.weds){
+    if (y > yr || Math.max(a.s, b.s) < top) continue;
+    const t = grow(y), ax = X(a), ay = Y(a.s), bx = X(b), by = Y(b.s), mx = (ax + bx) / 2, my = (ay + by) / 2;
+    const q = pathFor('#ffe9b0', dim(Math.max(a.s, b.s)) * (yr < a.e && yr < b.e ? .8 : .25)); q.moveTo(ax, ay); q.lineTo(ax + (mx - ax) * t, ay + (my - ay) * t); q.moveTo(bx, by); q.lineTo(bx + (mx - bx) * t, by + (my - by) * t);
+  }
+  for (const e of paths.values()){ g.globalAlpha = e.al; g.strokeStyle = e.col; g.stroke(e.p); }
+  const halo = near > 500 ? Math.max(.45, Math.sqrt(500 / near)) : 1; // smaller lights in a crowd
+  let alive = 0;
+  for (const o of F0.ps){
+    if (o.s > yr) break;
+    const lit = yr <= o.e; if (lit) alive++;
+    if (o.s < top) continue;
+    const x = X(o), y = Y(o.s), R = o.pid === state.home ? 6 : o.anc ? 3.6 : 2.4, out = lit ? 1 : clamp(1 - (yr - o.e) / 4, 0, 1), born = clamp(1 - (yr - o.s) / 3, 0, 1);
+    if (out > 0){ const s = R * (5.5 + born * 6) * halo; g.globalAlpha = dim(o.s) * out * .85; g.drawImage(glowOf(o.col), x - s, y - s, 2 * s, 2 * s); }
+    g.globalAlpha = dim(o.s) * (.32 + .68 * out); g.fillStyle = out > .5 ? '#fffdf5' : FILM_COL[o.col]; g.beginPath(); g.arc(x, y, R * (.6 + .4 * out), 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+  const Yr = Math.floor(yr), said = []; for (let i = F0.evs.length - 1; i >= 0 && said.length < 3; i--){ const e = F0.evs[i]; if (e.y <= Yr && e.y > Yr - 12) said.push(e); }
+  const wd = F0.world.filter(q => q[0] <= Yr && Yr <= Math.max(q[1], q[0] + 5)).at(-1);
+  const set = (id, t) => { const el = $(id); if (el._t !== t){ el._t = t; el.innerHTML = t; } };
+  set('#fmYear', String(Yr)); set('#fmAlive', `${plural(alive, 'person', 'people')} living`); set('#fmWorld', wd ? esc(wd[2]) : '');
+  set('#fmSay', said.reverse().map(e => `<p><i>${e.y}</i> ${esc(e.t)}</p>`).join(''));
+  $('#fmRange').value = Yr;
 }
 
 /* ---------- start ---------- */
