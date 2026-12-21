@@ -619,6 +619,10 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.steps button{padding:12px 14px;border:1px solid var(--cardline);border-radius:12px;background:var(--card);text-align:left;cursor:pointer}.steps button:hover,.steps [aria-current=true]{border-color:var(--brand-ink)}.steps [aria-current=true]{background:color-mix(in oklab,var(--brand) 10%,var(--card))}
 .steps b{display:block;font:600 22px/1.2 var(--serif)}.steps span,.steps small{display:block;font-size:13px;color:var(--muted)}.steps small{color:var(--ink)}
 @media (max-width:720px){.ch li,.ch-ax{grid-template-columns:118px minmax(0,1fr);gap:0 10px}.ch .fc .av{display:none}.ch .fc{padding:8px}.ch .fc .n{font-size:13.5px}}
+
+/* ---------- safe sharing ---------- */
+.kpis.share{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
+.chk{display:flex;gap:11px;align-items:flex-start;margin:16px 0;font-size:14px;color:var(--muted);cursor:pointer}.chk b{color:var(--ink)}.chk input{flex:none;width:16px;height:16px;margin:3px 0 0;accent-color:var(--brand-ink)}
 </style>
 </head>
 <body>
@@ -664,6 +668,7 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
         <button data-act="checks" role="menuitem" data-need="file">Research checks</button>
         <button data-act="stats" role="menuitem" data-need="file">Statistics</button>
         <button data-act="export" role="menuitem" data-need="file">Download image… <kbd>E</kbd></button>
+        <button data-act="share" role="menuitem" data-need="file">Share safely…</button>
         <button data-act="sample" role="menuitem">Load sample family</button>
         <hr>
         <button data-act="keys" role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
@@ -21939,7 +21944,7 @@ async function loadText(text, name, opts = {}){
   catch (e){ busy(null); toast('Could not read this file: ' + e.message); return false; }
   if (!data.people.size){ busy(null); toast('No people found — is this a GEDCOM file?'); return false; }
   D = data; state.page = null;
-  state.fileName = name; state.fileKey = name + ':' + text.length;
+  state.text = text; state.fileName = name; state.fileKey = name + ':' + text.length;
   buildTokens();
   if (opts.save !== false && text.length < 80e6) idb.put({name, text});
   const fromHash = state.untok.get(location.hash.slice(1));
@@ -21972,7 +21977,7 @@ async function loadFile(file){
   catch (e){ busy(null); toast('Could not open this file: ' + e.message); }
 }
 function closeFile(){
-  D = null; state.focus = null; state.page = null; resetNav();
+  D = null; state.text = ''; state.focus = null; state.page = null; resetNav();
   idb.del();
   state.hl = null; lensCache = null; clearLayers(); setTT(false);
   stage.classList.remove('dimmed'); rail.hidden = genHead.hidden = true;
@@ -22020,6 +22025,7 @@ function act(a){
   else if (a === 'profile' && D) openProfile(state.focus);
   else if (a === 'list' && D) showAncestors();
   else if (a === 'export' && D) openExport();
+  else if (a === 'share' && D) openShare();
   else if (a === 'sample') loadSample();
   else if (a === 'keys') showKeys();
   else if (a === 'close') closeFile();
@@ -23656,6 +23662,103 @@ function chainHTML(id){
   return top(`<h1>${plural(n, 'handshake')} to ${Math.min(rs[n].s, a)}</h1><p class="lead">From ${esc(hp.name)} to ${plink(t)}, ${esc(lifespan(t))}. Each pair are close relatives whose lives overlapped by at least ${numw(KNOWN_AGE)} years, so they could have met; the file cannot say whether they did.</p>
     <div class="prose"><p>${say}</p></div>
     <div class="ch-ax"><div class="ch-t">${ticks.map(y => `<i style="left:${X(y)}%">${y}</i>`).join('')}</div></div><ol class="ch">${rows}</ol>${ladder}<p class="hint">Any profile has a button to show the chain to that person.</p>`);
+}
+
+/* =====================================================================
+   Safe sharing — a copy of the file without the details of living people
+   ===================================================================== */
+const ALIVE_MAX = 110;
+// Anyone not shown to have died counts as living, unless dates in the file make it impossible.
+function livingPeople(NOW = new Date().getFullYear()){
+  const latest = new Map(), cut = NOW - ALIVE_MAX; // latest possible birth year
+  const cap = (id, y) => { if (y != null && y < (latest.get(id) ?? Infinity)){ latest.set(id, y); return true; } return false; };
+  const sure = d => d && d.y != null && d.qual !== 'after' && d.qual !== 'from' && d.qual !== '?' ? d.y : null; // no later than about this year
+  for (const p of D.people.values()){
+    for (const e of p.events) if (e.date){ const y = e.date.qual === 'range' ? Math.max(e.date.y, ...(e.date.text.match(/\d{3,4}/g) || []).map(Number)) : sure(e.date); cap(p.id, y); }
+    if (byYear(p) && !['before', 'after', 'range', '?'].includes(birthOf(p).qual)) cap(p.id, byYear(p));
+  }
+  for (const f of D.families.values()) for (const id of [f.husb, f.wife]) if (id){ const y = sure(f.marriage?.date); if (y != null) cap(id, y - 12); }
+  // a parent is at least 12 years older than a child; a child is born by the year after either parent's death
+  for (let again = true, i = 0; again && i < 60; i++){
+    again = false;
+    for (const f of D.families.values()) for (const c of f.children) for (const id of [f.husb, f.wife]) if (id){ const y = latest.get(c); if (y != null && cap(id, y - 12)) again = true; const d = sure(deathOf(P(id))); if (d != null && !P(c).famc.some(x => x.id === f.id && x.pedi && x.pedi !== 'birth') && cap(c, d + 1)) again = true; }
+  }
+  return new Set([...D.people.values()].filter(p => !p.deceased && (latest.get(p.id) ?? Infinity) > cut).map(p => p.id));
+}
+const PRIVATE_TAGS = new Set(['NOTE', 'SNOTE', 'OBJE', 'TEXT']);
+function safeCopy({mode = 'mask', notes = false} = {}){
+  const recs = parseTree(state.text), living = livingPeople(), gone = new Set(), stats = {living: living.size, notes: 0, named: 0};
+  // names to look for in free text: the first given name together with the surname
+  const names = new Map();
+  for (const id of living) for (const n of P(id).names){ const g = norm(n.given).split(/[\s.]+/)[0], s = norm(n.surname); if (g && s) (names.get(g) || names.set(g, new Set()).get(g)).add(s); }
+  const mentions = t => { const x = norm(t); if (!names.size || !x) return false; for (const w of new Set(x.split(/[^\p{L}\p{N}]+/u))) if (names.has(w)) for (const s of names.get(w)) if (new RegExp(`(^|[^\\p{L}])${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(x)) return true; return false; };
+  const leaf = (tag, value) => ({tag, value, xref: null, kids: null}), ptr = k => isPtr(k.value) ? k.value.trim() : null, pub = new Set();
+  const members = r => r.kids?.filter(k => ['HUSB', 'WIFE', 'CHIL'].includes(k.tag) && ptr(k)) || [];
+  if (mode === 'drop'){ for (const id of living) gone.add(id);
+    for (const r of recs) if (r.tag === 'FAM'){ const m = members(r), left = m.filter(k => !living.has(ptr(k))); if (m.length > left.length && left.length < 2) gone.add(r.xref); } }
+  for (const r of recs) if (r.xref && (r.tag === 'SUBM' || r.tag === 'SUBN' || (!notes && PRIVATE_TAGS.has(r.tag)))) gone.add(r.xref);
+  // shared notes and media that name a living person
+  if (notes) for (const r of recs) if (r.xref && PRIVATE_TAGS.has(r.tag)){ const all = n => n.value + ' ' + (n.kids || []).map(all).join(' '); if (mentions(all(r))){ gone.add(r.xref); stats.named++; } }
+  const clean = (k, inName) => {
+    if (ptr(k) && gone.has(ptr(k))) return null;
+    if (ptr(k) && living.has(ptr(k))) return leaf(k.tag, k.value.trim()); // the link only, not what is said about it
+    if (!notes && PRIVATE_TAGS.has(k.tag)){ stats.notes++; return null; }
+    if (['SUBM', 'SUBN', 'ANCI', 'DESI'].includes(k.tag)) return null;
+    if (!inName && k.tag !== 'NAME' && k.tag !== 'PLAC' && !ptr(k) && k.value && mentions(k.value)){ stats.named++; return null; }
+    return {...k, kids: k.kids && k.kids.map(c => clean(c, inName || k.tag === 'NAME')).filter(Boolean)};
+  };
+  const out = [];
+  for (const r of recs){
+    if (r.xref && gone.has(r.xref)) continue;
+    if (r.tag === 'HEAD'){
+      const v7 = sub(subNode(r, 'GEDC') || {}, 'VERS').startsWith('7'); stats.v7 = v7;
+      const kids = [leaf('SOUR', 'KINDRED'), ...(r.kids || []).filter(k => ['GEDC', 'LANG', 'SCHMA'].includes(k.tag) || (/^_(ROOT|HOME|HOMEPERSON)$/.test(k.tag) && !gone.has(k.value.trim())))];
+      if (!v7) kids.push(leaf('SUBM', '@KSUBM@'), leaf('CHAR', 'UTF-8'));
+      out.push({...r, kids}); if (!v7) out.push({tag: 'SUBM', xref: '@KSUBM@', value: '', kids: [leaf('NAME', 'Not shared')]});
+    } else if (r.tag === 'INDI' && living.has(r.xref)){
+      const keep = (r.kids || []).filter(k => k.tag === 'SEX' || ((k.tag === 'FAMC' || k.tag === 'FAMS') && ptr(k))).map(k => leaf(k.tag, k.value.trim()));
+      out.push({...r, kids: [leaf('NAME', 'Living //'), ...keep]});
+    } else if (r.tag === 'FAM' && members(r).some(k => k.tag !== 'CHIL' && living.has(ptr(k))))
+      out.push({...r, kids: members(r).filter(k => !gone.has(ptr(k))).map(k => leaf(k.tag, k.value.trim()))});
+    else if (r.tag === 'SOUR' && r.xref){ // keep the source so that citations still lead somewhere
+      const c = clean({...r, value: ''}); if (!sub(c, 'TITL') && sub(r, 'TITL')) c.kids = [leaf('TITL', 'Private source'), ...(c.kids || [])]; out.push(c);
+    } else { const c = clean(r, r.tag === 'TRLR'); if (c) out.push(c); }
+  }
+  const lines = [], max = stats.v7 ? Infinity : 200;
+  const put = (lvl, k) => {
+    const parts = String(k.value).split('\n');
+    parts.forEach((t, i) => {
+      let tag = i ? 'CONT' : k.tag, l = i ? lvl + 1 : lvl, head = i || !k.xref ? '' : k.xref + ' ';
+      for (;;){
+        let cut = t.length; // break long lines inside a word: spaces at either end tend to get lost
+        if (cut > max){ cut = max; while (cut > 1 && (t[cut - 1] === ' ' || t[cut] === ' ' || /[\uDC00-\uDFFF]/.test(t[cut]))) cut--; }
+        lines.push(`${l} ${head}${tag}${cut ? ' ' + t.slice(0, cut) : ''}`);
+        t = t.slice(cut); if (!t) break; tag = 'CONC'; l = lvl + 1; head = '';
+      }
+    });
+    for (const c of k.kids || []) put(lvl + 1, c);
+  };
+  for (const r of out) put(0, r);
+  return {text: '\ufeff' + lines.join('\r\n') + '\r\n', living, stats};
+}
+function openShare(){
+  const ids = [...livingPeople()], ps = ids.map(P).sort((a, b) => (byYear(a) || 9e9) - (byYear(b) || 9e9)), unsure = ps.filter(p => !byYear(p)).length;
+  openDialog(`<h2>Share safely</h2>
+    <p class="missing" style="margin-top:-8px">Make a copy of your GEDCOM file without the details of living people. Your own file stays as it is.</p>
+    <div class="kpis share"><div class="kpi"><b>${ps.length.toLocaleString()}</b><span>treated as living</span></div><div class="kpi"><b>${(D.people.size - ps.length).toLocaleString()}</b><span>shared in full</span></div></div>
+    <p>Anyone without a recorded death counts as living, unless dates in the file show they would be over ${ALIVE_MAX}.${unsure ? ` ${plural(unsure, 'person', 'people')} without a birth year ${unsure === 1 ? 'is' : 'are'} included to be safe.` : ''}</p>
+    ${ps.length ? `<details><summary>Who is treated as living</summary><div>${ps.slice(0, 300).map(p => rowHTML(p)).join('')}${ps.length > 300 ? `<p class="missing">and ${ps.length - 300} more</p>` : ''}</div></details>` : ''}
+    <fieldset class="ex-size"><legend>Living people</legend><label><input type="radio" name="shm" value="mask" checked><b>Show as “Living”</b><span>Names, dates and everything else removed; their place in the tree and their sex stay.</span></label><label><input type="radio" name="shm" value="drop"><b>Leave them out</b><span>As if they were not in the file.</span></label></fieldset>
+    <label class="chk"><input type="checkbox" id="shNotes" checked><span><b>Also leave out all notes, quoted text and photo links</b><br>Recommended. If you keep them, only passages with a living person’s first name and surname are removed; nicknames and descriptions like “her youngest son” are not recognised.</span></label>
+    <p class="missing">The name and address of whoever made the file are always removed. Read the copy through before you pass it on.</p>
+    <div class="acts2 ex-acts"><button class="btn" data-sh="look">Open the copy here</button><button class="btn primary" data-sh="save">Download safe copy</button></div>`);
+  const box = $('#dlgBody');
+  box.querySelector('.ex-acts').addEventListener('click', async e => {
+    const b = e.target.closest('[data-sh]'); if (!b) return;
+    const r = safeCopy({mode: box.querySelector('[name=shm]:checked').value, notes: !$('#shNotes').checked}), name = state.fileName.replace(/\.(ged|gedcom|txt)$/i, '') + ' (safe copy).ged';
+    if (b.dataset.sh === 'look'){ dlg.close(); await loadText(r.text.slice(1), name, {save: false}); toast('This is the safe copy. Open your own file again to go on with it.'); return; }
+    if (await download(new Blob([r.text], {type: 'text/plain'}), name)) toast(`Saved ${name}`);
+  });
 }
 
 /* ---------- start ---------- */
