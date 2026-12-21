@@ -324,7 +324,7 @@ const MERGE = new Set([2, 4, 6]); // here one line runs into an existing family:
       const child = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
       if (child.famc) continue;
       const by = child.birth.date.y, reg = child.region;
-      const join = MERGE.has(i) && k > 4 && child.sex === 'f' && made.find((f) => f.husb && f.wife && f.husb.region === reg && f.wife.birth.date.y + 18 < by && f.wife.birth.date.y + 42 > by && f.husb.birth.date.y + 20 < by);
+      const join = MERGE.has(i) && k > 4 && child.sex === 'f' && made.find((f) => f.husb && f.wife && !child.fams.some((x) => x.husb && x.husb.famc === f) && f.husb.region === reg && f.wife.birth.date.y + 18 < by && f.wife.birth.date.y + 42 > by && f.husb.birth.date.y + 20 < by);
       if (join && !merged.has(i)){
         merged.add(i);
         child.surname = join.husb.surname; child.famc = join; join.children.push(child);
@@ -351,6 +351,24 @@ const MERGE = new Set([2, 4, 6]); // here one line runs into an existing family:
     }
     gen = next;
   });
+}
+
+// ---------- things families have: twins, and a name given again after a child died ----------
+// No random numbers here, so everyone else stays as they are.
+{
+  const old = fams.filter((f) => f.husb && f.wife && f.children.length > 2 && f.children.every((c) => c.birth.date.y < 1900)), free = (c) => !c.fams.length && !c.notes.length;
+  let twins = 0, again = 0;
+  for (const f of old) {
+    const k = f.children;
+    for (let i = 1; i < k.length; i++) {
+      const a = k[i - 1], b = k[i], gap = b.birth.date.y - a.birth.date.y;
+      if (twins < 4 && gap <= 1 && free(b) && a.birth.date.d && !a.birth.date.q && a.given !== b.given && !f.twins && !f.again) {
+        b.birth.date = { ...a.birth.date }; b.birth.place = a.birth.place; b.events = b.events.filter((e) => e.tag !== 'CHR'); f.twins = true; twins++;
+      } else if (again < 5 && gap >= 2 && free(a) && a.sex === b.sex && !f.twins && !f.again) {
+        a.given = b.given; a.death = { date: { y: a.birth.date.y + 1 }, place: a.birth.place }; a.deathYear = a.birth.date.y + 1; a.events = a.events.filter((e) => e.tag === 'CHR'); f.again = true; again++;
+      }
+    }
+  }
 }
 
 // ---------- write GEDCOM ----------
