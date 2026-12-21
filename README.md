@@ -49,7 +49,7 @@ Every person has a **profile** with a life story written from the records, a fam
 - **Colour by** birth century, birthplace, surname, lifespan or completeness of the record.
 - **Time travel.** Pick a year and see who was alive.
 - **Research checks.** Impossible dates, possible duplicates and the ends of lines still to research.
-- **Export** any view as SVG or PNG.
+- **High-resolution export.** Save any view as a PNG of up to 400 megapixels, ready for poster printing, or as an SVG that is sharp at any size.
 - **Photos.** Link a folder of pictures and they appear with the people they belong to.
 - Light and dark appearance, and a layout for phones.
 
@@ -72,7 +72,7 @@ Press `?` in the app for all of them.
 
 Your GEDCOM file is read inside the browser and is never uploaded. The last file you opened, your stars and your settings are kept in the browser's own storage, so Kindred can pick up where you left off. **Close file** in the menu removes the stored file.
 
-The page loads its two fonts from Google Fonts. That request contains no family data, and without a connection Kindred falls back to the fonts on your computer. If your GEDCOM file refers to photos by web address, the browser loads them from there.
+Kindred needs no connection: everything, including its fonts, is in the one file. The only exception is photos. If your GEDCOM file refers to photos by web address, the browser loads them from there.
 
 ## Good to know
 
@@ -90,6 +90,7 @@ Everything is in `index.html`: plain HTML, CSS and JavaScript with no build step
 index.html              the app, including the embedded sample
 sample/                 the sample family as a .ged file
 tools/make-sample.mjs   generates the sample
+tools/embed-fonts.py    refreshes the built-in fonts
 tools/test/             browser tests and timings
 ```
 
@@ -100,5 +101,7 @@ tools/test/check.sh          # syntax and parser, a second or two
 tools/test/all.sh            # everything in headless Chromium, under a minute
 tools/test/run.sh pages      # one suite, with screenshots in tools/test/out/pages/
 ```
+
+The built-in fonts, [Figtree](https://github.com/erikdkennedy/figtree) and [Fraunces](https://github.com/undercasetype/Fraunces), are licensed under the SIL Open Font License 1.1.
 
 [`CLAUDE.md`](CLAUDE.md) describes how the code is organised and the rules it follows.

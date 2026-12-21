@@ -14,4 +14,5 @@ export default async ({ev: ev0, shot, sleep}) => { const ev = x => ev0(`__ev(${J
     if (v === 'fan') await ev(`setTT(false)`);
   }
   await ev(`setView('tree')`); await sleep(800); await ev(`openExport()`); await sleep(900); await shot('ex-dialog');
+
 };

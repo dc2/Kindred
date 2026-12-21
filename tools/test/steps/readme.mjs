@@ -1,5 +1,6 @@
 // Screenshots for README.md. Copy them over with: cp tools/test/out/readme/*.png docs/
-export default async ({ev: ev0, shot, sleep}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(600);
+export default async ({ev: ev0, shot, sleep, send}) => {
+  await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: 2, mobile: false}); const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(600);
   await shot('tree');
   await ev(`setView('fan'); prefs.fanGens = 9; prefs.fanFit = true; render({refit: true})`); await sleep(500); await shot('fan');
   await ev(`setView('ped'); setPanel(false); fitView()`); await sleep(500); await shot('pedigree');

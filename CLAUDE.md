@@ -1,8 +1,9 @@
 # Kindred — single-file GEDCOM viewer
 
-User-facing overview: `README.md` (keep it in step with features and shortcuts). `index.html` is the whole app: no build, no dependencies (Google Fonts with fallbacks). Open it directly, or `index.html#sample` to load the embedded sample family.
+User-facing overview: `README.md` (keep it in step with features and shortcuts). `index.html` is the whole app: no build, no dependencies, no network requests. Open it directly, or `index.html#sample` to load the embedded sample family.
 
 ## Layout of index.html
+- `<style id="fonts">`: Figtree and Fraunces as data URIs, written by `tools/embed-fonts.py`; do not edit or read it. Exports copy every `<style>`, which is how images get their fonts.
 - `<style>`: all CSS. Colours are CSS variables using `light-dark()`.
 - `<script id="sample-ged" type="text/plain">`: the sample GEDCOM, written by `node tools/make-sample.mjs` (seeded, fictional Lindqvist family, 951 people, 17 generations of ancestors with a few cousin marriages; the deep part is appended last so older ids stay stable; I1 Maja Lindqvist is the home person). Do not hand-edit it; change the generator and rerun it.
 - The main `<script>` is wrapped in a block `{ ... }`, so nothing is global. Sections, in order: parsing (encoding detection, ANSEL, dates) → relations helpers → layout engine (`layoutTree`, contour collision avoidance) → camera (+ drawing surface, painted hit tests) → tree view → generation rail → ancestor slots → pedigree view → fan view → details panel → navigation (history, trail) → search → dialogs/statistics → files (IndexedDB, localStorage) → menu & keyboard → feature modules (kinship, highlights, lenses, timeline, research checks, life story, time travel, minimap, stars/recent, export, home person/direct lines/ancestor list) → pages (profile, browse) → start.
@@ -16,6 +17,7 @@ User-facing overview: `README.md` (keep it in step with features and shortcuts).
 - Pages: `state.page` is null (chart), `{k: 'person', id}` or `{k: 'browse', tab, key}`; `syncPage()` draws it at the end of each `step()`. While a page is open `goTo()` leads to the person's profile; pass `{chart: true}` to leave for the chart. After changing something a page shows, call `refreshPage()`.
 - `data-go`, `data-profile`, `data-place`, `data-sur` and `data-src` attributes make anything a link to a person, profile, place, surname or source. Indexes for pages are built once per file with `memo()`; long lists go through `rowsHTML()`.
 - `WORLD` lists the historical events in the life timeline. Only add well-established dates, with the countries they concern.
+- PNG export (`svgToPNG`) draws the SVG in strips and writes the PNG itself, so size is limited by `PNG_SIDE` and `PNG_AREA`, not by the canvas. `export-large` checks that strips join without seams.
 - Motion: camera moves of at most `MOVE` ms and a short fade for newly opened cards. No looping, bouncing or staggered animation.
 
 ## Rules
