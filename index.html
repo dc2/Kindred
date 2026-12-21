@@ -770,7 +770,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <span class="shown" id="tlOut"></span>
       </div>
       <div class="ctl ctl-gen" id="genTree" hidden>
-        <button class="tog" id="resetBtn" title="Undo what you opened and closed in this tree (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+        <button class="tog" id="resetBtn" title="Back to the depth Kindred chooses, with nothing opened or closed (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
         <div class="step"><label title="Generations of ancestors shown">Ancestors</label><button data-depth="up:-1" aria-label="One generation fewer: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output data-depth-out="up"></output><button data-depth="up:1" aria-label="One generation more: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <div class="step"><label title="Generations of descendants shown">Descendants</label><button data-depth="down:-1" aria-label="One generation fewer: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output data-depth-out="down"></output><button data-depth="down:1" aria-label="One generation more: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <button class="tog" data-depth="all" title="Open every generation">All</button>
@@ -20415,7 +20415,8 @@ function expansionTo(root, upMax, downMax, cap){
   }
   return {up, down, sib};
 }
-const autoExpansion = root => expansionTo(root, Infinity, Infinity, D.people.size <= 200 ? 900 : TREE_AUTO);
+// how far a tree opens by itself: as many generations as were last asked for, or as many as stay easy to read
+const autoExpansion = root => prefs.depth ? expansionTo(root, prefs.depth.up, prefs.depth.down, TREE_MAX) : expansionTo(root, Infinity, Infinity, D.people.size <= 200 ? 900 : TREE_AUTO);
 
 // Who is shown, and through which relative each card hangs (a tree, even when the family graph is not)
 function displayTree(root, exp){
@@ -20636,7 +20637,7 @@ function flushCam(){
   else if (prefs.view === 'film') drawFilm();
   else if (prefs.view === 'time'){ syncBars(); updateAxis(); }
   else cullFan();
-  placeRail(); drawMinimap();
+  placeRail(); drawMinimap(); rememberSoon();
 }
 const viewSize = () => ({w: stage.clientWidth, h: stage.clientHeight});
 function camFor(x, y, k){ const {w, h} = viewSize(); return {x: w / 2 - x * kxOf(k), y: h / 2 - y * k, k}; }
@@ -21595,6 +21596,37 @@ function step(fn){
     }
   }
 }
+// what each file's views looked like: open branches, and where each chart was
+let viewMem = {cams: {}}, viewTimer = 0;
+function camSpot(){ const {w, h} = viewSize(); return {x: (w / 2 - cam.x) / kxOf(cam.k), y: (h / 2 - cam.y) / cam.k, k: cam.k, ax: cam.ax, root: state.root, focus: state.focus}; }
+function rememberView(){
+  clearTimeout(viewTimer); viewTimer = 0; if (!D || !state.fileKey) return;
+  if (!camTo && prefs.view !== 'fan') viewMem.cams[prefs.view] = camSpot();
+  if (film.D === D) viewMem.year = film.on ? null : film.year;
+  const who = {}; for (const id of [state.home, state.root, state.focus, ...quick.stars()]) who[id] = P(id).name;
+  ls.set('kindred.view.' + state.fileKey, {...viewMem, root: state.root, exp: {up: [...state.exp.up], down: [...state.exp.down], sib: [...state.exp.sib]}, who});
+}
+const rememberSoon = () => { if (!viewTimer && D) viewTimer = setTimeout(rememberView, 500); };
+addEventListener('pagehide', rememberView);
+function restoreCam(){ // only if the chart still starts from the same person, with the same one selected
+  const c = viewMem.cams[prefs.view]; if (!c || c.root !== state.root || c.focus !== state.focus || prefs.view === 'fan') return;
+  stopCam(); if (c.ax) cam.ax = c.ax; Object.assign(cam, camFor(c.x, c.y, clampK(c.k))); flushCam();
+}
+// a newer copy of a file with the same name carries on where the last one was, as far as the people are the same
+function recallFile(){
+  const files = ls.get('kindred.files', []), old = files.find(f => f.name === state.fileName && f.key !== state.fileKey), at = k => 'kindred.' + k + '.';
+  let v = ls.get(at('view') + state.fileKey, null);
+  if (!v && old && !files.some(f => f.key === state.fileKey)){
+    v = ls.get(at('view') + old.key, null); const same = id => id && v?.who?.[id] && P(id)?.name === v.who[id];
+    for (const k of ['home', 'root', 'focus']){ const id = ls.get(at(k) + old.key, null); if (same(id)) ls.set(at(k) + state.fileKey, id); }
+    const stars = ls.get(at('stars') + old.key, []).filter(same); if (stars.length) ls.set(at('stars') + state.fileKey, stars);
+    if (v && !same(v.root)) v = null;
+  }
+  const keep = [{name: state.fileName, key: state.fileKey}, ...files.filter(f => f.key !== state.fileKey)];
+  for (const f of keep.splice(12)) try { localStorage.removeItem(at('view') + f.key); } catch (e) {}
+  ls.set('kindred.files', keep);
+  viewMem = {cams: v?.cams || {}, year: v?.year ?? null}; return v;
+}
 function saveSpot(){ ls.set('kindred.focus.' + state.fileKey, state.focus); ls.set('kindred.root.' + state.fileKey, state.root); }
 function restoreStep(i){
   const s = nav.list[i]; if (!s || i === nav.i || !D) return;
@@ -21735,7 +21767,7 @@ function reroot(pid, opts = {}){
     renderPanel();
   });
 }
-function resetTree(){ step(() => { state.exp = autoExpansion(state.root); if (!shows(state.focus)) state.focus = state.root; render({fit: true}); renderPanel(); }); }
+function resetTree(){ prefs.depth = null; savePrefs(); step(() => { state.exp = autoExpansion(state.root); if (!shows(state.focus)) state.focus = state.root; render({fit: true}); renderPanel(); }); }
 function relationKind(p, pid){
   const f = parentFamily(p);
   if (f && (f.husb === pid || f.wife === pid)) return 'up';
@@ -21776,6 +21808,7 @@ function openDepth(){ let up = 0, down = 0; for (const r of treeRows.keys()){ up
 function setDepth(kind, d){ // d: -1, +1 or 'all'
   const have = treeDepth(state.root), now = openDepth(), want = {up: now.up, down: now.down};
   if (kind === 'all') want.up = want.down = Infinity; else want[kind] = clamp(now[kind] + d, 0, have[kind]);
+  prefs.depth = {up: want.up >= have.up ? 99 : want.up, down: want.down >= have.down ? 99 : want.down}; savePrefs(); // 99: all there are
   step(() => {
     state.exp = expansionTo(state.root, want.up, want.down, TREE_MAX);
     if (prefs.view === 'time'){ render({refit: true}); return; }
@@ -21826,6 +21859,7 @@ function clearLayers(){
 function setView(v){
   if (!D) return;
   if (v === prefs.view){ closePage(); return; }
+  rememberView();
   step(() => {
     state.page = null; prefs.view = v; savePrefs();
     hideTip(); clearLayers();
@@ -21833,7 +21867,7 @@ function setView(v){
     if ((v === 'fan' || v === 'ped') && !ancestorsDist(state.root).has(state.focus)){ state.root = state.focus; state.exp = autoExpansion(state.root); }
     render({initial: true});
     if (v !== 'film' && !shows(state.focus)) v === 'tree' ? goTo(state.focus) : (prefs.fanGens = fanNeeds(state.focus), savePrefs(), render({initial: true}));
-    renderPanel();
+    restoreCam(); renderPanel();
   });
 }
 for (const b of document.querySelectorAll('#viewSeg button')) b.onclick = () => setView(b.dataset.view);
@@ -21979,10 +22013,11 @@ async function loadText(text, name, opts = {}){
   try { data = buildData(parseTree(text)); }
   catch (e){ busy(null); toast('Could not read this file: ' + e.message); return false; }
   if (!data.people.size){ busy(null); toast('No people found — is this a GEDCOM file?'); return false; }
-  D = data; state.page = null;
+  rememberView(); D = data; state.page = null;
   state.text = text; state.fileName = name; state.fileKey = name + ':' + text.length;
   buildTokens();
   if (opts.save !== false && text.length < 80e6) idb.put({name, text});
+  const recalled = recallFile();
   const fromHash = state.untok.get(location.hash.slice(1));
   const saved = ls.get('kindred.focus.' + state.fileKey, null);
   state.focus = fromHash || (saved && D.people.has(saved) ? saved : D.home);
@@ -21993,15 +22028,16 @@ async function loadText(text, name, opts = {}){
   nav.i = -1; nav.list = [];
   if (!savedRoot && fromHash && ancestorsDist(state.home).has(fromHash)) state.root = state.home;
   state.exp = autoExpansion(state.root);
+  if (recalled?.exp && recalled.root === state.root){ const set = a => new Set((a || []).filter(id => D.people.has(id))); state.exp = {up: set(recalled.exp.up), down: set(recalled.exp.down), sib: set(recalled.exp.sib)}; }
   $('#fileName').textContent = name;
   $('#fileCount').textContent = `${D.people.size.toLocaleString()} people`;
-  for (const id of ['fileChip', 'browseBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'lensBox']) $('#' + id).hidden = false;
+  for (const id of ['fileChip', 'browseBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'lensBox', 'trail']) $('#' + id).hidden = false;
   $('#welcome').hidden = true;
   lensCache = null; state.hl = null; state.tt = null;
   clearLayers();
   setPanel(prefs.panel && innerWidth > 720);
   nav.deep = 1; // opening a file is where the history starts, not a step in it
-  try { render({initial: true}); if (!shows(state.focus)) goTo(state.focus); renderPanel(); } finally { nav.deep = 0; }
+  try { render({initial: true}); if (!shows(state.focus)) goTo(state.focus); restoreCam(); renderPanel(); } finally { nav.deep = 0; }
   resetNav();
   busy(null);
   return true;
@@ -22013,6 +22049,7 @@ async function loadFile(file){
   catch (e){ busy(null); toast('Could not open this file: ' + e.message); }
 }
 function closeFile(){
+  rememberView();
   D = null; state.text = ''; state.focus = null; state.page = null; resetNav();
   idb.del();
   state.hl = null; lensCache = null; clearLayers(); setTT(false);
@@ -23504,7 +23541,7 @@ function profileHTML(p){
 }
 
 /* ---------- browse ---------- */
-const listQ = {people: '', surnames: '', places: '', sources: '', sort: 'name', only: ''};
+const listQ = {people: '', surnames: '', places: '', sources: '', sort: {name: 1, given: 1, born: 1, young: 1, age: 1}[prefs.sort] ? prefs.sort : 'name', only: ''};
 const FILTERS = {'': 'Everyone', anc: 'Ancestors of the home person', star: 'Starred', living: 'Possibly living', nodates: 'Without any dates'};
 const SORTS = {name: 'Surname', given: 'Given name', born: 'Oldest first', young: 'Youngest first', age: 'Longest life'};
 const personRow = (p, extra) => `<button class="row s-${p.sex}" data-go="${esc(p.id)}">${avatar(p, 'sm')}<span class="a"><b>${esc(p.name)}</b><small>${esc(lifespan(p) || 'no dates')}</small></span><span class="b">${esc(extra ?? shortPlace(p.birth?.place))}</span></button>`;
@@ -23636,7 +23673,7 @@ pageEl.addEventListener('click', e => {
 });
 pageEl.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'sortSel') listQ.sort = t.value; else if (t.id === 'onlySel') listQ.only = t.value; else if (t.id === 'listQ') listQ[t.dataset.tab] = t.value; else return;
+  if (t.id === 'sortSel'){ listQ.sort = prefs.sort = t.value; savePrefs(); } else if (t.id === 'onlySel') listQ.only = t.value; else if (t.id === 'listQ') listQ[t.dataset.tab] = t.value; else return;
   if (state.page.tab === 'people') drawPeople(); else { $('#rows').innerHTML = listRows(state.page.tab); watchMore(); }
 });
 // rest the pointer on a name to see who it is
@@ -23861,9 +23898,10 @@ function filmCol(o){
   return rc(o.lc);
 }
 function renderFilm(opts = {}){
-  if (film.D !== D){ film.D = D; film.year = null; film.rate = 1; }
+  if (film.D !== D){ film.D = D; film.year = viewMem.year ?? null; }
+  film.rate = [.5, 1, 2, 4].includes(prefs.filmRate) ? prefs.filmRate : 1;
   const F0 = filmData(); lastBounds = {x1: 0, y1: 0, x2: F0.W, y2: F0.H};
-  $('#fmRange').min = F0.y0; $('#fmRange').max = F0.y1; $('#fmRate').textContent = '1×'; film.rate = 1;
+  $('#fmRange').min = F0.y0; $('#fmRange').max = F0.y1; $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×';
   renderLegend([...F0.by.keys()]); applyHL(); applyTT(); filmState();
   if (opts.fit) animateCam(fitFilm()); else if (opts.initial || opts.reroot || opts.refit) animateCam(film.year == null ? fitFilm() : filmFollow(), 0);
   flushCam();
@@ -23896,7 +23934,7 @@ function playFilm(on){
   film.raf = requestAnimationFrame(run);
 }
 $('#fmPlay').onclick = () => playFilm(!film.on);
-$('#fmRate').onclick = () => { film.rate = {1: 2, 2: 4, 4: .5, .5: 1}[film.rate]; $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×'; };
+$('#fmRate').onclick = () => { prefs.filmRate = film.rate = {1: 2, 2: 4, 4: .5, .5: 1}[film.rate]; savePrefs(); $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×'; };
 $('#fmRange').oninput = e => { playFilm(false); filmYear(+e.target.value); };
 $('#fmAll').onclick = () => { playFilm(false); film.year = null; film.follow = false; filmState(); animateCam(fitFilm()); };
 function filmVisible(pid, close){ // bring someone's light into view
@@ -24059,7 +24097,7 @@ function patternsPage(){
    Family book — the ancestors, chapter by chapter, ready to print
    ===================================================================== */
 const pageFrame = (title, body, extra = '') => `<nav class="pnav top"><div class="wrap"><div class="chips"><b class="pt">${title}</b></div>${extra}${closeBtn()}</div></nav>${body}`;
-const book = {gens: 6, hide: true, src: true}, BOOK_MAX = 2000;
+const book = {gens: prefs.bookGens || 6, hide: true, src: prefs.bookSrc !== false}, BOOK_MAX = 2000;
 function openBook(id = state.focus){ if (D) step(() => { state.page = {k: 'book', id}; }); }
 const elderWord = g => g === 0 ? 'Where it begins' : g === 1 ? 'Parents' : g === 2 ? 'Grandparents' : g === 3 ? 'Great-grandparents' : `${g - 2}× great-grandparents`;
 function bookOf(id){
@@ -24112,6 +24150,7 @@ pageEl.addEventListener('click', async e => {
 });
 pageEl.addEventListener('change', e => {
   if (e.target.id === 'bkGens') book.gens = +e.target.value; else if (e.target.id === 'bkHide') book.hide = e.target.checked; else if (e.target.id === 'bkSrc') book.src = e.target.checked; else return;
+  prefs.bookGens = book.gens; prefs.bookSrc = book.src; savePrefs(); // hiding living people is always on to begin with
   const id = e.target.id; refreshPage(); $('#' + id).focus();
 });
 

@@ -57,6 +57,7 @@ Every person has a **profile** with a life story written from the records, a fam
 - **Family patterns.** Names and trades passed down, twins, children named after a lost brother or sister, and how ages and family sizes changed by century.
 - **Family book.** Your ancestors told chapter by chapter, with an index of names, to print, save as PDF or download as a web page. Living people are left out unless you choose otherwise.
 - **Share safely.** Save a copy of your GEDCOM file without the details of living people. Read the copy through before you pass it on.
+- **Picks up where you left off.** Tree depth, open branches, the place you were looking at and each view's settings are remembered, also in a newer copy of the same file.
 - **How are they related?** Pick two people to see the relationship and the path between them, including in-laws and step-family.
 - **Direct lines and ancestor list.** Follow the father's, mother's or longest line, and save numbered ancestors as CSV.
 - **Colour by** birth century, birthplace, surname, lifespan or completeness of the record.
