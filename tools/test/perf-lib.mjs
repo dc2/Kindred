@@ -36,7 +36,9 @@ export const run = async (what, {ev: ev0, shot, sleep}) => {
   // pages: first visit builds the lists, later ones reuse them
   for (const [n, x] of [['highlights', `openBrowse()`], ['people', `openBrowse('people')`], ['places', `openBrowse('places')`], ['places again', `openBrowse('surnames'); openBrowse('places')`], ['profile', `openProfile(D.home)`], ['search', `q.value = 'an'; showResults()`]])
     console.log(`stress page ${n}:`, await ev(`(() => { const t = performance.now(); ${x}; pageEl.getBoundingClientRect(); return Math.round(performance.now() - t) + ' ms'; })()`));
-  await ev(`openFilm(); film.year = 1700; drawFilm()`); await sleep(200);
-  console.log('stress film:', await ev(`(async () => { const t = performance.now(); for (let i = 0; i < 20; i++){ film.year += 5; drawFilm(); } const ms = (performance.now() - t) / 20; film.year = 1700; playFilm(true); let n = 0; const s = performance.now(); while (performance.now() - s < 1000){ await new Promise(requestAnimationFrame); n++; } playFilm(false); return filmData().ps.length + ' lights, ' + ms.toFixed(1) + ' ms to draw, ' + n + ' fps'; })()`));
+  await ev(`setView('film')`); await sleep(400);
+  console.log('stress lights:', await ev(`(async () => { const fps = async f => { let n = 0; const s = performance.now(); while (performance.now() - s < 1000){ await new Promise(requestAnimationFrame); f(n++); } return n; };
+    const pan = await fps(n => { cam.x += n % 20 < 10 ? 6 : -6; applyCam(); }); zoomBy(3); await new Promise(r => setTimeout(r, 400)); const close = await fps(n => { cam.x += n % 20 < 10 ? 6 : -6; applyCam(); });
+    film.year = 1700; playFilm(true); const play = await fps(() => {}); playFilm(false); return filmData().ps.length + ' lights; everyone ' + pan + ' fps, close ' + close + ' fps, playing ' + play + ' fps'; })()`));
   console.log('stress chain:', await ev(`(() => { const t = performance.now(); openChain(); return Math.round(performance.now() - t) + ' ms'; })()`), ' safe copy:', await ev(`(() => { const t = performance.now(); safeCopy({notes: true}); return Math.round(performance.now() - t) + ' ms'; })()`));
 };

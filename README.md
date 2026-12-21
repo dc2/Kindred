@@ -24,8 +24,13 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 | **Fan chart** | Up to 20 generations of ancestors in rings, coloured by grandparent line. |
 | **Timeline** | Everyone's life as a bar, so you can see who lived at the same time. |
 | **Pedigree** | One column per generation, for following long lines far back. |
+| **Lights** | Everyone as a light in the night sky, placed by birth year. Press play to watch the family grow. |
 
 ![Fan chart](docs/fan.png)
+
+**Watch the family film.** In Lights, press play: people light up when they are born, couples are joined when they marry, and lights go out at death, while the year and the events of the time pass by. Drag the slider to any year, or zoom in until every light has a name.
+
+![Lights, with the family in 1880](docs/lights.png)
 
 ### Get to know each person
 
@@ -44,6 +49,8 @@ Every person has a **profile** with a life story written from the records, a fam
 ### And more
 
 - **Never get lost.** A trail shows the line from the home person to where you are. **Back** undoes any step, and **Overview** takes you home.
+- **Chain of hands.** How few people separate you from the 1400s? See a chain of close relatives whose lives overlapped, so each could have met the next.
+- **Share safely.** Save a copy of your GEDCOM file without the details of living people. Read the copy through before you pass it on.
 - **How are they related?** Pick two people to see the relationship and the path between them, including in-laws and step-family.
 - **Direct lines and ancestor list.** Follow the father's, mother's or longest line, and save numbered ancestors as CSV.
 - **Colour by** birth century, birthplace, surname, lifespan or completeness of the record.
@@ -61,9 +68,10 @@ Every person has a **profile** with a life story written from the records, a fam
 | --- | --- | --- | --- |
 | `/` | Search people, places, surnames | `Backspace` | Back |
 | `H` | Overview | `P` | Open or close the profile |
-| `B` | Browse | `1` – `4` | Tree, fan chart, timeline, pedigree |
+| `B` | Browse | `1` – `5` | Tree, fan chart, timeline, pedigree, lights |
 | `↑` / `⇧ ↑` | Father / mother | `↓` | Back toward the home person |
 | `L` | Direct lines | `A` | Ancestor list |
+| `K` | Chain of hands | `Space` | Play or pause the film in Lights |
 | `T` | Time travel | `E` | Export the view |
 
 Press `?` in the app for all of them.

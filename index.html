@@ -624,16 +624,15 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 .kpis.share{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
 .chk{display:flex;gap:11px;align-items:flex-start;margin:16px 0;font-size:14px;color:var(--muted);cursor:pointer}.chk b{color:var(--ink)}.chk input{flex:none;width:16px;height:16px;margin:3px 0 0;accent-color:var(--brand-ink)}
 
-/* ---------- family film: always night ---------- */
-.film{position:relative;height:100%;min-height:420px;overflow:hidden;color-scheme:dark;color:#eef4ee;background:radial-gradient(120% 90% at 50% 100%,#1d3a33 0,#0e1c1d 48%,#080f14 100%)}
-.film canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
-.film .btn:not(.primary){background:#14242a;border-color:#34494c;color:#eef4ee}
-.fm-top{position:absolute;left:28px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.fm-top .btn{pointer-events:auto}
-.fm-top b{display:block;font:600 clamp(48px,7vw,84px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 2px 24px #080f14}.fm-top span{color:#b8c9c0;text-shadow:0 1px 8px #080f14}
-.fm-say{position:absolute;left:28px;bottom:78px;pointer-events:none;font:500 17px/1.4 var(--serif);text-shadow:0 1px 10px #080f14,0 0 3px #080f14}.fm-say p{margin:0;opacity:.6}.fm-say p:last-child{opacity:1}.fm-say i{font:600 13px var(--sans);color:#b8c9c0;margin-right:6px}
-.fm-world{position:absolute;right:28px;bottom:78px;margin:0;max-width:40%;text-align:right;font-style:italic;color:#b8c9c0;pointer-events:none;text-shadow:0 1px 8px #080f14}
-.fm-bar{position:absolute;left:28px;right:28px;bottom:20px;display:flex;gap:14px;align-items:center}.fm-bar input{flex:1;accent-color:#7fd6a2}
-@media (max-width:720px){.fm-top{left:16px;right:16px}.fm-bar{left:16px;right:16px;gap:9px}.fm-say{left:16px;right:16px;font-size:15px}.fm-world{right:16px;bottom:auto;top:84px;max-width:60%;font-size:13.5px}}
+/* ---------- lights: always night ---------- */
+[data-view=film] .stage{color-scheme:dark;background:radial-gradient(120% 90% at 50% 100%,#1d3a33 0,#0e1c1d 48%,#080f14 100%)!important}
+#filmHud{position:absolute;inset:0;pointer-events:none;color:#eef4ee;text-shadow:0 1px 10px #080f14,0 0 3px #080f14}
+#fmYear{position:absolute;left:264px;top:14px;font:600 clamp(40px,5vw,68px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#fmAlive{position:absolute;left:266px;top:calc(18px + clamp(40px,5vw,68px));color:#b8c9c0}#fmWorld{position:absolute;left:266px;top:calc(41px + clamp(40px,5vw,68px));margin:0;max-width:min(320px,60%);font-style:italic;color:#b8c9c0}
+#fmSay{position:absolute;left:26px;bottom:74px;font:500 17px/1.4 var(--serif)}#fmSay p{margin:0;opacity:.6}#fmSay p:last-child{opacity:1}#fmSay i{font:600 13px var(--sans);color:#b8c9c0;margin-right:6px}
+#genFilm{flex-wrap:nowrap;width:min(680px,calc(100% - 88px))}#genFilm input{flex:1;min-width:60px;accent-color:#7fd6a2}#fmPlay{min-width:86px;justify-content:center;background:#2b8a5b;color:#fff}#fmPlay:hover{background:#33a06b}
+@media (max-width:720px){#fmYear{left:188px;top:16px;font-size:34px}#fmAlive{left:189px;top:52px;font-size:13px}#fmWorld{left:17px;top:74px;font-size:13px;max-width:80%}#fmSay{left:17px;right:70px;font-size:15px}#fmPlay{min-width:64px}
+  #viewSeg .lf{display:none}#viewSeg{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}#viewSeg button{padding-inline:6px;font-size:13px;flex:none}}
 </style>
 </head>
 <body>
@@ -656,9 +655,10 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
     </button>
     <div class="seg" id="viewSeg" role="tablist" hidden>
       <button role="tab" data-view="tree" aria-selected="true">Tree</button>
-      <button role="tab" data-view="fan" aria-selected="false">Fan chart</button>
+      <button role="tab" data-view="fan" aria-selected="false">Fan<span class="lf"> chart</span></button>
       <button role="tab" data-view="time" aria-selected="false">Timeline</button>
       <button role="tab" data-view="ped" aria-selected="false">Pedigree</button>
+      <button role="tab" data-view="film" aria-selected="false">Lights</button>
     </div>
     <button class="btn icon" id="panelBtn" title="Person details (I)" aria-pressed="false" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>
@@ -673,7 +673,7 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
         <button data-act="profile" role="menuitem" data-need="file">Open profile <kbd>P</kbd></button>
         <button data-act="browse" role="menuitem" data-need="file">Browse the file <kbd>B</kbd></button>
         <button data-act="relate" role="menuitem" data-need="file">How are they related?</button>
-        <button data-act="film" role="menuitem" data-need="file">Family film <kbd>V</kbd></button>
+        <button data-act="film" role="menuitem" data-need="file">Play the family film</button>
         <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
         <button data-act="lines" role="menuitem" data-need="file">Direct lines <kbd>L</kbd></button>
         <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
@@ -735,6 +735,13 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
         <button class="tog" data-depth="all" title="Open every generation">All</button>
         <span class="shown" id="shownOut"></span>
         <button class="tog" data-tt aria-pressed="false" title="Time travel: who was alive in a given year (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time travel</button>
+      </div>
+      <div id="filmHud" hidden><b id="fmYear"></b><span id="fmAlive"></span><p id="fmWorld" aria-hidden="true"></p><div id="fmSay" aria-hidden="true"></div></div>
+      <div class="ctl ctl-gen" id="genFilm" hidden>
+        <button class="tog" id="fmPlay" title="Watch the family grow, year by year (Space)">Play</button>
+        <input type="range" id="fmRange" step="1" aria-label="Year">
+        <button class="tog" id="fmRate" title="Speed">1×</button>
+        <button class="tog" id="fmAll" aria-pressed="true" title="Show every life at once">Everyone</button>
       </div>
       <div class="ctl ctl-gen" id="genPed" hidden>
         <span class="shown" id="pedOut"></span>
@@ -20595,13 +20602,13 @@ const savePrefs = () => ls.set('kindred.prefs', prefs);
 const state = {page: null, tt: null, home: null, focus: null, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', media: new Map(), urls: new Map(), tok: new Map(), untok: new Map()};
 
 /* ---------- camera ---------- */
-const cam = {x: 0, y: 0, k: 1};
+const cam = {x: 0, y: 0, k: 1, ax: 1}; // ax: how much wider than high the Lights view is drawn
 let camRaf = 0, camDirty = 0, camTo = null;
 const MOVE = 240; // no camera move takes longer than this
 // the pedigree keeps its columns readable while the rows shrink, so x and y scale differently there
-const kxOf = k => prefs.view === 'ped' ? clamp(k, .5, 1.3) : k;
+const kxOf = k => prefs.view === 'ped' ? clamp(k, .5, 1.3) : prefs.view === 'film' ? k * cam.ax : k;
 const kMin = () => prefs.view === 'ped' && lastBounds ? Math.min(.03, 500 / lastBounds.y2) : prefs.view === 'tree' && lastBounds ? Math.min(.03, 500 / (lastBounds.x2 - lastBounds.x1)) : .03;
-const clampK = k => clamp(k, kMin(), 2.5);
+const clampK = k => clamp(k, kMin(), prefs.view === 'film' ? 12 : 2.5);
 function applyCam(){ if (!camDirty) camDirty = requestAnimationFrame(flushCam); }
 // one place draws everything that depends on the camera, at most once a frame
 function flushCam(){
@@ -20611,10 +20618,11 @@ function flushCam(){
   while (g < 14) g *= 2; // keep the dot grid airy when zoomed far out
   stage.style.backgroundSize = `${g}px ${g}px`;
   stage.style.backgroundPosition = `${cam.x}px ${cam.y}px`;
-  if (!D || (prefs.view !== 'tree' && prefs.view !== 'ped')) paintFrame();
+  if (!D || (prefs.view !== 'tree' && prefs.view !== 'ped' && prefs.view !== 'film')) paintFrame();
   if (!D) return;
   if (prefs.view === 'tree'){ syncCards(); drawTree(); }
   else if (prefs.view === 'ped') drawPed();
+  else if (prefs.view === 'film') drawFilm();
   else if (prefs.view === 'time'){ syncBars(); updateAxis(); }
   else cullFan();
   placeRail(); drawMinimap();
@@ -20624,8 +20632,9 @@ function camFor(x, y, k){ const {w, h} = viewSize(); return {x: w / 2 - x * kxOf
 const camGoal = () => camTo || {...cam};
 function animateCam(to, ms = MOVE){
   cancelAnimationFrame(camRaf);
+  if (to.ax && to.ax !== cam.ax){ const c = viewSize().w / 2; cam.x = c - (c - cam.x) * to.ax / cam.ax; cam.ax = to.ax; }
   if (reduced || !ms){ camTo = null; Object.assign(cam, to); applyCam(); return; }
-  ms = Math.min(ms, MOVE); camTo = {...to};
+  ms = Math.min(ms, MOVE); camTo = {ax: cam.ax, ...to};
   const from = {...cam}, t0 = performance.now();
   const step = now => {
     const t = clamp((now - t0) / ms, 0, 1), e = ease(t);
@@ -20647,6 +20656,7 @@ function fitBounds(b, maxK = 1.1){
     const k = clamp((h - PED.head - 80) / bh, kMin(), 1), full = bw * kxOf(k);
     return {x: full < w - 40 ? (w - full) / 2 : 20, y: PED.head + 8 + Math.max(0, (h - PED.head - 80 - bh * k) / 2), k};
   }
+  if (prefs.view === 'film') return fitFilm();
   const k = clamp(Math.min((w - 70) / bw, (h - 140) / bh, maxK), kMin(), 2.5);
   return camFor((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2 + 20 / k, k);
 }
@@ -20716,7 +20726,7 @@ const sexVar = p => `var(--${p.sex === 'M' ? 'm' : p.sex === 'F' ? 'f' : 'u'})`;
 function hitAt(e){
   if (!D || e.target.closest('.card,.ctl,.welcome,.hlpill,.rail,.genhead')) return null;
   const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-  return prefs.view === 'ped' ? hitPed(x, y) : prefs.view === 'tree' && cam.k < FAR ? hitFar(x, y) : null;
+  return prefs.view === 'ped' ? hitPed(x, y) : prefs.view === 'film' ? hitFilm(x, y) : prefs.view === 'tree' && cam.k < FAR ? hitFar(x, y) : null;
 }
 let farClick = 0;
 stage.addEventListener('click', e => {
@@ -20736,7 +20746,7 @@ stage.addEventListener('dblclick', e => {
 });
 let hoverSlot = null;
 stage.addEventListener('pointermove', e => {
-  if ((prefs.view !== 'ped' && !(prefs.view === 'tree' && cam.k < FAR)) || (drag && dragDist > 4)) return;
+  if ((prefs.view !== 'ped' && prefs.view !== 'film' && !(prefs.view === 'tree' && cam.k < FAR)) || (drag && dragDist > 4)) return;
   const hit = hitAt(e);
   stage.style.cursor = hit ? 'pointer' : '';
   if (prefs.view === 'ped' && hoverSlot !== hit){ hoverSlot = hit; applyCam(); }
@@ -21640,7 +21650,7 @@ $('#crumbs').addEventListener('click', e => { const b = e.target.closest('[data-
 $('#crumbs').addEventListener('wheel', e => { e.preventDefault(); $('#crumbs').scrollLeft += e.deltaY || e.deltaX; }, {passive: false});
 
 /* ---------- navigation ---------- */
-const VIEW_NAMES = {tree: 'tree', fan: 'fan chart', time: 'timeline', ped: 'pedigree'};
+const VIEW_NAMES = {tree: 'tree', fan: 'fan chart', time: 'timeline', ped: 'pedigree', film: 'lights'};
 function buildTokens(){
   state.tok.clear(); state.untok.clear();
   for (const id of D.people.keys()){
@@ -21663,6 +21673,7 @@ function select(pid, opts = {}){
       else if (c) ensureVisible({x1: c.x - W / 2, x2: c.x + W / 2, y1: c.y - H / 2, y2: c.y + H / 2}, null);
     } else if (prefs.view === 'time') showBar(pid);
     else if (prefs.view === 'fan') markFan(opts.slot);
+    else if (prefs.view === 'film') filmVisible(pid);
     else pedVisible(pid);
     applyCam();
     if (changed) renderPanel();
@@ -21721,7 +21732,7 @@ function relationKind(p, pid){
   if (f && f.children.includes(pid)) return 'sib';
   return null;
 }
-const shows = pid => prefs.view === 'tree' ? cardEls.has(pid) : prefs.view === 'fan' ? fanPids.has(pid) : prefs.view === 'ped' ? !!pedState && pedState.pids.has(pid) : true;
+const shows = pid => prefs.view === 'tree' ? cardEls.has(pid) : prefs.view === 'fan' ? fanPids.has(pid) : prefs.view === 'ped' ? !!pedState && pedState.pids.has(pid) : prefs.view === 'film' ? filmData().by.has(pid) : true;
 // rings the fan chart needs to include an ancestor, 0 if they are not one or too far out
 const fanNeeds = pid => { const v = ancestorsDist(state.root).get(pid); return v && v.d <= FAN_MAX ? v.d : 0; };
 // go to a relative: open just the line that leads to them, and only re-centre if there is none
@@ -21775,7 +21786,7 @@ for (const b of document.querySelectorAll('[data-depth]')) b.onclick = () => { c
 function render(opts = {}){
   app.dataset.view = prefs.view;
   for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', !state.page && b.dataset.view === prefs.view);
-  for (const [id, v] of [['genTree', 'tree'], ['genFan', 'fan'], ['genTime', 'time'], ['genPed', 'ped']]) $('#' + id).hidden = prefs.view !== v;
+  for (const [id, v] of [['genTree', 'tree'], ['genFan', 'fan'], ['genTime', 'time'], ['genPed', 'ped'], ['genFilm', 'film'], ['filmHud', 'film']]) $('#' + id).hidden = prefs.view !== v;
   $('#lensSel').value = prefs.lens || 'default';
   for (const b of document.querySelectorAll('#spanSeg button')) b.setAttribute('aria-selected', +b.dataset.span === prefs.fanSpan);
   if (prefs.view === 'tree'){
@@ -21783,6 +21794,7 @@ function render(opts = {}){
     $('#shownOut').textContent = `${new Set(lastNodes.map(n => n.pid)).size.toLocaleString()} of ${D.people.size.toLocaleString()} people`;
   } else if (prefs.view === 'time') renderTimeline(opts);
   else if (prefs.view === 'ped') renderPed(opts);
+  else if (prefs.view === 'film') renderFilm(opts);
   else {
     renderFan(opts);
     const d = fanDepth(), max = Math.max(1, Math.min(FAN_MAX, reach(state.root).g));
@@ -21795,7 +21807,7 @@ function render(opts = {}){
   applyCam();
 }
 function clearLayers(){
-  dropCards(); cardEls = new Map(); treeRows = new Map(); treeLinks = []; railRows = []; pedState = null; fanLayer.innerHTML = ''; fanSpots = [];
+  dropCards(); cardEls = new Map(); treeRows = new Map(); treeLinks = []; railRows = []; pedState = null; playFilm(false); fanLayer.innerHTML = ''; fanSpots = [];
   tlLayer.innerHTML = ''; tlState = null; hoverSlot = null; stage.style.cursor = '';
   state.hover = null; hideScrub(); tlAxis.hidden = true;
   scheduleMinimap(); applyCam();
@@ -21809,7 +21821,7 @@ function setView(v){
     // the ancestor charts start from the selected person unless they already contain them
     if ((v === 'fan' || v === 'ped') && !ancestorsDist(state.root).has(state.focus)){ state.root = state.focus; state.exp = autoExpansion(state.root); }
     render({initial: true});
-    if (!shows(state.focus)) v === 'tree' ? goTo(state.focus) : (prefs.fanGens = fanNeeds(state.focus), savePrefs(), render({initial: true}));
+    if (v !== 'film' && !shows(state.focus)) v === 'tree' ? goTo(state.focus) : (prefs.fanGens = fanNeeds(state.focus), savePrefs(), render({initial: true}));
     renderPanel();
   });
 }
@@ -21827,6 +21839,7 @@ $('#zoomCtl').addEventListener('click', e => {
   else if (z === 'focus'){
     if (prefs.view === 'fan') fitView();
     else if (prefs.view === 'time') showBar(state.focus);
+    else if (prefs.view === 'film') filmVisible(state.focus, true);
     else if (prefs.view === 'ped'){ const s = slotOf(state.focus) || pedState.top, k = Math.max(cam.k, .75); animateCam(camFor((s.g + .5) * PED.col, (s.y + s.rows / 2) * PED.row, k)); }
     else { const c = cardEls.get(state.focus) || cardEls.get(state.root); if (c) animateCam(camFor(c.x, c.y, Math.max(cam.k, .8))); }
   }
@@ -21928,7 +21941,7 @@ function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
     ${k(['/'], 'Search')}${k(['Backspace'], 'Back to where you were')}${k(['H'], 'Overview: return to the home person')}${k(['Enter'], 'Start from the selected person')}${k(['R'], 'Reset the tree')}${k(['↑'], 'Go to father')}${k(['⇧', '↑'], 'Go to mother')}${k(['↓'], 'Back down toward the home person, or to the first child')}
-    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4'], 'Tree, fan chart, timeline, pedigree')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['V'], 'Family film (Space plays and pauses)')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
+    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4', '5'], 'Tree, fan chart, timeline, pedigree, lights')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['Space'], 'Play or pause the family film in Lights')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
     ${k(['+', '−'], 'Zoom')}${k(['F'], 'Fit to screen')}${k(['C'], 'Center on person')}${k(['I'], 'Toggle details panel')}${k(['O'], 'Open a file')}
   </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. The trail at the top leads back to the home person from anywhere.</p>`);
 }
@@ -21993,7 +22006,7 @@ function closeFile(){
   idb.del();
   state.hl = null; lensCache = null; clearLayers(); setTT(false);
   stage.classList.remove('dimmed'); rail.hidden = genHead.hidden = true;
-  for (const id of ['fileChip', 'browseBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'genTree', 'genFan', 'genTime', 'genPed', 'lensBox', 'legend', 'hlPill']) $('#' + id).hidden = true;
+  for (const id of ['fileChip', 'browseBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'genTree', 'genFan', 'genTime', 'genPed', 'genFilm', 'filmHud', 'lensBox', 'legend', 'hlPill']) $('#' + id).hidden = true;
   app.classList.add('no-panel');
   $('#welcome').hidden = false;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -22031,7 +22044,7 @@ function act(a){
   else if (a === 'stats' && D) showStats();
   else if (a === 'relate' && D) openRelate();
   else if (a === 'chain' && D) openChain();
-  else if (a === 'film' && D) openFilm();
+  else if (a === 'film' && D) startFilm();
   else if (a === 'checks' && D) showChecks();
   else if (a === 'lines' && D) showLines();
   else if (a === 'browse' && D) openBrowse();
@@ -22077,8 +22090,7 @@ document.addEventListener('keydown', e => {
     case 'h': case 'H': overview(); break;
     case 'l': case 'L': showLines(); break;
     case 'p': case 'P': state.page?.k === 'person' ? closePage() : openProfile(state.focus); break;
-    case ' ': if (state.page?.k === 'film' && document.activeElement?.tagName !== 'BUTTON'){ e.preventDefault(); playFilm(!film.on); } break;
-    case 'v': case 'V': state.page?.k === 'film' ? closePage() : openFilm(); break;
+    case ' ': if (prefs.view === 'film' && !state.page && document.activeElement?.tagName !== 'BUTTON'){ e.preventDefault(); playFilm(!film.on); } break;
     case 'k': case 'K': state.page?.k === 'chain' ? closePage() : openChain(); break;
     case 'b': case 'B': state.page?.k === 'browse' ? closePage() : openBrowse(); break;
     case 'a': case 'A': showAncestors(); break;
@@ -22093,7 +22105,8 @@ document.addEventListener('keydown', e => {
     case '2': setView('fan'); break;
     case '3': setView('time'); break;
     case '4': setView('ped'); break;
-    case 't': case 'T': if (prefs.view !== 'time') setTT(!state.tt); break;
+    case '5': setView('film'); break;
+    case 't': case 'T': if (prefs.view !== 'time' && prefs.view !== 'film') setTT(!state.tt); break;
   }
 });
 
@@ -22852,7 +22865,7 @@ function setTT(on){
   applyTT();
 }
 function applyTT(){
-  const on = !!state.tt && prefs.view !== 'time';
+  const on = !!state.tt && prefs.view !== 'time' && prefs.view !== 'film';
   stage.classList.toggle('tt', on);
   ttBar.hidden = !on;
   for (const b of document.querySelectorAll('[data-tt]')) b.setAttribute('aria-pressed', on);
@@ -22918,17 +22931,18 @@ function mmItems(){
   }
   if (prefs.view === 'ped' && pedState)
     return pedState.gens.flat().map(s => ({x: s.g * PED.col, y: s.y * PED.row, w: PED.col, h: s.rows * PED.row, c: s.pid === state.focus ? 'var(--brand)' : L.keyOf ? L.color(P(s.pid)) || 'var(--u)' : s.g ? `var(--b${branchOf(s)})` : 'var(--brand)', a: dim(s.pid) * Math.max(.35, 1 - s.g * .05)}));
+  if (prefs.view === 'film'){ const F0 = filmData(); return F0.ps.map(o => ({x: o.x * F0.W, y: (o.s - F0.y0) * FILM_Y, w: 1, h: 1, c: filmCol(o), a: dim(o.pid)})); }
   if (prefs.view === 'time' && tlState)
     return tlState.items.map(it => { const x = tlState.X(it.s); return {x, y: it.y, w: Math.max(8, tlState.X(it.e) - x), h: 20, c: col(it.p), a: dim(it.p.id)}; });
   return [];
 }
 function drawMinimap(){
   cancelAnimationFrame(mmRaf); mmRaf = 0;
-  const b = lastBounds, any = D && (prefs.view === 'tree' ? cardEls.size : prefs.view === 'time' ? tlState?.items.length : prefs.view === 'ped' ? pedState?.pids.size : 0) > 1;
+  const b = lastBounds, any = D && (prefs.view === 'tree' ? cardEls.size : prefs.view === 'time' ? tlState?.items.length : prefs.view === 'ped' ? pedState?.pids.size : prefs.view === 'film' ? filmData().ps.length : 0) > 1;
   const {w, h} = viewSize();
   const kx = kxOf(cam.k), v = {x1: -cam.x / kx, y1: -cam.y / cam.k, x2: (w - cam.x) / kx, y2: (h - cam.y) / cam.k};
   const fits = b && v.x1 <= b.x1 + 2 && v.y1 <= b.y1 + 2 && v.x2 >= b.x2 - 2 && v.y2 >= b.y2 - 2;
-  const show = prefs.minimap !== false && any && b && !fits && prefs.view !== 'fan' && innerWidth > 720;
+  const show = prefs.minimap !== false && any && b && !fits && prefs.view !== 'fan' && !(prefs.view === 'film' && film.follow) && innerWidth > 720;
   mm.hidden = !show;
   for (const btn of document.querySelectorAll('[data-mm]')) btn.setAttribute('aria-pressed', prefs.minimap !== false);
   if (!show) return;
@@ -23038,7 +23052,7 @@ function exportCards(){
 }
 function exportSVG(){
   if (!D || !lastBounds) return null;
-  const b = lastBounds, pad = 48, head = 78;
+  const lights = prefs.view === 'film' && filmSVG(), b = lights ? lights.b : lastBounds, pad = 48, head = 78;
   const x0 = b.x1 - pad, y0 = b.y1 - pad - head, w = Math.ceil(b.x2 - b.x1 + 2 * pad), h = Math.ceil(b.y2 - b.y1 + 2 * pad + head);
   const ser = el => [...el.childNodes].map(n => xml.serializeToString(n)).join('');
   let body = '';
@@ -23048,6 +23062,8 @@ function exportSVG(){
       (state.hl && state.hl.pairs ? path('hlln', pen => state.hl.pairs.forEach(x => tracePair(x, pen))) : '') + exportCards();
   } else if (prefs.view === 'ped'){
     body = pedSVG();
+  } else if (lights){
+    body = lights.body;
   } else if (prefs.view === 'fan') { for (const s of fanSpots){ s.on = true; s.el.style.display = ''; } body = ser(fanLayer); applyCam(); }
   else {
     syncBars(true); body = ser(tlLayer); tlState.drawn = null; applyCam();
@@ -23056,8 +23072,8 @@ function exportSVG(){
   }
   const root = P(state.root), L = lens();
   const title = prefs.view === 'fan' || prefs.view === 'ped' ? `${root.name}’s ancestors` : prefs.view === 'time' ? `Lives in ${root.name}’s family` : `${root.name}’s family tree`;
-  const sub = [`${state.fileName}`, L.keyOf ? `coloured by ${LENS_NAMES[L.id].toLowerCase()}` : '', state.tt && prefs.view !== 'time' ? `as of ${state.tt.year}` : '', state.hl ? state.hl.label : '', `made with Kindred, ${new Date().toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'})}`].filter(Boolean).join(' · ');
-  const vars = EXPORT_VARS.map(v => `${v}:${rc(`var(${v})`)}`).join(';');
+  const sub = [`${state.fileName}`, L.keyOf ? `coloured by ${LENS_NAMES[L.id].toLowerCase()}` : '', state.tt && prefs.view !== 'time' && prefs.view !== 'film' ? `as of ${state.tt.year}` : '', state.hl ? state.hl.label : '', `made with Kindred, ${new Date().toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'})}`].filter(Boolean).join(' · ');
+  const vars = EXPORT_VARS.map(v => `${v}:${lights && FILM_VARS[v] || rc(`var(${v})`)}`).join(';');
   const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n') + `\n:root{${vars}}`;
   const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${w} ${h}" width="${w}" height="${h}">` +
     `<style><![CDATA[${css.replace(/]]>/g, ']] >')}]]></style>` +
@@ -23156,8 +23172,8 @@ function openExport(){
   exportURL = URL.createObjectURL(new Blob([ex.text], {type: 'image/svg+xml'}));
   const what = VIEW_NAMES[prefs.view], sizes = pngSizes(ex), cm = px => { const v = px / DPI * 2.54; return v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString(); };
   let pick = 0; sizes.forEach((s, i) => { if (s.k <= 4 && s.w * s.h <= 120e6) pick = i; }); // sharp, but quick to make and to open
-  openDialog(`<h2>Download this ${what}</h2>
-    <p class="missing" style="margin-top:-8px">Everything currently shown, with its colours and highlights${state.tt && prefs.view !== 'time' ? ' and the time-travel year' : ''}.</p>
+  openDialog(`<h2>Download ${prefs.view === 'film' ? 'the lights' : `this ${what}`}</h2>
+    <p class="missing" style="margin-top:-8px">Everything currently shown, with its colours and highlights${state.tt && prefs.view !== 'time' && prefs.view !== 'film' ? ' and the time-travel year' : ''}.</p>
     <div class="ex-prev"><img src="${exportURL}" alt="Preview of the image"></div>
     <fieldset class="ex-size"><legend>PNG resolution</legend>${sizes.map((s, i) => `<label><input type="radio" name="exk" value="${i}"${i === pick ? ' checked' : ''}><b>${s.name}</b><span>${s.w.toLocaleString()} × ${s.h.toLocaleString()} px</span><span>prints ${cm(s.w)} × ${cm(s.h)} cm at ${DPI} dpi</span></label>`).join('')}</fieldset>
     <div class="acts2 ex-acts"><button class="btn primary" data-ex="png">Download PNG</button><button class="btn" data-ex="svg">Download SVG <span>sharp at any size</span></button></div>
@@ -23243,7 +23259,7 @@ function showAncestors(){
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
 const PAGE_TABS = {start: 'Highlights', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources'};
-const pageName = g => g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'film' ? 'family film' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const pageName = g => g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
@@ -23258,7 +23274,7 @@ function syncPage(scroll = 0){
   if (changed || scroll) pageEl.scrollTop = scroll;
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'film' ? filmHTML() : browseHTML(g); film.on = false; if (g.k === 'film') startFilm(); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
 function closePage(){ if (!state.page) return false; step(() => { state.page = null; }); return true; }
@@ -23778,19 +23794,19 @@ function openShare(){
 }
 
 /* =====================================================================
-   Family film — everyone's life as a light, from the first birth to today
+   Lights — the whole family as a night sky, and the film of how it came to be
    ===================================================================== */
-const film = {year: null, on: false, raf: 0, last: 0, rate: 1, D: null, home: null};
-const FILM_COL = ['#f4e7c1', '#7fd6a2', '#6fcfe0', '#ffa877', '#d79be0'], FILM_SPAN = 150; // years visible at once
+const film = {year: null, on: false, raf: 0, last: 0, rate: 1, D: null, follow: false, at: null}; // year null: everyone at once
+const FILM_COL = ['#f4e7c1', '#7fd6a2', '#6fcfe0', '#ffa877', '#d79be0'], FILM_SPAN = 150, FILM_Y = 4.6; // years visible while the film plays, height of a year
 function filmData(){
-  return memo('film:' + state.home, () => {
-    const ex = expansionTo(state.home, Infinity, Infinity, TREE_MAX); for (const id of ex.up) ex.sib.add(id);
+  return memo('film:' + state.root, () => {
+    const ex = expansionTo(state.root, Infinity, Infinity, TREE_MAX), anc = ancestorsDist(state.root); for (const id of ex.up) ex.sib.add(id);
     const seen = new Map(), slots = homeSlots().by, NOW = new Date().getFullYear();
     let x1 = Infinity, x2 = -Infinity;
-    for (const n of layoutTree(state.home, ex).nodes){
+    for (const n of layoutTree(state.root, ex).nodes){
       if (n.dup || seen.has(n.pid)) continue;
       const r = lifeRange(P(n.pid)); if (!r) continue;
-      seen.set(n.pid, {pid: n.pid, x: n.x, s: r.s, e: r.open ? Infinity : r.e, anc: slots.has(n.pid) || n.pid === state.home, col: slots.has(n.pid) ? branchOf(slots.get(n.pid).slots[0]) : -1});
+      seen.set(n.pid, {pid: n.pid, x: n.x, s: r.s, e: r.open ? Infinity : r.e, anc: anc.has(n.pid) || n.pid === state.root, col: slots.has(n.pid) ? branchOf(slots.get(n.pid).slots[0]) : -1});
       x1 = Math.min(x1, n.x); x2 = Math.max(x2, n.x);
     }
     // relatives the tree leaves out (cousins, their families) go next to their closest placed relative
@@ -23812,97 +23828,141 @@ function filmData(){
     }
     for (const o of ps) if (o.anc && !lifeRange(P(o.pid)).estS){ const p = P(o.pid), pl = placeParts(p.birth?.place || '')[0]; evs.push({y: o.s, t: `${p.name} is born${pl ? ' in ' + pl : ''}`}); const em = p.events.find(e => e.tag === 'EMIG' && e.date?.y); if (em) evs.push({y: em.date.y, t: `${p.name} leaves ${placeParts(em.place || '')[0] || 'home'}`, big: true}); }
     evs.sort((a, b) => a.y - b.y || !!b.big - !!a.big);
-    return {ps, kids, weds, evs, by: seen, y0: ps.length ? ps[0].s - 5 : NOW - 100, y1: NOW, world: WORLD.filter(w => /\bW\b|\bE\b/.test(w[3]))};
+    return {ps, kids, weds, evs, by: seen, W: clamp(1400 * Math.sqrt(ps.length / 900), 420, 6000), H: ((ps.length ? NOW - ps[0].s : 100) + 10) * FILM_Y, y0: ps.length ? ps[0].s - 5 : NOW - 100, y1: NOW, world: WORLD.filter(w => /\bW\b|\bE\b/.test(w[3]))};
   });
 }
-function openFilm(){ if (D) step(() => { state.page = {k: 'film'}; }); }
-function filmHTML(){
-  const F0 = filmData();
-  return `<div class="film"><canvas id="filmCv" aria-label="Lives of the family through time"></canvas>
-    <div class="fm-top"><div><b id="fmYear"></b><span id="fmAlive"></span></div>${closeBtn()}</div><div class="fm-say" id="fmSay" aria-hidden="true"></div><p class="fm-world" id="fmWorld" aria-hidden="true"></p>
-    <div class="fm-bar"><button class="btn primary" id="fmPlay"></button><input type="range" id="fmRange" min="${F0.y0}" max="${F0.y1}" step="1" aria-label="Year"><button class="btn" id="fmRate" title="Speed">1×</button></div></div>`;
+const FILM_VARS = {'--bg': '#0b171a', '--ink': '#eef4ee', '--muted': '#b8c9c0'};
+function filmCol(o){
+  const L = lens(); if (!L.keyOf) return FILM_COL[o.col];
+  if (o.lk !== L.id){ o.lk = L.id; o.lc = `color-mix(in oklab,${L.color(P(o.pid)) || 'var(--u)'} 85%,white)`; }
+  return rc(o.lc);
 }
-function startFilm(){
-  const F0 = filmData();
-  if (film.D !== D || film.home !== state.home){ film.D = D; film.home = state.home; film.year = F0.y0; film.rate = 1; }
-  $('#fmRate').textContent = film.rate + '×';
-  $('#fmPlay').onclick = () => playFilm(!film.on);
-  $('#fmRate').onclick = () => { film.rate = {1: 2, 2: 4, 4: .5, .5: 1}[film.rate]; $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×'; };
-  $('#fmRange').oninput = e => { film.year = +e.target.value; playFilm(false); drawFilm(); };
-  const cv = $('#filmCv');
-  cv.onpointermove = e => { const o = filmAt(e); cv.style.cursor = o ? 'pointer' : ''; o ? showTip(e, personTip(P(o.pid), o.pid !== state.home ? cap(kinship(o.pid, state.home).text) : '')) : hideTip(); };
-  cv.onclick = e => { const o = filmAt(e); if (o){ playFilm(false); openProfile(o.pid); } };
-  new ResizeObserver((_, ro) => cv.isConnected ? drawFilm() : ro.disconnect()).observe(cv);
-  playFilm(false); drawFilm();
+function renderFilm(opts = {}){
+  if (film.D !== D){ film.D = D; film.year = null; film.rate = 1; }
+  const F0 = filmData(); lastBounds = {x1: 0, y1: 0, x2: F0.W, y2: F0.H};
+  $('#fmRange').min = F0.y0; $('#fmRange').max = F0.y1; $('#fmRate').textContent = '1×'; film.rate = 1;
+  renderLegend([...F0.by.keys()]); applyHL(); applyTT(); filmState();
+  if (opts.fit) animateCam(fitFilm()); else if (opts.initial || opts.reroot || opts.refit) animateCam(film.year == null ? fitFilm() : filmFollow(), 0);
+  flushCam();
 }
+// the whole family fills the screen; while playing, the full width and the latest generations
+function fitFilm(){ const {w, h} = viewSize(), F0 = filmData(), k = Math.max(.02, (h - 200) / F0.H), ax = (w - 90) / F0.W / k; return {x: 45, y: 110, k, ax}; }
+function filmFollow(){ const {w, h} = viewSize(), F0 = filmData(), k = (h - 210) / (FILM_SPAN * FILM_Y), px = Math.min(45, w * .06); return {x: px, y: h - 160 - (film.year - F0.y0) * FILM_Y * k, k, ax: (w - 2 * px) / F0.W / k}; }
+function filmState(){
+  const F0 = filmData(), y = film.year;
+  $('#fmPlay').textContent = film.on ? 'Pause' : y == null || y >= F0.y1 ? 'Play' : 'Resume'; $('#fmAll').setAttribute('aria-pressed', y == null);
+}
+function filmYear(y){ stopCam(); film.year = y; film.follow = true; Object.assign(cam, filmFollow()); filmState(); applyCam(); }
+function startFilm(){ if (prefs.view !== 'film' || state.page) prefs.view === 'film' ? closePage() : setView('film'); film.year = null; playFilm(true); }
 function playFilm(on){
+  if (!on && !film.on) return;
   cancelAnimationFrame(film.raf); film.on = on;
-  const b = $('#fmPlay'), F0 = filmData(); if (on && film.year >= F0.y1) film.year = F0.y0;
-  if (b) b.textContent = on ? 'Pause' : film.year <= F0.y0 ? 'Play the film' : film.year >= F0.y1 ? 'Play again' : 'Play';
-  if (!on) return;
-  film.last = performance.now();
+  if (!on){ filmState(); return; }
+  const F0 = filmData(); if (film.year == null || film.year >= F0.y1) film.year = F0.y0;
+  stopCam(); hideTip(); film.follow = true; film.at = {...cam}; film.last = performance.now(); filmState();
   const run = t => {
-    if (!film.on || state.page?.k !== 'film' || !D){ film.on = false; return; }
-    const F1 = filmData(), speed = clamp((F1.y1 - F1.y0) / 75, 2, 12) * film.rate; // about a minute and a quarter
-    film.year = Math.min(F1.y1, film.year + Math.min(100, t - film.last) / 1000 * speed); film.last = t;
-    drawFilm();
+    if (!film.on) return;
+    if (prefs.view !== 'film' || state.page || !D){ playFilm(false); return; }
+    const F1 = filmData(), dt = clamp(t - film.last, 0, 100), speed = clamp((F1.y1 - F1.y0) / 75, 2, 12) * film.rate; // about a minute and a quarter
+    film.year = Math.min(F1.y1, film.year + dt / 1000 * speed); film.last = t;
+    if (['x', 'y', 'k'].some(c => cam[c] !== film.at[c])) film.follow = false; // moved by hand: leave the camera alone
+    if (film.follow){ const to = filmFollow(), e = reduced ? 1 : 1 - Math.exp(-dt / 60); for (const c in to) cam[c] += (to[c] - cam[c]) * e; film.at = {...cam}; }
+    flushCam();
     if (film.year >= F1.y1) playFilm(false); else film.raf = requestAnimationFrame(run);
   };
   film.raf = requestAnimationFrame(run);
 }
-// the present is near the bottom; the past rises and grows faint
-function filmView(){ const c = $('#filmCv'), w = c.clientWidth, h = c.clientHeight, px = Math.min(28, w * .06); return {c, w, h, X: o => px + o.x * (w - 2 * px), Y: y => h - 150 - (film.year - y) * (h - 210) / FILM_SPAN}; }
-function filmAt(e){
-  const v = filmView(), r = v.c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let best = null, bd = 14;
-  for (const o of filmData().ps){ if (o.s > film.year) break; const y = v.Y(o.s); if (Math.abs(y - my) > 14) continue; const d = Math.hypot(v.X(o) - mx, y - my); if (d < bd){ bd = d; best = o; } }
-  return best;
+$('#fmPlay').onclick = () => playFilm(!film.on);
+$('#fmRate').onclick = () => { film.rate = {1: 2, 2: 4, 4: .5, .5: 1}[film.rate]; $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×'; };
+$('#fmRange').oninput = e => { playFilm(false); filmYear(+e.target.value); };
+$('#fmAll').onclick = () => { playFilm(false); film.year = null; film.follow = false; filmState(); animateCam(fitFilm()); };
+function filmVisible(pid, close){ // bring someone's light into view
+  const o = filmData().by.get(pid); if (!o) return;
+  const F0 = filmData(), {w, h} = viewSize(), y = (o.s - F0.y0) * FILM_Y, px = cam.x + o.x * F0.W * kxOf(cam.k), py = cam.y + y * cam.k;
+  if (close || px < 30 || px > w - 70 || py < 50 || py > h - 90) animateCam(camFor(o.x * F0.W, y, close ? Math.max(cam.k, 2) : cam.k));
 }
-const filmGlow = {};
-function glowOf(i){ // one soft light per colour, drawn once
-  if (filmGlow[i]) return filmGlow[i];
-  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 64;
-  const g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, FILM_COL[i]); g.addColorStop(.25, FILM_COL[i] + '66'); g.addColorStop(1, FILM_COL[i] + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
-  return filmGlow[i] = c;
+function hitFilm(mx, my){
+  const F0 = filmData(), kx = F0.W * kxOf(cam.k), yr = film.year ?? Infinity; let best = null, bd = 14;
+  for (const o of F0.ps){ if (o.s > yr) break; const dy = cam.y + (o.s - F0.y0) * FILM_Y * cam.k - my; if (Math.abs(dy) > 14) continue; const d = Math.hypot(cam.x + o.x * kx - mx, dy); if (d < bd){ bd = d; best = o; } }
+  return best && {pid: best.pid};
+}
+const filmGlow = new Map();
+function glowOf(col){ // one soft light per colour, drawn once
+  let c = filmGlow.get(col); if (c) return c;
+  c = document.createElement('canvas'); const x = c.getContext('2d'); c.width = c.height = 64; x.fillStyle = col; x.fillRect(0, 0, 64, 64);
+  const g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, '#000'); g.addColorStop(.25, '#0006'); g.addColorStop(1, '#0000'); x.globalCompositeOperation = 'destination-in'; x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  filmGlow.set(col, c); return c;
+}
+let trailMemo = {};
+function filmTrail(){ // from the selected person back to the home person, or the highlighted path
+  if (state.hl) return state.hl.pairs || [];
+  if (trailMemo.f !== state.focus || trailMemo.h !== state.home || trailMemo.D !== D){ const t = trailPath(); trailMemo = {f: state.focus, h: state.home, D, pairs: t.slice(1).map((v, i) => [t[i], v])}; }
+  return trailMemo.pairs;
 }
 function drawFilm(){
-  if (!$('#filmCv') || !D) return;
-  const F0 = filmData(), v = filmView(), {c, w, h, X, Y} = v, yr = film.year, r = Math.min(devicePixelRatio || 1, 3); if (!w || !h) return;
-  if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)){ c.width = Math.round(w * r); c.height = Math.round(h * r); }
-  const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
-  const top = yr - FILM_SPAN * 1.15, dim = y => clamp((y - top) / 50, 0, 1), grow = y => clamp((yr - y) / 2.5, 0, 1);
-  g.font = `500 12px ${FF}`; g.textAlign = 'left';
-  for (let y = Math.ceil(Math.max(top, F0.y0) / 25) * 25; y <= yr; y += 25){ g.globalAlpha = .12 * dim(y); g.fillStyle = '#fff'; g.fillRect(0, Y(y), w, 1); if (Y(y) > 150){ g.globalAlpha = .5 * dim(y); g.fillText(y, 10, Y(y) - 5); } }
-  let near = 0; for (const o of F0.ps) if (o.s >= top && o.s <= yr && yr <= o.e) near++;
-  const crowd = near > 500; g.lineWidth = crowd ? 1 / r : 1.2; g.lineCap = crowd ? 'butt' : 'round'; // hairlines are far cheaper to draw
-  const paths = new Map(), pathFor = (col, al) => { const q = Math.ceil(al * 12), key = col + q; let e = paths.get(key); if (!e) paths.set(key, e = {col, al: q / 12, p: new Path2D()}); return e.p; };
+  const {w, h} = paintFrame(), g = ctx, F0 = filmData(), all = film.year == null, yr = film.year ?? Infinity, kx = F0.W * kxOf(cam.k), ky = FILM_Y * cam.k;
+  const X = o => cam.x + o.x * kx, Y = y => cam.y + (y - F0.y0) * ky, off = (x, y) => x < -40 || x > w + 40 || y < -40 || y > h + 40;
+  const old = yr - FILM_SPAN * 1.15, faint = film.follow ? 0 : .5, dim = y => all ? 1 : clamp((y - old) / 50, faint, 1), grow = y => all ? 1 : clamp((yr - y) / 2.5, 0, 1);
+  const lit = o => all || yr <= o.e, hl = state.hl && state.hl.pids, hi = o => hl && !hl.has(o.pid) ? .18 : 1;
+  const vis = []; let alive = 0, near = 0;
+  for (const o of F0.ps){ if (o.s > yr) break; const l = lit(o); if (l) alive++; if (off(X(o), Y(o.s)) || !dim(o.s)) continue; vis.push(o); if (l) near++; }
+  const step = [10, 25, 50, 100, 200].find(q => q * ky > 44) || 500, last = Math.min(yr, F0.y1);
+  g.font = `500 12px ${FF}`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff';
+  for (let y = Math.ceil(F0.y0 / step) * step; y <= last; y += step){ const py = Y(y); if (py < 0 || py > h) continue; g.globalAlpha = .1; g.fillRect(0, py, w, 1); if (py > 130){ g.globalAlpha = .5; g.fillText(y, 10, py - 5); } }
+  const crowd = near > 500, paths = new Map(), pathFor = (col, al) => { const q = Math.ceil(al * 12), key = col + q; let e = paths.get(key); if (!e) paths.set(key, e = {col, al: q / 12, p: new Path2D()}); return e.p; };
+  g.lineWidth = crowd ? 1 / g.getTransform().a : 1.2; g.lineCap = crowd ? 'butt' : 'round'; // hairlines are far cheaper to draw
+  const apart = (x1, y1, x2, y2) => Math.max(x1, x2) < 0 || Math.min(x1, x2) > w || Math.max(y1, y2) < 0 || Math.min(y1, y2) > h;
   for (const {k, a, b} of F0.kids){
-    if (k.s > yr || k.s < top || (crowd && !k.anc && yr > k.e)) continue;
-    const t = grow(k.s), x1 = (X(a) + X(b)) / 2, y1 = Y(Math.max(a.s, b.s)), x2 = X(k), y2 = Y(k.s), my = (y1 + y2) / 2;
-    const q = pathFor(FILM_COL[k.col], dim(k.s) * t * (yr < k.e ? .55 : .2) * (k.anc ? 1 : .6)); q.moveTo(x1, y1); crowd ? q.lineTo(x2, y2) : q.bezierCurveTo(x1, my, x2, my, x2, y2);
+    if (k.s > yr || (crowd && !k.anc && !lit(k))) continue;
+    const x1 = (X(a) + X(b)) / 2, y1 = Y(Math.max(a.s, b.s)), x2 = X(k), y2 = Y(k.s), al = dim(k.s) * grow(k.s) * (lit(k) ? .55 : .2) * (k.anc ? 1 : .6) * hi(k); if (!al || apart(x1, y1, x2, y2)) continue;
+    const q = pathFor(filmCol(k), al), my = (y1 + y2) / 2; q.moveTo(x1, y1); crowd ? q.lineTo(x2, y2) : q.bezierCurveTo(x1, my, x2, my, x2, y2);
   }
   for (const {a, b, y} of F0.weds){
-    if (y > yr || Math.max(a.s, b.s) < top) continue;
-    const t = grow(y), ax = X(a), ay = Y(a.s), bx = X(b), by = Y(b.s), mx = (ax + bx) / 2, my = (ay + by) / 2;
-    const q = pathFor('#ffe9b0', dim(Math.max(a.s, b.s)) * (yr < a.e && yr < b.e ? .8 : .25)); q.moveTo(ax, ay); q.lineTo(ax + (mx - ax) * t, ay + (my - ay) * t); q.moveTo(bx, by); q.lineTo(bx + (mx - bx) * t, by + (my - by) * t);
+    if (y > yr || a.s > yr || b.s > yr) continue;
+    const t = grow(y), ax = X(a), ay = Y(a.s), bx = X(b), by = Y(b.s), mx = (ax + bx) / 2, my = (ay + by) / 2, al = dim(Math.max(a.s, b.s)) * (lit(a) && lit(b) ? .7 : .25) * Math.min(hi(a), hi(b)); if (!al || apart(ax, ay, bx, by)) continue;
+    const q = pathFor('#ffe9b0', al); q.moveTo(ax, ay); q.lineTo(ax + (mx - ax) * t, ay + (my - ay) * t); q.moveTo(bx, by); q.lineTo(bx + (mx - bx) * t, by + (my - by) * t);
   }
   for (const e of paths.values()){ g.globalAlpha = e.al; g.strokeStyle = e.col; g.stroke(e.p); }
-  const halo = near > 500 ? Math.max(.45, Math.sqrt(500 / near)) : 1; // smaller lights in a crowd
-  let alive = 0;
-  for (const o of F0.ps){
-    if (o.s > yr) break;
-    const lit = yr <= o.e; if (lit) alive++;
-    if (o.s < top) continue;
-    const x = X(o), y = Y(o.s), R = o.pid === state.home ? 6 : o.anc ? 3.6 : 2.4, out = lit ? 1 : clamp(1 - (yr - o.e) / 4, 0, 1), born = clamp(1 - (yr - o.s) / 3, 0, 1);
-    if (out > 0){ const s = R * (5.5 + born * 6) * halo; g.globalAlpha = dim(o.s) * out * .85; g.drawImage(glowOf(o.col), x - s, y - s, 2 * s, 2 * s); }
-    g.globalAlpha = dim(o.s) * (.32 + .68 * out); g.fillStyle = out > .5 ? '#fffdf5' : FILM_COL[o.col]; g.beginPath(); g.arc(x, y, R * (.6 + .4 * out), 0, 7); g.fill();
+  g.lineWidth = 2.4; g.strokeStyle = '#fff3cf'; g.globalAlpha = .9; g.beginPath();
+  for (const [u, v] of filmTrail()){ const a = F0.by.get(u), b = F0.by.get(v); if (!a || !b || a.s > yr || b.s > yr || apart(X(a), Y(a.s), X(b), Y(b.s))) continue; const my = (Y(a.s) + Y(b.s)) / 2; g.moveTo(X(a), Y(a.s)); g.bezierCurveTo(X(a), my, X(b), my, X(b), Y(b.s)); }
+  g.stroke();
+  const size = clamp(.55 + cam.k * .75, .75, 2), halo = size * (near > 500 ? Math.max(.35, Math.sqrt(500 / near)) : 1), R = o => (o.pid === state.root ? 6 : o.anc ? 3.6 : 2.4) * size * (crowd ? .8 : 1); // smaller lights in a crowd
+  for (const o of vis){
+    const x = X(o), y = Y(o.s), out = lit(o) ? 1 : clamp(1 - (yr - o.e) / 4, 0, 1), born = all ? 0 : clamp(1 - (yr - o.s) / 3, 0, 1), a = dim(o.s) * hi(o), rr = R(o);
+    if (out > 0){ const q = rr / size * (5.5 + born * 6) * halo; g.globalAlpha = a * out * .85; g.drawImage(glowOf(filmCol(o)), x - q, y - q, 2 * q, 2 * q); }
+    g.globalAlpha = a * (.32 + .68 * out); g.fillStyle = out > .5 ? '#fffdf5' : filmCol(o);
+    if (rr < 1.6) g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); else { g.beginPath(); g.arc(x, y, rr * (.6 + .4 * out), 0, 7); g.fill(); }
   }
-  g.globalAlpha = 1;
-  const Yr = Math.floor(yr), said = []; for (let i = F0.evs.length - 1; i >= 0 && said.length < 3; i--){ const e = F0.evs[i]; if (e.y <= Yr && e.y > Yr - 12) said.push(e); }
-  const wd = F0.world.filter(q => q[0] <= Yr && Yr <= Math.max(q[1], q[0] + 5)).at(-1);
+  // names: the selected person always, everybody once there is room
+  const F = F0.by.get(state.focus), named = film.on ? [] : vis.length < 160 ? [...vis].sort((a, b) => b.anc - a.anc || a.s - b.s) : [], taken = [];
+  g.textAlign = 'center';
+  if (F && F.s <= yr){ named.unshift(F); g.globalAlpha = 1; g.lineWidth = 2; g.strokeStyle = '#fff3cf'; g.beginPath(); g.arc(X(F), Y(F.s), R(F) + 5, 0, 7); g.stroke(); }
+  for (const o of named){
+    if (o === F && taken.length) continue;
+    const p = P(o.pid), big = o === F, t = big || cam.k > 2.5 ? p.name : firstName(p), x = X(o), y = Y(o.s) + R(o) + 17; g.font = `${big || o.anc ? 600 : 500} ${big ? 14 : 12.5}px ${FF}`;
+    const tw = g.measureText(t).width / 2 + 5, bx = [x - tw, y - 13, x + tw, y + (cam.k > 2.5 ? 19 : 5)]; if (taken.some(q => q[0] < bx[2] && q[2] > bx[0] && q[1] < bx[3] && q[3] > bx[1])) continue;
+    taken.push(bx); g.globalAlpha = big ? 1 : (lit(o) ? .92 : .5) * hi(o); g.lineWidth = 3.5; g.lineJoin = 'round'; g.strokeStyle = '#0b171a'; g.strokeText(t, x, y); g.fillStyle = '#eef4ee'; g.fillText(t, x, y);
+    if (cam.k > 2.5){ g.font = `400 11.5px ${FF}`; g.fillStyle = '#b8c9c0'; g.fillText(lifespan(p), x, y + 14); }
+  }
+  g.globalAlpha = 1; g.textAlign = 'left';
+  const Yr = all ? F0.y1 : Math.floor(yr), said = []; if (!all) for (let i = F0.evs.length - 1; i >= 0 && said.length < 3; i--){ const e = F0.evs[i]; if (e.y <= Yr && e.y > Yr - 12) said.push(e); }
+  const wd = !all && F0.world.filter(q => q[0] <= Yr && Yr <= Math.max(q[1], q[0] + 5)).at(-1), left = D.people.size - F0.ps.length;
   const set = (id, t) => { const el = $(id); if (el._t !== t){ el._t = t; el.innerHTML = t; } };
-  set('#fmYear', String(Yr)); set('#fmAlive', `${plural(alive, 'person', 'people')} living`); set('#fmWorld', wd ? esc(wd[2]) : '');
-  set('#fmSay', said.reverse().map(e => `<p><i>${e.y}</i> ${esc(e.t)}</p>`).join(''));
+  set('#fmYear', all ? plural(F0.ps.length, 'life', 'lives') : String(Yr));
+  set('#fmAlive', all ? (F0.ps.length ? `${F0.ps[0].s} to today` : '') + (left ? ` · ${left.toLocaleString()} not shown (no dates or not related)` : '') : `${plural(alive, 'person', 'people')} living`);
+  set('#fmWorld', wd ? esc(wd[2]) : ''); set('#fmSay', said.reverse().map(e => `<p><i>${e.y}</i> ${esc(e.t)}</p>`).join(''));
   $('#fmRange').value = Yr;
+}
+function filmSVG(){ // what the view shows, at any size
+  const F0 = filmData(), yr = film.year ?? Infinity, all = film.year == null, H = F0.H, W = Math.max(F0.W, H * 1.4), n = v => +v.toFixed(1), X = o => o.x * W, Y = y => (y - F0.y0) * FILM_Y, ids = new Map();
+  const hl = state.hl && state.hl.pids, hi = o => hl && !hl.has(o.pid) ? .18 : 1, lit = o => all || yr <= o.e, glow = c => { if (!ids.has(c)) ids.set(c, 'gl' + ids.size); return ids.get(c); };
+  let grid = '', lines = '', dots = '';
+  for (let y = Math.ceil(F0.y0 / 50) * 50; y <= Math.min(yr, F0.y1); y += 50) grid += `<path d="M0 ${n(Y(y))}H${n(W)}" stroke="#fff" stroke-opacity=".12"/><text x="0" y="${n(Y(y) - 5)}" style="font:500 12px var(--sans);fill:#b8c9c0">${y}</text>`;
+  for (const {k, a, b} of F0.kids) if (k.s <= yr){ const x1 = n((X(a) + X(b)) / 2), y1 = n(Y(Math.max(a.s, b.s))), x2 = n(X(k)), y2 = n(Y(k.s)), my = n((y1 + y2) / 2); lines += `<path d="M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}" stroke="${filmCol(k)}" stroke-opacity="${n((lit(k) ? .6 : .3) * hi(k))}"/>`; }
+  for (const {a, b, y} of F0.weds) if (y <= yr && a.s <= yr && b.s <= yr) lines += `<path d="M${n(X(a))} ${n(Y(a.s))}L${n(X(b))} ${n(Y(b.s))}" stroke="#ffe9b0" stroke-opacity="${n((lit(a) && lit(b) ? .7 : .3) * Math.min(hi(a), hi(b)))}"/>`;
+  for (const o of F0.ps) if (o.s <= yr){ const r = o.pid === state.root ? 6 : o.anc ? 3.6 : 2.4, c = filmCol(o), x = n(X(o)), y = n(Y(o.s)); dots += `<g opacity="${hi(o)}">${lit(o) ? `<circle cx="${x}" cy="${y}" r="${n(r * 5.5)}" fill="url(#${glow(c)})"/>` : ''}<circle cx="${x}" cy="${y}" r="${r}" fill="${lit(o) ? '#fffdf5' : c}"${lit(o) ? '' : ' opacity=".4"'}/></g>`; }
+  const defs = [...ids].map(([c, id]) => `<radialGradient id="${id}"><stop offset=".06" stop-color="${c}" stop-opacity=".85"/><stop offset=".25" stop-color="${c}" stop-opacity=".34"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
+  return {b: {x1: 0, y1: 0, x2: W, y2: H}, body: `<defs>${defs}</defs>${grid}<g fill="none" stroke-width="1.2">${lines}</g>${dots}`};
 }
 
 /* ---------- start ---------- */
