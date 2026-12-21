@@ -52,6 +52,16 @@ Every person has a **profile** with a life story written from the records, a fam
 
 ![Map of places](docs/map.png)
 
+**A day in their life.** Pick a person and a date: how old everyone around them was, who had died, who was on the way, who else was in town, and who could have come to dinner.
+
+![A day in their life](docs/day.png)
+
+**Open questions.** For every ancestor whose parents, birth or death are missing: what the file already hints at, couples who were in the right place at the right time, and which of your sources to try next. Save it all as a research list.
+
+**Posters.** Your ancestors as a botanical tree, a night sky or the rings of a tree, for A4 to A1 at 300 dpi or as SVG. Names and dates of living people are left out.
+
+![Poster](docs/poster.png)
+
 **Compare two files.** See what a newer copy changed, or what a cousin's file adds: people only one of them has, grouped by where they join your tree, and everyone recorded differently, side by side. Neither file is changed.
 
 ![Browse highlights](docs/browse.png)

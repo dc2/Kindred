@@ -1,0 +1,19 @@
+// Poster studio: all styles draw, nobody living is named, downloads have the right size.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`act('poster')`); await sleep(600); await shot('page');
+  const only = async (name, js) => { await ev(`${js}; document.body.insertAdjacentHTML('beforeend', '<img id=big style="position:fixed;inset:0;z-index:99;height:100vh;width:auto;background:#fff">'); $('#big').src = URL.createObjectURL(new Blob([posterSVG(state.home).text], {type: 'image/svg+xml'}))`); await sleep(500); await shot(name); await ev(`$('#big').remove()`); };
+  await send('Emulation.setDeviceMetricsOverride', {width: 1000, height: 1414, deviceScaleFactor: 1, mobile: false});
+  for (const st of ['tree', 'sky', 'rings']) for (const g of [5, 12]){
+    await only(`${st}-${g}`, `poster.style = '${st}'; poster.gens = ${g}`);
+    await check(`${st}, ${g} generations: valid, nothing odd`, `(() => { const t0 = performance.now(), x = posterSVG(state.home), d = new DOMParser().parseFromString(x.text, 'image/svg+xml'); const body = x.text.replace(/<style>[\\s\\S]*?<\\/style>/, ''); return (!d.querySelector('parsererror') && !/NaN|undefined|Infinity/.test(body) && x.named > 10 && performance.now() - t0 < 400) || [x.named, x.total, (body.match(/.{40}(NaN|undefined|Infinity).{20}/) || [])[0], performance.now() - t0]; })()`);
+    await check(`${st}, ${g}: nobody living is named`, `(() => { const live = livingPeople(), d = new DOMParser().parseFromString(posterSVG(state.home).text, 'image/svg+xml'), t = [...d.querySelectorAll('text,textPath,tspan')].map(x => x.textContent); const dead = new Set([...D.people.values()].filter(p => !live.has(p.id)).flatMap(p => [p.name, firstName(p) + ' ' + p.surname])); return [...ancestorsDist(state.home).keys()].filter(i => i !== state.home && live.has(i)).every(i => dead.has(P(i).name) || !t.some(x => x.includes(P(i).name))); })()`);
+    console.log(st, g, await ev(`(x => x.named + ' of ' + x.total + ' named')(posterSVG(state.home))`));
+  }
+  await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: 1, mobile: false}); await ev(`refreshPage()`);
+  await check('the rings do not give away the year of anyone living', `(() => { poster.style = 'rings'; poster.gens = 5; const live = [...ancestorsDist(state.home).keys()].filter(i => livingPeople().has(i)), a = posterSVG(state.home).text, was = live.map(i => { const d = birthOf(P(i)), y = d.y; d.y = Math.ceil(y / 10) * 10 - 3; return [d, y]; }), b = posterSVG(state.home).text; was.forEach(([d, y]) => d.y = y); return live.length > 1 && a === b; })()`);
+  await check('A4 at 300 dpi', `(async () => { const r = await svgToPNG(posterSVG(state.home), Math.round(21 / 2.54 * 300) / 1000); return r.w === 2480 && Math.abs(r.h - 3507) < 2 && r.blob.size > 1e5 || [r.w, r.h]; })()`);
+  await ev(`(t => { t.value = 'Hello <b>&'; t.dispatchEvent(new Event('input', {bubbles: true})); })($('#psTitle'))`); await sleep(500); await check('own title, escaped', `poster.ex.text.includes('Hello &lt;b&gt;&amp;') && $('#psImg').naturalWidth === 1000`);
+  await ev(`openPoster(allCases()[0].p.id)`); await check('someone without parents', `pageEl.textContent.includes('No ancestors yet')`); await ev(`goBack()`); await sleep(200); await check('Back', `state.page.k === 'poster' && state.page.id === state.home`);
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await sleep(200); await check('fits a phone', `pageEl.scrollWidth <= innerWidth`); await shot('phone');
+};
