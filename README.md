@@ -1,0 +1,104 @@
+# Kindred
+
+**Your family tree, beautifully laid out.** Kindred is a modern viewer for GEDCOM files, the format that nearly every genealogy program can export. It is a single HTML file: nothing to install, no account, and your family data stays on your computer.
+
+![The family tree with the details panel](docs/tree.png)
+
+## Try it
+
+1. Download [`index.html`](index.html) (or clone this repository).
+2. Open it in an up-to-date browser. Kindred is tested in Chromium, so Chrome and Edge are the safest choice.
+3. Choose **Open GEDCOM file**, drop a `.ged` file on the page, or pick **Explore a sample family** to look around first.
+
+The sample is a fictional family of 951 people with ancestors over 17 generations. It is also available as a file: [`sample/kindred-sample.ged`](sample/kindred-sample.ged).
+
+To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, RootsMagic, Family Tree Maker, MacFamilyTree or whichever program you use.
+
+## What you can do
+
+### See the whole family
+
+| View | What it is good for |
+| --- | --- |
+| **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. |
+| **Fan chart** | Up to 20 generations of ancestors in rings, coloured by grandparent line. |
+| **Timeline** | Everyone's life as a bar, so you can see who lived at the same time. |
+| **Pedigree** | One column per generation, for following long lines far back. |
+
+![Fan chart](docs/fan.png)
+
+### Get to know each person
+
+Every person has a **profile** with a life story written from the records, a family chart, their life events next to what was happening in the world, the places they lived, and the lives of the people around them.
+
+![Profile page](docs/profile.png)
+
+![The lives around one person](docs/lifetimes.png)
+
+### Browse the file
+
+**Browse** lists people, surnames, places and sources, all linked to each other. Open a village to see everyone who was born, married or died there, or a church book to see who it documents. **Highlights** shows records, coming anniversaries and someone new to meet.
+
+![Browse highlights](docs/browse.png)
+
+### And more
+
+- **Never get lost.** A trail shows the line from the home person to where you are. **Back** undoes any step, and **Overview** takes you home.
+- **How are they related?** Pick two people to see the relationship and the path between them, including in-laws and step-family.
+- **Direct lines and ancestor list.** Follow the father's, mother's or longest line, and save numbered ancestors as CSV.
+- **Colour by** birth century, birthplace, surname, lifespan or completeness of the record.
+- **Time travel.** Pick a year and see who was alive.
+- **Research checks.** Impossible dates, possible duplicates and the ends of lines still to research.
+- **Export** any view as SVG or PNG.
+- **Photos.** Link a folder of pictures and they appear with the people they belong to.
+- Light and dark appearance, and a layout for phones.
+
+![Pedigree view](docs/pedigree.png)
+
+## Keyboard shortcuts
+
+| Key | Action | Key | Action |
+| --- | --- | --- | --- |
+| `/` | Search people, places, surnames | `Backspace` | Back |
+| `H` | Overview | `P` | Open or close the profile |
+| `B` | Browse | `1` – `4` | Tree, fan chart, timeline, pedigree |
+| `↑` / `⇧ ↑` | Father / mother | `↓` | Back toward the home person |
+| `L` | Direct lines | `A` | Ancestor list |
+| `T` | Time travel | `E` | Export the view |
+
+Press `?` in the app for all of them.
+
+## Privacy
+
+Your GEDCOM file is read inside the browser and is never uploaded. The last file you opened, your stars and your settings are kept in the browser's own storage, so Kindred can pick up where you left off. **Close file** in the menu removes the stored file.
+
+The page loads its two fonts from Google Fonts. That request contains no family data, and without a connection Kindred falls back to the fonts on your computer. If your GEDCOM file refers to photos by web address, the browser loads them from there.
+
+## Good to know
+
+- Kindred is a viewer: it never changes your file.
+- It reads UTF-8, UTF-16, ANSEL and Windows-1252 files, and copes with many of the quirks of older exporters.
+- Large files are fine. It is tested with more than 8,000 people.
+- Life stories are put together from the facts in the file by simple rules, in English. No AI service is involved.
+- World events come from a short built-in list covering mainly Europe and North America.
+
+## For developers
+
+Everything is in `index.html`: plain HTML, CSS and JavaScript with no build step and no dependencies.
+
+```
+index.html              the app, including the embedded sample
+sample/                 the sample family as a .ged file
+tools/make-sample.mjs   generates the sample
+tools/test/             browser tests and timings
+```
+
+Run the tests with Node.js 22 or newer, Python 3 and Chromium on the path:
+
+```sh
+tools/test/check.sh          # syntax and parser, a second or two
+tools/test/all.sh            # everything in headless Chromium, under a minute
+tools/test/run.sh pages      # one suite, with screenshots in tools/test/out/pages/
+```
+
+[`CLAUDE.md`](CLAUDE.md) describes how the code is organised and the rules it follows.
