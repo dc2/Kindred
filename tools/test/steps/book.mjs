@@ -1,0 +1,19 @@
+// Family book: right people, nothing about the living, and it prints.
+import {writeFileSync} from 'fs';
+import {execSync} from 'child_process';
+export default async ({ev: ev0, shot, sleep, send, out}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`act('book')`); await sleep(300); await shot('1-tools'); await ev(`$('#bk-3').scrollIntoView()`); await sleep(200); await shot('2-chapter');
+  await check('six generations, chapters without anyone to tell about left out', `pageEl.querySelectorAll('.bk-p').length === slotTree(state.home, 5).gens.filter(g => !g.every(s => livingPeople().has(s.pid))).flat().length`);
+  await check('no living person is named', `(() => { const living = livingPeople(), dead = new Set([...D.people.values()].filter(p => !living.has(p.id)).map(p => p.name)); const t = pageEl.querySelector('.book').textContent.replace(P(state.home).name, ''); return [...living].map(P).filter(p => !dead.has(p.name) && t.includes(p.name)).map(p => p.name).join() || true; })()`);
+  await check('no buttons or dead links in it', `!pageEl.querySelector('.book button') && [...pageEl.querySelectorAll('.book a')].every(a => pageEl.querySelector(a.getAttribute('href')))`);
+  const pdf = await send('Page.printToPDF', {preferCSSPageSize: true, printBackground: true}); const data = pdf?.result?.data || pdf?.data; if (data) writeFileSync(new URL('../out/book/book.pdf', import.meta.url), Buffer.from(data, 'base64')); console.log(data ? 'ok   printed' : 'FAIL no pdf');
+  const text = execSync('pdftotext -layout book.pdf -', {cwd: new URL('../out/book/', import.meta.url)}).toString(), first = text.split('\f')[0].trim();
+  console.log(first.startsWith('A family history') && !/Search name|Open profile|Print or save/.test(text) ? 'ok   only the book is printed' : 'FAIL page 1: ' + first.slice(0, 200));
+  await check('download stands alone', `(() => { const d = bookDoc(state.home).text; return d.startsWith('<!DOCTYPE') && !d.includes('<script') && !/https?:/.test(d.replace(/<style>.*?<\\/style>/gs, '')) && d.includes('@font-face'); })()`);
+  await ev(`$('#bkHide').click()`); await sleep(200); await check('living can be included', `pageEl.querySelector('.book').textContent.includes(fatherOf(P(state.home)).name)`); await ev(`$('#bkHide').click()`);
+  await ev(`$('#bkGens').value = $('#bkGens').options.length; $('#bkGens').dispatchEvent(new Event('change', {bubbles: true}))`); await sleep(300); console.log('all generations:', await ev(`(() => { const t = performance.now(); refreshPage(); return pageEl.querySelectorAll('.bk-p').length + ' entries, ' + Math.round(performance.now() - t) + ' ms'; })()`));
+  const G = ['0 HEAD','0 @K@ INDI','1 NAME Kid /Oak/','1 BIRT','2 DATE 1990','1 FAMC @F@','0 @D@ INDI','1 NAME Dad /Oak/','1 BIRT','2 DATE 1950','1 DEAT','2 DATE 2001','1 OCCU Baker','1 NOTE Kid Oak wrote this','1 FAMS @F@','0 @M@ INDI','1 NAME Mum /Elm/','1 BIRT','2 DATE 1955','1 FAMS @F@','0 @F@ FAM','1 HUSB @D@','1 WIFE @M@','1 CHIL @K@','1 MARR','2 DATE 3 MAY 1980','2 PLAC Secretchurch','0 TRLR'];
+  await ev(`loadText(${JSON.stringify(G.join('\n'))}, 'small.ged', {save: false})`); await sleep(300); await ev(`openBook('@D@')`); await check('a wedding with someone living is not told', `(t => t.includes('was married') && !/Mum|Secret|1980|Kid/.test(t) || t)(pageEl.querySelector('.book').textContent)`); await ev(`act('sample')`); await sleep(500); await ev(`openBook()`); await sleep(200);
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await sleep(200); await check('fits a phone', `pageEl.scrollWidth <= innerWidth`); await ev(`$('#bk-2').scrollIntoView()`); await sleep(100); await shot('phone');
+};

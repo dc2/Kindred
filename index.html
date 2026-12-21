@@ -642,6 +642,23 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 .pt-l button{position:relative;padding:8px 13px;border:1px solid var(--cardline);border-left:3px solid var(--c);border-radius:10px;background:var(--card);text-align:left;cursor:pointer}.pt-l button:hover{border-color:var(--brand-ink)}.pt-l button b,.pt-l button span{display:block;line-height:1.3}.pt-l button span{font-size:13px;color:var(--muted)}
 .pt-l button+button::before{content:"";position:absolute;left:-20px;top:50%;width:14px;height:1.5px;background:var(--line)}
 .pt-m figcaption span{flex:1;text-align:center}
+
+/* ---------- family book ---------- */
+.bk-tools{padding-bottom:26px!important}.bk-o{display:flex;flex-direction:column;gap:2px;margin:0 0 20px}.bk-o .chk{margin:6px 0}.bk-o select{margin-left:8px;height:38px;padding:0 10px;border:1px solid var(--cardline);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+@media print{body:has(.page:not([hidden]) .book) :not(:has(.book),.book,.book *){display:none!important}
+  body:has(.page:not([hidden]) .book) :has(.book){display:block!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;background:none!important;padding:0!important;margin:0!important}}
+</style>
+<style id="bookcss">
+.book{max-width:720px;margin:0 auto 60px;padding:0 64px 60px;background:#fff;color:#1c211d;font:400 16.5px/1.6 var(--serif);box-shadow:0 1px 3px #0002,0 18px 50px #0001;color-scheme:light;counter-reset:none}
+.book a{color:inherit;text-decoration:none}.book a:hover{text-decoration:underline}.book h1,.book h2,.book h3{font-family:var(--serif);color:#1c211d;margin:0;text-wrap:balance}
+.bk-cover{min-height:760px;display:flex;flex-direction:column;justify-content:center}.bk-cover h1{font-size:54px;line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:14px 0 22px}.bk-cover p{margin:0;font-size:19px}
+.bk-toc{padding:40px 0}.book h2{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.01em}.bk-toc ol{list-style:none;margin:22px 0;padding:0}.bk-toc li{display:flex;justify-content:space-between;gap:20px;padding:8px 0;border-bottom:1px solid #d9ddd8}.bk-toc li span,.bk-s,.bk-c header p{font:400 13.5px/1.5 var(--sans);color:#5c665e}
+.bk-c>header{padding:56px 0 20px}.bk-c>header p{margin:0 0 4px}.bk-p{padding:14px 0 6px;content-visibility:auto;contain-intrinsic-size:auto 260px}.bk-p h3{font-size:21px;line-height:1.25;font-weight:600;position:relative}.bk-p h3 i{font:500 13px/1 var(--sans);color:#5c665e;margin-right:10px}.bk-p h3 span{font:400 14px var(--sans);color:#5c665e;margin-left:10px;white-space:nowrap}
+.bk-p p{margin:.5em 0}.bk-p sup{font:500 10.5px/0 var(--sans);color:#5c665e;margin-left:1px}.bk-n{padding-left:16px;border-left:2px solid #d9ddd8;font-style:italic}
+.bk-i>div{columns:2;column-gap:34px;font:400 13.5px/1.5 var(--sans)}.bk-i p{margin:0 0 12px;break-inside:avoid-column}.bk-i b,.bk-i span{display:block}.bk-i em{font-style:normal;color:#5c665e}.bk-src{font:400 14px/1.6 var(--sans);padding-left:26px}
+@media (max-width:720px){.book{padding:0 20px 40px}.bk-cover{min-height:70vh}.bk-cover h1{font-size:38px}.bk-i>div{columns:1}}
+@media print{@page{size:A4;margin:22mm 20mm}html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+  .book{max-width:none;margin:0;padding:0;box-shadow:none;font-size:11pt}.bk-cover{display:block;min-height:0;padding-top:80mm;break-after:page}.bk-toc,.bk-c{break-after:page}.bk-c:last-child{break-after:auto}.bk-c>header{padding-top:0}.bk-p{content-visibility:visible;break-inside:avoid;orphans:3;widows:3}.bk-p h3{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -689,6 +706,7 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
         <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
         <button data-act="checks" role="menuitem" data-need="file">Research checks</button>
         <button data-act="stats" role="menuitem" data-need="file">Statistics</button>
+        <button data-act="book" role="menuitem" data-need="file">Family book…</button>
         <button data-act="export" role="menuitem" data-need="file">Download image… <kbd>E</kbd></button>
         <button data-act="share" role="menuitem" data-need="file">Share safely…</button>
         <button data-act="sample" role="menuitem">Load sample family</button>
@@ -22025,6 +22043,7 @@ function act(a){
   else if (a === 'relate' && D) openRelate();
   else if (a === 'chain' && D) openChain();
   else if (a === 'patterns' && D) openBrowse('patterns');
+  else if (a === 'book' && D) openBook();
   else if (a === 'film' && D) startFilm();
   else if (a === 'checks' && D) showChecks();
   else if (a === 'lines' && D) showLines();
@@ -22735,7 +22754,7 @@ function when(d){
 }
 const at = pl => pl ? ` in ${esc(pl)}` : '';
 const plink = p => `<button class="link" data-go="${esc(p.id)}">${esc(p.name)}</button>`;
-function storyOf(p){
+function storyOf(p, hide){ // hide: living people whose weddings are not told
   const NOW = new Date().getFullYear();
   const first = (p.given || '').split(' ')[0] || p.name;
   const he = p.sex === 'M' ? 'he' : p.sex === 'F' ? 'she' : first;
@@ -22784,7 +22803,9 @@ function storyOf(p){
   fams.forEach((fm, i) => {
     const sp = spouseIn(fm, p.id) ? P(spouseIn(fm, p.id)) : null, md = fm.marriage?.date;
     let t = '';
-    if (sp){
+    const priv = sp && hide && hide.has(sp.id);
+    if (priv) t = `${cap(he)} was married${i ? ' again' : ''}.`;
+    else if (sp){
       const a = atAge(md);
       t = `${i ? 'Later, ' + (a ? a + ', ' : '') + he : (a ? cap(a) + ', ' + he : cap(he))} married ${plink(sp)}${md ? ' ' + when(md) : ''}${at(fm.marriage?.place)}.`;
     }
@@ -22793,7 +22814,7 @@ function storyOf(p){
       const who = sp ? 'They' : cap(he);
       t += ` ${who} had ${numw(kids.length)} ${kids.length === 1 ? 'child' : 'children'}${kids.length <= 6 ? (kids.length === 1 ? ', ' : ': ') + listJoin(kids.map(plink)) : ''}.`;
     }
-    if (fm.divorced){ const dv = fm.events.find(e => e.tag === 'DIV' || e.tag === 'ANUL'); t += ` The marriage ended in ${dv?.tag === 'ANUL' ? 'annulment' : 'divorce'}${dv?.date ? ' ' + when(dv.date) : ''}.`; }
+    if (fm.divorced && !priv){ const dv = fm.events.find(e => e.tag === 'DIV' || e.tag === 'ANUL'); t += ` The marriage ended in ${dv?.tag === 'ANUL' ? 'annulment' : 'divorce'}${dv?.date ? ' ' + when(dv.date) : ''}.`; }
     else if (sp && sp.death?.date && (!dd || sp.death.date.sort < dd.sort)){
       const a = ageAt(sp.death.date);
       t += ` ${esc((sp.given || sp.name).split(' ')[0])} died ${when(sp.death.date)}${a != null ? `, when ${he} was ${a}` : ''}.`;
@@ -23240,7 +23261,7 @@ function showAncestors(){
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
 const PAGE_TABS = {start: 'Highlights', patterns: 'Patterns', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources'};
-const pageName = g => g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const pageName = g => g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
@@ -23255,7 +23276,7 @@ function syncPage(scroll = 0){
   if (changed || scroll) pageEl.scrollTop = scroll;
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
 function closePage(){ if (!state.page) return false; step(() => { state.page = null; }); return true; }
@@ -23698,13 +23719,17 @@ function livingPeople(NOW = new Date().getFullYear()){
   }
   return new Set([...D.people.values()].filter(p => !p.deceased && (latest.get(p.id) ?? Infinity) > cut).map(p => p.id));
 }
-const PRIVATE_TAGS = new Set(['NOTE', 'SNOTE', 'OBJE', 'TEXT']);
-function safeCopy({mode = 'mask', notes = false} = {}){
-  const recs = parseTree(state.text), living = livingPeople(), gone = new Set(), stats = {living: living.size, notes: 0, named: 0};
+// does a text name one of these people?
+function namesIn(living){
   // names to look for in free text: the first given name together with the surname
   const names = new Map();
   for (const id of living) for (const n of P(id).names){ const g = norm(n.given).split(/[\s.]+/)[0], s = norm(n.surname); if (g && s) (names.get(g) || names.set(g, new Set()).get(g)).add(s); }
-  const mentions = t => { const x = norm(t); if (!names.size || !x) return false; for (const w of new Set(x.split(/[^\p{L}\p{N}]+/u))) if (names.has(w)) for (const s of names.get(w)) if (new RegExp(`(^|[^\\p{L}])${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(x)) return true; return false; };
+  return t => { const x = norm(t); if (!names.size || !x) return false; for (const w of new Set(x.split(/[^\p{L}\p{N}]+/u))) if (names.has(w)) for (const s of names.get(w)) if (new RegExp(`(^|[^\\p{L}])${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(x)) return true; return false; };
+}
+const PRIVATE_TAGS = new Set(['NOTE', 'SNOTE', 'OBJE', 'TEXT']);
+function safeCopy({mode = 'mask', notes = false} = {}){
+  const recs = parseTree(state.text), living = livingPeople(), gone = new Set(), stats = {living: living.size, notes: 0, named: 0};
+  const mentions = namesIn(living);
   const leaf = (tag, value) => ({tag, value, xref: null, kids: null}), ptr = k => isPtr(k.value) ? k.value.trim() : null, pub = new Set();
   const members = r => r.kids?.filter(k => ['HUSB', 'WIFE', 'CHIL'].includes(k.tag) && ptr(k)) || [];
   if (mode === 'drop'){ for (const id of living) gone.add(id);
@@ -24012,6 +24037,66 @@ function patternsPage(){
     ${nM >= 60 ? `<h2>Birthdays through the year</h2><p class="hint">${MONTH_FULL[hi]} has the most birthdays (${top}), ${MONTH_FULL[lo]} the fewest (${t.months[lo]}).</p><figure class="hist pt-m"><div>${t.months.slice(1).map((v, i) => `<i style="height:${(v / top * 100).toFixed(1)}%" data-tip="${MONTH_FULL[i + 1]}: ${plural(v, 'birthday')}"></i>`).join('')}</div><figcaption>${MN.slice(1).map(m => `<span>${m}</span>`).join('')}</figcaption></figure>` : ''}
     <div class="two even">${boxes.join('')}</div>`;
 }
+
+/* =====================================================================
+   Family book — the ancestors, chapter by chapter, ready to print
+   ===================================================================== */
+const pageFrame = (title, body, extra = '') => `<nav class="pnav top"><div class="wrap"><div class="chips"><b class="pt">${title}</b></div>${extra}${closeBtn()}</div></nav>${body}`;
+const book = {gens: 6, hide: true, src: true}, BOOK_MAX = 2000;
+function openBook(id = state.focus){ if (D) step(() => { state.page = {k: 'book', id}; }); }
+const elderWord = g => g === 0 ? 'Where it begins' : g === 1 ? 'Parents' : g === 2 ? 'Grandparents' : g === 3 ? 'Great-grandparents' : `${g - 2}× great-grandparents`;
+function bookOf(id){
+  const living = book.hide ? livingPeople() : new Set(), {gens} = slotTree(id, book.gens - 1), no = new Map(), srcs = new Map(), root = P(id);
+  for (const gen of gens) for (const s of gen) if (!no.has(s.pid)) no.set(s.pid, s.n);
+  const text = html => tidy(html.replace(/<button class="link" data-go="([^"]*)">([^<]*)<\/button>/g, (_, i, n) => { const pid = [i, i.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')].find(x => D.people.has(x)); return living.has(pid) ? '(living)' : no.has(pid) && pid !== id ? `${n}<sup>${no.get(pid)}</sup>` : n; }));
+  const tidy = t => t.replace(/(: |, )\(living\)((, | and )\(living\))*\./g, '.'); // nothing but living children: the number says enough
+  const named = book.hide ? namesIn(living) : () => false;
+  const cite = p => { if (!book.src) return ''; const t = [...new Set(srcsOf(p).map(x => sourceIndex().get(D.cites.get(x)?.id)?.title || x))].filter(x => !named(x)); for (const x of t) if (!srcs.has(x)) srcs.set(x, srcs.size + 1); return t.length ? `<p class="bk-s">Sources: ${t.map(x => srcs.get(x)).sort((a, b) => a - b).join(', ')}</p>` : ''; };
+  let count = 0, hidden = 0;
+  const chapters = gens.map((gen, g) => {
+    const known = gen.length, yrs = yearsText(gen.filter(s => !living.has(s.pid)).map(s => byYear(P(s.pid))));
+    const body = gen.map(s => {
+      const p = P(s.pid), first = no.get(s.pid) === s.n;
+      if (living.has(s.pid)){ hidden++; return `<section class="bk-p"><h3><i>${s.n}</i>Living</h3></section>`; }
+      if (!first) return `<section class="bk-p"><h3><i>${s.n}</i>${esc(p.name)}</h3><p class="bk-s">Also number ${no.get(s.pid)}, where the story is told.</p></section>`;
+      count++;
+      const notes = book.hide ? '' : p.notes.map(n => `<p class="bk-n">${esc(n)}</p>`).join('');
+      return `<section class="bk-p"><h3><i>${s.n}</i>${esc(p.name)}<span>${esc(lifespan(p))}</span></h3>${text(storyOf(p, living))}${notes}${cite(p)}</section>`;
+    }).join('');
+    return {g, title: elderWord(g), known, yrs, html: `<div class="bk-c" id="bk-${g}"><header><p>${g ? `Generation ${g + 1}` : ''}</p><h2>${elderWord(g)}</h2><p>${g ? `${known.toLocaleString()} of ${(2 ** g).toLocaleString()} known` : ''}${yrs && g ? `, born ${yrs}` : ''}</p></header>${body}</div>`};
+  });
+  const told = chapters.filter(c => !gens[c.g].every(s => living.has(s.pid)));
+  const idx = [...no].filter(([pid]) => !living.has(pid)).map(([pid, n]) => ({p: P(pid), n})).sort((a, b) => (a.p.surname || '~').localeCompare(b.p.surname || '~') || a.p.given.localeCompare(b.p.given));
+  const by = new Map(); for (const x of idx){ const k = x.p.surname || 'Without a surname'; (by.get(k) || by.set(k, []).get(k)).push(x); }
+  const title = `The ancestors of ${root.name}`, all = yearsText(idx.map(x => byYear(x.p)));
+  const html = `<div class="bk-cover"><p>A family history</p><h1>${esc(title)}</h1><p>${plural(gens.length, 'generation')}${all ? `, ${all}` : ''}</p><p class="bk-s">${new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}</p></div>
+    <div class="bk-toc"><h2>Contents</h2><ol>${told.map(c => `<li><a href="#bk-${c.g}">${c.title}</a><span>${c.g ? `${c.known.toLocaleString()} ${c.known === 1 ? 'person' : 'people'}${c.yrs ? ', ' + c.yrs : ''}` : ''}</span></li>`).join('')}<li><a href="#bk-idx">Index of names</a></li>${book.src && srcs.size ? '<li><a href="#bk-src">Sources</a></li>' : ''}</ol>
+      <p class="bk-s">Everyone has a number. A person’s father has twice that number, and the mother twice plus one: the parents of 5 are 10 and 11. The small numbers after names lead to that person.${hidden ? ' The details of living people have been left out.' : ''}</p></div>
+    ${told.map(c => c.html).join('')}
+    <div class="bk-c bk-i" id="bk-idx"><header><h2>Index of names</h2></header><div>${[...by].map(([s, xs]) => `<p><b>${esc(s)}</b>${xs.map(x => `<span>${esc(x.p.given || x.p.name)} <em>${esc(lifespan(x.p))}</em> ${x.n}</span>`).join('')}</p>`).join('')}</div></div>
+    ${book.src && srcs.size ? `<div class="bk-c" id="bk-src"><header><h2>Sources</h2></header><ol class="bk-src">${[...srcs.keys()].map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>` : ''}`;
+  return {html, title, count, hidden};
+}
+function bookHTML(id){
+  let max = 1, n = 1; for (const gen of slotTree(id, PED.max).gens.slice(1)){ n += gen.length; if (n > BOOK_MAX) break; max++; }
+  book.gens = clamp(book.gens, 1, Math.max(1, max)); const b = bookOf(id), alive = livingPeople().has(id);
+  return pageFrame('Family book', `<div class="wrap body bk-tools"><h1>A book about ${esc(firstName(P(id)))}’s family</h1><p class="lead">${plural(b.count, 'life story', 'life stories')}, one chapter for each generation, with an index of names.</p>
+      <div class="bk-o"><label>Generations <select id="bkGens">${Array.from({length: max}, (_, i) => `<option${i + 1 === book.gens ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label>
+      <label class="chk"><input type="checkbox" id="bkHide"${book.hide ? ' checked' : ''}><span><b>Leave out the details of living people</b><br>${alive ? `Only ${esc(firstName(P(id)))}’s name on the cover stays. ` : ''}Notes are left out too, because they may mention someone living.</span></label>
+      <label class="chk"><input type="checkbox" id="bkSrc"${book.src ? ' checked' : ''}><span><b>List sources</b></span></label></div>
+      <div class="pa"><button class="btn primary" data-book="print">Print or save as PDF</button><button class="btn" data-book="save">Download as a web page</button></div></div><article class="book">${b.html}</article>`);
+}
+function bookDoc(id){ const b = bookOf(id); return {name: b.title.replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, '-') + '.html', text: `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(b.title)}</title><style>${$('#fonts').textContent}</style><style>:root{--serif:${getComputedStyle(document.documentElement).getPropertyValue('--serif')};--sans:${getComputedStyle(document.documentElement).getPropertyValue('--sans')}}body{margin:0;background:#e9ece8}${$('#bookcss').textContent}</style></head><body><article class="book">${b.html}</article></body></html>`}; }
+pageEl.addEventListener('click', async e => {
+  const a = e.target.closest('.book a'); if (a){ e.preventDefault(); pageEl.querySelector(a.getAttribute('href')).scrollIntoView(); return; }
+  const b = e.target.closest('[data-book]'); if (!b) return;
+  if (b.dataset.book === 'print'){ window.print(); return; }
+  const d = bookDoc(state.page.id); if (await download(new Blob([d.text], {type: 'text/html'}), d.name)) toast(`Saved ${d.name}`);
+});
+pageEl.addEventListener('change', e => {
+  if (e.target.id === 'bkGens') book.gens = +e.target.value; else if (e.target.id === 'bkHide') book.hide = e.target.checked; else if (e.target.id === 'bkSrc') book.src = e.target.checked; else return;
+  const id = e.target.id; refreshPage(); $('#' + id).focus();
+});
 
 /* ---------- start ---------- */
 {
