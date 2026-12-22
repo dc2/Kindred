@@ -44,7 +44,7 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Browse** lists people, surnames, places and sources, all linked to each other. Open a village to see everyone who was born, married or died there, or a church book to see who it documents. **Highlights** shows records, coming anniversaries and someone new to meet.
 
-**Find anything.** The search box looks through names, places, notes, occupations and events. Under People you can combine filters, such as farmers born between 1800 and 1850 in Sweden, then highlight them in a chart or save the list as CSV.
+**Find anything.** The search box looks through names, places, notes, occupations and events, and takes you to any page: type “calendar” or “poster”. Under People you can combine filters, such as farmers born between 1800 and 1850 in Sweden, then highlight them in a chart or save the list as CSV.
 
 **Nothing stays hidden.** Every profile ends with “In the file”: each line recorded about the person, including those Kindred has no other use for. “The file” shows which program made it, what it contains and how complete it is.
 
@@ -57,6 +57,16 @@ Every person has a **profile** with a life story written from the records, a fam
 ![A day in their life](docs/day.png)
 
 **Open questions.** For every ancestor whose parents, birth or death are missing: what the file already hints at, couples who were in the right place at the right time, and which of your sources to try next. Save it all as a research list.
+
+**Family calendar.** Birthdays, weddings and remembrance days month by month, for everyone, living people or your ancestors. Save them as an `.ics` file for your calendar app.
+
+![Family calendar](docs/calendar.png)
+
+**DNA.** Who carries the same Y-DNA or mitochondrial DNA, where someone's X-DNA can come from, and how much each living relative is expected to share. It is worked out from the tree; no DNA results are read.
+
+![DNA](docs/dna.png)
+
+**Notebook.** Write your own notes on anyone and tick them off when done. They stay in your browser and follow you to a newer copy of the file. You can save them back into a GEDCOM copy.
 
 **Posters.** Your ancestors as a botanical tree, a night sky or the rings of a tree, for A4 to A1 at 300 dpi or as SVG. Names and dates of living people are left out.
 
@@ -103,7 +113,7 @@ Right-click anything (a person, a place, the chart, the map, a photo) for what y
 
 ## Privacy
 
-Your GEDCOM file is read inside the browser and is never uploaded. The last file you opened, your stars and your settings are kept in the browser's own storage, so Kindred can pick up where you left off. **Close file** in the menu removes the stored file.
+Your GEDCOM file is read inside the browser and is never uploaded. The last file you opened, your stars, notes and settings are kept in the browser's own storage, so Kindred can pick up where you left off. **Close file** in the menu removes the stored file.
 
 Kindred needs no connection: everything, including its fonts, is in the one file. The only exception is photos. If your GEDCOM file refers to photos by web address, the browser loads them from there.
 

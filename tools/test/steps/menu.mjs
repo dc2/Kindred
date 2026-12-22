@@ -6,7 +6,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await check('no entry twice', `(a => new Set(a).size === a.length)([...menu.querySelectorAll('[data-act]')].map(b => b.dataset.act))`);
   const key = async k => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', {type, key: k, code: k}); await sleep(60); };
   await ev(`closeMenu(); menuBtn.focus()`); await key('ArrowDown'); await key('ArrowDown'); await check('arrow keys', `document.activeElement.dataset.act === 'photos' && !menu.hidden`); await key('Escape'); await check('Escape closes it', `menu.hidden && document.activeElement === menuBtn`);
-  for (const a of ['compare', 'file', 'profile', 'day', 'relate', 'clues', 'checks', 'map', 'patterns', 'film', 'chain', 'lines', 'list', 'stats', 'book', 'poster', 'export', 'share', 'keys']){
+  for (const a of ['compare', 'file', 'profile', 'day', 'relate', 'dna', 'clues', 'checks', 'notes', 'map', 'cal', 'patterns', 'film', 'chain', 'lines', 'list', 'stats', 'book', 'poster', 'export', 'share', 'keys']){
     await ev(`dlg.open && dlg.close(); film.on && playFilm(false); state.page = null; syncPage(); clearHL(); prefs.view !== 'tree' && setView('tree'); globalThis.clicked = 0; $('#cmpIn').click = () => { clicked = 1; }; menuBtn.click(); menu.querySelector('[data-act=${a}]').click()`); await sleep(120);
     await check(`${a} opens`, `menu.hidden && (!!state.page || dlg.open || !!state.hl || prefs.view === 'film' || clicked === 1)`);
   }

@@ -707,6 +707,25 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .ctx-t{padding:6px 12px 8px}.ctx-t b{display:block;font-weight:600;overflow-wrap:anywhere}.ctx-t span{font-size:13px;color:var(--muted)}
 .ctx button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;padding:7px 12px;border:0;border-radius:8px;background:none;color:inherit;text-align:left;cursor:pointer;outline:none}.ctx button:focus{background:var(--raise);box-shadow:inset 0 0 0 1px var(--cardline)}.ctx button:disabled{opacity:.45;cursor:default}.ctx hr{border:0;border-top:1px solid var(--cardline);margin:5px 8px}
 @media (pointer:coarse){.ctx button{padding:10px 12px}}
+
+/* ---------- calendar, DNA, notebook ---------- */
+.kBIRT{--k:var(--brand-ink)}.kMARR{--k:var(--accent)}.kDEAT{--k:var(--u)}
+.cal-t{display:flex;align-items:center;gap:14px}.cal-t h1{margin:0!important;min-width:min(9.5em,60vw);text-align:center}
+.cal-m{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:20px 0 16px}.cal-m button{padding:6px 2px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}.cal-m button:hover{background:var(--raise)}.cal-m [aria-current=true]{background:color-mix(in oklab,var(--brand) 12%,transparent);color:var(--brand-ink)}.cal-m i{display:block;font:500 12px var(--sans);opacity:.75}
+.cal-o{align-items:center;margin-bottom:16px}.cal-o select{height:32px;padding:0 10px;border:1px solid var(--cardline);border-radius:8px;background:var(--card);color:var(--ink);font:600 13px var(--sans)}.cal-o s{width:9px;height:9px;border-radius:50%;background:var(--k)}.cal-o [aria-pressed=false]{opacity:.55}.cal-o [aria-pressed=false] s{background:none;box-shadow:inset 0 0 0 1.5px var(--k)}.cal-o [data-calact]{margin-left:auto}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--cardline);border:1px solid var(--cardline);border-radius:12px;overflow:hidden}.cal-g em{padding:7px 10px;background:var(--raise);font:600 12.5px var(--sans);color:var(--muted)}
+.cd{display:flex;flex-direction:column;gap:3px;min-height:98px;padding:7px;border:0;background:var(--card);text-align:left}button.cd{cursor:pointer}button.cd:hover{background:var(--raise)}.cd.no{background:var(--bg)}.cd b{font-weight:600;font-size:13.5px;padding-left:3px}.cd.today b{align-self:flex-start;margin:-2px 0;padding:2px 8px;border-radius:20px;background:var(--brand);color:#fff}
+.cd span{padding:1px 6px;border-radius:5px;font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in oklab,var(--k) 13%,transparent)}.cd span.rd{font-weight:700;box-shadow:inset 2px 0 var(--k)}.cd small{font-size:12px;color:var(--muted);padding-left:6px}
+.cdh{margin:18px 0 4px!important;scroll-margin-top:66px}.tagr{font-style:normal;color:var(--accent)}
+@media (max-width:720px){.cal-m{grid-template-columns:repeat(6,1fr)}.cd{min-height:58px;padding:5px 3px;align-items:center}.cd span{width:7px;height:7px;padding:0;border-radius:50%;background:var(--k);font-size:0}.cal-o [data-calact]{margin-left:0}.cal-g em{padding:6px 0;text-align:center}}
+[aria-label="Kind of DNA"]{width:fit-content;max-width:100%;margin-top:18px;overflow-x:auto;scrollbar-width:none}.dna{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:36px;align-items:start;margin-top:22px}.dna svg{width:100%;height:auto;display:block}.dna path{stroke:var(--bg);stroke-width:1.5;cursor:pointer}.dna path:hover{stroke:var(--ink)}.dna svg text{font:600 11.5px var(--sans);fill:var(--ink);text-anchor:middle;pointer-events:none}.dna svg text.on{fill:#fff}.dna ol{margin:8px 0 18px;padding:0;list-style:none}.dna ol li{padding:7px 0;border-bottom:1px solid var(--cardline)}.dna ol small{display:block;color:var(--muted)}.dna figure{margin:0;position:sticky;top:74px}.dna figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
+@media (max-width:900px){.dna{grid-template-columns:minmax(0,1fr)}.dna figure{position:static;order:-1;max-width:460px;margin:auto}}
+.mynote{padding:14px 16px;margin:0 0 10px;border:1px solid var(--cardline);border-radius:12px;background:var(--card)}.mynote p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.mynote.done p{color:var(--muted);text-decoration:line-through}.mynote footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--muted)}.mynote h3{margin:0 0 6px!important}
+.page textarea{display:block;width:100%;min-height:84px;padding:11px 13px;border:1px solid var(--cardline);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;resize:vertical;field-sizing:content;max-height:60vh}.page textarea:focus-visible{outline:2px solid var(--brand);outline-offset:1px}.nadd .btn{margin-top:8px}
+
+
+
+
 </style>
 </head>
 <body>
@@ -754,15 +773,18 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
             <button data-act="profile" role="menuitem" data-need="file">Profile <kbd>P</kbd></button>
             <button data-act="day" role="menuitem" data-need="file">A day in their life</button>
             <button data-act="relate" role="menuitem" data-need="file">How are they related?</button>
+            <button data-act="dna" role="menuitem" data-need="file">DNA</button>
           </div>
           <div class="mg" role="group" aria-labelledby="mgFind"><h4 id="mgFind">Research</h4>
             <button data-act="clues" role="menuitem" data-need="file">Open questions</button>
             <button data-act="checks" role="menuitem" data-need="file">Research checks</button>
+            <button data-act="notes" role="menuitem" data-need="file">Notebook</button>
           </div>
         </div>
         <div class="mc">
           <div class="mg" role="group" aria-labelledby="mgSee"><h4 id="mgSee">Explore the family</h4>
             <button data-act="map" role="menuitem" data-need="file">Map of places</button>
+            <button data-act="cal" role="menuitem" data-need="file">Family calendar</button>
             <button data-act="patterns" role="menuitem" data-need="file">Family patterns</button>
             <button data-act="film" role="menuitem" data-need="file">Family film</button>
             <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
@@ -25992,6 +26014,9 @@ function act(a){
   else if (a === 'day' && D) openDay(state.page?.k === 'person' ? state.page.id : state.focus);
   else if (a === 'clues' && D) openClues();
   else if (a === 'poster' && D) openPoster();
+  else if (a === 'cal' && D) openCal();
+  else if (a === 'dna' && D) openDNA(state.page?.k === 'person' ? state.page.id : state.focus);
+  else if (a === 'notes' && D) openNotes();
   else if (a === 'patterns' && D) openBrowse('patterns');
   else if (a === 'book' && D) openBook();
   else if (a === 'film' && D) startFilm();
@@ -27212,7 +27237,7 @@ function showAncestors(){
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
 const PAGE_TABS = {start: 'Highlights', patterns: 'Patterns', people: 'People', surnames: 'Surnames', places: 'Places', map: 'Map', sources: 'Sources', file: 'The file'};
-const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'poster' ? 'poster' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'poster' ? 'poster' : g.k === 'cal' ? 'calendar' : g.k === 'dna' ? 'DNA' : g.k === 'notes' ? 'notebook' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
@@ -27227,7 +27252,7 @@ function syncPage(scroll = 0){
   if (changed || scroll) pageEl.scrollTop = scroll;
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
 function closePage(){ if (!state.page) return false; step(() => { state.page = null; }); return true; }
@@ -27427,6 +27452,7 @@ function profileHTML(p){
     add('photos', 'Photos', im.length ? `<div class="gal wide">${im.map(m => `<img src="${esc(m.u)}" alt="${esc(m.t || '')}" title="${esc(m.t || '')}" loading="lazy">`).join('')}</div>` : `<p class="missing">${plural(p.media.length, 'file')} not linked. Use <button class="link" data-act="photos">Link photo folder</button> to show photos.</p>`); }
   add('notes', 'Notes', notes.length ? `<div class="prose nt">${notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : '');
   add('sources', 'Sources', srcs.length ? `<ol class="srcs">${srcs.map(t => `<li>${srcBtn(t)}</li>`).join('')}</ol>` : '');
+  add('mine', 'My notes', mineHTML(p), '<span class="hint">Only in this browser</span>');
   const open = casesOf(p); add('open', 'Still to find', open.map(c => caseHTML(c)).join(''));
   add('record', 'In the file', recordHTML(p));
   return `<header class="hero-p s-${p.sex}"><div class="wrap">
@@ -27434,7 +27460,7 @@ function profileHTML(p){
       <div class="who"><h1>${esc(p.name)}</h1>${aka.length ? `<p class="aka">also ${esc(aka.join(', '))}</p>` : ''}
         <p class="rel">${p.id === state.home ? 'Home person' : k ? esc(cap(k.text)) + (k.side ? ` <span class="side">${esc(k.side)}</span>` : '') : ''}${p.id !== state.home ? `<small>${esc(placeLine(p.id))}</small>` : ''}</p>
         <dl>${vital.map(([l, a, b]) => `<div><dt>${l}</dt><dd>${esc(a || '')}${b ? `${a ? '<br>' : ''}${placeBtn(b)}` : ''}</dd></div>`).join('')}</dl>
-        <div class="pa"><button class="btn primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${lifeRange(p) ? `<button class="btn" data-day="0" data-who="${esc(p.id)}">A day in this life</button>` : ''}${p.id !== state.home ? '<button class="btn" data-sethome>Set as home person</button>' : ''}</div></div>
+        <div class="pa"><button class="btn primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${lifeRange(p) ? `<button class="btn" data-day="0" data-who="${esc(p.id)}">A day in this life</button>` : ''}<button class="btn" data-dnaof="${esc(p.id)}">DNA</button>${p.id !== state.home ? '<button class="btn" data-sethome>Set as home person</button>' : ''}</div></div>
       ${ringsSVG(p.id)}
     </div></header>
     <nav class="pnav"><div class="wrap"><div class="chips">${secs.map(x => `<button data-sec="${x.id}">${x.title}</button>`).join('')}</div>${closeBtn()}</div></nav>
@@ -27538,13 +27564,16 @@ function recordsOf(){
   return out;
 }
 // places and surnames offered under the search box
+const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ACT_WORDS = {cal: 'birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
   for (const [s, ps] of surnameIndex()) if (all(s)) out.push({w: ps.length, name: s, sub: `Surname · ${plural(ps.length, 'person', 'people')}`, icon: TAG, open: () => openBrowse('surnames', s)});
+  const acts = toks.join('').length < 3 ? [] : [...menu.querySelectorAll('[data-act]')].filter(b => toks.every(t => norm(b.firstChild.textContent + ' ' + (ACT_WORDS[b.dataset.act] || '')).split(/[^a-z0-9]+/).some(w => w.startsWith(t)))).slice(0, 3).map(b => ({name: b.firstChild.textContent.trim(), sub: 'Go to', icon: GO_IC, open: () => act(b.dataset.act)}));
   const sur = out.sort((a, b) => b.w - a.w).slice(0, 2), pl = [];
   for (const n of placeIndex().values()) if (all(n.name)) pl.push({w: n.pids.size, name: n.name, sub: `Place${n.up ? ' in ' + n.up : ''} · ${plural(n.pids.size, 'person', 'people')}`, icon: PIN, open: () => openBrowse('places', n.key)});
-  return sur.concat(pl.sort((a, b) => b.w - a.w).slice(0, 3));
+  return acts.concat(sur, pl.sort((a, b) => b.w - a.w).slice(0, 3));
 }
 
 /* ---------- what clicks on pages do ---------- */
@@ -27720,7 +27749,10 @@ function safeCopy({mode = 'mask', notes = false} = {}){
   const isPl = r => ['_PLAC', '_PLAC_DEFN', '_LOC'].includes(r.tag), used = new Set(), see = k => { if (k.tag === 'PLAC') used.add(placeKey(k.value)); if (ptr(k)) used.add(ptr(k)); (k.kids || []).forEach(see); };
   for (const r of out) if (!isPl(r)) see(r);
   const kept = out.filter(r => !isPl(r) || used.has(r.xref) || used.has(placeKey(r.tag === '_PLAC' ? r.value : sub(r, r.tag === '_LOC' ? 'NAME' : 'PLAC') || ''))); out.length = 0; for (const r of kept) out.push(r);
-  const lines = [], max = stats.v7 ? Infinity : 200;
+  return {text: gedText(out, stats.v7), living, stats};
+}
+function gedText(recs, v7){ // records back to GEDCOM lines
+  const lines = [], max = v7 ? Infinity : 200;
   const put = (lvl, k) => {
     const parts = String(k.value).split('\n');
     parts.forEach((t, i) => {
@@ -27734,8 +27766,8 @@ function safeCopy({mode = 'mask', notes = false} = {}){
     });
     for (const c of k.kids || []) put(lvl + 1, c);
   };
-  for (const r of out) put(0, r);
-  return {text: '\ufeff' + lines.join('\r\n') + '\r\n', living, stats};
+  for (const r of recs) put(0, r);
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
 }
 function openShare(){
   const ids = [...livingPeople()], ps = ids.map(P).sort((a, b) => (byYear(a) || 9e9) - (byYear(b) || 9e9)), unsure = ps.filter(p => !byYear(p)).length;
@@ -28697,7 +28729,7 @@ function casesOf(p){ // the open questions about one person
 const allCases = () => memo('cases:' + state.home, () => [...ancestorsDist(state.home)].flatMap(([id, v]) => casesOf(P(id)).map(c => ({...c, d: v.d}))).sort((a, b) => !!b.cand.length - !!a.cand.length || a.d - b.d || b.score - a.score));
 function caseHTML(c, full){
   const cd = c.cand.map(({f, why}) => { const ps = [f.husb, f.wife].filter(Boolean).map(P); return `<li>${listJoin(ps.map(x => `${plink(x)} (${esc(lifespan(x) || 'no dates')})`))}<small>${esc(cap(why.join('; ')))}</small></li>`; }).join('');
-  return `<article class="case s-${c.p.sex}"><header>${full ? avatar(c.p, 'sm') : ''}<div><h3>${full ? `<button class="link" data-profile="${esc(c.p.id)}">${esc(c.q)}</button>` : esc(c.q)}</h3>${full ? `<p class="hint">${esc(cap(c.d ? bloodLabel(c.d, 0, c.p.sex) : 'home person'))} · ${esc(lifespan(c.p) || 'no dates')}</p>` : ''}</div></header>${c.clues.length ? `<h4>What the file tells</h4><ul>${c.clues.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${cd ? `<h4>Worth checking</h4><ul class="cand">${cd}</ul>` : ''}<h4>Where to look</h4><ul>${c.next.join('')}</ul></article>`;
+  return `<article class="case s-${c.p.sex}"><header>${full ? avatar(c.p, 'sm') : ''}<div><h3>${full ? `<button class="link" data-profile="${esc(c.p.id)}">${esc(c.q)}</button>` : esc(c.q)}</h3>${full ? `<p class="hint">${esc(cap(c.d ? bloodLabel(c.d, 0, c.p.sex) : 'home person'))} · ${esc(lifespan(c.p) || 'no dates')}</p>` : ''}</div>${full ? `<button class="btn sm" data-notefor="${esc(c.p.id)}" style="margin-left:auto">Add note</button>` : ''}</header>${c.clues.length ? `<h4>What the file tells</h4><ul>${c.clues.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${cd ? `<h4>Worth checking</h4><ul class="cand">${cd}</ul>` : ''}<h4>Where to look</h4><ul>${c.next.join('')}</ul></article>`;
 }
 function cluesHTML(tab){
   const all = allCases(), n = countBy(all.map(c => c.k)), cnt = k => n.find(x => x[0] === k)?.[1] || 0, t = tab || 'parents', list = all.filter(c => c.k === t), hp = P(state.home), withC = list.filter(c => c.cand.length).length;
@@ -28833,7 +28865,7 @@ const cxView = () => VIEW_NAMES[prefs.view];
 function ctxPerson(pid, key){
   const p = P(pid), nm = firstName(p), charted = !state.page && !dlg.open, c = charted && prefs.view === 'tree' && (cardEls.get(key) || cardEls.get(pid)), n = c?.n, k = c && n.key, it = [];
   if (charted && shows(pid)) it.push(['Show details', () => { select(pid, {key}); setPanel(true); }]); else it.push([`Show in the ${cxView()}`, () => goTo(pid, {chart: true})]);
-  it.push(['Open profile', () => openProfile(pid)]); if (lifeRange(p)) it.push(['A day in this life', () => openDay(pid)]); if (journeys().has(pid)) it.push(['Life on the map', () => openBrowse('map', 'p:' + pid)]);
+  it.push(['Open profile', () => openProfile(pid)]); if (lifeRange(p)) it.push(['A day in this life', () => openDay(pid)]); if (journeys().has(pid)) it.push(['Life on the map', () => openBrowse('map', 'p:' + pid)]); it.push(['DNA', () => openDNA(pid)], ['Write a note', () => openNote(pid)]);
   if (pid !== state.home) it.push([`How related to ${firstName(P(state.home))}?`, () => openRelate(state.home, pid)]);
   if (n){ it.push('-'); if (n.up) it.push(['Open all ancestors', () => expand(pid, 'up', k, true)]); if (n.upOpen) it.push(['Hide ancestors', () => collapse(pid, 'up', k)]); if (n.down) it.push(['Open all descendants', () => expand(pid, 'down', k, true)]); if (n.downOpen) it.push(['Hide descendants', () => collapse(pid, 'down', k)]); if (n.sib) it.push(['Show brothers and sisters', () => expand(pid, 'sib', k)]); if (n.sibOpen) it.push(['Hide brothers and sisters', () => collapse(pid, 'sib', k)]); }
   it.push('-'); if (pid !== state.root || !charted) it.push([`Start the ${cxView()} from ${nm}`, () => reroot(pid)]); if (pid !== state.home) it.push(['Set as home person', () => setHome(pid)]); it.push([quick.isStar(pid) ? 'Remove star' : 'Add star', () => quick.toggle(pid)]);
@@ -28916,6 +28948,204 @@ document.addEventListener('pointerdown', e => { // a click elsewhere only closes
   const eat = c => { c.preventDefault(); c.stopPropagation(); }; document.addEventListener('click', eat, {capture: true, once: true}); setTimeout(() => document.removeEventListener('click', eat, true), 500);
 }, true);
 document.addEventListener('wheel', e => { if (!cx.contains(e.target)) closeCtx(); }, {capture: true, passive: true}); addEventListener('resize', () => closeCtx()); addEventListener('blur', () => closeCtx());
+
+/* =====================================================================
+   Family calendar — birthdays, weddings and days to remember, month by month
+   ===================================================================== */
+const CAL_KIND = {BIRT: 'Birthdays', MARR: 'Weddings', DEAT: 'Remembrance days'}, CAL_WHO = {all: 'Everyone', living: 'Living people', anc: 'Ancestors of the home person'}, MLONG = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const calDays = () => memo('calDays', () => allEvents().filter(({e}) => CAL_KIND[e.tag] && e.date && !e.date.qual && e.date.m && e.date.d && e.date.d <= [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][e.date.m]).map(x => ({...x, m: x.e.date.m, d: x.e.date.d, y: x.e.date.y})));
+const calLiving = () => memo('calLiving', () => livingPeople());
+function calList(){ // what the current choice shows
+  const who = prefs.calWho || 'all', off = new Set(prefs.calOff || []), L = who === 'living' ? calLiving() : null, A = who === 'anc' ? ancestorsDist(state.home) : null, seen = new Set();
+  return calDays().filter(x => {
+    if (off.has(x.e.tag)) return false;
+    if (L && (x.e.tag === 'DEAT' || !L.has(x.pid) || (x.pid2 && !L.has(x.pid2)) || (x.e.tag === 'MARR' && P(x.pid).fams.some(f => F(f).divorced && F(f).events.includes(x.e))))) return false;
+    if (A && !A.has(x.pid) && !(x.pid2 && A.has(x.pid2))) return false;
+    const k = `${x.e.tag} ${x.pid} ${x.pid2 || ''} ${x.y}-${x.m}-${x.d}`; if (seen.has(k)) return false; seen.add(k); return true; // the same date recorded twice
+  });
+}
+// a month that has passed is shown for next year
+const calYear = (m, t = new Date()) => t.getFullYear() + (m < t.getMonth() + 1 ? 1 : 0), leapYear = y => !(y % 4) && (y % 100 !== 0 || !(y % 400)), calDay = (x, y) => x.m === 2 && x.d === 29 && !leapYear(y) ? 28 : x.d;
+const calWho = x => x.pid2 ? `${P(x.pid).name} and ${P(x.pid2).name}` : P(x.pid).name;
+function calWhat(x, y){
+  const n = y - x.y, L = calLiving().has(x.pid) && (!x.pid2 || calLiving().has(x.pid2));
+  return x.e.tag === 'BIRT' ? (L ? n > 0 ? `turns ${n}` : 'born' : `born ${plural(n, 'year')} ago`) : x.e.tag === 'MARR' ? (L ? plural(n, 'year') + ' married' : `married ${plural(n, 'year')} ago`) : `died ${plural(n, 'year')} ago`;
+}
+const calRound = (x, y) => { const n = y - x.y; return n > 0 && (n % 25 === 0 || (n % 10 === 0 && n <= 100)); };
+function openCal(m){ if (D) step(() => { state.page = {k: 'cal', key: m || new Date().getMonth() + 1}; }); }
+function calHTML(m){
+  const t = new Date(), y = calYear(m, t), all = calList(), per = Array(13).fill(0); for (const x of all) per[x.m]++;
+  const list = all.filter(x => x.m === m).map(x => ({...x, on: calDay(x, y)})).sort((a, b) => a.on - b.on || a.y - b.y), days = new Map(); for (const x of list) (days.get(x.on) || days.set(x.on, []).get(x.on)).push(x);
+  const len = new Date(y, m, 0).getDate(), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, now = t.getFullYear() === y && t.getMonth() + 1 === m ? t.getDate() : 0, off = new Set(prefs.calOff || []), who = prefs.calWho || 'all';
+  const cell = d => { const l = days.get(d) || []; return `<${l.length ? `button data-calday="${d}"` : 'div'} class="cd${d === now ? ' today' : ''}"${l.length ? ` aria-label="${d} ${MLONG[m]}: ${plural(l.length, 'date')}"` : ''}><b>${d}</b>${l.slice(0, l.length > 3 ? 2 : 3).map(x => `<span class="k${x.e.tag}${calRound(x, y) ? ' rd' : ''}">${esc(x.pid2 ? `${firstName(P(x.pid))} & ${firstName(P(x.pid2))}` : P(x.pid).name)}</span>`).join('')}${l.length > 3 ? `<small>+${l.length - 2}</small>` : ''}</${l.length ? 'button' : 'div'}>`; };
+  let last = 0; const row = x => { const h = x.on !== last ? `<h3 class="cdh" id="cal-${x.on}">${x.on} ${MLONG[m]}${x.on === now ? ' · today' : ''}</h3>` : ''; last = x.on;
+    return `${h}<button class="row s-${P(x.pid).sex}" data-go="${esc(x.pid)}">${avatar(P(x.pid), 'sm')}<span class="a"><b>${esc(calWho(x))}</b><small>${esc(cap(calWhat(x, y)))}${x.d !== x.on ? ', on 29 February' : ''}${calRound(x, y) ? ' <i class="tagr">round number</i>' : ''}</small></span><span class="b">${x.y}</span></button>`; };
+  return pageFrame('Family calendar', `<div class="wrap body"><div class="cal-t"><button class="btn icon" data-cal="${m === 1 ? 12 : m - 1}" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>${MLONG[m]} ${y}</h1><button class="btn icon" data-cal="${m === 12 ? 1 : m + 1}" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="cal-m" role="group" aria-label="Month">${MN.slice(1).map((n, i) => `<button data-cal="${i + 1}" aria-current="${i + 1 === m}">${n}<i>${per[i + 1].toLocaleString()}</i></button>`).join('')}</div>
+    <div class="pa cal-o"><select id="calWho" aria-label="Whose dates">${Object.entries(CAL_WHO).map(([k, l]) => `<option value="${k}"${k === who ? ' selected' : ''}>${l}</option>`).join('')}</select>${Object.entries(CAL_KIND).map(([k, l]) => `<button class="btn sm k${k}" data-calkind="${k}" aria-pressed="${!off.has(k)}"${who === 'living' && k === 'DEAT' ? ' disabled' : ''}><s></s>${l}</button>`).join('')}<button class="btn sm" data-calact="ics"${all.length ? '' : ' disabled'}>Save ${plural(all.length, 'date')} for a calendar app</button></div>
+    <div class="cal-g">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<em>${d}</em>`).join('')}${'<div class="cd no"></div>'.repeat(lead)}${Array.from({length: len}, (_, i) => cell(i + 1)).join('')}${'<div class="cd no"></div>'.repeat((7 - (lead + len) % 7) % 7)}</div>
+    <div class="rows cal-l">${list.length ? rowsHTML(list, row) : `<p class="missing">No dates in ${MLONG[m]} for this choice.</p>`}</div><p class="hint">Only dates recorded to the day are here, as written in the file; dates in the old calendar are not converted.</p></div>`);
+}
+const icsText = s => String(s).replace(/\\/g, '\\\\').replace(/([;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
+function icsFold(l){ if (l.length < 25) return l; const out = []; let cur = '', n = 0; for (const ch of l){ const c = ch.codePointAt(0), b = c < 128 ? 1 : c < 2048 ? 2 : c < 65536 ? 3 : 4; if (n + b > 74){ out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); } // at most 75 bytes a line, never inside a character
+function icsOf(list, t = new Date()){
+  const p2 = n => String(n).padStart(2, '0'), stamp = t.toISOString().replace(/[-:]|\.\d+/g, ''), today = (t.getMonth() + 1) * 100 + t.getDate(), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kindred//Family calendar//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Family dates'];
+  const A = ancestorsDist(state.home), known = new Map(), near = nearKin(state.home), sh = dnaShares(state.home), hn = firstName(P(state.home)), relOf = id => { if (!known.has(id)) known.set(id, id === state.home ? '' : A.has(id) ? `${hn}’s ${bloodLabel(A.get(id).d, 0, P(id).sex)}` : calLiving().has(id) && (near.get(id) <= 4 || sh.get(id) >= .007) ? cap(kinship(id, state.home)?.text || '') : ''); return known.get(id); }; // the others would take long and help little
+  for (const x of list){
+    const leap = x.m === 2 && x.d === 29, y0 = t.getFullYear(), y = y0 + (x.m * 100 + calDay(x, y0) < today ? 1 : 0), d = calDay(x, y), a = `${y}${p2(x.m)}${p2(d)}`, n = new Date(Date.UTC(y, x.m - 1, d + 1)), rel = relOf(x.pid);
+    L.push('BEGIN:VEVENT', `UID:${[x.e.tag, x.pid, x.pid2, x.y, x.m, x.d].filter(Boolean).join('-').replace(/[^\w-]/g, '')}@kindred.invalid`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${a}`, `DTEND;VALUE=DATE:${n.getUTCFullYear()}${p2(n.getUTCMonth() + 1)}${p2(n.getUTCDate())}`, `RRULE:FREQ=YEARLY${leap ? ';BYMONTH=2;BYMONTHDAY=-1' : ''}`, // the last day of February, every year
+      `SUMMARY:${icsText(`${{BIRT: 'Birthday', MARR: 'Wedding day', DEAT: 'In memory'}[x.e.tag]}: ${calWho(x)} (${x.y})`)}`, `DESCRIPTION:${icsText([`${{BIRT: 'Born', MARR: 'Married', DEAT: 'Died'}[x.e.tag]} ${x.e.date.text}${x.e.place ? ', ' + x.e.place : ''}`, rel].filter(Boolean).join('\n'))}`, 'TRANSP:TRANSPARENT', 'END:VEVENT');
+  }
+  return [...L, 'END:VCALENDAR'].map(icsFold).join('\r\n') + '\r\n';
+}
+pageEl.addEventListener('click', async e => {
+  const m = e.target.closest('[data-cal]'); if (m){ openCal(+m.dataset.cal); return; }
+  const d = e.target.closest('[data-calday]'); if (d){ while (!$(`#cal-${d.dataset.calday}`) && pageEl.querySelector('[data-more]')) moreRows(); $(`#cal-${d.dataset.calday}`)?.scrollIntoView({block: 'start'}); return; }
+  const k = e.target.closest('[data-calkind]'); if (k){ const off = new Set(prefs.calOff || []); off.has(k.dataset.calkind) ? off.delete(k.dataset.calkind) : off.add(k.dataset.calkind); prefs.calOff = [...off]; savePrefs(); refreshPage(); return; }
+  if (e.target.closest('[data-calact=ics]')){ const l = calList(); if (await download(new Blob([icsOf(l)], {type: 'text/calendar'}), 'Family dates.ics')) toast(`Saved ${plural(l.length, 'date')}. Open the file with your calendar app to add them.`); }
+});
+pageEl.addEventListener('change', e => { if (e.target.id === 'calWho'){ prefs.calWho = e.target.value; savePrefs(); refreshPage(); } });
+
+/* =====================================================================
+   DNA — what relatives are expected to share, worked out from the tree alone
+   ===================================================================== */
+const DNA_TABS = {all: 'Shared DNA', y: 'Y-DNA', mt: 'Mitochondrial DNA', x: 'X-DNA'}, DNA_GENS = 7, DNA_CM = 6950, DNA_SIB = 2610;
+function bioFam(p){ const f = p.famc.find(x => !x.pedi || x.pedi === 'birth'); return (f && F(f.id)) || null; } // adoption and fostering pass on no DNA
+const bioOf = p => { const f = bioFam(p); return f ? [f.husb ? P(f.husb) : null, f.wife ? P(f.wife) : null] : [null, null]; };
+const bioKids = p => p.fams.flatMap(id => F(id).children.map(P)).filter(c => bioOf(c).includes(p));
+// parents before children; anyone in a circle of ancestors is left out
+const dnaOrder = () => memo('dnaOrder', () => {
+  const left = new Map(), kids = new Map(), out = []; for (const p of D.people.values()){ const ps = [...new Set(bioOf(p).filter(Boolean))]; left.set(p.id, ps.length); for (const q of ps) (kids.get(q.id) || kids.set(q.id, []).get(q.id)).push(p.id); }
+  for (const [id, n] of left) if (!n) out.push(id); for (let i = 0; i < out.length; i++) for (const c of kids.get(out[i]) || []){ const n = left.get(c) - 1; left.set(c, n); if (!n) out.push(c); }
+  return out.map(id => ({id, ps: bioOf(P(id)).filter(Boolean).map(q => q.id)}));
+});
+// the expected share for everyone at once: up to all ancestors, then down again, so every connection counts
+function dnaShares(id){
+  const o = dnaOrder(), up = new Map([[id, 1]]), a = new Map();
+  for (let i = o.length - 1; i >= 0; i--){ const v = up.get(o[i].id); if (v) for (const q of o[i].ps) up.set(q, (up.get(q) || 0) + v / 2); }
+  for (const {id: x, ps} of o){ let v = (up.get(x) || 0) * (1 - ps.length / 4); for (const q of ps) v += (a.get(q) || 0) / 2; if (v) a.set(x, v); }
+  return a;
+}
+const fullSibs = (a, b) => { const x = bioOf(a), y = bioOf(b); return !!(x[0] && x[1] && x[0] === y[0] && x[1] === y[1]); };
+const dnaPct = v => v >= .1 ? `${+(v * 100).toFixed(0)}%` : v >= .001 ? `${+(v * 100).toPrecision(2)}%` : 'under 0.1%';
+const dnaCM = n => n < 1 ? 'under 1 cM' : `about ${(n >= 100 ? Math.round(n / 10) * 10 : Math.round(n)).toLocaleString()} cM`;
+const dnaSee = v => v >= .014 ? 'a test should show it' : v >= .007 ? 'a test shows it about 9 times in 10' : v >= .0035 ? 'a test usually shows it' : v >= .0018 ? 'a test shows it about half the time' : v >= .0009 ? 'a test may show it' : 'a test rarely shows it';
+function dnaLine(p, i){ const out = [], seen = new Set(); for (let q = p; q && !seen.has(q); q = bioOf(q)[i]){ if (q !== p && q.sex === (i ? 'M' : 'F')) break; seen.add(q); out.push(q); } return out; } // i: 0 father to father, 1 mother to mother
+function dnaCarriers(top, i){ // everyone who got it from the person at the top
+  const out = new Set([top]); for (const q of out) if (q === top || (i ? q.sex === 'F' : q.sex === 'M')) for (const c of bioKids(q)) if (i || c.sex === 'M') out.add(c); return [...out];
+}
+// how much of someone's X came from each place in the pedigree: a man has only his mother's, a woman half from each parent
+function dnaSlots(p, gens = DNA_GENS){
+  const out = [], walk = (q, n, g, x, y, m) => { if (!q || g > gens) return; out.push({p: q, n, g, x, y, m}); const [fa, mo] = bioOf(q); walk(fa, n * 2, g + 1, q.sex === 'F' ? x / 2 : 0, y && n === 2 ** g, false); walk(mo, n * 2 + 1, g + 1, q.sex === 'F' ? x / 2 : q.sex === 'M' ? x : 0, false, m); }; walk(p, 1, 0, 1, true, true); return out;
+}
+function dnaFan(p, tab){
+  const sl = dnaSlots(p), G = Math.max(...sl.map(s => s.g)), R0 = 46, W = [0, 50, 46, 42, 34, 30, 26, 24], rad = [R0]; for (let g = 1; g <= G; g++) rad[g] = rad[g - 1] + W[g]; const R = rad[G] + 4, A = Math.PI * 1.5, bits = [], text = [];
+  for (const s of sl){
+    const on = tab === 'all' ? 1 : tab === 'x' ? s.x : tab === 'y' ? (s.y && (s.g > 0 || p.sex === 'M') ? 1 : 0) : s.m ? 1 : 0, b = s.g < 1 ? 0 : s.g === 1 ? (s.n === 2 ? 1 : 3) : (s.n >> (s.g - 2)) - 3, col = tab === 'all' && b ? `var(--b${b})` : 'var(--brand)';
+    const op = !on ? .07 : tab === 'all' ? Math.max(.35, 1 - s.g * .09) : tab === 'x' ? Math.max(.22, 1 + Math.log2(on) / 8) : 1, tip = `${s.p.name}: ${tab === 'x' ? (s.g ? on ? `on average ${dnaPct(on)} of this X-DNA` : 'no X-DNA from here' : 'starts here') : tab === 'all' ? (s.g ? `on average ${dnaPct(2 ** -s.g)} of this DNA` : 'starts here') : on ? 'on this line' : 'not on this line'}`;
+    const t0 = -A / 2 + (s.n - 2 ** s.g) / 2 ** s.g * A, t1 = t0 + A / 2 ** s.g, d = s.g ? ringPath(rad[s.g - 1], rad[s.g], t0, t1) : `M${-R0},0A${R0},${R0} 0 1 1 ${R0},0A${R0},${R0} 0 1 1 ${-R0},0Z`;
+    bits.push(`<path d="${d}" fill="${col}" fill-opacity="${op.toFixed(2)}" data-go="${esc(s.p.id)}" data-tip="${esc(tip)}"/>`);
+    if (s.g < 4){ const [x, y] = s.g ? polar((rad[s.g - 1] + rad[s.g]) / 2, (t0 + t1) / 2) : [0, 0], nm = firstName(s.p), room = s.g ? 2 * W[s.g] * .75 : 80; if (nm.length * 6.4 < (s.g === 3 ? 46 : room)) text.push(`<text x="${x}" y="${y + 4}"${op > .5 ? ' class="on"' : ''}>${esc(nm)}</text>`); }
+  }
+  const low = Math.max(R0, Math.round(-R * Math.cos(A / 2))) + 6; return `<svg viewBox="${-R} ${-R} ${2 * R} ${R + low}" role="img" aria-label="Ancestors of ${esc(p.name)}, ${esc(DNA_TABS[tab])}">${bits.join('')}${text.join('')}</svg>`;
+}
+function openDNA(id = state.focus, tab){ if (D) step(() => { state.page = {k: 'dna', id, tab: tab || 'all'}; }); }
+let dnaSet = [];
+function dnaHTML(id, tab){
+  const p = P(id), nm = esc(firstName(p)), L = livingPeople(), rel = q => { const k = q === p ? null : bloodKin(q.id, p.id); return k ? cap(k.label) : ''; }; let main = '', cap2 = ''; dnaSet = [];
+  const lineHTML = l => `<ol>${l.map((q, i) => `<li>${plink(q)} <small>${esc([lifespan(q), i ? bloodLabel(i, 0, q.sex) : ''].filter(Boolean).join(' · '))}</small></li>`).join('')}</ol>`;
+  if (tab === 'all'){
+    const sh = dnaShares(id), l = [...sh].filter(([x]) => x !== id && L.has(x)).map(([x, v]) => ({q: P(x), v})).sort((a, b) => b.v - a.v || (byYear(a.q) || 9999) - (byYear(b.q) || 9999));
+    main = `<h2>Living relatives</h2><p class="lead">${l.length ? `${plural(l.length, 'relative')} in this file may be living and related to ${nm} by blood, closest first.` : `No one else in this file who may be living is related to ${nm} by blood.`}</p><div class="rows">${rowsHTML(l, ({q, v}) => { const sib = fullSibs(p, q); return `<button class="row s-${q.sex}" data-go="${esc(q.id)}">${avatar(q, 'sm')}<span class="a"><b>${esc(q.name)}</b><small>${esc(rel(q))} · ${dnaSee(v)}</small></span><span class="b">${dnaPct(v)}<br>${dnaCM(sib ? DNA_SIB : v * DNA_CM)}</span></button>`; })}</div>`;
+    cap2 = `Each generation back passes on half as much. The rings show how much of ${nm}’s DNA comes from each ancestor on average; from grandparents on, real shares vary. Full brothers and sisters share half as well, but tests count the parts they have twice only once, so they show fewer cM.`;
+  } else if (tab === 'x'){
+    const sl = dnaSlots(p), per = []; for (const s of sl) if (s.g){ const g = per[s.g] ||= {on: [], n: 0}; if (s.x) g.on.push(s); } dnaSet = [...new Set(sl.filter(s => s.x).map(s => s.p.id))];
+    main = p.sex === 'U' ? `<p class="lead">The file does not record ${nm}’s sex, and X-DNA is passed on differently to men and women.</p>` : `<h2>Who it can come from</h2><p class="lead">${p.sex === 'M' ? `${nm}’s X came only from his mother.` : `${nm} has one X from each parent.`} A father never passes an X to a son, so whole branches drop out.</p>${per.map((g, i) => g && g.on.length ? `<h3>${cap(i === 1 ? 'parents' : greats(i - 2) + 'grandparents')}</h3><p class="hint">${g.on.length} of ${2 ** i} places can carry it</p><ol>${g.on.sort((a, b) => b.x - a.x).slice(0, 12).map(s => `<li>${plink(s.p)} <small>on average ${dnaPct(s.x)} of it</small></li>`).join('')}${g.on.length > 12 ? `<li><small>and ${g.on.length - 12} more, shown in the picture</small></li>` : ''}</ol>` : '').join('')}`;
+    cap2 = 'The stronger the colour, the more X-DNA comes from there on average. Pale places pass on none.';
+  } else {
+    const i = tab === 'y' ? 0 : 1, line = dnaLine(p, i), top = line.at(-1), has = tab === 'mt' || p.sex === 'M', none = tab === 'y' && (p.sex === 'F' ? line.length < 2 : p.sex !== 'M');
+    if (none) main = `<p class="lead">${p.sex === 'F' ? `Women have no Y-DNA, and the file does not name ${nm}’s father.` : `The file does not record ${nm}’s sex, so this line cannot be followed.`}</p>`;
+    else {
+      const c = dnaCarriers(top, i), live = c.filter(q => L.has(q.id) && q !== p).sort((a, b) => (byYear(a) || 9999) - (byYear(b) || 9999)); dnaSet = c.map(q => q.id);
+      main = `<h2>The line</h2><p class="lead">${tab === 'y' ? `${has ? `${nm} has` : `${nm} has no Y-DNA, but her father has`} the same Y-DNA as the men on this line, apart from rare small changes. It passes only from father to son.` : `${nm} has the same mitochondrial DNA as the women on this line, apart from rare small changes. Mothers pass it to all their children, but only daughters pass it on.`}</p>${lineHTML(line)}
+        <h2>Who else carries it</h2><p>${c.length < 2 ? 'No one else in this file.' : `${plural(c.length, 'person', 'people')} in this file, from ${plink(top)} down.`} ${live.length ? `${plural(live.length, 'other person', 'other people')} may be living and could take a test in ${nm}’s place:` : 'No one else on it is known to be living.'}</p><div class="rows">${rowsHTML(live, q => personRow(q, rel(q)))}</div>`;
+    }
+    cap2 = tab === 'y' ? 'One line out of all: father to father.' : 'One line out of all: mother to mother.';
+  }
+  return pageFrame('DNA', `<div class="wrap body"><h1>DNA of ${esc(p.name)}</h1><div class="seg" role="group" aria-label="Kind of DNA">${Object.entries(DNA_TABS).map(([k, l]) => `<button data-dna="${k}" aria-selected="${k === tab}">${l}</button>`).join('')}</div>
+    <div class="dna"><div>${main}${dnaSet.length > 1 ? `<div class="pa" style="margin-top:18px"><button class="btn" data-dnahl>Highlight ${plural(dnaSet.length, 'person', 'people')} in the ${VIEW_NAMES[prefs.view]}</button></div>` : ''}</div><figure>${dnaFan(p, tab)}<figcaption>${cap2}</figcaption></figure></div>
+    <p class="hint">Worked out from the family tree only: Kindred reads no DNA results. These are averages, and they hold only if the parents in the file are the biological ones. Parents marked as adoptive or foster are left out.</p></div>`);
+}
+pageEl.addEventListener('click', e => {
+  const o = e.target.closest('[data-dnaof]'); if (o){ openDNA(o.dataset.dnaof); return; }
+  const t = e.target.closest('[data-dna]'); if (t){ openDNA(state.page.id, t.dataset.dna); return; }
+  if (e.target.closest('[data-dnahl]')){ const ids = dnaSet, g = state.page; step(() => { state.page = null; state.hl = {pids: new Set(ids), pairs: null, label: `${DNA_TABS[g.tab]} of ${P(g.id).name}`}; applyHL(); }); const n = ids.filter(shows).length; if (n < ids.length) toast(`${n.toLocaleString()} of ${ids.length.toLocaleString()} are in this chart.`); }
+});
+
+/* =====================================================================
+   Notebook — your own notes, kept in this browser, with a way back into a GEDCOM file
+   ===================================================================== */
+const NOTE_AT = 'kindred.notes.', book2 = {D: null, list: [], warned: false}, drafts = new Map(); let noteEdit = null, noteGone = null;
+function loadNotes(){
+  if (book2.D === D) return book2.list; book2.D = D; book2.list = []; drafts.clear(); noteEdit = noteGone = null;
+  let l = ls.get(NOTE_AT + state.fileKey, null);
+  if (!l){ // a newer copy of the same file: take the notes along
+    let best = null; try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k.startsWith(NOTE_AT + state.fileName + ':') && /^\d+$/.test(k.slice((NOTE_AT + state.fileName + ':').length))){ const v = ls.get(k, []), at = Math.max(0, ...v.map(n => n.at)); if (v.length && (!best || at > best.at)) best = {v, at}; } } } catch (e) {}
+    if (best){
+      const by = new Map(); for (const p of D.people.values()){ const k = p.name + '|' + lifespan(p); by.set(k, by.has(k) ? null : p); }
+      l = best.v.map(n => { const same = n.id && P(n.id)?.name === n.name ? P(n.id) : by.get(n.name + '|' + n.life); return {...n, id: same ? same.id : null}; }).filter(n => !(n.id && P(n.id).notes.some(t => t.trim() === n.t))); // those already written into the file are done with
+      book2.list = l; if (l.length) saveNotes();
+    }
+  }
+  return book2.list = Array.isArray(l) ? l : [];
+}
+function saveNotes(){
+  try { localStorage.setItem(NOTE_AT + state.fileKey, JSON.stringify(book2.list)); return true; }
+  catch (e){ if (!book2.warned) toast('This browser does not keep notes. Save them from the Notebook before you leave.'); book2.warned = true; return false; }
+}
+function changeNotes(fn){ // another tab may have written in the meantime
+  loadNotes(); if (!book2.warned){ const v = ls.get(NOTE_AT + state.fileKey, null); if (Array.isArray(v)) book2.list = v; } book2.list = fn(book2.list); saveNotes();
+}
+const notesOf = id => loadNotes().filter(n => n.id === id);
+function noteHTML(n, full){
+  if (noteGone?.n.k === n.k) return '';
+  const p = n.id && P(n.id), when = new Date(n.at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}), head = full ? `<h3>${p ? `<button class="link" data-profile="${esc(p.id)}">${esc(p.name)}</button>` : esc(n.name)} <small class="hint">${esc(p ? lifespan(p) : n.life || '')}</small></h3>` : '';
+  if (noteEdit === n.k) return `<article class="mynote">${head}<textarea data-notetext="${n.k}" aria-label="Edit note" maxlength="20000">${esc(n.t)}</textarea><footer><button class="btn sm primary" data-note="keep" data-k="${n.k}">Save</button><button class="btn sm" data-note="cancel" data-k="${n.k}">Cancel</button></footer></article>`;
+  return `<article class="mynote${n.done ? ' done' : ''}">${head}<p>${esc(n.t)}</p><footer><span>${when}</span><button class="link" data-note="done" data-k="${n.k}">${n.done ? 'Not done yet' : 'Mark as done'}</button><button class="link" data-note="edit" data-k="${n.k}">Edit</button><button class="link" data-note="drop" data-k="${n.k}">Delete</button></footer></article>`;
+}
+const goneHTML = () => noteGone && noteGone.D === D ? '<p class="missing" role="status">Note deleted. <button class="link" data-note="undo">Undo</button></p>' : '';
+const mineHTML = p => `${goneHTML()}${notesOf(p.id).map(n => noteHTML(n)).join('')}<div class="nadd"><textarea id="noteNew" data-who="${esc(p.id)}" maxlength="20000" placeholder="What to check next, what someone told you…" aria-label="New note about ${esc(p.name)}">${esc(drafts.get(p.id) || '')}</textarea><button class="btn sm" data-note="add" data-who="${esc(p.id)}">Add note</button></div>`;
+function openNote(id){ openProfile(id); requestAnimationFrame(() => { const s = $('#sec-mine'); if (s){ s.scrollIntoView(); $('#noteNew')?.focus({preventScroll: true}); } }); }
+function openNotes(){ if (D) step(() => { state.page = {k: 'notes'}; }); }
+function notesHTML(){
+  const l = [...loadNotes()].sort((a, b) => !!a.done - !!b.done || b.at - a.at), open = l.filter(n => !n.done).length, inFile = l.filter(n => n.id).length;
+  return pageFrame('Notebook', `<div class="wrap body"><h1>Notebook</h1><p class="lead">${l.length ? `${plural(l.length, 'note')} of your own, ${open.toLocaleString()} still open.` : 'Your own notes about anyone in this file.'}</p>${l.length ? `<div class="pa" style="margin-bottom:18px"><button class="btn" data-note="ged"${inFile ? '' : ' disabled'}>Save a GEDCOM copy with these notes</button><button class="btn" data-note="csv">Save as list (CSV)</button></div>` : `<p>Open a profile, or right-click someone and choose “Write a note”.</p><p><button class="btn" data-note="first">Write about ${esc(P(state.focus).name)}</button></p>`}
+    ${goneHTML()}${l.map(n => noteHTML(n, true)).join('')}<p class="hint">Notes are kept in this browser only and your file is not changed. They come along when you open a newer copy with the same file name. Clearing the browser’s data deletes them, so save a copy now and then.</p></div>`);
+}
+function gedWithNotes(){ // the same records, with each note added to its person
+  const recs = parseTree(state.text), by = new Map(); for (const n of loadNotes()) if (n.id) (by.get(n.id) || by.set(n.id, []).get(n.id)).push(n); let v7 = false, count = 0; const done = new Set();
+  const out = recs.map(r => {
+    if (r.tag === 'HEAD'){ v7 = sub(subNode(r, 'GEDC') || {}, 'VERS').startsWith('7'); if (v7) return r; const kids = (r.kids || []).filter(k => k.tag !== 'CHAR'); return {...r, kids: [...kids, {tag: 'CHAR', value: 'UTF-8', xref: null, kids: null}]}; }
+    const l = r.tag === 'INDI' && !done.has(r.xref) && by.get(r.xref); if (!l) return r; done.add(r.xref); count += l.length; return {...r, kids: [...(r.kids || []), ...l.map(n => ({tag: 'NOTE', value: n.t, xref: null, kids: null}))]};
+  });
+  return {text: gedText(out, v7), count};
+}
+pageEl.addEventListener('input', e => { if (e.target.id === 'noteNew') drafts.set(e.target.dataset.who, e.target.value); });
+pageEl.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.matches('#noteNew,[data-notetext]')){ e.preventDefault(); e.target.parentElement.querySelector('[data-note=add],[data-note=keep]').click(); } });
+pageEl.addEventListener('click', async e => {
+  const w = e.target.closest('[data-notefor]'); if (w){ openNote(w.dataset.notefor); return; }
+  const b = e.target.closest('[data-note]'); if (!b) return; const a = b.dataset.note, k = b.dataset.k, clean = t => t.replace(/\r\n?/g, '\n').trim();
+  if (a === 'add'){ const id = b.dataset.who, t = clean($('#noteNew').value), p = P(id); if (!t){ $('#noteNew').focus(); return; } changeNotes(l => [...l, {k: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), id, name: p.name, life: lifespan(p), t, at: Date.now(), done: false}]); drafts.delete(id); }
+  else if (a === 'keep'){ const t = clean(pageEl.querySelector(`[data-notetext="${k}"]`).value); if (!t) return; changeNotes(l => l.map(n => n.k === k ? {...n, t, at: Date.now()} : n)); noteEdit = null; }
+  else if (a === 'done') changeNotes(l => l.map(n => n.k === k ? {...n, done: !n.done} : n));
+  else if (a === 'edit') noteEdit = k; else if (a === 'cancel') noteEdit = null;
+  else if (a === 'drop'){ const n = loadNotes().find(x => x.k === k); changeNotes(l => l.filter(x => x.k !== k)); noteGone = {D, n}; refreshPage(); return; }
+  else if (a === 'undo'){ const n = noteGone.n; noteGone = null; changeNotes(l => [...l.filter(x => x.k !== n.k), n].sort((x, y) => x.at - y.at)); }
+  else if (a === 'first'){ openNote(state.focus); return; }
+  else if (a === 'csv'){ const rows = [['Person', 'Life', 'Note', 'Written', 'Done', 'Record'], ...loadNotes().map(n => [n.name, n.life, n.t, new Date(n.at).toISOString().slice(0, 10), n.done ? 'yes' : '', (n.id || '').replace(/@/g, '')])]; if (await download(csvBlob(rows), 'Notes.csv')) toast(`Saved ${plural(rows.length - 1, 'note')}`); return; }
+  else if (a === 'ged'){ const r = gedWithNotes(), name = state.fileName.replace(/\.(ged|gedcom|txt)$/i, '') + ' (with notes).ged'; if (await download(new Blob([r.text], {type: 'text/plain'}), name)) toast(`Saved ${name} with ${plural(r.count, 'note')}`); return; }
+  noteGone = null; refreshPage(); if (a === 'edit') pageEl.querySelector(`[data-notetext="${k}"]`)?.focus({preventScroll: true});
+});
 
 /* ---------- start ---------- */
 {
