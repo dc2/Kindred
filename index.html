@@ -693,8 +693,10 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .mapfld{position:relative;flex:1;min-height:0}#mapCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#mapCv:active{cursor:grabbing}
 .mapnote{position:absolute;left:10px;bottom:8px;max-width:calc(100% - 90px);padding:3px 8px;border-radius:7px;background:color-mix(in oklab,var(--card) 80%,transparent);font-size:12px;color:var(--muted);pointer-events:none}.mapnote .link{pointer-events:auto;font-size:inherit}
 .mapcard{position:absolute;top:14px;right:14px;width:320px;max-height:calc(100% - 200px);overflow:auto;padding:18px;background:var(--card);border:1px solid var(--cardline);border-radius:14px;box-shadow:var(--shadow)}.mapcard h2{padding-right:44px;overflow-wrap:anywhere}.mapcard .hint{margin:6px 0 0}.mapcard .x{position:absolute;top:12px;right:12px;width:34px;height:34px}
-.brs{display:grid;gap:2px;margin:10px -8px 6px;max-width:520px}.brs button{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:0 9px;padding:5px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.brs button:hover{background:var(--raise)}.brs i,.mapleg i{width:10px;height:10px;border-radius:50%;background:var(--c)}.brs b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brs small{color:var(--muted);font-weight:400;font-size:13px}.brs span{color:var(--muted);font-variant-numeric:tabular-nums}.brs u{grid-column:2/-1;height:4px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--c) 0 0) 0/var(--w) 100% no-repeat var(--raise)}.mapcard h3{margin:14px 0 0;font:600 13px var(--sans);color:var(--muted)}
-.mapleg{display:inline-flex;flex-wrap:wrap;gap:2px 12px}.mapleg span{display:inline-flex;align-items:center;gap:5px}
+.brs{display:grid;gap:2px;margin:10px -8px 6px;max-width:520px}.brs button{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:0 9px;padding:5px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.brs button:hover{background:var(--raise)}.brs i,.mapleg i{width:10px;height:10px;border-radius:50%;background:var(--c)}.brs b{font-weight:600;overflow-wrap:anywhere}.brs small{color:var(--muted);font-weight:400;font-size:13px}.brs span{color:var(--muted);font-variant-numeric:tabular-nums}.brs u{grid-column:2/-1;height:4px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--c) 0 0) 0/var(--w) 100% no-repeat var(--raise)}.mapcard h3{margin:14px 0 0;font:600 13px var(--sans);color:var(--muted)}
+.mapleg{display:inline-flex;flex-wrap:wrap;gap:2px 12px}.mapleg span,.mapleg button{display:inline-flex;align-items:center;gap:5px}.mapleg button{pointer-events:auto;border:0;padding:1px 5px;margin:0 -5px;border-radius:6px;background:none;font-size:inherit;cursor:pointer}.mapleg button:hover{color:var(--ink)}.mapleg button[aria-pressed=true]{color:var(--ink);background:color-mix(in oklab,var(--c) 28%,transparent)}
+#mapSay{display:block;font-size:13.5px;color:var(--ink)}#mapSay i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--c)}
+.mapcard .off{opacity:.32}.mapcard.lit .mapl span{color:var(--c);font-weight:600}.brs button.on{background:color-mix(in oklab,var(--c) 16%,transparent)}.brs u{transition:background-size .12s}
 .mapl{margin:12px -8px}.mapl button{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.mapl button:hover{background:var(--raise)}.mapl b{flex:1;font-weight:600;overflow-wrap:anywhere}.mapl span{color:var(--muted)}.mapl small{flex-basis:100%;font-size:13px;color:var(--muted)}
 @media (max-width:720px){.mapcard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:45%}.mapyr{flex:1 1 180px}.mapbar .mapyr input{width:100%;min-width:0}.mapbar,.mapfld:has(.mapcard:not([hidden])) .mapbar{left:8px;top:8px;max-width:calc(100% - 16px)}.mapfld:has(.mapcard:not([hidden])) .ctl-zoom{display:none}}
 
@@ -28543,11 +28545,11 @@ const journeys = () => memo('journeys', () => {
 });
 const inside = (a, b) => a === b || (a.how === 'area' && b.key.endsWith(', ' + a.key)) || (b.how === 'area' && a.key.endsWith(', ' + b.key));
 
-const mp = {D: null, key: undefined, cam: {x: WU / 2, y: WU / 3, k: .3}, sel: null, hover: null, yr: null, items: [], moves: [], cl: [], raf: 0, fly: 0, on: false}, MAP_MIN = .05, MAP_MAX = 60, MAP_SPAN = 15;
+const mp = {D: null, key: undefined, cam: {x: WU / 2, y: WU / 3, k: .3}, sel: null, hover: null, yr: null, items: [], moves: [], cl: [], raf: 0, fly: 0, on: false, lit: 0, pin: 0, litSpot: null}, MAP_MIN = .05, MAP_MAX = 60, MAP_SPAN = 15;
 const mapOn = () => state.page?.k === 'browse' && state.page.tab === 'map';
 const mapPerson = key => key?.startsWith('p:') && D.people.has(key.slice(2)) ? key.slice(2) : null;
 const mapBranchBtn = () => `<button class="tog" data-mapdo="branches" aria-pressed="${!!prefs.mapBranches}" title="Colour each circle by the branches of the tree its people belong to">Branches</button>`;
-const mapLegend = () => `<span class="mapleg" id="mapLeg"${prefs.mapBranches ? '' : ' hidden'}>${branchInfo().map(b => `<span style="--c:var(--b${b.i})"><i></i>${esc(b.name)}</span>`).join('')}<span style="--c:var(--muted)"><i></i>not by blood</span></span>`;
+const mapLegend = () => `<span class="mapleg" id="mapLeg"${prefs.mapBranches ? '' : ' hidden'}>${branchInfo().map(b => `<button data-lit="${b.i}" aria-pressed="${mp.pin === b.i}" style="--c:var(--b${b.i})" title="Show only this branch; click to keep it"><i></i>${esc(b.name)}</button>`).join('')}<span style="--c:var(--muted)"><i></i>not by blood</span></span>`;
 const mapNamesBtn = () => `<button class="tog" data-mapdo="names" aria-pressed="${prefs.mapNames !== false}" title="Names of places and towns (N). Zoomed out, only the main ones are named">Names</button>`;
 function mapHTML(key){
   const pid = mapPerson(key), {lost, spots} = placeFix(), ys = minMax(allEvents().filter(x => x.e.place).map(x => x.e.date?.y));
@@ -28556,9 +28558,10 @@ function mapHTML(key){
     <div class="ctl mapbar"><button data-navback aria-label="Back">${BACK_IC}</button><i></i>${pid ? `<b title="Everywhere recorded in this life, in order">${esc(P(pid).name)}</b><button class="tog" data-tab="map">Show everyone</button>${mapNamesBtn()}` : `<select id="mapWho" aria-label="Show"><option value="">Everyone</option><option value="anc"${prefs.mapWho === 'anc' ? ' selected' : ''}>${esc(firstName(P(state.home)))} and ancestors</option></select>
     <button class="tog" data-mapdo="moves" aria-pressed="${prefs.mapMoves !== false}" title="Lines from one place to the next in each life">Moves</button>${mapNamesBtn()}${mapBranchBtn()}${ys && ys[1] > ys[0] ? `<label class="mapyr"><input type="range" id="mapYr" min="${ys[0]}" max="${ys[1]}" step="1" value="${mp.yr ?? ys[1]}" aria-label="Year"><output id="mapYrT"></output></label><button class="tog" data-mapdo="all" id="mapAll">All years</button>` : ''}`}</div>
     <div class="ctl ctl-zoom">${[['in', 'Zoom in (+)', '<path d="M6 12h12M12 6v12"/>'], ['out', 'Zoom out (−)', '<path d="M6 12h12"/>'], ['fit', 'Show all (F)', '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'], ['png', 'Save as image', '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>']].map(([a, t, p]) => `<button data-mapdo="${a}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${p}</svg></button>`).join('')}</div>
-    <div class="mapnote">${mapLegend()}<div>Hollow circles: only the region or country is known. Borders as they are today. Map: Natural Earth${lost.length && !pid ? ` · <button class="link" data-mapdo="lost">${plural(lost.length, 'place')} not on the map</button>` : ''}</div></div><aside class="mapcard" id="mapCard" hidden></aside></div></div>`;
+    <div class="mapnote"><b id="mapSay" role="status" hidden></b>${mapLegend()}<div>Hollow circles: only the region or country is known. Borders as they are today. Map: Natural Earth${lost.length && !pid ? ` · <button class="link" data-mapdo="lost">${plural(lost.length, 'place')} not on the map</button>` : ''}</div></div><aside class="mapcard" id="mapCard" hidden></aside></div></div>`;
 }
 function mountMap(){ // after the page was drawn
+  if (mp.D !== D) mp.pin = 0;
   const cv = $('#mapCv'), key = state.page.key ?? null, fresh = mp.D !== D || mp.key !== key; if (!cv){ mp.D = null; return; }
   if (mp.D !== D){ mp.yr = null; const r = $('#mapYr'); if (r) r.value = r.max; }
   if (fresh){ mp.sel = mp.hover = null; } mp.D = D; mp.key = key; mp.ro?.disconnect(); mp.ro = new ResizeObserver(() => { mapSoon(); }); mp.ro.observe(cv);
@@ -28620,6 +28623,37 @@ function mapGroups(k){ // places too close to tell apart become one circle
   for (const g of out){ g.r = spotR(g.pids.size); g.name = groupName(g, whole); }
   mp.ck = k; mp.of = of; return mp.cl = out.sort((a, b) => b.pids.size - a.pids.size);
 }
+// how a branch came down to the home person: from where each ancestor was born to where their child was. Someone without a place is passed over
+const descents = () => { if (descentMemo?.D === D && descentMemo.home === state.home) return descentMemo.by;
+  const js = journeys(), at = id => { const l = js.get(id); return l && (l.find(x => x.e.tag === 'BIRT' || x.e.tag === 'CHR' || x.e.tag === 'BAPM') || l[0]).s; }, by = [0, 1, 2, 3, 4].map(() => new Map());
+  for (const s of homeSlots().gens.slice(1).flat()){ const a = at(s.pid); if (!a) continue; let c = s.kid; while (c && !at(c.pid)) c = c.kid; if (!c) continue; const b = at(c.pid); if (!inside(a, b)) for (const i of s.g > 1 ? [branchOf(s)] : s.n === 2 ? [1, 2] : [3, 4]) by[i].set(s.pid + '\n' + c.pid, [a, b]); }
+  descentMemo = {D, home: state.home, by: by.map(m => [...m.values()])}; return descentMemo.by; };
+let descentMemo = null;
+function descentLines(i){ // the same between the circles of this zoom
+  const t = new Map(); for (const [a, b] of descents()[i]){ const p = mp.of.get(a), q = mp.of.get(b); if (!p || !q || p === q) continue; let m = t.get(p); if (!m) t.set(p, m = new Map()); m.set(q, (m.get(q) || 0) + 1); }
+  return [...t].flatMap(([a, m]) => [...m].map(([b, n]) => ({a, b, n}))).sort((x, y) => x.n - y.n).slice(-90);
+}
+function mapLit(i, spot = null){ // a branch pointed at, or a place in the list: map, card and legend answer together
+  const hov = spot && mp.of?.get(spot) || null; if (mp.lit === i && mp.litSpot === spot) return; mp.lit = i; mp.litSpot = spot; mp.hover = hov; litCard(); mapSoon();
+}
+function litCard(){
+  const i = mp.lit || mp.pin, card = $('#mapCard'), say = $('#mapSay'); if (!card || !say) return; const b = i && branchInfo()[i - 1], its = mp.sel?.items || [], one = its.length > 1 && its.find(x => x.s === mp.litSpot), sel = new Map(its.map(x => [x.s.key, x]));
+  card.classList.toggle('lit', !!i); card.style.setProperty('--c', i ? `var(--b${i})` : ''); say.hidden = !i;
+  for (const x of card.querySelectorAll('[data-mapsel]')){ const ids = sel.get(x.dataset.mapsel)?.pids; if (!ids) continue; const n = i ? ofBranch(ids.keys(), i).length : ids.size; x.lastElementChild.textContent = n.toLocaleString(); x.classList.toggle('off', !n); }
+  for (const x of card.querySelectorAll('.mapl [data-go]')) x.classList.toggle('off', !!i && !(branchBits(x.dataset.go) & 1 << i - 1));
+  const all = one ? [...one.pids.keys()] : [...new Set(its.flatMap(x => [...x.pids.keys()]))]; // the bars tell about one place while it is pointed at
+  for (const x of card.querySelectorAll('.brs [data-branch]')){ const n = ofBranch(all, +x.dataset.branch).length; x.querySelector('span').textContent = n.toLocaleString(); x.style.setProperty('--w', (n / all.length * 100).toFixed(1) + '%'); x.classList.toggle('on', +x.dataset.branch === i); x.classList.toggle('off', !n); }
+  for (const x of document.querySelectorAll('#mapLeg [data-lit]')) x.setAttribute('aria-pressed', mp.pin === +x.dataset.lit);
+  if (!i) return; const here = mp.items.map(x => [x, ofBranch(x.pids.keys(), i)]).filter(x => x[1].length), who = new Set(here.flatMap(x => x[1])), ys = yearsText(here.flatMap(([x, l]) => l.flatMap(id => x.pids.get(id).map(e => e.y))));
+  say.style.setProperty('--c', `var(--b${i})`); say.innerHTML = `<i></i>${esc(b.name)}’s branch: ${plural(who.size, 'person', 'people')} in ${plural(here.length, 'place')}${ys ? `, ${ys}` : ''}`;
+}
+{
+  const over = t => { if (!mapOn()) return; const b = t.closest?.('#mapCard [data-branch],#mapLeg [data-lit]'), p = t.closest?.('#mapCard [data-mapsel]'); mapLit(b ? +(b.dataset.lit || b.dataset.branch) || 0 : 0, p ? mp.items.find(x => x.s.key === p.dataset.mapsel)?.s || null : null); };
+  pageEl.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.id !== 'mapCv') over(e.target); else if (mp.lit || mp.litSpot) mapLit(0); });
+  pageEl.addEventListener('pointerleave', () => { if (mapOn()) mapLit(0); });
+  pageEl.addEventListener('focusin', e => { if (e.target.matches?.(':focus-visible')) over(e.target); }); pageEl.addEventListener('focusout', () => { if (mapOn()) mapLit(0); });
+  pageEl.addEventListener('click', e => { const b = e.target.closest('#mapLeg [data-lit]'); if (!b) return; mp.pin = mp.pin === +b.dataset.lit ? 0 : +b.dataset.lit; mp.lit = 0; litCard(); mapSoon(); });
+}
 function mapLines(){ // the busiest moves between circles, worked out once per zoom
   if (mp.lines?.cl === mp.cl) return mp.lines.l;
   const pairs = new Map(); for (const m of mp.moves){ const a = mp.of.get(m.a), b = mp.of.get(m.b); if (!a || !b || a === b) continue; let t = pairs.get(a); if (!t) pairs.set(a, t = new Map()); t.set(b, (t.get(b) || 0) + m.n); }
@@ -28647,20 +28681,25 @@ function paintMap(g, w, h, r){
   for (const o of W.borders) if (vis(o)) g.stroke(o.path);
   g.setTransform(r, 0, 0, r, 0, 0);
   const groups = mapGroups(k), taken = new Map(), cells = (b, f) => { for (let i = b[0] >> 6; i <= b[2] >> 6; i++) for (let j = b[1] >> 6; j <= b[3] >> 6; j++) if (f(i * 1e4 + j)) return true; return false; }, take = b => cells(b, c => { const t = taken.get(c); t ? t.push(b) : taken.set(c, [b]); }), sel = mp.sel && new Set(mp.sel.items), here = groups.filter(q => { const x = X(q.x), y = Y(q.y); return x > -40 && x < w + 40 && y > -40 && y < h + 40; });
-  const pid1 = mapPerson(mp.key);
-  if (prefs.mapMoves !== false || pid1){
-    const l = mapLines(), chosen = q => sel && q.items.some(i => sel.has(i));
-    g.strokeStyle = g.fillStyle = acc; g.lineCap = 'round';
+  const pid1 = mapPerson(mp.key), lit = mp.lit || mp.pin, tone = lit && rc(`var(--b${lit})`), part = q => (q.bits ??= (l => [1, 2, 3, 4, 0].map(i => ofBranch(l, i).length))([...q.pids]))[lit - 1];
+  if (prefs.mapMoves !== false || pid1 || lit){
+    const l = lit ? descentLines(lit) : mapLines(), chosen = q => sel && q.items.some(i => sel.has(i));
+    g.strokeStyle = g.fillStyle = lit ? tone : acc; g.lineCap = 'round';
     for (const {a, b, n} of l){
       const ax = X(a.x), ay = Y(a.y), bx = X(b.x), by = Y(b.y), d = Math.hypot(bx - ax, by - ay); if (d < a.r + b.r + 6 || Math.max(ax, bx) < 0 || Math.min(ax, bx) > w || Math.max(ay, by) < -d * .2 || Math.min(ay, by) > h + d * .2) continue;
-      const cx = (ax + bx) / 2 + (by - ay) * .16, cy = (ay + by) / 2 - (bx - ax) * .16, t = 1 - (b.r + 3) / d, q = (p0, p1, p2, t) => (1 - t) * (1 - t) * p0 + 2 * t * (1 - t) * p1 + t * t * p2, ex = q(ax, cx, bx, t), ey = q(ay, cy, by, t), an = Math.atan2(ey - q(ay, cy, by, t - .04), ex - q(ax, cx, bx, t - .04)), lw = Math.min((pid1 ? 2.2 : 1) + Math.log2(n) * .7, 6);
-      g.globalAlpha = sel ? chosen(a) || chosen(b) ? .9 : .12 : pid1 ? .85 : clamp(.25 + n / 30, .3, .75); g.lineWidth = lw; g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(cx, cy, ex, ey); g.stroke();
+      const cx = (ax + bx) / 2 + (by - ay) * .16, cy = (ay + by) / 2 - (bx - ax) * .16, t = 1 - (b.r + 3) / d, q = (p0, p1, p2, t) => (1 - t) * (1 - t) * p0 + 2 * t * (1 - t) * p1 + t * t * p2, ex = q(ax, cx, bx, t), ey = q(ay, cy, by, t), an = Math.atan2(ey - q(ay, cy, by, t - .04), ex - q(ax, cx, bx, t - .04)), lw = Math.min((pid1 || lit ? 2.2 : 1) + Math.log2(n) * .7, 6);
+      g.globalAlpha = lit ? clamp(.5 + n / 12, .5, .95) : sel ? chosen(a) || chosen(b) ? .9 : .12 : pid1 ? .85 : clamp(.25 + n / 30, .3, .75); g.lineWidth = lw; g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(cx, cy, ex, ey); g.stroke();
       const s = 5 + lw * 1.4; g.beginPath(); g.moveTo(ex + Math.cos(an) * 2, ey + Math.sin(an) * 2); g.lineTo(ex - s * Math.cos(an - .45), ey - s * Math.sin(an - .45)); g.lineTo(ex - s * Math.cos(an + .45), ey - s * Math.sin(an + .45)); g.fill();
     }
   }
   const cols = prefs.mapBranches && [...[1, 2, 3, 4].map(i => rc(`var(--b${i})`)), muted];
   for (const q of here.slice().reverse()){
     const x = X(q.x), y = Y(q.y), area = q.items.every(i => i.s.how === 'area'), on = sel && q.items.some(i => sel.has(i)); q.sx = x; q.sy = y;
+    if (lit){ // one branch only: how much of each circle it is, the rest a shadow
+      const n = part(q), rn = Math.min(spotR(n), q.r); g.globalAlpha = n ? .22 : .12; g.beginPath(); g.arc(x, y, q.r, 0, 7); g.fillStyle = n ? tone : muted; g.fill();
+      if (n){ g.globalAlpha = 1; g.beginPath(); g.arc(x, y, rn, 0, 7); g.fillStyle = area ? halo : tone; g.fill(); g.lineWidth = 1.6; g.strokeStyle = area ? tone : halo; if (area) g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); if (rn > 9){ g.font = '600 11px Figtree,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = area ? ink : '#fff'; g.fillText(n.toLocaleString(), x, y + .5); } }
+      if (q === mp.hover){ g.globalAlpha = 1; g.lineWidth = 2.5; g.strokeStyle = acc; g.beginPath(); g.arc(x, y, q.r + 1.5, 0, 7); g.stroke(); } if (n) take([x - q.r, y - q.r, x + q.r, y + q.r]); continue;
+    }
     if (cols){ // a ring, shared out among the branches
       const n = q.bits ??= (l => [1, 2, 3, 4, 0].map(i => ofBranch(l, i).length))([...q.pids]), sum = n.reduce((a, b) => a + b, 0), wd = q.r > 11 ? 5 : q.r * .6; let a = -Math.PI / 2; g.globalAlpha = sel && !on ? .45 : 1; g.beginPath(); g.arc(x, y, q.r + (on || q === mp.hover ? 2 : .8), 0, 7); g.fillStyle = on ? acc : halo; g.fill(); g.beginPath(); g.arc(x, y, q.r, 0, 7); g.fillStyle = halo; g.fill(); g.lineWidth = wd; g.lineCap = 'butt';
       n.forEach((c, i) => { if (!c) return; const b = a + c / sum * 2 * Math.PI; g.beginPath(); g.arc(x, y, q.r - wd / 2, a, b); g.strokeStyle = cols[i]; g.stroke(); a = b; });
@@ -28672,11 +28711,12 @@ function paintMap(g, w, h, r){
   }
   // names: places of the family first, then countries and towns to find one's way
   const free = b => !cells(b, c => taken.get(c)?.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])), text = (t, x, y, font, col, al, spots, force, ok) => { g.font = font; const tw = g.measureText(t).width; for (const [dx, dy] of spots){ const lx = x + dx - (dx < 0 ? tw : dx ? 0 : tw / 2), b = [lx - 2, y + dy - 8, lx + tw + 2, y + dy + 8]; if (!force && (!free(b) || b[0] < 0 || b[2] > w)) continue; if (ok && !ok(b)) continue; take(b); g.textAlign = 'left'; g.textBaseline = 'middle'; g.globalAlpha = al; g.lineWidth = 3.5; g.strokeStyle = halo; g.strokeText(t, lx, y + dy); g.fillStyle = col; g.fillText(t, lx, y + dy); return true; } };
-  const pid = pid1, lab = (q, n = q.name) => { return n + (pid ? ' ' + yearsText(q.items.flatMap(i => i.pids.get(pid) || []).map(e => e.y)) : ''); }, around = q => [[q.r + 5, 0], [-q.r - 5, 0], [0, q.r + 11], [0, -q.r - 11]];
-  if (mp.hover && here.includes(mp.hover)) text(`${lab(mp.hover)} · ${plural(mp.hover.pids.size, 'person', 'people')}`, mp.hover.sx, mp.hover.sy, '600 13.5px Figtree,sans-serif', ink, 1, around(mp.hover), true);
+  const pid = pid1, own = q => { const c = q.own ??= []; return c[lit] ??= q.items.length < 2 ? q.name : q.items.map(i => [ofBranch(i.pids.keys(), lit).length, i.s]).reduce((a, b) => b[0] > a[0] ? b : a)[1].name; }, // the place that counts most for the branch shown
+    lab = (q, n = lit ? own(q) : q.name) => { return n + (pid ? ' ' + yearsText(q.items.flatMap(i => i.pids.get(pid) || []).map(e => e.y)) : ''); }, around = q => [[q.r + 5, 0], [-q.r - 5, 0], [0, q.r + 11], [0, -q.r - 11]];
+  if (mp.hover && here.includes(mp.hover)) text(`${lab(mp.hover)} · ${lit ? `${part(mp.hover).toLocaleString()} of ` : ''}${plural(mp.hover.pids.size, 'person', 'people')}`, mp.hover.sx, mp.hover.sy, '600 13.5px Figtree,sans-serif', ink, 1, around(mp.hover), true);
   // the further out, the more room each name needs, so only the places with the most people keep theirs
   const names = prefs.mapNames !== false, chosen = q => !!sel && q.items.some(i => sel.has(i)), air = pid ? 0 : clamp(1.25 - k / 16, 0, 1), named = [], roomy = b => !named.some(t => b[0] - 70 * air < t[2] && b[2] + 70 * air > t[0] && b[1] - 34 * air < t[3] && b[3] + 34 * air > t[1]);
-  mp.named = named; for (const q of [...here.filter(chosen), ...names ? here.filter(q => !chosen(q)).slice(0, 160) : []]) if (q !== mp.hover) text(lab(q, mapShort(q)), q.sx, q.sy, '600 13px Figtree,sans-serif', ink, sel && !chosen(q) ? .55 : 1, around(q), false, b => (chosen(q) || roomy(b)) && named.push(Object.assign(b, {q})));
+  mp.named = named; for (const q of lit ? here.filter(part).sort((a, b) => part(b) - part(a)).slice(0, 160) : [...here.filter(chosen), ...names ? here.filter(q => !chosen(q)).slice(0, 160) : []]) if (q !== mp.hover) text(lab(q, mapShort(lit ? {name: own(q)} : q)), q.sx, q.sy, '600 13px Figtree,sans-serif', ink, sel && !lit && !chosen(q) ? .55 : 1, around(q), false, b => ((!lit && chosen(q)) || roomy(b)) && named.push(Object.assign(b, {q})));
   if (k > .16 && k < 9) for (const o of W.countries){ if (o.rank > (k < .5 ? 3 : k < 1.5 ? 5 : 9)) break; const x = X(o.x), y = Y(o.y); if (x > 0 && x < w && y > 0 && y < h) text(o.name, x, y, '500 12px Figtree,sans-serif', muted, .75, [[0, 0]]); }
   if (k > 3 && names){ let n = 0; for (const o of W.cities){ if (o.pop < 6000 / k) break; const x = X(o.x), y = Y(o.y); if (x < 0 || x > w || y < 0 || y > h) continue; if (text(o.name, x, y, '400 11.5px Figtree,sans-serif', muted, .85, [[6, 0]])){ g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fillStyle = muted; g.fill(); } if (++n > 60) break; } }
   g.globalAlpha = 1;
@@ -28691,7 +28731,8 @@ function mapFit(items = mp.items, ms, most = 16){
   const k = clamp(Math.min((w - side - Math.min(200, w * .3)) / (x2 - x1 || 1e-6), (h - low - 120) / (y2 - y1 || 1e-6)), MAP_MIN, x2 - x1 + y2 - y1 < .5 ? 10 : most); mapGo({x: (x1 + x2) / 2 + side / 2 / k, y: (y1 + y2) / 2 + low / 2 / k, k}, ms);
 }
 function mapZoom(f, px, py, ms = 0){ const cv = $('#mapCv'), c = mp.cam, dx = (px ?? cv.clientWidth / 2) - cv.clientWidth / 2, dy = (py ?? cv.clientHeight / 2) - cv.clientHeight / 2, k = clamp(c.k * f, MAP_MIN, MAP_MAX), to = {x: c.x + dx / c.k - dx / k, y: c.y + dy / c.k - dy / k, k}; if (ms) mapGo(to, ms); else { cancelAnimationFrame(mp.fly); mp.cam = to; mapSoon(); } }
-function showCard(){
+function showCard(){ mp.lit = 0; mp.litSpot = null; drawCard(); litCard(); }
+function drawCard(){
   const card = $('#mapCard'); if (!card) return; card.hidden = !mp.sel; if (!mp.sel){ card.innerHTML = ''; return; }
   const close = `<button class="btn icon x" data-mapdo="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
   if (mp.sel.lost){ card.innerHTML = `${close}<h2>Not on the map</h2><p class="hint">These have no coordinates in the file, and Kindred does not know the town, region or country by name.</p><div class="mapl">${mp.sel.lost.slice(0, 200).map(k => `<button data-place="${esc(k)}"><b>${esc(k)}</b><span>${placeIndex().get(k).pids.size}</span></button>`).join('')}</div>${mp.sel.lost.length > 200 ? `<p class="hint">and ${(mp.sel.lost.length - 200).toLocaleString()} more</p>` : ''}`; return; }
@@ -28750,7 +28791,7 @@ pageEl.addEventListener('click', async e => {
   else if (a === 'lost') mapChoose(lostSel());
   else if (a === 'moves'){ prefs.mapMoves = prefs.mapMoves === false; savePrefs(); b.setAttribute('aria-pressed', prefs.mapMoves); mapSoon(); }
   else if (a === 'names') mapNames();
-  else if (a === 'branches'){ prefs.mapBranches = !prefs.mapBranches; savePrefs(); b.setAttribute('aria-pressed', prefs.mapBranches); $('#mapLeg').hidden = !prefs.mapBranches; mapSoon(); }
+  else if (a === 'branches'){ prefs.mapBranches = !prefs.mapBranches; savePrefs(); b.setAttribute('aria-pressed', prefs.mapBranches); $('#mapLeg').hidden = !prefs.mapBranches; if (!prefs.mapBranches) mp.pin = 0; litCard(); mapSoon(); }
   else if (a === 'all') step(() => { mp.yr = null; $('#mapYr').value = $('#mapYr').max; mapPick(); showCard(); mapSoon(); });
   else if (a === 'png'){
     const on = $('#mapCv'), c = document.createElement('canvas'), w = on.clientWidth, h = on.clientHeight, r = Math.min(4, 8000 / Math.max(w, h)); c.width = Math.round(w * r); c.height = Math.round(h * r); const hv = mp.hover; mp.hover = null; paintMap(c.getContext('2d'), w, h, r); mp.hover = hv;
