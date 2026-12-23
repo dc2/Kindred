@@ -28438,11 +28438,12 @@ const inside = (a, b) => a === b || (a.how === 'area' && b.key.endsWith(', ' + a
 const mp = {D: null, key: undefined, cam: {x: WU / 2, y: WU / 3, k: .3}, sel: null, hover: null, yr: null, items: [], moves: [], cl: [], raf: 0, fly: 0, on: false}, MAP_MIN = .05, MAP_MAX = 60, MAP_SPAN = 15;
 const mapOn = () => state.page?.k === 'browse' && state.page.tab === 'map';
 const mapPerson = key => key?.startsWith('p:') && D.people.has(key.slice(2)) ? key.slice(2) : null;
+const mapNamesBtn = () => `<button class="btn sm" data-mapdo="names" aria-pressed="${prefs.mapNames !== false}" title="Names of places and towns (N). Zoomed out, only the main ones are named">Names</button>`;
 function mapHTML(key){
   const pid = mapPerson(key), {lost, spots} = placeFix(), ys = minMax(allEvents().filter(x => x.e.place).map(x => x.e.date?.y));
   if (!spots.size) return `<div class="wrap body"><h1>Map</h1><p class="lead">${lost.length ? 'None of the places in this file could be placed.' : 'No places are recorded in this file.'}</p><p class="hint">${lost.length ? 'Kindred uses the coordinates in the file and knows countries and larger towns by name. Places written as “Town, Region, Country” work best.' : ''}</p></div>`;
-  return `<div class="mapbox"><div class="mapbar">${pid ? `<b>${esc(P(pid).name)}</b><span class="hint">Everywhere recorded in this life, in order</span><button class="btn sm" data-tab="map">Show everyone</button>` : `<select id="mapWho" aria-label="Show"><option value="">Everyone</option><option value="anc"${prefs.mapWho === 'anc' ? ' selected' : ''}>${esc(firstName(P(state.home)))} and ancestors</option></select>
-    <button class="btn sm" data-mapdo="moves" aria-pressed="${prefs.mapMoves !== false}" title="Lines from one place to the next in each life">Moves</button>${ys && ys[1] > ys[0] ? `<label class="mapyr"><input type="range" id="mapYr" min="${ys[0]}" max="${ys[1]}" step="1" value="${mp.yr ?? ys[1]}" aria-label="Year"><output id="mapYrT"></output></label><button class="btn sm" data-mapdo="all" id="mapAll">All years</button>` : ''}`}<span class="sp"></span>${lost.length && !pid ? `<button class="btn sm" data-mapdo="lost">${plural(lost.length, 'place')} not on the map</button>` : ''}<button class="btn sm" data-mapdo="png">Save as image</button></div>
+  return `<div class="mapbox"><div class="mapbar">${pid ? `<b>${esc(P(pid).name)}</b><span class="hint">Everywhere recorded in this life, in order</span><button class="btn sm" data-tab="map">Show everyone</button>${mapNamesBtn()}` : `<select id="mapWho" aria-label="Show"><option value="">Everyone</option><option value="anc"${prefs.mapWho === 'anc' ? ' selected' : ''}>${esc(firstName(P(state.home)))} and ancestors</option></select>
+    <button class="btn sm" data-mapdo="moves" aria-pressed="${prefs.mapMoves !== false}" title="Lines from one place to the next in each life">Moves</button>${mapNamesBtn()}${ys && ys[1] > ys[0] ? `<label class="mapyr"><input type="range" id="mapYr" min="${ys[0]}" max="${ys[1]}" step="1" value="${mp.yr ?? ys[1]}" aria-label="Year"><output id="mapYrT"></output></label><button class="btn sm" data-mapdo="all" id="mapAll">All years</button>` : ''}`}<span class="sp"></span>${lost.length && !pid ? `<button class="btn sm" data-mapdo="lost">${plural(lost.length, 'place')} not on the map</button>` : ''}<button class="btn sm" data-mapdo="png">Save as image</button></div>
     <div class="mapfld"><canvas id="mapCv" tabindex="0" role="img" aria-label="Map of the places in this file. The Places tab lists them."></canvas>
     <div class="ctl ctl-zoom">${[['in', 'Zoom in (+)', '<path d="M6 12h12M12 6v12"/>'], ['out', 'Zoom out (−)', '<path d="M6 12h12"/>'], ['fit', 'Show all (F)', '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>']].map(([a, t, p]) => `<button data-mapdo="${a}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${p}</svg></button>`).join('')}</div>
     <div class="mapnote">Hollow circles: only the region or country is known. Borders as they are today. Map: Natural Earth</div><aside class="mapcard" id="mapCard" hidden></aside></div></div>`;
@@ -28481,6 +28482,19 @@ function groupName(g, whole){ // the region they share if all of it is here, or 
   const its = g.items, first = its.find(i => i.s.how !== 'area') || its[0]; if (its.length === 1) return (first.s.how === 'area' ? 'Somewhere in ' : '') + first.s.name;
   const r = regionsOf(its[0].s).find(r => whole.get(r) === g && its.every(i => regionsOf(i.s).includes(r))); return r ? placeParts(r)[0] : `${first.s.name} +${its.length - 1}`;
 }
+function mapJoin(out){ // circles grow as they take in others: join them until none overlap, the larger one stays where it is
+  const cell = 80; for (let again = true; again;){
+    again = false; const grid = new Map(), keep = []; for (const g of out) g.r = spotR(g.pids.size); out.sort((a, b) => b.pids.size - a.pids.size);
+    for (const g of out){
+      const gx = Math.floor(g.X / cell), gy = Math.floor(g.Y / cell); let to = null;
+      for (let dx = -1; dx < 2 && !to; dx++) for (let dy = -1; dy < 2 && !to; dy++) to = grid.get((gx + dx) * 1e6 + gy + dy)?.find(c => Math.hypot(c.X - g.X, c.Y - g.Y) < c.r + g.r + 3);
+      if (to){ to.items.push(...g.items); for (const id of g.pids) to.pids.add(id); to.r = spotR(to.pids.size); again = true; }
+      else { keep.push(g); const c = gx * 1e6 + gy; (grid.get(c) || grid.set(c, []).get(c)).push(g); }
+    }
+    out.splice(0, out.length, ...keep);
+  }
+}
+const mapShort = q => q.name.replace(/ \+\d+$/, '').replace(/\s*\(.*?\)/g, '').split(' / ')[0].trim() || q.name; // on the map; pointing at it shows the full name
 function mapGroups(k){ // places too close to tell apart become one circle
   if (mp.ck === k) return mp.cl;
   const cell = 60, grid = new Map(), out = [], of = new Map();
@@ -28491,6 +28505,7 @@ function mapGroups(k){ // places too close to tell apart become one circle
     else { g = {X, Y, r, x: i.s.x, y: i.s.y, items: [i], pids: new Set(i.pids.keys())}; out.push(g); const c = gx * 1e6 + gy; (grid.get(c) || grid.set(c, []).get(c)).push(g); }
     of.set(i.s, g);
   }
+  mapJoin(out); for (const g of out){ g.items.sort((a, b) => b.pids.size - a.pids.size); for (const i of g.items) of.set(i.s, g); }
   const whole = new Map(); for (const g of out) for (const i of g.items) for (const r of regionsOf(i.s)) whole.set(r, whole.has(r) && whole.get(r) !== g ? null : g);
   for (const g of out){ g.r = spotR(g.pids.size); g.name = groupName(g, whole); }
   mp.ck = k; mp.of = of; return mp.cl = out.sort((a, b) => b.pids.size - a.pids.size);
@@ -28536,26 +28551,28 @@ function paintMap(g, w, h, r){
   for (const q of here.slice().reverse()){
     const x = X(q.x), y = Y(q.y), area = q.items.every(i => i.s.how === 'area'), on = sel && q.items.some(i => sel.has(i)); q.sx = x; q.sy = y;
     if (q.r <= 11 && !area && !on && q !== mp.hover){ const im = dotImage(q.r, r, dot, halo), n = im.width / r; g.globalAlpha = sel ? .45 : .88; g.drawImage(im, x - n / 2, y - n / 2, n, n); take([x - q.r, y - q.r, x + q.r, y + q.r]); continue; } // stamping is much faster than drawing
-    g.globalAlpha = sel && !on ? .45 : area ? .95 : .88; g.beginPath(); g.arc(x, y, q.r, 0, 7); g.fillStyle = area ? halo : dot; g.fill(); g.lineWidth = on || q === mp.hover ? 3 : 1.6; g.strokeStyle = on ? acc : area ? dot : halo; if (area) g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]);
+    g.globalAlpha = sel && !on ? .45 : area ? .95 : .88; g.beginPath(); g.arc(x, y, q.r, 0, 7); g.fillStyle = area ? halo : dot; g.fill(); g.lineWidth = on || q === mp.hover ? 3 : 1.6; g.strokeStyle = on ? acc : area ? dot : halo; if (area) g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); take([x - q.r, y - q.r, x + q.r, y + q.r]);
     if (q.r > 11){ g.globalAlpha = 1; g.font = '600 11px Figtree,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = area ? ink : halo; g.fillText(q.pids.size.toLocaleString(), x, y + .5); }
   }
   // names: places of the family first, then countries and towns to find one's way
-  const free = b => !cells(b, c => taken.get(c)?.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])), text = (t, x, y, font, col, al, spots, force) => { g.font = font; const tw = g.measureText(t).width; for (const [dx, dy] of spots){ const lx = x + dx - (dx < 0 ? tw : dx ? 0 : tw / 2), b = [lx - 2, y + dy - 8, lx + tw + 2, y + dy + 8]; if (!force && (!free(b) || b[0] < 0 || b[2] > w)) continue; take(b); g.textAlign = 'left'; g.textBaseline = 'middle'; g.globalAlpha = al; g.lineWidth = 3.5; g.strokeStyle = halo; g.strokeText(t, lx, y + dy); g.fillStyle = col; g.fillText(t, lx, y + dy); return true; } };
-  const pid = pid1, lab = q => { return q.name + (pid ? ' ' + yearsText(q.items.flatMap(i => i.pids.get(pid) || []).map(e => e.y)) : ''); }, around = q => [[q.r + 5, 0], [-q.r - 5, 0], [0, q.r + 11], [0, -q.r - 11]];
+  const free = b => !cells(b, c => taken.get(c)?.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])), text = (t, x, y, font, col, al, spots, force, ok) => { g.font = font; const tw = g.measureText(t).width; for (const [dx, dy] of spots){ const lx = x + dx - (dx < 0 ? tw : dx ? 0 : tw / 2), b = [lx - 2, y + dy - 8, lx + tw + 2, y + dy + 8]; if (!force && (!free(b) || b[0] < 0 || b[2] > w)) continue; if (ok && !ok(b)) continue; take(b); g.textAlign = 'left'; g.textBaseline = 'middle'; g.globalAlpha = al; g.lineWidth = 3.5; g.strokeStyle = halo; g.strokeText(t, lx, y + dy); g.fillStyle = col; g.fillText(t, lx, y + dy); return true; } };
+  const pid = pid1, lab = (q, n = q.name) => { return n + (pid ? ' ' + yearsText(q.items.flatMap(i => i.pids.get(pid) || []).map(e => e.y)) : ''); }, around = q => [[q.r + 5, 0], [-q.r - 5, 0], [0, q.r + 11], [0, -q.r - 11]];
   if (mp.hover && here.includes(mp.hover)) text(`${lab(mp.hover)} · ${plural(mp.hover.pids.size, 'person', 'people')}`, mp.hover.sx, mp.hover.sy, '600 13.5px Figtree,sans-serif', ink, 1, around(mp.hover), true);
-  for (const q of here.slice(0, 160)) if (q !== mp.hover) text(lab(q), q.sx, q.sy, '600 13px Figtree,sans-serif', ink, sel && !q.items.some(i => sel.has(i)) ? .55 : 1, around(q));
+  // the further out, the more room each name needs, so only the places with the most people keep theirs
+  const names = prefs.mapNames !== false, chosen = q => !!sel && q.items.some(i => sel.has(i)), air = pid ? 0 : clamp(1.25 - k / 16, 0, 1), named = [], roomy = b => !named.some(t => b[0] - 70 * air < t[2] && b[2] + 70 * air > t[0] && b[1] - 34 * air < t[3] && b[3] + 34 * air > t[1]);
+  mp.named = named; for (const q of [...here.filter(chosen), ...names ? here.filter(q => !chosen(q)).slice(0, 160) : []]) if (q !== mp.hover) text(lab(q, mapShort(q)), q.sx, q.sy, '600 13px Figtree,sans-serif', ink, sel && !chosen(q) ? .55 : 1, around(q), false, b => (chosen(q) || roomy(b)) && named.push(Object.assign(b, {q})));
   if (k > .16 && k < 9) for (const o of W.countries){ if (o.rank > (k < .5 ? 3 : k < 1.5 ? 5 : 9)) break; const x = X(o.x), y = Y(o.y); if (x > 0 && x < w && y > 0 && y < h) text(o.name, x, y, '500 12px Figtree,sans-serif', muted, .75, [[0, 0]]); }
-  if (k > 3){ let n = 0; for (const o of W.cities){ if (o.pop < 6000 / k) break; const x = X(o.x), y = Y(o.y); if (x < 0 || x > w || y < 0 || y > h) continue; if (text(o.name, x, y, '400 11.5px Figtree,sans-serif', muted, .85, [[6, 0]])){ g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fillStyle = muted; g.fill(); } if (++n > 60) break; } }
+  if (k > 3 && names){ let n = 0; for (const o of W.cities){ if (o.pop < 6000 / k) break; const x = X(o.x), y = Y(o.y); if (x < 0 || x > w || y < 0 || y > h) continue; if (text(o.name, x, y, '400 11.5px Figtree,sans-serif', muted, .85, [[6, 0]])){ g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fillStyle = muted; g.fill(); } if (++n > 60) break; } }
   g.globalAlpha = 1;
 }
 function mapGo(to, ms = MOVE){ // both ends in view terms: the middle and the zoom
   cancelAnimationFrame(mp.fly); const a = {...mp.cam}, b = {...a, ...to}; b.k = clamp(b.k, MAP_MIN, MAP_MAX); if (reduced || !ms){ mp.cam = b; drawMap(); return; }
   const t0 = performance.now(), run = t => { const u = clamp((t - t0) / ms, 0, 1), e = 1 - (1 - u) ** 3, k = a.k * (b.k / a.k) ** e, f = Math.abs(b.k - a.k) < 1e-9 ? e : (1 / a.k - 1 / k) / (1 / a.k - 1 / b.k); mp.cam = {x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, k}; if (!mapOn()) return; drawMap(); if (u < 1) mp.fly = requestAnimationFrame(run); }; mp.fly = requestAnimationFrame(run);
 }
-function mapFit(items = mp.items, ms){
+function mapFit(items = mp.items, ms, most = 16){
   const cv = $('#mapCv'); if (!cv || !items.length) return; let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const {s} of items){ x1 = Math.min(x1, s.x); x2 = Math.max(x2, s.x); y1 = Math.min(y1, s.y); y2 = Math.max(y2, s.y); }
   const w = cv.clientWidth, h = cv.clientHeight, card = $('#mapCard'), side = !card.hidden && w > 720 ? 340 : 0, low = !card.hidden && w <= 720 ? h * .45 : 0;
-  const k = clamp(Math.min((w - side - Math.min(200, w * .3)) / (x2 - x1 || 1e-6), (h - low - 120) / (y2 - y1 || 1e-6)), MAP_MIN, x2 - x1 + y2 - y1 < .5 ? 10 : 16); mapGo({x: (x1 + x2) / 2 + side / 2 / k, y: (y1 + y2) / 2 + low / 2 / k, k}, ms);
+  const k = clamp(Math.min((w - side - Math.min(200, w * .3)) / (x2 - x1 || 1e-6), (h - low - 120) / (y2 - y1 || 1e-6)), MAP_MIN, x2 - x1 + y2 - y1 < .5 ? 10 : most); mapGo({x: (x1 + x2) / 2 + side / 2 / k, y: (y1 + y2) / 2 + low / 2 / k, k}, ms);
 }
 function mapZoom(f, px, py, ms = 0){ const cv = $('#mapCv'), c = mp.cam, dx = (px ?? cv.clientWidth / 2) - cv.clientWidth / 2, dy = (py ?? cv.clientHeight / 2) - cv.clientHeight / 2, k = clamp(c.k * f, MAP_MIN, MAP_MAX), to = {x: c.x + dx / c.k - dx / k, y: c.y + dy / c.k - dy / k, k}; if (ms) mapGo(to, ms); else { cancelAnimationFrame(mp.fly); mp.cam = to; mapSoon(); } }
 function showCard(){
@@ -28571,7 +28588,7 @@ function showCard(){
   card.scrollTop = 0;
 }
 function mapSelect(q){ // a circle of several places opens up first, if that can separate them
-  if (q && q.items.length > 1){ const b = minMaxXY(q.items); if (Math.max(b.w, b.h) * MAP_MAX > 60 && mp.cam.k < MAP_MAX * .7){ mp.sel = null; showCard(); mapFit(q.items); return; } }
+  if (q && q.items.length > 1){ const b = minMaxXY(q.items); if (Math.max(b.w, b.h) * MAP_MAX > 60 && mp.cam.k < MAP_MAX * .7){ mp.sel = null; showCard(); mapFit(q.items, undefined, MAP_MAX); return; } }
   mp.sel = q ? {items: q.items} : null; showCard(); mapSoon();
 }
 const minMaxXY = its => { const xs = its.map(i => i.s.x), ys = its.map(i => i.s.y); return {w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys)}; };
@@ -28591,10 +28608,11 @@ const mapHit = e => { const b = $('#mapCv').getBoundingClientRect(), x = e.clien
   pageEl.addEventListener('dblclick', e => { if (cv(e) && !mapHit(e)){ const b = e.target.getBoundingClientRect(); mapZoom(2, e.clientX - b.left, e.clientY - b.top, MOVE); } });
   pageEl.addEventListener('pointerout', e => { if (cv(e) && mp.hover){ mp.hover = null; mapSoon(); } });
 }
+function mapNames(){ prefs.mapNames = prefs.mapNames === false; savePrefs(); $('[data-mapdo=names]')?.setAttribute('aria-pressed', prefs.mapNames); mapSoon(); }
 function mapKey(e){
   if (!$('#mapCv')) return false; const s = 80 / mp.cam.k, go = {ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s]}[e.key];
   if (go){ e.preventDefault(); mp.cam.x += go[0]; mp.cam.y += go[1]; mapSoon(); return true; }
-  if (e.key === '+' || e.key === '='){ mapZoom(1.6, null, null, MOVE); return true; } if (e.key === '-' || e.key === '_'){ mapZoom(1 / 1.6, null, null, MOVE); return true; } if (e.key === 'f' || e.key === 'F'){ mapFit(); return true; }
+  if (e.key === '+' || e.key === '='){ mapZoom(1.6, null, null, MOVE); return true; } if (e.key === '-' || e.key === '_'){ mapZoom(1 / 1.6, null, null, MOVE); return true; } if (e.key === 'f' || e.key === 'F'){ mapFit(); return true; } if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey && !e.altKey){ mapNames(); return true; }
   if (e.key === 'Escape' && mp.sel){ mp.sel = null; showCard(); mapSoon(); return true; } return false;
 }
 pageEl.addEventListener('click', async e => {
@@ -28604,6 +28622,7 @@ pageEl.addEventListener('click', async e => {
   else if (a === 'close'){ mp.sel = null; showCard(); mapSoon(); }
   else if (a === 'lost'){ mp.sel = {items: [], lost: placeFix().lost.slice().sort((x, y) => placeIndex().get(y).pids.size - placeIndex().get(x).pids.size)}; showCard(); mapSoon(); }
   else if (a === 'moves'){ prefs.mapMoves = prefs.mapMoves === false; savePrefs(); b.setAttribute('aria-pressed', prefs.mapMoves); mapSoon(); }
+  else if (a === 'names') mapNames();
   else if (a === 'all'){ mp.yr = null; $('#mapYr').value = $('#mapYr').max; mapPick(); showCard(); mapSoon(); }
   else if (a === 'png'){
     const on = $('#mapCv'), c = document.createElement('canvas'), w = on.clientWidth, h = on.clientHeight, r = Math.min(4, 8000 / Math.max(w, h)); c.width = Math.round(w * r); c.height = Math.round(h * r); const hv = mp.hover; mp.hover = null; paintMap(c.getContext('2d'), w, h, r); mp.hover = hv;
@@ -28904,8 +28923,8 @@ function ctxChart(e){
 function ctxMap(e){
   const b = e.target.getBoundingClientRect(), q = mapHit(e), x = e.clientX - b.left, y = e.clientY - b.top;
   if (q && q.items.length === 1){ const i = q.items[0], o = ctxPlace(i.s.key); o.sub = [o.sub, plural(i.pids.size, 'person', 'people')].filter(Boolean).join(' · '); o.it = o.it.filter(a => a[0] !== 'Show on the map'); o.it.unshift(['Who was here?', () => { mp.sel = {items: [i]}; showCard(); mapSoon(); }]); return o; }
-  if (q) return {title: q.name, sub: `${plural(q.items.length, 'place')} close together`, it: [['Zoom in on them', () => mapFit(q.items)], '-', ...q.items.slice(0, 8).map(i => [`${i.s.how === 'area' ? 'Somewhere in ' : ''}${i.s.name}`, () => { mp.sel = {items: [i]}; showCard(); mapSoon(); }])]};
-  const one = mapPerson(mp.key); return {title: 'Map', it: [['Zoom in here', () => mapZoom(2, x, y, MOVE)], ['Zoom out', () => mapZoom(.5, x, y, MOVE)], ['Show all', () => mapFit(), {k: 'F'}], '-', one ? ['Show everyone', () => openBrowse('map')] : [prefs.mapMoves === false ? 'Show moves' : 'Hide moves', () => $('[data-mapdo=moves]').click()], ['Save as image', () => $('[data-mapdo=png]').click()], '-', ['Back', goBack, {off: !(nav.i > 0)}]]};
+  if (q) return {title: q.name, sub: `${plural(q.items.length, 'place')} close together`, it: [['Zoom in on them', () => mapFit(q.items, undefined, MAP_MAX)], '-', ...q.items.slice(0, 8).map(i => [`${i.s.how === 'area' ? 'Somewhere in ' : ''}${i.s.name}`, () => { mp.sel = {items: [i]}; showCard(); mapSoon(); }])]};
+  const one = mapPerson(mp.key); return {title: 'Map', it: [['Zoom in here', () => mapZoom(2, x, y, MOVE)], ['Zoom out', () => mapZoom(.5, x, y, MOVE)], ['Show all', () => mapFit(), {k: 'F'}], '-', one ? ['Show everyone', () => openBrowse('map')] : [prefs.mapMoves === false ? 'Show moves' : 'Hide moves', () => $('[data-mapdo=moves]').click()], [prefs.mapNames === false ? 'Show names' : 'Hide names', mapNames, {k: 'N'}], ['Save as image', () => $('[data-mapdo=png]').click()], '-', ['Back', goBack, {off: !(nav.i > 0)}]]};
 }
 async function savePhoto(img){ try { const b = await (await fetch(img.src)).blob(), ext = (b.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg').replace('svg+xml', 'svg'); if (await download(b, (img.title || img.alt || 'Photo').replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.' + ext)) toast('Photo saved'); } catch (e) { toast('Could not save this photo'); } }
 function ctxPage(){
