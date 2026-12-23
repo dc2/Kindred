@@ -7,8 +7,6 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await check('profile of the right person, chart follows', `pageEl.querySelector('h1').textContent === em.name && state.focus === em.id && !pageEl.hidden`);
   console.log('sections:', await ev(`[...pageEl.querySelectorAll('[data-sec]')].map(b => b.textContent).join(', ')`)); console.log('facts:', await ev(`factsOf(em).map(x => x.replace(/<[^>]+>/g, '')).join(' | ')`));
   for (const [i, s] of ['family', 'life', 'lifetimes', 'places'].entries()){ await ev(`$('#sec-${s}').scrollIntoView()`); await sleep(150); await shot(`2-${i}-${s}`); }
-  await check('world events only inside the life', `worldEvents(em).every(w => w.date.y > lifeRange(em).s && w.date.y <= lifeRange(em).e)`);
-  await check('events fit where they lived', `!worldEvents(em).some(w => w.label === 'American Civil War')`);
   await check('story in order', `storyOf(em).indexOf('married') < storyOf(em).indexOf('emigrated')`);
   const y = await ev(`pageEl.scrollTop`);
   await click('.fc[data-go]'); await sleep(350); await check('a relative opens their profile', `state.page.k === 'person' && state.page.id !== em.id && pageEl.scrollTop === 0`);

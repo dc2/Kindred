@@ -36,7 +36,7 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 
 ### Get to know each person
 
-Every person has a **profile** with a life story written from the records, a family chart, their life events next to what was happening in the world, the places they lived, and the lives of the people around them.
+Every person has a **profile** with a life story written from the records, a family chart, their life events, the places they lived, and the lives of the people around them.
 
 ![Profile page](docs/profile.png)
 
@@ -133,7 +133,6 @@ Kindred needs no connection: everything, including its fonts, is in the one file
 - It reads UTF-8, UTF-16, ANSEL and Windows-1252 files, and copes with many of the quirks of older exporters.
 - Large files are fine. It is tested with more than 8,000 people.
 - Life stories are put together from the facts in the file by simple rules, in English. No AI service is involved.
-- World events come from a short built-in list covering mainly Europe and North America.
 
 ## For developers
 
