@@ -25412,11 +25412,18 @@ function sizeMarks(k = cam.k){
 }
 /* Generations as rings all the way round, also where nobody is known. They lie behind the people and change neither the chart nor its size */
 function fanGrid(root, R, G, Gd, span, dspan){
-  const top = Math.max(G, Gd), side = r => dspan ? Math.PI : Math.min(Math.PI, span / 2 + 80 / r), arc = (r, h) => h >= Math.PI - .01 ? `<circle class="fring" r="${r}"/>` : (([a, b], [c, d]) => `<path class="fring" d="M${a},${b}A${r},${r} 0 ${h > Math.PI / 2 ? 1 : 0} 1 ${c},${d}"/>`)(polar(r, -h), polar(r, h));
+  // an open fan ends on both sides in one straight line, EDGE below its own edge; where the two lines meet, the rings close
+  const EDGE = 60, top = Math.max(G, Gd), open = !dspan && span < 2 * Math.PI - .01, h0 = span / 2, meet = open && h0 > Math.PI / 2 + .01 ? EDGE / Math.sin(Math.PI - h0) : 0, end = r => open && r > meet ? h0 + Math.asin(Math.min(1, EDGE / r)) : Math.PI, full = r => end(r) >= Math.PI - 1e-6;
+  const ring = r => ringPath(0, r, -Math.PI, 0).replace(/L.*/, '') + `A${r},${r} 0 0 1 ${polar(r, Math.PI)}Z`, corner = polar(meet, Math.PI);
+  const arc = r => full(r) ? ring(r) : `M${polar(r, -end(r))}A${r},${r} 0 ${end(r) > Math.PI / 2 ? 1 : 0} 1 ${polar(r, end(r))}`;
   let back = '', front = ''; const gap = (2 * Math.PI - span - dspan) / 4; // half of the gap on either side, when there are two halves
-  for (let g = 1; g <= top; g++){ const rm = (R[g - 1] + R[g]) / 2, h = side(rm); back += `<path class="fband${g % 2 ? ' odd' : ''}" d="${h >= Math.PI - .01 ? ringPath(R[g - 1], R[g], -Math.PI, 0) + ringPath(R[g - 1], R[g], 0, Math.PI) : ringPath(R[g - 1], R[g], -h, h)}"/>${arc(R[g], h)}`; }
+  for (let g = 1; g <= top; g++){
+    const r1 = R[g - 1], r2 = R[g], d = full(r2) ? ring(r2) + ring(r1) : full(r1) ? `${arc(r2)}L${corner}Z${ring(r1)}` : `${arc(r2)}L${polar(r1, end(r1))}A${r1},${r1} 0 ${end(r1) > Math.PI / 2 ? 1 : 0} 0 ${polar(r1, -end(r1))}Z`;
+    back += `<path class="fband${g % 2 ? ' odd' : ''}" fill-rule="evenodd" d="${d}"/><path class="fring" d="${arc(r2)}"/>`;
+  }
+  if (open && top) for (const z of [-1, 1]) back += `<path class="fring fend" d="M${full(R[0]) ? corner : polar(R[0], z * end(R[0]))}L${polar(R[top], z * end(R[top]))}"/>`;
   const put = (g, n, t, room) => { const [x, y] = polar((R[g - 1] + R[g]) / 2, t); front += genMark(x, y, n, room > 60); };
-  for (let g = 1; g <= G; g++){ const rm = (R[g - 1] + R[g]) / 2, room = dspan ? 2 * gap * rm : (2 * Math.PI - span) * rm; put(g, g, dspan ? -span / 2 - gap : room < 90 ? -Math.PI : -span / 2 - 42 / rm, room); }
+  for (let g = 1; g <= G; g++){ const rm = (R[g - 1] + R[g]) / 2, room = dspan ? 2 * gap * rm : (2 * Math.PI - span) * rm; put(g, g, dspan ? -span / 2 - gap : room < 90 ? -Math.PI : -span / 2 - Math.asin(EDGE / 2 / rm), room); }
   for (let g = 1; g <= Gd; g++) put(g, -g, span / 2 + gap, 2 * gap * (R[g - 1] + R[g]) / 2);
   return {back, front};
 }
