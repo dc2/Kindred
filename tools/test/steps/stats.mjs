@@ -8,6 +8,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await check('its ancestors are those above the grandparent', `[1, 2, 3, 4].every(i => { const a = statsOf(i).anc, up = new Set(ancestorsDist(branchInfo()[i - 1].id).keys()); return a.size === up.size && [...a].every(x => up.has(x)); })`);
   await check('no generation knows more than there can be', `[0, 1, 2, 3, 4].every(i => statsOf(i).pc.rows.every(r => r.known > 0 && r.known <= r.total))`);
   await check('the generations add up to the whole', `statsOf(0).pc.rows.filter(r => r.g > 1).every(r => r.known === [1, 2, 3, 4].reduce((a, i) => a + (statsOf(i).pc.rows.find(x => x.g === r.g)?.known || 0), 0))`);
+  await check('pictures of the branch', `!!$('.st-top .mfan') && !!$('.rv svg path') && !/NaN|undefined/.test($('#dlgBody').innerHTML)`);
   await ev(`$('#dlgBody').scrollTop = 700`); await sleep(100); await shot('3-branch-below');
   await ev(`$('.sttabs [data-stats=all]').click()`); await sleep(200); await shot('4-side-by-side'); await check('side by side', `document.querySelectorAll('.stt thead button').length === 4 && $('.stt').scrollWidth <= $('.stt').clientWidth + 1`);
   await ev(`goBack()`); await sleep(400); await check('Back returns to the branch', `dlg.open && state.dlg === 'stats\\n3'`);
