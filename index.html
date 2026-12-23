@@ -74,7 +74,7 @@ kbd{font:600 11px/1 var(--sans);padding:3px 6px;border:1px solid var(--cardline)
 
 /* ---------- app shell ---------- */
 .app{display:grid;grid-template-rows:auto auto 1fr;height:100dvh}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--cardline);z-index:20;flex-wrap:wrap}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--cardline);z-index:20;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font:600 21px/1 var(--serif);letter-spacing:-.01em;margin-right:4px}
 .brand svg{width:28px;height:28px}
 .file-chip{display:flex;align-items:baseline;gap:8px;border:0;background:none;padding:6px 8px;border-radius:8px;cursor:pointer;max-width:280px}
@@ -109,11 +109,11 @@ a.btn{color:inherit;text-decoration:none}
 .btn[aria-pressed=true]{background:var(--raise);border-color:var(--line)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .menu-wrap{position:relative}
-.menu:not([hidden]){display:grid;grid-template-columns:repeat(2,auto)}.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:240px;overflow:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--cardline);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:40}
-.menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:7px 12px;border:0;background:none;border-radius:8px;text-align:left;white-space:nowrap;cursor:pointer}
-.mc{min-width:232px}.mc+.mc{border-left:1px solid var(--cardline);margin-left:6px;padding-left:6px}.mg[hidden],.mc:not(:has(.mg:not([hidden]))){display:none}.mg+.mg{margin-top:8px}.menu h4{margin:0;padding:8px 12px 4px;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12.5px var(--sans);color:var(--muted)}
-.mf{grid-column:1/-1;display:flex;margin-top:8px;padding-top:6px;border-top:1px solid var(--cardline)}.mf button{flex:1}.menu:not(:has(.mc+.mc .mg:not([hidden]))) .mf{flex-direction:column}
-@media (max-width:720px){.menu:not([hidden]){grid-template-columns:minmax(0,1fr);width:min(320px,calc(100vw - 16px))}.mc+.mc{border:0;margin:8px 0 0;padding:0}.mf{flex-direction:column}.menu button{padding:10px 12px}}
+.menu:not([hidden]){display:grid;grid-template-columns:repeat(3,auto)}.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:240px;overflow:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--cardline);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:40}
+.menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:6px 12px;border:0;background:none;border-radius:8px;text-align:left;white-space:nowrap;cursor:pointer}
+.mc{min-width:206px}.mc+.mc{border-left:1px solid var(--cardline);margin-left:6px;padding-left:6px}.mg[hidden],.mc:not(:has(.mg:not([hidden]))){display:none}.mg+.mg{margin-top:8px}.menu h4{margin:0;padding:8px 12px 4px;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12.5px var(--sans);color:var(--muted)}
+.mf{grid-column:1/-1;display:flex;margin-top:8px;padding-top:6px;border-top:1px solid var(--cardline)}.mf button{width:auto}.mf button+button{margin-left:auto}.menu.bare .mc{border:0;margin:0;padding:0}.menu.bare .mf{flex-direction:column}.menu.bare .mf button{width:100%}
+@media (max-width:720px){.menu:not([hidden]){grid-template-columns:minmax(0,1fr);width:min(320px,calc(100vw - 16px))}.mc+.mc{border:0;margin:8px 0 0;padding:0}.mf{flex-direction:column}.menu .mf button{width:100%;margin:0}.menu button{padding:10px 12px}}
 .menu button:hover,.menu button:focus-visible{background:var(--raise)}
 
 .main{grid-row:3;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
@@ -436,6 +436,9 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .sel .cstar{color:#ffd75e}
 .results .rh{font:600 12px/1 var(--sans);color:var(--muted);padding:10px 10px 6px}
 
+@media (min-width:721px){.bar{flex-wrap:nowrap}.bar .search{min-width:110px}.bar>.btn,.bar .seg,.brand{flex:none}}
+@media (max-width:1240px){.file-chip span{display:none}.file-chip{max-width:200px}.bar .seg button{padding:0 10px}}
+@media (max-width:1060px){.file-chip,.brand span,#browseBtn span{display:none}}
 @media (max-width:980px){
   .panel{position:absolute;right:0;top:0;bottom:0;width:min(400px,100%);box-shadow:-20px 0 40px -20px rgb(0 0 0/.35)}
 }
@@ -461,7 +464,8 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* the trail: back, overview, and the line from the home person to the selected one */
-.trail{grid-row:2;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;background:var(--card);border-bottom:1px solid var(--cardline);z-index:15}
+.paged:not(.who) .trail{display:none}
+.trail{grid-row:2;display:flex;align-items:center;gap:6px;height:42px;padding:0 14px;background:var(--card);border-bottom:1px solid var(--cardline);z-index:15}
 .tb{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid var(--cardline);border-radius:8px;background:none;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tb svg{width:16px;height:16px}
 .tb:hover:not(:disabled){border-color:var(--line);background:var(--raise)}
@@ -512,37 +516,37 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .page{position:absolute;inset:0;z-index:12;overflow:auto;background:var(--bg);outline:none;overscroll-behavior:contain}
 .paged #panelBtn{display:none}
 .page .wrap{width:min(1080px,100%);margin:0 auto;padding:0 28px}
-.page h1{font:600 clamp(32px,4.4vw,48px)/1.06 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.page h1{font:600 clamp(28px,3vw,38px)/1.08 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 .page h2{font:600 25px/1.15 var(--serif);letter-spacing:-.01em;margin:0}
 .page h3{font:600 14px/1.3 var(--sans);color:var(--muted);margin:26px 0 10px}
-.page .lead{font-size:17px;color:var(--muted);margin:8px 0 22px;max-width:62ch}
+.page .lead{font-size:16px;color:var(--muted);margin:4px 0 16px;max-width:62ch}
 .page .hint,.hint{font-size:13.5px;color:var(--muted)}
-.av.xxl{width:132px;height:132px;font-size:44px}
+.av.xxl{width:84px;height:84px;font-size:29px}
 .btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
 .btn[data-world][aria-pressed=true],.btn[data-pstar][aria-pressed=true]{color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,var(--card));border-color:color-mix(in oklab,var(--brand) 40%,var(--cardline))}
 #browseBtn{padding:0 14px}#browseBtn[aria-pressed=true]{color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,var(--card))}
 
-.hero-p{background:linear-gradient(to bottom,color-mix(in oklab,var(--c) 13%,var(--card)),var(--card));padding:38px 0 26px}
-.hero-p .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:30px;align-items:start}
+.hero-p{background:linear-gradient(to bottom,color-mix(in oklab,var(--c) 13%,var(--card)),var(--card));padding:16px 0 14px}.page .hero-p h1{font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.hero-p .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
 .hero-p .aka{margin:4px 0 0;font-style:italic;color:var(--muted)}
-.hero-p .rel{margin:10px 0 0;font-weight:600;color:var(--brand-ink)}
+.hero-p .rel{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:4px 0 0;font-weight:600;color:var(--brand-ink)}
 .hero-p .rel small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
 .side{font-size:12px;font-weight:600;color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,transparent);padding:2px 8px;border-radius:999px}
-.hero-p dl{display:flex;flex-wrap:wrap;gap:14px 36px;margin:20px 0}
-.hero-p dt{font-size:13px;color:var(--muted)}.hero-p dd{margin:0;font-weight:600;max-width:260px}.hero-p dd .plc{font-weight:400;font-size:14px}
+.hero-p dl{display:flex;flex-wrap:wrap;gap:2px 24px;margin:8px 0 10px}.hero-p dl div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px}
+.hero-p dt{font-size:13px;color:var(--muted)}.hero-p dd{margin:0;font-weight:600}.hero-p dd .plc{font-weight:400;font-size:14px}
 .pa{display:flex;flex-wrap:wrap;gap:8px}
-.rings{border:0;background:none;padding:0;cursor:pointer;width:220px;border-radius:16px}
+.rings{border:0;background:none;padding:0;cursor:pointer;width:110px;border-radius:16px}.hero-p .pa{gap:6px}.hero-p .pa .btn{padding:0 10px}
 .rings svg{display:block;width:100%}.rings path{stroke:var(--card);stroke-width:1.5}.rings .e{fill:color-mix(in oklab,var(--ink) 5%,transparent)}
 .rings:hover{filter:saturate(1.2)}
 
 .pnav{position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1px solid var(--cardline)}
-.pnav .wrap{display:flex;align-items:center;gap:10px;height:54px}
+.pnav .wrap{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 14px}.pnav .btn.icon{width:34px;height:34px}
 .chips{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;height:36px;padding:0 12px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
 .chips button:hover{background:var(--raise);color:var(--ink)}
 .chips [aria-current=true]{background:color-mix(in oklab,var(--brand) 12%,transparent);color:var(--brand-ink)}
 .chips i,.tags i{font-style:normal;font-weight:500;font-size:12.5px;opacity:.75;font-variant-numeric:tabular-nums}
-.page .body{padding-top:30px;padding-bottom:60px}
+.page .body{padding-top:20px;padding-bottom:60px}
 .sec{scroll-margin-top:72px;margin-bottom:44px}
 .sh{display:flex;align-items:center;gap:14px;margin-bottom:16px}.sh h2{margin-right:auto}
 .two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px 44px;align-items:start}.two.even{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -602,8 +606,8 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 @media (max-width:1180px){#browseBtn{width:40px;padding:0}#browseBtn span{display:none}}
 @media (max-width:900px){.rings{display:none}.hero-p .wrap{grid-template-columns:auto minmax(0,1fr)}}
 @media (max-width:720px){
-  .search{flex:1 1 calc(100% - 50px)}#browseBtn{order:6;width:40px;flex:none}
-  .page .wrap{padding-left:16px;padding-right:16px}.hero-p{padding:22px 0 18px}.hero-p .wrap{grid-template-columns:1fr;gap:12px}.av.xxl{width:76px;height:76px;font-size:26px}
+  .search{flex:1 1 calc(100% - 100px)}#browseBtn{order:6;width:40px;flex:none}
+  .page .wrap{padding-left:16px;padding-right:16px}.hero-p{padding:12px 0}.hero-p .wrap{gap:14px;align-items:start}.av.xxl{width:52px;height:52px;font-size:19px}
   .two,.two.even{grid-template-columns:minmax(0,1fr)}.prose{font-size:17px}
   .fr{gap:0 6px}.fr .fc:not(.self){flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:5px}.fr .fc .n{font-size:13px}.fr .fc .y,.fr .fc .r{font-size:12px}
   .lt{--n:84px;--o:0px}.lt-row{gap:8px}.lt-row,.lt-t{height:37px}.lt-t u{top:11px}.lt-n em{display:block;margin:0;line-height:1}.lt-o{display:none}
@@ -635,7 +639,7 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 #fmSay{position:absolute;left:26px;bottom:74px;font:500 17px/1.4 var(--serif)}#fmSay p{margin:0;opacity:.6}#fmSay p:last-child{opacity:1}#fmSay i{font:600 13px var(--sans);color:#b8c9c0;margin-right:6px}
 #genFilm{flex-wrap:nowrap;width:min(680px,calc(100% - 88px))}#genFilm input{flex:1;min-width:60px;accent-color:#7fd6a2}#fmPlay{min-width:86px;justify-content:center;background:#2b8a5b;color:#fff}#fmPlay:hover{background:#33a06b}
 @media (max-width:720px){#fmYear{left:188px;top:16px;font-size:34px}#fmAlive{left:189px;top:52px;font-size:13px}#fmWorld{left:17px;top:74px;font-size:13px;max-width:80%}#fmSay{left:17px;right:70px;font-size:15px}#fmPlay{min-width:64px}
-  #viewSeg .lf{display:none}#viewSeg{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}#viewSeg button{padding-inline:6px;font-size:13px;flex:none}}
+  #viewSeg .lf{display:none}#panelBtn{order:7}#viewSeg{flex:1 1 calc(100% - 100px);min-width:0;max-width:calc(100% - 80px);overflow-x:auto;scrollbar-width:none}#viewSeg button{padding-inline:6px;font-size:13px;flex:none}}
 
 /* ---------- family patterns ---------- */
 .page .body h2+.hint{margin:4px 0 14px}.page .body>h2{margin-top:38px}
@@ -683,14 +687,16 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 
 /* ---------- places map ---------- */
 .page:has(.mapbox){display:flex;flex-direction:column;overflow:hidden}.page:has(.mapbox) .pnav{flex:none}
-.mapbox{flex:1;min-height:0;display:flex;flex-direction:column}.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--cardline)}.mapbar .sp{flex:1}
-.mapbar select{height:32px;border:1px solid var(--cardline);border-radius:8px;background:var(--card);color:inherit;font:600 13px var(--sans);padding:0 8px}.mapbar .btn[aria-pressed=true]{color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,var(--card))}
-.mapyr{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}.mapyr input{width:220px;accent-color:var(--brand-ink)}.mapyr output{min-width:84px;font-variant-numeric:tabular-nums}
+.mapbox{flex:1;min-height:0;display:flex;flex-direction:column}.mapbar{left:14px;top:14px;max-width:calc(100% - 28px);flex-wrap:wrap}.mapfld:has(.mapcard:not([hidden])) .mapbar{max-width:calc(100% - 362px)}.mapbar>b{padding:0 8px}
+.mapbar select{height:36px;max-width:220px;border:0;border-radius:8px;background:none;color:inherit;font:600 13px var(--sans);padding:0 6px;cursor:pointer}.mapbar select:hover{background:var(--raise)}.mapbar i{width:1px;height:20px;background:var(--cardline)}
+.mapyr{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}.mapyr input{width:220px;accent-color:var(--brand-ink)}.mapyr output{min-width:84px;font-variant-numeric:tabular-nums}.mapbar .mapyr{padding:0 8px;font-size:13px}.mapbar .mapyr input{width:170px}
 .mapfld{position:relative;flex:1;min-height:0}#mapCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#mapCv:active{cursor:grabbing}
-.mapnote{position:absolute;left:10px;bottom:8px;max-width:calc(100% - 90px);padding:3px 8px;border-radius:7px;background:color-mix(in oklab,var(--card) 80%,transparent);font-size:12px;color:var(--muted);pointer-events:none}
+.mapnote{position:absolute;left:10px;bottom:8px;max-width:calc(100% - 90px);padding:3px 8px;border-radius:7px;background:color-mix(in oklab,var(--card) 80%,transparent);font-size:12px;color:var(--muted);pointer-events:none}.mapnote .link{pointer-events:auto;font-size:inherit}
 .mapcard{position:absolute;top:14px;right:14px;width:320px;max-height:calc(100% - 200px);overflow:auto;padding:18px;background:var(--card);border:1px solid var(--cardline);border-radius:14px;box-shadow:var(--shadow)}.mapcard h2{padding-right:44px;overflow-wrap:anywhere}.mapcard .hint{margin:6px 0 0}.mapcard .x{position:absolute;top:12px;right:12px;width:34px;height:34px}
+.brs{display:grid;gap:2px;margin:10px -8px 6px;max-width:520px}.brs button{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:0 9px;padding:5px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.brs button:hover{background:var(--raise)}.brs i,.mapleg i{width:10px;height:10px;border-radius:50%;background:var(--c)}.brs b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brs small{color:var(--muted);font-weight:400;font-size:13px}.brs span{color:var(--muted);font-variant-numeric:tabular-nums}.brs u{grid-column:2/-1;height:4px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--c) 0 0) 0/var(--w) 100% no-repeat var(--raise)}.mapcard h3{margin:14px 0 0;font:600 13px var(--sans);color:var(--muted)}
+.mapleg{display:inline-flex;flex-wrap:wrap;gap:2px 12px}.mapleg span{display:inline-flex;align-items:center;gap:5px}
 .mapl{margin:12px -8px}.mapl button{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.mapl button:hover{background:var(--raise)}.mapl b{flex:1;font-weight:600;overflow-wrap:anywhere}.mapl span{color:var(--muted)}.mapl small{flex-basis:100%;font-size:13px;color:var(--muted)}
-@media (max-width:720px){.mapcard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:45%}.mapyr{flex:1 1 180px}.mapyr input{width:100%;min-width:0}.mapbar .sp{display:none}.mapfld:has(.mapcard:not([hidden])) .ctl{display:none}}
+@media (max-width:720px){.mapcard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:45%}.mapyr{flex:1 1 180px}.mapbar .mapyr input{width:100%;min-width:0}.mapbar,.mapfld:has(.mapcard:not([hidden])) .mapbar{left:8px;top:8px;max-width:calc(100% - 16px)}.mapfld:has(.mapcard:not([hidden])) .ctl-zoom{display:none}}
 
 /* ---------- a day, open questions ---------- */
 .dyc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px}.dyc .mapyr input{width:min(360px,60vw)}.dys button[aria-current=true]{background:var(--brand);color:#fff;border-color:transparent}.dys button[aria-current=true] i{color:inherit}
@@ -753,6 +759,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
       <button role="tab" data-view="time" aria-selected="false">Timeline</button>
       <button role="tab" data-view="ped" aria-selected="false">Pedigree</button>
       <button role="tab" data-view="film" aria-selected="false">Lights</button>
+      <button role="tab" data-act="map" aria-selected="false" title="Map of places (6)">Map</button>
     </div>
     <button class="btn icon" id="panelBtn" title="Person details (I)" aria-pressed="false" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>
@@ -763,13 +770,6 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
       </button>
       <div class="menu" id="menu" role="menu" hidden>
         <div class="mc">
-          <div class="mg" role="group" aria-labelledby="mgFile"><h4 id="mgFile">File</h4>
-            <button data-act="open" role="menuitem">Open GEDCOM file… <kbd>O</kbd></button>
-            <button data-act="photos" role="menuitem" data-need="file">Link photo folder…</button>
-            <button data-act="compare" role="menuitem" data-need="file">Compare with another file…</button>
-            <button data-act="file" role="menuitem" data-need="file">About this file</button>
-            <button data-act="close" role="menuitem" data-need="file">Close file</button>
-          </div>
           <div class="mg" role="group" aria-labelledby="mgWho"><h4 id="mgWho">Selected person</h4>
             <button data-act="profile" role="menuitem" data-need="file">Profile <kbd>P</kbd></button>
             <button data-act="day" role="menuitem" data-need="file">A day in their life</button>
@@ -783,26 +783,34 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
           </div>
         </div>
         <div class="mc">
-          <div class="mg" role="group" aria-labelledby="mgSee"><h4 id="mgSee">Explore the family</h4>
-            <button data-act="map" role="menuitem" data-need="file">Map of places</button>
-            <button data-act="cal" role="menuitem" data-need="file">Family calendar</button>
-            <button data-act="patterns" role="menuitem" data-need="file">Family patterns</button>
-            <button data-act="film" role="menuitem" data-need="file">Family film</button>
-            <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
+          <div class="mg" role="group" aria-labelledby="mgSee"><h4 id="mgSee">Family</h4>
+            <button data-act="cal" role="menuitem" data-need="file">Calendar</button>
+            <button data-act="stats" role="menuitem" data-need="file">Statistics</button>
             <button data-act="lines" role="menuitem" data-need="file">Direct lines <kbd>L</kbd></button>
             <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
-            <button data-act="stats" role="menuitem" data-need="file">Statistics</button>
+            <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
           </div>
+        </div>
+        <div class="mc">
           <div class="mg" role="group" aria-labelledby="mgOut"><h4 id="mgOut">Print and share</h4>
             <button data-act="book" role="menuitem" data-need="file">Family book…</button>
             <button data-act="poster" role="menuitem" data-need="file">Poster…</button>
             <button data-act="export" role="menuitem" data-need="file">Download image… <kbd>E</kbd></button>
             <button data-act="share" role="menuitem" data-need="file">Share safely…</button>
           </div>
+          <div class="mg" role="group" aria-labelledby="mgFile"><h4 id="mgFile">File</h4>
+            <button data-act="open" role="menuitem">Open GEDCOM file… <kbd>O</kbd></button>
+            <button data-act="compare" role="menuitem" data-need="file">Compare with another file…</button>
+            <button data-act="photos" role="menuitem" data-need="file">Link photo folder…</button>
+            <button data-act="close" role="menuitem" data-need="file">Close file</button>
+          </div>
         </div>
         <div class="mf">
             <button data-act="sample" role="menuitem">Load sample family</button>
             <button data-act="keys" role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
+        </div>
+        <div hidden><!-- one click away elsewhere, listed so that the search box finds them -->
+            <button data-act="map">Map of places</button><button data-act="film">Family film</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
         </div>
       </div>
     </div>
@@ -25479,28 +25487,81 @@ $('#panelBtn').onclick = () => setPanel(!prefs.panel);
 // Every step (someone selected, a branch opened, another view…) leaves a snapshot to return to.
 // Expansion sets are never changed in place, so a snapshot can simply keep a reference to them.
 const nav = {id: '', list: [], i: -1, deep: 0};
-const sameStep = (a, b) => a && a.view === b.view && a.root === b.root && a.focus === b.focus && a.exp === b.exp && a.hl === b.hl && samePage(a.page, b.page);
-const snapNow = () => ({view: prefs.view, root: state.root, focus: state.focus, exp: state.exp, hl: state.hl, page: state.page, cam: camGoal()});
-const keepSpot = () => { const s = nav.list[nav.i]; if (s){ s.cam = camGoal(); s.scroll = pageEl.scrollTop; } };
+const sameStep = (a, b) => a && a.view === b.view && a.root === b.root && a.focus === b.focus && a.exp === b.exp && a.hl === b.hl && samePage(a.page, b.page) && a.dlg === b.dlg && (a.tt == null) === (b.tt == null) && sameMap(a.map, b.map);
+const sameMap = (a, b) => a === b || !!(a && b && a.sel === b.sel && a.who === b.who && a.yr === b.yr);
+const snapNow = () => ({view: prefs.view, root: state.root, focus: state.focus, exp: state.exp, hl: state.hl, page: state.page, cam: camGoal(), dlg: dlg.open ? state.dlg || null : null, tt: state.tt?.year ?? null, map: mapOn() ? mapSpot() : null});
+const keepSpot = () => { const s = nav.list[nav.i]; if (s){ s.cam = camGoal(); s.scroll = pageEl.scrollTop; if (s.tt != null && state.tt) s.tt = state.tt.year; if (s.map && mapOn()) s.map.cam = {...mp.cam}; } };
 function resetNav(){
+  syncPage();
   nav.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7); nav.list = D ? [snapNow()] : []; nav.i = nav.list.length - 1; nav.deep = 0;
   if (D) try { history.replaceState({kn: nav.id, i: 0}, '', hashFor()); } catch (e) {}
-  syncPage(); drawTrail();
+  drawTrail();
 }
-const hashFor = () => '#' + state.tok.get(state.focus);
+const hashFor = () => '#' + linkNow();
+/* A link for everything one can look at: what is after the # says which view, page, dialog or place on the map.
+   Letters, digits and hyphens only, and no names: people go by their record id, places and surnames by a short code. */
+const code = t => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
+const uncode = (keys, c) => { for (const k of keys) if (code(k) === c) return k; };
+const LISTS = {places: () => placeIndex().keys(), surnames: () => surnameIndex().keys(), sources: () => sourceIndex().keys()};
+function linkNow(){
+  const t = id => state.tok.get(id), g = state.page, [d, a, b] = dlg.open && state.dlg ? state.dlg.split('\n') : [];
+  if (d) return d === 'related' ? `related-${t(a)}-and-${t(b)}` : d === 'lines' || d === 'list' ? `${d}-${t(state.root)}` : d;
+  if (!g){ const y = prefs.view === 'film' ? (film.D === D ? film.year : null) : prefs.view === 'time' ? null : state.tt?.year; return `${prefs.view}-${t(state.focus)}${state.root === state.focus ? '' : `-from-${t(state.root)}`}${y > 0 ? `-y${Math.round(y)}` : ''}`; }
+  if (g.k === 'day') return `day-${g.key}-${t(g.id)}`; if (g.k === 'dna') return `dna-${g.tab}-${t(g.id)}`; if (g.k === 'cal') return `cal-${g.key}`; if (g.k === 'clues') return `clues-${g.tab}`;
+  if (g.k !== 'browse') return g.id ? `${g.k}-${t(g.id)}` : g.k; if (g.tab === 'start') return 'browse';
+  if (g.tab === 'map'){ const sel = mp.sel?.items.length === 1 ? mp.sel.items[0].s.key : null, pid = mapPerson(g.key); return `map${pid ? `-p-${t(pid)}` : g.key?.startsWith('l:') ? `-l-${code(g.key.slice(2))}` : ''}${prefs.mapWho === 'anc' && !pid ? '-anc' : ''}${sel ? `-at-${code(sel)}` : ''}${mp.yr != null && !pid ? `-y${mp.yr}` : ''}`; }
+  return g.tab === 'find' ? 'people' : g.tab + (g.key != null && LISTS[g.tab] ? '-' + code(g.key) : '');
+}
+function readLink(h){ // the other way round; null if it means nothing in this file
+  const id = t => state.untok.get(t), page = (k, more) => ({page: {k, ...more}}); let m;
+  if (id(h)) return {focus: id(h)}; // links from before there were views in them
+  if ((m = /^(tree|fan|time|ped|film)-(.+?)(?:-from-(.+?))?(?:-y(\d{1,4}))?$/.exec(h)) && id(m[2])) return {view: m[1], focus: id(m[2]), root: id(m[3]) || id(m[2]), year: m[4] ? +m[4] : null};
+  if ((m = /^(person|chain|book|poster)-(.+)$/.exec(h)) && id(m[2])) return {...page(m[1], {id: id(m[2])}), ...m[1] === 'person' ? {focus: id(m[2])} : {}};
+  if ((m = /^dna-(all|y|mt|x)-(.+)$/.exec(h)) && id(m[2])) return page('dna', {id: id(m[2]), tab: m[1]});
+  if ((m = /^day-(\d{5,8})-(.+)$/.exec(h)) && id(m[2]) && lifeRange(P(id(m[2])))) return page('day', {id: id(m[2]), key: +m[1]});
+  if ((m = /^cal-(\d+)$/.exec(h)) && m[1] >= 1 && m[1] <= 12) return page('cal', {key: +m[1]});
+  if ((m = /^clues-(\w+)$/.exec(h)) && Object.hasOwn(CASES, m[1])) return page('clues', {tab: m[1]});
+  if (h === 'notes') return page('notes');
+  if (m = /^map(?:-p-(.+?)|-l-([a-z0-9]+))?(-anc)?(?:-at-([a-z0-9]+))?(?:-y(\d{1,4}))?$/.exec(h)){
+    const pid = m[1] && id(m[1]), pl = m[2] && uncode(LISTS.places(), m[2]), at = m[4] && uncode(placeFix().spots.keys(), m[4]);
+    return {...page('browse', {tab: 'map', key: pid ? 'p:' + pid : pl ? 'l:' + pl : null}), map: {sel: at || '', who: m[3] ? 'anc' : '', yr: m[5] ? +m[5] : null}};
+  }
+  if (h === 'browse') return page('browse', {tab: 'start', key: null}); if (Object.hasOwn(PAGE_TABS, h) && h !== 'start') return page('browse', {tab: h, key: null});
+  if (m = /^(places|surnames|sources)-([a-z0-9]+)$/.exec(h)){ const key = uncode(LISTS[m[1]](), m[2]); return page('browse', {tab: m[1], key: key ?? null}); }
+  if (['stats', 'checks', 'keys', 'share', 'export'].includes(h)) return {dlg: h};
+  if ((m = /^(lines|list)-(.+)$/.exec(h)) && id(m[2])) return {dlg: m[1], root: id(m[2])};
+  if ((m = /^related-(.+)-and-(.+)$/.exec(h)) && id(m[1]) && id(m[2])) return {dlg: `related\n${id(m[1])}\n${id(m[2])}`};
+  return null;
+}
+const DIALOGS = {stats: () => showStats(), checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b)};
+const reopen = d => { const [k, a, b] = d.split('\n'); DIALOGS[k](a, b); };
+const quietly = fn => { nav.deep++; try { return fn(); } finally { nav.deep--; } }; // moves around without leaving a step
+function followLink(l, start){ // start: this is where the history begins
+  if (!start) keepSpot();
+  quietly(() => {
+    if (dlg.open) dlg.close(); state.page = null;
+    if (l.view && l.view !== prefs.view) setView(l.view);
+    if (l.root && l.root !== state.root) reroot(l.root); if (l.focus && l.focus !== state.focus) goTo(l.focus, {chart: true});
+    if (l.view && l.view !== 'time'){ if (l.view === 'film'){ if (l.year) filmYear(l.year); } else if (l.year){ state.tt = {year: l.year}; setTT(true); } else if (state.tt) setTT(false); }
+    state.page = l.page || null; syncPage(); if (l.map) mapRestore({...l.map}); if (l.dlg) reopen(l.dlg);
+  });
+  saveSpot(); if (start){ resetNav(); return; }
+  nav.list.length = ++nav.i; nav.list.push(snapNow()); try { history.replaceState({kn: nav.id, i: nav.i}, '', hashFor()); } catch (e) {} drawTrail();
+}
+function relink(){ if (!D || nav.i < 0) return; try { history.replaceState({kn: nav.id, i: nav.i}, '', hashFor()); } catch (e) {} } // same step, but the link should say more
 // run something that moves around, as one step that Back can undo
-function step(fn){
+function step(fn, always){
   if (nav.deep++ === 0 && nav.i >= 0) keepSpot();
   try { return fn(); }
   finally {
     if (--nav.deep === 0 && D){
-      const s = snapNow();
-      if (!sameStep(nav.list[nav.i], s)){
+      syncPage(); const s = snapNow();
+      if (always || !sameStep(nav.list[nav.i], s)){
         nav.list.length = ++nav.i; nav.list.push(s);
         if (nav.i >= 200) nav.list[nav.i - 200] = null;
         try { history.pushState({kn: nav.id, i: nav.i}, '', hashFor()); } catch (e) {}
       }
-      saveSpot(); syncPage(); drawTrail();
+      saveSpot(); drawTrail();
     }
   }
 }
@@ -25539,13 +25600,19 @@ function saveSpot(){ ls.set('kindred.focus.' + state.fileKey, state.focus); ls.s
 function restoreStep(i){
   const s = nav.list[i]; if (!s || i === nav.i || !D) return;
   if (nav.i >= 0) keepSpot();
-  const same = s.view === prefs.view && s.root === state.root && s.exp === state.exp;
+  const same = s.view === prefs.view && s.root === state.root && s.exp === state.exp, onPage = samePage(s.page, state.page);
   nav.i = i; 
   if (s.view !== prefs.view){ prefs.view = s.view; savePrefs(); hideTip(); clearLayers(); }
   state.root = s.root; state.focus = s.focus; state.exp = s.exp; state.hl = s.hl; state.page = s.page;
   render({instant: true});
   animateCam(s.cam, same ? MOVE : 0);
-  renderPanel(); saveSpot(); syncPage(s.scroll); drawTrail();
+  renderPanel(); saveSpot(); syncPage(s.scroll);
+  quietly(() => {
+    if ((s.tt ?? null) !== (state.tt?.year ?? null)){ state.tt = s.tt == null ? null : {year: s.tt}; setTT(s.tt != null); }
+    if (s.map && mapOn()) mapRestore(s.map, onPage ? MOVE : 0);
+    if (s.dlg && !(dlg.open && state.dlg === s.dlg)) reopen(s.dlg); else if (!s.dlg && dlg.open) dlg.close();
+  });
+  drawTrail();
 }
 let backTimer = 0;
 function goBack(){
@@ -25558,9 +25625,9 @@ function goBack(){
 addEventListener('popstate', e => {
   if (!D) return;
   const st = e.state;
+  if (nav.closing){ nav.closing = false; if (st?.i !== nav.i) relink(); return; } // our own step out of a dialog; if something else came in between, that stays
   if (st && st.kn === nav.id && nav.list[st.i]){ clearTimeout(backTimer); restoreStep(st.i); return; }
-  const id = state.untok.get(location.hash.slice(1));
-  if (id && id !== state.focus) goTo(id);
+  const l = readLink(location.hash.slice(1)); if (l) followLink(l, !!st); else relink(); // typed or pasted: one more step; from before a reload: the history begins again there
 });
 // everyone between the home person and the selected one
 const trailPath = () => { const k = D && kinship(state.focus, state.home); return k && k.path ? k.path : D ? [state.focus] : []; };
@@ -25573,11 +25640,13 @@ function overview(){
     render({fit: true}); renderPanel();
   });
 }
+const DLG_NAMES = {stats: 'statistics', checks: 'research checks', keys: 'shortcuts', share: 'safe sharing', export: 'image', lines: 'direct lines', list: 'ancestor list', related: 'how related'};
 function drawTrail(){
   const bar = $('#trail'); bar.hidden = !D; if (!D) return;
   const prev = nav.i > 0 && nav.list[nav.i - 1], b = $('#backBtn'), hp = P(state.home);
   b.disabled = !prev;
-  b.title = prev ? `Back to ${P(prev.focus).name}${prev.page ? ` (${pageName(prev.page)})` : prev.view !== prefs.view || state.page ? ` (${VIEW_NAMES[prev.view]})` : ''} — Backspace or Alt+←` : 'Nothing to go back to yet';
+  b.title = prev ? `Back to ${P(prev.focus).name}${prev.dlg || prev.page ? ` (${prev.dlg ? DLG_NAMES[prev.dlg.split('\n')[0]] : pageName(prev.page)})` : prev.view !== prefs.view || state.page ? ` (${VIEW_NAMES[prev.view]})` : ''} — Backspace or Alt+←` : 'Nothing to go back to yet';
+  for (const x of pageEl.querySelectorAll('[data-navback]')){ x.disabled = b.disabled; x.title = b.title; }
   $('#homeBtn').title = `Return to the overview of ${hp.name}’s family (H)`;
   const t = trailPath(), next = towardHome(), nb = $('#downBtn');
   let g = 1;
@@ -25737,7 +25806,7 @@ function showDepth(){
 for (const b of document.querySelectorAll('[data-depth]')) b.onclick = () => { const [k, d] = b.dataset.depth.split(':'); setDepth(k, +d); };
 function render(opts = {}){
   app.dataset.view = prefs.view;
-  for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', !state.page && b.dataset.view === prefs.view);
+  markViews();
   for (const [id, v] of [['genTree', 'tree'], ['genFan', 'fan'], ['genTime', 'time'], ['genPed', 'ped'], ['genFilm', 'film'], ['filmHud', 'film']]) $('#' + id).hidden = prefs.view !== v;
   $('#lensSel').value = prefs.lens || 'default';
   for (const b of document.querySelectorAll('#spanSeg button')) b.setAttribute('aria-selected', +b.dataset.span === prefs.fanSpan);
@@ -25778,7 +25847,8 @@ function setView(v){
     restoreCam(); renderPanel();
   });
 }
-for (const b of document.querySelectorAll('#viewSeg button')) b.onclick = () => setView(b.dataset.view);
+const markViews = () => { for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', b.dataset.view ? !state.page && b.dataset.view === prefs.view : !!D && mapOn()); };
+for (const b of document.querySelectorAll('#viewSeg [data-view]')) b.onclick = () => setView(b.dataset.view);
 for (const b of document.querySelectorAll('[data-step]')) b.onclick = () => { prefs.fanGens = clamp(fanDepth() + +b.dataset.step.split(':')[1], 1, FAN_MAX); savePrefs(); render({refit: true}); };
 $('#fanFit').onclick = () => { prefs.fanFit = !fanFitted(); savePrefs(); render({refit: true}); };
 $('#resetBtn').onclick = () => resetTree();
@@ -25859,7 +25929,12 @@ results.addEventListener('click', e => { const r = e.target.closest('.res'); if 
 document.addEventListener('click', e => { if (!e.target.closest('#searchBox')) results.hidden = true; if (!e.target.closest('.menu-wrap')) closeMenu(); });
 
 /* ---------- statistics & dialogs ---------- */
-function openDialog(html, cls = ''){ dlg.className = cls; $('#dlgBody').innerHTML = html; dlg.showModal(); $('#dlgBody').scrollTop = 0; }
+function openDialog(html, cls, key){ step(() => { state.dlg = key; dlg.className = cls || ''; $('#dlgBody').innerHTML = html; if (!dlg.open) dlg.showModal(); $('#dlgBody').scrollTop = 0; }); }
+dlg.addEventListener('close', () => { // closed by hand: go back to the step before it, rather than adding one
+  const cur = nav.list[nav.i], prev = nav.list[nav.i - 1], st = history.state; if (dlg.open || !D || !cur?.dlg) return;
+  if (!prev || !sameStep({...cur, dlg: null}, prev)){ step(() => {}); return; }
+  nav.i--; drawTrail(); if (st && st.kn === nav.id && st.i === nav.i + 1){ nav.closing = true; history.back(); } else relink();
+});
 $('#dlgClose').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 const bars = (entries, max) => `<div class="bars">${entries.map(([l, v]) => `<div class="barrow"><span class="lb">${esc(l)}</span><span class="tr"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="v">${v.toLocaleString()}</span></div>`).join('')}</div>`;
@@ -25888,15 +25963,15 @@ function showStats(){
       <div><h3>Countries and regions</h3>${places.length ? bars(top(places, 8), places[0][1]) : '<p class="missing">No places.</p>'}</div>
     </div>
     ${onThisDay()}${migrationSVG()}
-    <p class="missing">${sex.map(([s, v]) => `${v.toLocaleString()} ${s === 'M' ? 'male' : s === 'F' ? 'female' : 'unknown'}`).join(' · ')}${D.source ? ` · exported by ${esc(D.source)}` : ''}${D.version ? ` · GEDCOM ${esc(D.version)}` : ''}</p>`);
+    <p class="missing">${sex.map(([s, v]) => `${v.toLocaleString()} ${s === 'M' ? 'male' : s === 'F' ? 'female' : 'unknown'}`).join(' · ')}${D.source ? ` · exported by ${esc(D.source)}` : ''}${D.version ? ` · GEDCOM ${esc(D.version)}` : ''}</p>`, '', 'stats');
 }
 function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
     ${k(['/'], 'Search')}${k(['Backspace'], 'Back to where you were')}${k(['H'], 'Overview: return to the home person')}${k(['Enter'], 'Start from the selected person')}${k(['R'], 'Reset the tree')}${k(['↑'], 'Go to father')}${k(['⇧', '↑'], 'Go to mother')}${k(['↓'], 'Back down toward the home person, or to the first child')}
-    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4', '5'], 'Tree, fan chart, timeline, pedigree, lights')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['Space'], 'Play or pause the family film in Lights')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
+    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4', '5', '6'], 'Tree, fan chart, timeline, pedigree, lights, map')}${k(['N'], 'Names on the map')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['Space'], 'Play or pause the family film in Lights')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
     ${k(['+', '−'], 'Zoom')}${k(['F'], 'Fit to screen')}${k(['C'], 'Center on person')}${k(['I'], 'Toggle details panel')}${k(['O'], 'Open a file')}
-  </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. Right-click anything for what you can do with it; Shift and right-click opens the browser’s own menu. The trail at the top leads back to the home person from anywhere.</p>`);
+  </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. Right-click anything for what you can do with it; Shift and right-click opens the browser’s own menu. The trail at the top leads back to the home person from anywhere.</p>`, '', 'keys');
 }
 
 /* ---------- files ---------- */
@@ -25921,20 +25996,20 @@ async function loadText(text, name, opts = {}){
   try { data = buildData(parseTree(text)); }
   catch (e){ busy(null); toast('Could not read this file: ' + e.message); return false; }
   if (!data.people.size){ busy(null); toast('No people found — is this a GEDCOM file?'); return false; }
-  rememberView(); D = data; cmp = null; state.page = null;
+  const link = D ? null : location.hash.slice(1); rememberView(); D = data; cmp = null; state.page = null;
   state.text = text; state.fileName = name; state.fileKey = name + ':' + text.length;
   buildTokens();
   if (opts.save !== false && text.length < 80e6) idb.put({name, text});
   const recalled = recallFile();
-  const fromHash = state.untok.get(location.hash.slice(1));
+  const l = link ? readLink(link) : null, fromHash = l?.focus; if (l?.view) prefs.view = l.view;
   const saved = ls.get('kindred.focus.' + state.fileKey, null);
   state.focus = fromHash || (saved && D.people.has(saved) ? saved : D.home);
   const savedRoot = ls.get('kindred.root.' + state.fileKey, null);
-  state.root = savedRoot && D.people.has(savedRoot) ? savedRoot : state.focus;
+  state.root = l?.root || (savedRoot && D.people.has(savedRoot) ? savedRoot : state.focus);
   const savedHome = ls.get('kindred.home.' + state.fileKey, null);
   state.home = savedHome && D.people.has(savedHome) ? savedHome : D.home;
   nav.i = -1; nav.list = [];
-  if (!savedRoot && fromHash && ancestorsDist(state.home).has(fromHash)) state.root = state.home;
+  if (!savedRoot && fromHash && !l.root && ancestorsDist(state.home).has(fromHash)) state.root = state.home;
   state.exp = autoExpansion(state.root);
   if (recalled?.exp && recalled.root === state.root){ const set = a => new Set((a || []).filter(id => D.people.has(id))); state.exp = {up: set(recalled.exp.up), down: set(recalled.exp.down), sib: set(recalled.exp.sib)}; }
   $('#fileName').textContent = name;
@@ -25946,7 +26021,7 @@ async function loadText(text, name, opts = {}){
   setPanel(prefs.panel && innerWidth > 720);
   nav.deep = 1; // opening a file is where the history starts, not a step in it
   try { render({initial: true}); if (!shows(state.focus)) goTo(state.focus); restoreCam(); renderPanel(); } finally { nav.deep = 0; }
-  resetNav();
+  if (l) followLink(l, true); else resetNav();
   busy(null);
   return true;
 }
@@ -25993,7 +26068,7 @@ menuBtn.onclick = e => {
   const open = menu.hidden;
   for (const b of menu.querySelectorAll('[data-need=file]')) b.hidden = !D;
   for (const g of menu.querySelectorAll('.mg')) g.hidden = !g.querySelector('button:not([hidden])');
-  if (D) $('#mgWho').textContent = P(state.focus).name;
+  menu.classList.toggle('bare', !D); if (D) $('#mgWho').textContent = P(state.focus).name;
   menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open);
   menu.style.maxHeight = innerHeight - menuBtn.getBoundingClientRect().bottom - 14 + 'px';
 };
@@ -26001,7 +26076,7 @@ menu.addEventListener('keydown', e => { // arrows walk through the entries, Esca
   const all = [...menu.querySelectorAll('button')].filter(b => b.offsetParent), i = all.indexOf(document.activeElement), to = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1}[e.key];
   if (to != null){ e.preventDefault(); e.stopPropagation(); all[(to + all.length) % all.length].focus(); } else if (e.key === 'Escape'){ e.stopPropagation(); closeMenu(); menuBtn.focus(); }
 });
-menuBtn.addEventListener('keydown', e => { if (e.key !== 'ArrowDown') return; e.preventDefault(); e.stopPropagation(); if (menu.hidden) menuBtn.click(); menu.querySelector('button').focus(); });
+menuBtn.addEventListener('keydown', e => { if (e.key !== 'ArrowDown') return; e.preventDefault(); e.stopPropagation(); if (menu.hidden) menuBtn.click(); [...menu.querySelectorAll('button')].find(b => b.offsetParent).focus(); });
 function act(a){
   closeMenu();
   if (a === 'open') $('#fileIn').click();
@@ -26069,7 +26144,7 @@ document.addEventListener('keydown', e => {
     case 'p': case 'P': state.page?.k === 'person' ? closePage() : openProfile(state.focus); break;
     case ' ': if (prefs.view === 'film' && !state.page && document.activeElement?.tagName !== 'BUTTON'){ e.preventDefault(); playFilm(!film.on); } break;
     case 'k': case 'K': state.page?.k === 'chain' ? closePage() : openChain(); break;
-    case 'b': case 'B': state.page?.k === 'browse' ? closePage() : openBrowse(); break;
+    case 'b': case 'B': state.page?.k === 'browse' && !mapOn() ? closePage() : openBrowse(); break;
     case 'a': case 'A': showAncestors(); break;
     case 'c': case 'C': $('[data-zoom=focus]').click(); break;
     case 'm': case 'M': toggleMinimap(); break;
@@ -26083,6 +26158,7 @@ document.addEventListener('keydown', e => {
     case '3': setView('time'); break;
     case '4': setView('ped'); break;
     case '5': setView('film'); break;
+    case '6': if (!mapOn()) openBrowse('map'); break;
     case 't': case 'T': if (prefs.view !== 'time' && prefs.view !== 'film') setTT(!state.tt); break;
   }
 });
@@ -26228,9 +26304,10 @@ function pathDiagram(path){
 const relPair = {a: null, b: null};
 function openRelate(a, b){
   relPair.a = a || state.root; relPair.b = b || state.focus;
-  openDialog(`<h2>How are they related?</h2><div class="rpicks"><div class="rpick" data-slot="a"></div><button class="btn icon" data-swap title="Swap" aria-label="Swap people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></button><div class="rpick" data-slot="b"></div></div><div id="relOut"></div>`, 'wide');
+  openDialog(`<h2>How are they related?</h2><div class="rpicks"><div class="rpick" data-slot="a"></div><button class="btn icon" data-swap title="Swap" aria-label="Swap people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></button><div class="rpick" data-slot="b"></div></div><div id="relOut"></div>`, 'wide', `related\n${relPair.a}\n${relPair.b}`);
   drawRelPick('a'); drawRelPick('b'); drawRelOut();
 }
+const relNow = () => { state.dlg = `related\n${relPair.a}\n${relPair.b}`; const s = nav.list[nav.i]; if (s?.dlg) s.dlg = state.dlg; relink(); }; // someone else was picked: the same step, another pair
 function drawRelPick(slot){
   const el = $(`#dlgBody .rpick[data-slot=${slot}]`), p = P(relPair[slot]);
   el.innerHTML = `<div class="rp-card s-${p.sex}">${avatar(p, 'sm')}<span class="t"><span class="n">${esc(p.name)}</span><span class="y">${esc(lifespan(p))}</span></span></div>` +
@@ -26240,7 +26317,7 @@ function drawRelPick(slot){
     const hs = inp.value.trim() ? search(inp.value).slice(0, 6) : [];
     res.innerHTML = hs.map(h => `<button class="res s-${h.sex}" data-pick="${esc(h.id)}">${avatar(h, 'sm')}<span class="t"><span class="n">${esc(h.name)}</span><span class="y">${esc(lifespan(h))}</span></span></button>`).join('');
   });
-  res.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; relPair[slot] = b.dataset.pick; drawRelPick(slot); drawRelOut(); });
+  res.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; relPair[slot] = b.dataset.pick; drawRelPick(slot); drawRelOut(); relNow(); });
 }
 function drawRelOut(){
   const out = $('#relOut'); if (!out) return;
@@ -26648,7 +26725,7 @@ function showChecks(){
     ${r.ends.length ? list(r.ends, e => row(e.p, `${bloodLabel(e.d, 0, e.p.sex)} · ${lifespan(e.p) || 'no dates'}`)) : '<p class="missing">None — every ancestor shown has parents recorded.</p>'}
     <h3 style="margin-top:20px">Possible duplicates</h3>
     ${r.dups.length ? r.dups.slice(0, 40).map(([a, b]) => `<div class="duprow">${row(a, lifespan(a) + (a.birth?.place ? ' · ' + shortPlace(a.birth.place) : ''))}${row(b, lifespan(b) + (b.birth?.place ? ' · ' + shortPlace(b.birth.place) : ''))}</div>`).join('') : '<p class="missing">No people share a name and birth year.</p>'}
-    <h3 style="margin-top:20px">Missing details</h3>${bars(r.miss, r.n)}`);
+    <h3 style="margin-top:20px">Missing details</h3>${bars(r.miss, r.n)}`, '', 'checks');
 }
 dlg.addEventListener('click', e => {
   const go = e.target.closest('#dlgBody [data-go]'); if (!go) return;
@@ -26833,7 +26910,7 @@ function ttBounds(){
   for (const p of D.people.values()){ const r = lifeRange(p); if (r && !r.estS) lo = Math.min(lo, r.s); }
   return {lo: lo === Infinity ? NOW - 300 : Math.floor(lo / 10) * 10, hi: NOW};
 }
-function setTT(on){
+function setTT(on){ step(() => {
   stopTT();
   if (on && D){
     const b = ttBounds(), r = lifeRange(P(state.focus));
@@ -26842,7 +26919,7 @@ function setTT(on){
     ttRange.min = b.lo; ttRange.max = b.hi; ttRange.value = state.tt.year;
   } else state.tt = null;
   applyTT();
-}
+}); }
 function applyTT(){
   const on = !!state.tt && prefs.view !== 'time' && prefs.view !== 'film';
   stage.classList.toggle('tt', on);
@@ -26879,7 +26956,7 @@ function playTT(){
   ttRaf = requestAnimationFrame(step);
 }
 ttRange.addEventListener('input', () => { stopTT(); state.tt.year = +ttRange.value; applyTT(); });
-ttPlay.onclick = () => playTT();
+ttRange.addEventListener('change', relink); ttPlay.onclick = () => playTT();
 $('#ttClose').onclick = () => setTT(false);
 for (const b of document.querySelectorAll('[data-tt]')) b.onclick = () => setTT(!state.tt);
 
@@ -27156,7 +27233,7 @@ function openExport(){
     <div class="ex-prev"><img src="${exportURL}" alt="Preview of the image"></div>
     <fieldset class="ex-size"><legend>PNG resolution</legend>${sizes.map((s, i) => `<label><input type="radio" name="exk" value="${i}"${i === pick ? ' checked' : ''}><b>${s.name}</b><span>${s.w.toLocaleString()} × ${s.h.toLocaleString()} px</span><span>prints ${cm(s.w)} × ${cm(s.h)} cm at ${DPI} dpi</span></label>`).join('')}</fieldset>
     <div class="acts2 ex-acts"><button class="btn primary" data-ex="png">Download PNG</button><button class="btn" data-ex="svg">Download SVG <span>sharp at any size</span></button></div>
-    <div class="ex-prog" hidden><progress max="1" value="0" aria-label="Rendering the image"></progress><span></span><button class="btn sm" data-ex="stop">Cancel</button></div>`, 'wide');
+    <div class="ex-prog" hidden><progress max="1" value="0" aria-label="Rendering the image"></progress><span></span><button class="btn sm" data-ex="stop">Cancel</button></div>`, 'wide', 'export');
   const box = $('#dlgBody'), acts = box.querySelector('.ex-acts'), prog = box.querySelector('.ex-prog');
   let job = null;
   dlg.addEventListener('close', () => job?.abort(), {once: true});
@@ -27213,7 +27290,7 @@ function showLines(){
   const rp = P(state.root), L = directLines(state.root);
   openDialog(`<h2>Direct lines of ${esc(rp.name)}</h2>${L.length ? `<p class="missing" style="margin-top:-8px">Follow one line through the generations, with everyone else out of the way. Back returns to where you were.</p>
     <div class="dlines">${L.map((l, i) => { const p = P(l.slot.pid), names = [...new Set(l.path.map(id => P(id).surname).filter(Boolean))];
-      return `<button data-line="${i}"><b>${l.title}</b><span class="t">${esc(p.name)} <em>${esc(lifespan(p))}</em></span><span class="y">${esc(l.note)} · ${esc(bloodLabel(l.slot.g, 0, p.sex))} · ${esc(names.slice(0, 5).join(', '))}${names.length > 5 ? '…' : ''}</span></button>`; }).join('')}</div>` : '<p class="missing">No ancestors recorded for this person yet.</p>'}`, 'wide');
+      return `<button data-line="${i}"><b>${l.title}</b><span class="t">${esc(p.name)} <em>${esc(lifespan(p))}</em></span><span class="y">${esc(l.note)} · ${esc(bloodLabel(l.slot.g, 0, p.sex))} · ${esc(names.slice(0, 5).join(', '))}${names.length > 5 ? '…' : ''}</span></button>`; }).join('')}</div>` : '<p class="missing">No ancestors recorded for this person yet.</p>'}`, 'wide', 'lines');
   $('#dlgBody .dlines')?.addEventListener('click', e => { const b = e.target.closest('[data-line]'); if (!b) return; const l = L[b.dataset.line]; dlg.close(); showPath(l.path, `${l.title}: ${rp.given || rp.name} to ${P(l.slot.pid).name}`, {only: true}); });
 }
 function showAncestors(){
@@ -27221,7 +27298,7 @@ function showAncestors(){
   const total = new Set(gens.slice(1).flat().map(s => s.pid)).size;
   const rows = gen => gen.map(s => { const p = P(s.pid); return `<button class="pr s-${p.sex}" data-go="${esc(s.pid)}"><span class="no">${s.n.toLocaleString()}</span><span class="t"><span class="n">${esc(p.name)}</span><span class="y">${esc([lifespan(p), shortPlace(p.birth?.place)].filter(Boolean).join(' · '))}</span></span></button>`; }).join('');
   openDialog(`<h2>Ancestors of ${esc(rp.name)}</h2><div class="alhead"><p class="missing">${total.toLocaleString()} people in ${gens.length - 1} generation${gens.length === 2 ? '' : 's'}, by Ahnentafel number: a father has twice his child’s number, a mother one more.</p><button class="btn" data-csv>Download CSV</button></div>
-    ${gens.slice(1).map((gen, i) => `<details data-gen="${i + 1}"><summary><b>${genTag(base + i + 1)}</b> ${genName(i + 1)}<span>${gen.length.toLocaleString()} of ${(2 ** (i + 1)).toLocaleString()} · ${yearSpan(gen.map(s => s.pid)) || 'no dates'}</span></summary><div></div></details>`).join('')}`, 'wide');
+    ${gens.slice(1).map((gen, i) => `<details data-gen="${i + 1}"><summary><b>${genTag(base + i + 1)}</b> ${genName(i + 1)}<span>${gen.length.toLocaleString()} of ${(2 ** (i + 1)).toLocaleString()} · ${yearSpan(gen.map(s => s.pid)) || 'no dates'}</span></summary><div></div></details>`).join('')}`, 'wide', 'list');
   // a generation is only written out when it is opened
   for (const d of document.querySelectorAll('#dlgBody details')) d.addEventListener('toggle', () => { const box = d.lastElementChild; if (d.open && !box.childNodes.length) box.innerHTML = rows(gens[d.dataset.gen]); });
   $('#dlgBody [data-csv]').onclick = async () => {
@@ -27237,14 +27314,14 @@ function showAncestors(){
    A page lies over the chart and is part of the history like any other step.
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
-const PAGE_TABS = {start: 'Highlights', patterns: 'Patterns', people: 'People', surnames: 'Surnames', places: 'Places', map: 'Map', sources: 'Sources', file: 'The file'};
+const PAGE_TABS = {start: 'Highlights', patterns: 'Patterns', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources', file: 'The file'};
 const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'poster' ? 'poster' : g.k === 'cal' ? 'calendar' : g.k === 'dna' ? 'DNA' : g.k === 'notes' ? 'notebook' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
   app.classList.toggle('paged', !!g); pageEl.hidden = !g;
-  $('#browseBtn').setAttribute('aria-pressed', g?.k === 'browse');
-  for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', !g && b.dataset.view === prefs.view);
+  $('#browseBtn').setAttribute('aria-pressed', g?.k === 'browse' && g.tab !== 'map');
+  app.classList.toggle('who', g?.k === 'person'); markViews();
   shownPage = g; shownData = D;
   if (!g){ if (changed) pageEl.innerHTML = ''; return; }
   if (changed){ hideTip(); drawPage(); pageEl.focus({preventScroll: true}); }
@@ -27253,9 +27330,11 @@ function syncPage(scroll = 0){
   if (changed || scroll) pageEl.scrollTop = scroll;
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : browseHTML(g); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
+const BACK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : browseHTML(g); if (g.k !== 'person') pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
+pageEl.addEventListener('click', e => { if (e.target.closest('[data-navback]')) goBack(); });
 function closePage(){ if (!state.page) return false; step(() => { state.page = null; }); return true; }
 
 // lists are worked out once per file
@@ -27460,8 +27539,8 @@ function profileHTML(p){
       ${avatar(p, 'xxl')}
       <div class="who"><h1>${esc(p.name)}</h1>${aka.length ? `<p class="aka">also ${esc(aka.join(', '))}</p>` : ''}
         <p class="rel">${p.id === state.home ? 'Home person' : k ? esc(cap(k.text)) + (k.side ? ` <span class="side">${esc(k.side)}</span>` : '') : ''}${p.id !== state.home ? `<small>${esc(placeLine(p.id))}</small>` : ''}</p>
-        <dl>${vital.map(([l, a, b]) => `<div><dt>${l}</dt><dd>${esc(a || '')}${b ? `${a ? '<br>' : ''}${placeBtn(b)}` : ''}</dd></div>`).join('')}</dl>
-        <div class="pa"><button class="btn primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${lifeRange(p) ? `<button class="btn" data-day="0" data-who="${esc(p.id)}">A day in this life</button>` : ''}<button class="btn" data-dnaof="${esc(p.id)}">DNA</button>${p.id !== state.home ? '<button class="btn" data-sethome>Set as home person</button>' : ''}</div></div>
+        <dl>${vital.map(([l, a, b]) => `<div><dt>${l}</dt><dd>${esc(a || '')}${b ? `${a ? ' <span class="hint">·</span> ' : ''}${placeBtn(b)}` : ''}</dd></div>`).join('')}</dl>
+        <div class="pa"><button class="btn sm primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn sm" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn sm" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn sm" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${lifeRange(p) ? `<button class="btn sm" data-day="0" data-who="${esc(p.id)}">A day in this life</button>` : ''}<button class="btn sm" data-dnaof="${esc(p.id)}">DNA</button>${p.id !== state.home ? '<button class="btn sm" data-sethome>Set as home person</button>' : ''}</div></div>
       ${ringsSVG(p.id)}
     </div></header>
     <nav class="pnav"><div class="wrap"><div class="chips">${secs.map(x => `<button data-sec="${x.id}">${x.title}</button>`).join('')}</div>${closeBtn()}</div></nav>
@@ -27481,7 +27560,8 @@ function browseHTML(g){
   const body = g.tab === 'map' ? mapHTML(g.key) : g.key != null ? (g.tab === 'find' ? findPage(g.key) : g.tab === 'surnames' ? surnamePage(g.key) : g.tab === 'places' ? placePage(g.key) : sourcePage(g.key)) : g.tab === 'start' ? startPage() : g.tab === 'patterns' ? patternsPage() : g.tab === 'file' ? filePage()
     : g.tab === 'people' ? listBox('people', 'Filter by name, place or year', `<select id="onlySel" aria-label="Show">${Object.entries(FILTERS).map(([v, l]) => `<option value="${v}"${v === listQ.only ? ' selected' : ''}>${l}</option>`).join('')}</select><select id="sortSel" aria-label="Sort by">${Object.entries(SORTS).map(([v, l]) => `<option value="${v}"${v === listQ.sort ? ' selected' : ''}>${l}</option>`).join('')}</select><span class="hint" id="listN"></span>`).replace('<div class="rows" id="rows">', () => askHTML() + '<div class="rows" id="rows">')
     : listBox(g.tab, `Filter ${g.tab}`).replace('<div class="rows" id="rows"></div>', () => `<div class="rows" id="rows">${listRows(g.tab)}</div>`);
-  return `<nav class="pnav top"><div class="wrap"><div class="chips tabs">${Object.entries(PAGE_TABS).map(([t, l]) => `<button data-tab="${t}" aria-current="${t === g.tab}">${l}${n[t] != null ? ` <i>${n[t].toLocaleString()}</i>` : ''}</button>`).join('')}</div>${closeBtn()}</div></nav>${g.tab === 'map' ? body : `<div class="wrap body">${body}</div>`}`;
+  if (g.tab === 'map') return body; // the map is a view of its own and takes all the room
+  return `<nav class="pnav top"><div class="wrap"><div class="chips tabs">${Object.entries(PAGE_TABS).map(([t, l]) => `<button data-tab="${t}" aria-current="${t === g.tab}">${l}${n[t] != null ? ` <i>${n[t].toLocaleString()}</i>` : ''}</button>`).join('')}</div>${closeBtn()}</div></nav><div class="wrap body">${body}</div>`;
 }
 function drawPeople(){
   const anc = listQ.only === 'anc' ? ancestorsDist(state.home) : null, NOW = new Date().getFullYear(), toks = norm(listQ.people).split(/[\s,]+/).filter(Boolean);
@@ -27518,12 +27598,49 @@ function surnamePage(s){
     <div class="two even"><div><h3>Birthplaces</h3><div class="tags">${places.map(([k, n]) => `<button data-place="${esc(k)}">${esc(shortPlace(k))} <i>${n}</i></button>`).join('') || '<span class="missing">None recorded.</span>'}</div></div><div><h3>Given names</h3><div class="tags">${given.map(([k, n]) => `<span>${esc(k)} <i>${n}</i></span>`).join('')}</div></div></div>
     <h3>Everyone, oldest first</h3><div class="rows">${rowsHTML(ps, p => personRow(p))}</div>`;
 }
+/* Which of the four branches (one for each grandparent of the home person, in the colours of the charts) someone belongs to, as bits.
+   An ancestor belongs where the line goes through; others inherit it from their parents, so an uncle has two. 0: not related by blood */
+let bitsMemo = null;
+function branchBits(id){
+  if (bitsMemo?.D !== D || bitsMemo.home !== state.home){
+    bitsMemo = {D, home: state.home, m: new Map()};
+    for (const [pid, o] of homeSlots().by) bitsMemo.m.set(pid, o.slots.reduce((b, s) => b | (s.g === 0 ? 15 : s.g === 1 ? (s.n === 2 ? 3 : 12) : 1 << branchOf(s) - 1), 0));
+  }
+  const m = bitsMemo.m; if (m.has(id)) return m.get(id); m.set(id, 0); // meanwhile, should someone be their own ancestor
+  const f = parentFamily(P(id)), b = f ? [f.husb, f.wife].reduce((b, x) => b | (x && D.people.has(x) ? branchBits(x) : 0), 0) : 0; m.set(id, b); return b;
+}
+const branchInfo = () => { const gens = homeSlots().gens; return [1, 2, 3, 4].map(i => { const s = gens[2]?.find(s => s.n === i + 3); return {i, id: s?.pid, name: s ? P(s.pid).name : cap(['father’s father', 'father’s mother', 'mother’s father', 'mother’s mother'][i - 1]), role: ['father’s father', 'father’s mother', 'mother’s father', 'mother’s mother'][i - 1]}; }); };
+const ofBranch = (ids, i) => [...ids].filter(id => i ? branchBits(id) & 1 << i - 1 : !branchBits(id));
+function branchesHTML(ids){ // ids: everyone from somewhere
+  const all = [...ids], slots = homeSlots().by, rows = branchInfo().map(b => { const l = ofBranch(all, b.i); return {...b, n: l.length, anc: l.filter(id => slots.has(id) && id !== state.home).length}; }).filter(b => b.n).sort((a, b) => b.n - a.n), none = ofBranch(all, 0).length;
+  return `<h3>Branches of ${esc(firstName(P(state.home)))}’s tree</h3>${rows.length ? `<div class="brs">${rows.map(b => `<button data-branch="${b.i}" style="--c:var(--b${b.i});--w:${(b.n / all.length * 100).toFixed(1)}%" title="Show them in the tree"><i></i><b>${esc(b.name)}${b.id ? ` <small>${b.role}</small>` : ''}</b><span>${b.n.toLocaleString()}</span><u></u></button>`).join('')}</div>` : ''}<p class="hint">${rows.length ? `${plural(all.filter(id => slots.has(id) && id !== state.home).length, 'direct ancestor')}${none ? `, ${none.toLocaleString()} not related by blood` : ''}. <button class="link" data-branch="all">Show all in the tree</button>` : 'No one here is related by blood.'}</p>`;
+}
+// light people up in a chart, opening the branches that lead to them
+function lightUp(ids, label, most = 60){
+  step(() => {
+    state.page = null;
+    if (prefs.view === 'tree' && ids.length <= most){
+      let ex = copyExp(), n = 0; for (const id of ids) if (!cardEls.has(id)){ const k = kinship(id, state.root); if (k?.path && k.path.length <= 60){ ex = openPath(k.path, ex); n++; } }
+      if (n){ state.exp = ex; render({anchor: state.root}); }
+    }
+    state.hl = {pids: new Set(ids), pairs: null, label}; applyHL();
+    const seen = ids.filter(shows), to = prefs.view === 'tree' && seen.length && fitPids(seen); if (to) animateCam(to); else if (prefs.view === 'film') animateCam(fitFilm());
+    if (seen.length < ids.length) toast(`${seen.length.toLocaleString()} of ${ids.length.toLocaleString()} are in this chart. Lights shows everyone with dates.`);
+  });
+}
+pageEl.addEventListener('click', e => { // a branch of a place, or of what is chosen on the map
+  const b = e.target.closest('[data-branch]'); if (!b) return;
+  const its = mapOn() ? mp.sel?.items : null, all = [...its ? new Set(its.flatMap(i => [...i.pids.keys()])) : placeIndex().get(state.page.key)?.pids || []], i = +b.dataset.branch, ids = i ? ofBranch(all, i) : all.filter(branchBits);
+  const where = its ? its.length > 1 ? `${its[0].s.name} and ${plural(its.length - 1, 'place')} nearby` : its[0].s.name : placeIndex().get(state.page.key).name; if (!ids.length) return;
+  step(() => { state.page = null; if (prefs.view !== 'tree') setView('tree'); if (state.root !== state.home) reroot(state.home); lightUp(ids, `${i ? branchInfo()[i - 1].name + ', ' : ''}${where}: ${plural(ids.length, 'person', 'people')}`, 400); });
+});
 function placePage(key){
   const n = placeIndex().get(key); if (!n) return `${crumbTo('places', 'Places')}<h1>${esc(key)}</h1><p class="missing">Nothing recorded here.</p>`;
   const up = []; for (let u = n.up; u; u = placeIndex().get(u).up) up.unshift(u);
   const kids = [...n.kids].map(k => placeIndex().get(k)).sort((a, b) => b.pids.size - a.pids.size), sur = countBy([...n.pids].map(id => P(id).surname)).slice(0, 10);
   const evs = n.evs.slice().sort((a, b) => (a.e.date?.sort ?? 9e9) - (b.e.date?.sort ?? 9e9));
   return `${crumbTo('places', 'Places', up.map(u => ` › <button class="link" data-place="${esc(u)}">${esc(placeIndex().get(u).name)}</button>`).join(''))}<h1>${esc(n.name)}</h1><p class="lead">${plural(n.pids.size, 'person', 'people')} and ${plural(n.evs.length, 'event')}${yearsText(n.evs.map(x => x.e.date?.y)) ? `, ${yearsText(n.evs.map(x => x.e.date?.y))}` : ''}.</p>${n.evs.some(x => placeFix().fix.has(placeKey(x.e.place))) ? `<div class="pa"><button class="btn sm" data-map="l:${esc(key)}">Show on the map</button>${gmapsBtn(key)}</div>` : ''}${histogram(n.evs.map(x => x.e.date?.y), 'event')}
+    ${branchesHTML(n.pids)}
     ${kids.length ? `<h3>Within ${esc(n.name)}</h3><div class="tags">${kids.slice(0, 40).map(k => `<button data-place="${esc(k.key)}">${esc(k.name)} <i>${k.pids.size}</i></button>`).join('')}</div>` : ''}
     <h3>Families here</h3><div class="tags">${sur.map(([s, c]) => `<button data-sur="${esc(s)}">${esc(s)} <i>${c}</i></button>`).join('')}</div>
     <h3>What happened here</h3><div class="rows">${rowsHTML(evs, x => { const p = P(x.pid), q2 = x.pid2 && P(x.pid2); return `<button class="row ev-row s-${p.sex}" data-go="${esc(p.id)}"><span class="w">${esc(x.e.date?.text || 'undated')}</span><span class="a"><b>${esc(p.name)}${q2 ? ` and ${esc(q2.name)}` : ''}</b><small>${esc(x.e.label)}${x.e.value ? `: ${esc(x.e.value)}` : ''}</small></span><span class="b">${kids.length ? esc(placeParts(x.e.place)[0]) : ''}</span></button>`; })}</div>`;
@@ -27566,7 +27683,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {cal: 'birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -27780,7 +27897,7 @@ function openShare(){
     <fieldset class="ex-size"><legend>Living people</legend><label><input type="radio" name="shm" value="mask" checked><b>Show as “Living”</b><span>Names, dates and everything else removed; their place in the tree and their sex stay.</span></label><label><input type="radio" name="shm" value="drop"><b>Leave them out</b><span>As if they were not in the file.</span></label></fieldset>
     <label class="chk"><input type="checkbox" id="shNotes" checked><span><b>Also leave out all notes, quoted text and photo links</b><br>Recommended. If you keep them, only passages with a living person’s first name and surname are removed; nicknames and descriptions like “her youngest son” are not recognised.</span></label>
     <p class="missing">The name and address of whoever made the file are always removed. Read the copy through before you pass it on.</p>
-    <div class="acts2 ex-acts"><button class="btn" data-sh="look">Open the copy here</button><button class="btn primary" data-sh="save">Download safe copy</button></div>`);
+    <div class="acts2 ex-acts"><button class="btn" data-sh="look">Open the copy here</button><button class="btn primary" data-sh="save">Download safe copy</button></div>`, '', 'share');
   const box = $('#dlgBody');
   box.querySelector('.ex-acts').addEventListener('click', async e => {
     const b = e.target.closest('[data-sh]'); if (!b) return;
@@ -27872,7 +27989,7 @@ function playFilm(on){
 }
 $('#fmPlay').onclick = () => playFilm(!film.on);
 $('#fmRate').onclick = () => { prefs.filmRate = film.rate = {1: 2, 2: 4, 4: .5, .5: 1}[film.rate]; savePrefs(); $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×'; };
-$('#fmRange').oninput = e => { playFilm(false); filmYear(+e.target.value); };
+$('#fmRange').addEventListener('change', relink); $('#fmRange').oninput = e => { playFilm(false); filmYear(+e.target.value); };
 $('#fmAll').onclick = () => { playFilm(false); film.year = null; film.follow = false; filmState(); animateCam(fitFilm()); };
 function filmVisible(pid, close){ // bring someone's light into view
   const o = filmData().by.get(pid); if (!o) return;
@@ -28197,16 +28314,7 @@ pageEl.addEventListener('click', async e => {
   if (!found.length){ toast('No one matches'); return; }
   if (b.dataset.found === 'show'){
     const ids = found.map(p => p.id);
-    step(() => {
-      state.page = null;
-      if (prefs.view === 'tree' && ids.length <= 60){ // open the branches that lead to them
-        let ex = copyExp(), n = 0; for (const id of ids) if (!cardEls.has(id)){ const k = kinship(id, state.root); if (k?.path && k.path.length <= 60){ ex = openPath(k.path, ex); n++; } }
-        if (n){ state.exp = ex; render({anchor: state.root}); }
-      }
-      state.hl = {pids: new Set(ids), pairs: null, label: `${plural(ids.length, 'person', 'people')} found`}; applyHL();
-      const seen = ids.filter(shows), to = prefs.view === 'tree' && seen.length && fitPids(seen); if (to) animateCam(to); else if (prefs.view === 'film') animateCam(fitFilm());
-      if (seen.length < ids.length) toast(`${seen.length.toLocaleString()} of ${ids.length.toLocaleString()} are in this chart. Lights shows everyone with dates.`);
-    });
+    lightUp(ids, `${plural(ids.length, 'person', 'people')} found`);
     return;
   }
   const rows = [['Name', 'Sex', 'Born', 'Birthplace', 'Died', 'Place of death', 'Occupation', 'Father', 'Mother', 'Record'], ...found.map(p => [p.name, p.sex, birthOf(p)?.text, p.birth?.place, deathOf(p)?.text, p.death?.place, p.events.filter(x => x.tag === 'OCCU').map(x => x.value).join('; '), fatherOf(p)?.name, motherOf(p)?.name, p.id.replace(/@/g, '')])];
@@ -28438,15 +28546,17 @@ const inside = (a, b) => a === b || (a.how === 'area' && b.key.endsWith(', ' + a
 const mp = {D: null, key: undefined, cam: {x: WU / 2, y: WU / 3, k: .3}, sel: null, hover: null, yr: null, items: [], moves: [], cl: [], raf: 0, fly: 0, on: false}, MAP_MIN = .05, MAP_MAX = 60, MAP_SPAN = 15;
 const mapOn = () => state.page?.k === 'browse' && state.page.tab === 'map';
 const mapPerson = key => key?.startsWith('p:') && D.people.has(key.slice(2)) ? key.slice(2) : null;
-const mapNamesBtn = () => `<button class="btn sm" data-mapdo="names" aria-pressed="${prefs.mapNames !== false}" title="Names of places and towns (N). Zoomed out, only the main ones are named">Names</button>`;
+const mapBranchBtn = () => `<button class="tog" data-mapdo="branches" aria-pressed="${!!prefs.mapBranches}" title="Colour each circle by the branches of the tree its people belong to">Branches</button>`;
+const mapLegend = () => `<span class="mapleg" id="mapLeg"${prefs.mapBranches ? '' : ' hidden'}>${branchInfo().map(b => `<span style="--c:var(--b${b.i})"><i></i>${esc(b.name)}</span>`).join('')}<span style="--c:var(--muted)"><i></i>not by blood</span></span>`;
+const mapNamesBtn = () => `<button class="tog" data-mapdo="names" aria-pressed="${prefs.mapNames !== false}" title="Names of places and towns (N). Zoomed out, only the main ones are named">Names</button>`;
 function mapHTML(key){
   const pid = mapPerson(key), {lost, spots} = placeFix(), ys = minMax(allEvents().filter(x => x.e.place).map(x => x.e.date?.y));
   if (!spots.size) return `<div class="wrap body"><h1>Map</h1><p class="lead">${lost.length ? 'None of the places in this file could be placed.' : 'No places are recorded in this file.'}</p><p class="hint">${lost.length ? 'Kindred uses the coordinates in the file and knows countries and larger towns by name. Places written as “Town, Region, Country” work best.' : ''}</p></div>`;
-  return `<div class="mapbox"><div class="mapbar">${pid ? `<b>${esc(P(pid).name)}</b><span class="hint">Everywhere recorded in this life, in order</span><button class="btn sm" data-tab="map">Show everyone</button>${mapNamesBtn()}` : `<select id="mapWho" aria-label="Show"><option value="">Everyone</option><option value="anc"${prefs.mapWho === 'anc' ? ' selected' : ''}>${esc(firstName(P(state.home)))} and ancestors</option></select>
-    <button class="btn sm" data-mapdo="moves" aria-pressed="${prefs.mapMoves !== false}" title="Lines from one place to the next in each life">Moves</button>${mapNamesBtn()}${ys && ys[1] > ys[0] ? `<label class="mapyr"><input type="range" id="mapYr" min="${ys[0]}" max="${ys[1]}" step="1" value="${mp.yr ?? ys[1]}" aria-label="Year"><output id="mapYrT"></output></label><button class="btn sm" data-mapdo="all" id="mapAll">All years</button>` : ''}`}<span class="sp"></span>${lost.length && !pid ? `<button class="btn sm" data-mapdo="lost">${plural(lost.length, 'place')} not on the map</button>` : ''}<button class="btn sm" data-mapdo="png">Save as image</button></div>
-    <div class="mapfld"><canvas id="mapCv" tabindex="0" role="img" aria-label="Map of the places in this file. The Places tab lists them."></canvas>
-    <div class="ctl ctl-zoom">${[['in', 'Zoom in (+)', '<path d="M6 12h12M12 6v12"/>'], ['out', 'Zoom out (−)', '<path d="M6 12h12"/>'], ['fit', 'Show all (F)', '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>']].map(([a, t, p]) => `<button data-mapdo="${a}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${p}</svg></button>`).join('')}</div>
-    <div class="mapnote">Hollow circles: only the region or country is known. Borders as they are today. Map: Natural Earth</div><aside class="mapcard" id="mapCard" hidden></aside></div></div>`;
+  return `<div class="mapbox"><div class="mapfld"><canvas id="mapCv" tabindex="0" role="img" aria-label="Map of the places in this file. The Places tab lists them."></canvas>
+    <div class="ctl mapbar"><button data-navback aria-label="Back">${BACK_IC}</button><i></i>${pid ? `<b title="Everywhere recorded in this life, in order">${esc(P(pid).name)}</b><button class="tog" data-tab="map">Show everyone</button>${mapNamesBtn()}` : `<select id="mapWho" aria-label="Show"><option value="">Everyone</option><option value="anc"${prefs.mapWho === 'anc' ? ' selected' : ''}>${esc(firstName(P(state.home)))} and ancestors</option></select>
+    <button class="tog" data-mapdo="moves" aria-pressed="${prefs.mapMoves !== false}" title="Lines from one place to the next in each life">Moves</button>${mapNamesBtn()}${mapBranchBtn()}${ys && ys[1] > ys[0] ? `<label class="mapyr"><input type="range" id="mapYr" min="${ys[0]}" max="${ys[1]}" step="1" value="${mp.yr ?? ys[1]}" aria-label="Year"><output id="mapYrT"></output></label><button class="tog" data-mapdo="all" id="mapAll">All years</button>` : ''}`}</div>
+    <div class="ctl ctl-zoom">${[['in', 'Zoom in (+)', '<path d="M6 12h12M12 6v12"/>'], ['out', 'Zoom out (−)', '<path d="M6 12h12"/>'], ['fit', 'Show all (F)', '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'], ['png', 'Save as image', '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>']].map(([a, t, p]) => `<button data-mapdo="${a}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${p}</svg></button>`).join('')}</div>
+    <div class="mapnote">${mapLegend()}<div>Hollow circles: only the region or country is known. Borders as they are today. Map: Natural Earth${lost.length && !pid ? ` · <button class="link" data-mapdo="lost">${plural(lost.length, 'place')} not on the map</button>` : ''}</div></div><aside class="mapcard" id="mapCard" hidden></aside></div></div>`;
 }
 function mountMap(){ // after the page was drawn
   const cv = $('#mapCv'), key = state.page.key ?? null, fresh = mp.D !== D || mp.key !== key; if (!cv){ mp.D = null; return; }
@@ -28548,8 +28658,14 @@ function paintMap(g, w, h, r){
       const s = 5 + lw * 1.4; g.beginPath(); g.moveTo(ex + Math.cos(an) * 2, ey + Math.sin(an) * 2); g.lineTo(ex - s * Math.cos(an - .45), ey - s * Math.sin(an - .45)); g.lineTo(ex - s * Math.cos(an + .45), ey - s * Math.sin(an + .45)); g.fill();
     }
   }
+  const cols = prefs.mapBranches && [...[1, 2, 3, 4].map(i => rc(`var(--b${i})`)), muted];
   for (const q of here.slice().reverse()){
     const x = X(q.x), y = Y(q.y), area = q.items.every(i => i.s.how === 'area'), on = sel && q.items.some(i => sel.has(i)); q.sx = x; q.sy = y;
+    if (cols){ // a ring, shared out among the branches
+      const n = q.bits ??= (l => [1, 2, 3, 4, 0].map(i => ofBranch(l, i).length))([...q.pids]), sum = n.reduce((a, b) => a + b, 0), wd = q.r > 11 ? 5 : q.r * .6; let a = -Math.PI / 2; g.globalAlpha = sel && !on ? .45 : 1; g.beginPath(); g.arc(x, y, q.r + (on || q === mp.hover ? 2 : .8), 0, 7); g.fillStyle = on ? acc : halo; g.fill(); g.beginPath(); g.arc(x, y, q.r, 0, 7); g.fillStyle = halo; g.fill(); g.lineWidth = wd; g.lineCap = 'butt';
+      n.forEach((c, i) => { if (!c) return; const b = a + c / sum * 2 * Math.PI; g.beginPath(); g.arc(x, y, q.r - wd / 2, a, b); g.strokeStyle = cols[i]; g.stroke(); a = b; });
+      if (q.r > 11){ g.font = '600 11px Figtree,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(q.pids.size.toLocaleString(), x, y + .5); } take([x - q.r, y - q.r, x + q.r, y + q.r]); continue;
+    }
     if (q.r <= 11 && !area && !on && q !== mp.hover){ const im = dotImage(q.r, r, dot, halo), n = im.width / r; g.globalAlpha = sel ? .45 : .88; g.drawImage(im, x - n / 2, y - n / 2, n, n); take([x - q.r, y - q.r, x + q.r, y + q.r]); continue; } // stamping is much faster than drawing
     g.globalAlpha = sel && !on ? .45 : area ? .95 : .88; g.beginPath(); g.arc(x, y, q.r, 0, 7); g.fillStyle = area ? halo : dot; g.fill(); g.lineWidth = on || q === mp.hover ? 3 : 1.6; g.strokeStyle = on ? acc : area ? dot : halo; if (area) g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); take([x - q.r, y - q.r, x + q.r, y + q.r]);
     if (q.r > 11){ g.globalAlpha = 1; g.font = '600 11px Figtree,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = area ? ink : halo; g.fillText(q.pids.size.toLocaleString(), x, y + .5); }
@@ -28580,16 +28696,17 @@ function showCard(){
   const close = `<button class="btn icon x" data-mapdo="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
   if (mp.sel.lost){ card.innerHTML = `${close}<h2>Not on the map</h2><p class="hint">These have no coordinates in the file, and Kindred does not know the town, region or country by name.</p><div class="mapl">${mp.sel.lost.slice(0, 200).map(k => `<button data-place="${esc(k)}"><b>${esc(k)}</b><span>${placeIndex().get(k).pids.size}</span></button>`).join('')}</div>${mp.sel.lost.length > 200 ? `<p class="hint">and ${(mp.sel.lost.length - 200).toLocaleString()} more</p>` : ''}`; return; }
   const its = mp.sel.items;
-  if (its.length > 1){ card.innerHTML = `${close}<h2>${plural(its.length, 'place')} close together</h2><div class="mapl">${its.map(i => `<button data-mapsel="${esc(i.s.key)}"><b>${i.s.how === 'area' ? 'Somewhere in ' : ''}${esc(i.s.name)}</b><span>${i.pids.size}</span></button>`).join('')}</div>`; return; }
+  if (its.length > 1){ card.innerHTML = `${close}<h2>${plural(its.length, 'place')} close together</h2>${branchesHTML(new Set(its.flatMap(i => [...i.pids.keys()])))}<h3>Places</h3><div class="mapl">${its.map(i => `<button data-mapsel="${esc(i.s.key)}"><b>${i.s.how === 'area' ? 'Somewhere in ' : ''}${esc(i.s.name)}</b><span>${i.pids.size}</span></button>`).join('')}</div>`; return; }
   const {s, pids} = its[0], up = placeParts(s.key).slice(1).join(', '), ppl = [...pids].map(([id, st]) => ({p: P(id), st})).sort((a, b) => (a.st[0].t ?? 9e9) - (b.st[0].t ?? 9e9)), ys = yearsText(ppl.flatMap(x => x.st.map(e => e.y))), only = s.places.length === 1 && s.places[0] === s.key;
   const how = s.how === 'file' ? '' : s.how === 'name' ? 'Found by its name; the file has no coordinates for it.' : only ? 'Only the region or country is recorded.' : `Placed roughly: the file has no coordinates for ${listJoin(s.places.slice(0, 4).map(k => k === s.key ? 'the region itself' : placeParts(k)[0]).concat(s.places.length > 4 ? [`${s.places.length - 4} more`] : []))}.`;
   const also = s.how === 'file' ? s.places.filter(k => k !== s.key) : [];
-  card.innerHTML = `${close}<h2>${s.how === 'area' ? 'Somewhere in ' : ''}${esc(s.name)}</h2><p class="hint">${esc([up, plural(pids.size, 'person', 'people'), ys].filter(Boolean).join(' · '))}</p>${how ? `<p class="hint">${esc(how)}</p>` : ''}${also.length ? `<p class="hint">Also recorded as ${also.slice(0, 8).map(k => `<button class="link" data-place="${esc(k)}">${esc(k)}</button>`).join(' · ')}${also.length > 8 ? ` and ${also.length - 8} more` : ''}</p>` : ''}<div class="mapl">${ppl.slice(0, 60).map(({p, st}) => `<button data-go="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc([...new Set(st.map(e => e.e.label + (e.y ? ' ' + e.y : '')))].slice(0, 4).join(', '))}</small></button>`).join('')}</div>${ppl.length > 60 ? `<p class="hint">and ${(ppl.length - 60).toLocaleString()} more</p>` : ''}<div class="pa"><button class="btn sm" data-place="${esc(s.key)}">All about ${esc(s.name)}</button>${s.how === 'area' ? '' : gmapsBtn(s.key)}</div>`;
+  card.innerHTML = `${close}<h2>${s.how === 'area' ? 'Somewhere in ' : ''}${esc(s.name)}</h2><p class="hint">${esc([up, plural(pids.size, 'person', 'people'), ys].filter(Boolean).join(' · '))}</p>${how ? `<p class="hint">${esc(how)}</p>` : ''}${also.length ? `<p class="hint">Also recorded as ${also.slice(0, 8).map(k => `<button class="link" data-place="${esc(k)}">${esc(k)}</button>`).join(' · ')}${also.length > 8 ? ` and ${also.length - 8} more` : ''}</p>` : ''}${branchesHTML(pids.keys())}<h3>People</h3><div class="mapl">${ppl.slice(0, 60).map(({p, st}) => `<button data-go="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc([...new Set(st.map(e => e.e.label + (e.y ? ' ' + e.y : '')))].slice(0, 4).join(', '))}</small></button>`).join('')}</div>${ppl.length > 60 ? `<p class="hint">and ${(ppl.length - 60).toLocaleString()} more</p>` : ''}<div class="pa"><button class="btn sm" data-place="${esc(s.key)}">All about ${esc(s.name)}</button>${s.how === 'area' ? '' : gmapsBtn(s.key)}</div>`;
   card.scrollTop = 0;
 }
+const mapOpen = q => step(() => { mp.sel = {items: q.items}; showCard(); mapFit(q.items, undefined, MAP_MAX); }, true);
 function mapSelect(q){ // a circle of several places opens up first, if that can separate them
-  if (q && q.items.length > 1){ const b = minMaxXY(q.items); if (Math.max(b.w, b.h) * MAP_MAX > 60 && mp.cam.k < MAP_MAX * .7){ mp.sel = null; showCard(); mapFit(q.items, undefined, MAP_MAX); return; } }
-  mp.sel = q ? {items: q.items} : null; showCard(); mapSoon();
+  if (q && q.items.length > 1){ const b = minMaxXY(q.items); if (Math.max(b.w, b.h) * MAP_MAX > 60 && mp.cam.k < MAP_MAX * .7){ mapOpen(q); return; } }
+  mapChoose(q ? {items: q.items} : null);
 }
 const minMaxXY = its => { const xs = its.map(i => i.s.x), ys = its.map(i => i.s.y); return {w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys)}; };
 const mapHit = e => { const b = $('#mapCv').getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, bd = 1e9; for (const q of mp.cl){ if (q.sx == null) continue; const d = Math.hypot((q.x - mp.cam.x) * mp.cam.k + b.width / 2 - x, (q.y - mp.cam.y) * mp.cam.k + b.height / 2 - y) - q.r; if (d < 5 && d < bd){ bd = d; best = q; } } return best; };
@@ -28608,28 +28725,40 @@ const mapHit = e => { const b = $('#mapCv').getBoundingClientRect(), x = e.clien
   pageEl.addEventListener('dblclick', e => { if (cv(e) && !mapHit(e)){ const b = e.target.getBoundingClientRect(); mapZoom(2, e.clientX - b.left, e.clientY - b.top, MOVE); } });
   pageEl.addEventListener('pointerout', e => { if (cv(e) && mp.hover){ mp.hover = null; mapSoon(); } });
 }
+const mapSel = () => !mp.sel ? '' : mp.sel.lost ? 'lost' : mp.sel.items.map(i => i.s.key).join('\n');
+const mapSpot = () => ({sel: mapSel(), who: prefs.mapWho || '', yr: mp.yr, cam: {...mp.cam}});
+const lostSel = () => ({items: [], lost: placeFix().lost.slice().sort((x, y) => placeIndex().get(y).pids.size - placeIndex().get(x).pids.size)});
+const mapChoose = sel => step(() => { mp.sel = sel; showCard(); mapSoon(); }); // a place chosen, or none: something to come back to
+function mapRestore(m, ms = 0){
+  const r = $('#mapYr'), w = $('#mapWho'), keys = new Set((m.sel || '').split('\n')); if (!$('#mapCv')) return;
+  mp.yr = m.yr != null && r ? clamp(m.yr, +r.min, +r.max) : null; prefs.mapWho = m.who; savePrefs(); if (r) r.value = mp.yr ?? r.max; if (w) w.value = m.who || ''; mp.sel = null; mapPick();
+  const its = mp.items.filter(i => keys.has(i.s.key)); mp.sel = m.sel === 'lost' ? lostSel() : its.length ? {items: its} : null; showCard();
+  if (m.cam) mapGo(m.cam, ms); else if (its.length) mapGo({x: its[0].s.x, y: its[0].s.y, k: Math.max(mp.cam.k, 8)}, ms); else mapSoon();
+}
 function mapNames(){ prefs.mapNames = prefs.mapNames === false; savePrefs(); $('[data-mapdo=names]')?.setAttribute('aria-pressed', prefs.mapNames); mapSoon(); }
 function mapKey(e){
   if (!$('#mapCv')) return false; const s = 80 / mp.cam.k, go = {ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s]}[e.key];
   if (go){ e.preventDefault(); mp.cam.x += go[0]; mp.cam.y += go[1]; mapSoon(); return true; }
   if (e.key === '+' || e.key === '='){ mapZoom(1.6, null, null, MOVE); return true; } if (e.key === '-' || e.key === '_'){ mapZoom(1 / 1.6, null, null, MOVE); return true; } if (e.key === 'f' || e.key === 'F'){ mapFit(); return true; } if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey && !e.altKey){ mapNames(); return true; }
-  if (e.key === 'Escape' && mp.sel){ mp.sel = null; showCard(); mapSoon(); return true; } return false;
+  if (e.key === 'Escape' && mp.sel){ mapChoose(null); return true; } return false;
 }
 pageEl.addEventListener('click', async e => {
   const s = e.target.closest('[data-mapsel]'), b = e.target.closest('[data-mapdo]');
-  if (s){ mp.sel = {items: mp.items.filter(i => i.s.key === s.dataset.mapsel)}; showCard(); mapSoon(); return; } if (!b) return; const a = b.dataset.mapdo;
+  if (s){ mapChoose({items: mp.items.filter(i => i.s.key === s.dataset.mapsel)}); return; } if (!b) return; const a = b.dataset.mapdo;
   if (a === 'in' || a === 'out') mapZoom(a === 'in' ? 1.6 : 1 / 1.6, null, null, MOVE); else if (a === 'fit') mapFit();
-  else if (a === 'close'){ mp.sel = null; showCard(); mapSoon(); }
-  else if (a === 'lost'){ mp.sel = {items: [], lost: placeFix().lost.slice().sort((x, y) => placeIndex().get(y).pids.size - placeIndex().get(x).pids.size)}; showCard(); mapSoon(); }
+  else if (a === 'close') mapChoose(null);
+  else if (a === 'lost') mapChoose(lostSel());
   else if (a === 'moves'){ prefs.mapMoves = prefs.mapMoves === false; savePrefs(); b.setAttribute('aria-pressed', prefs.mapMoves); mapSoon(); }
   else if (a === 'names') mapNames();
-  else if (a === 'all'){ mp.yr = null; $('#mapYr').value = $('#mapYr').max; mapPick(); showCard(); mapSoon(); }
+  else if (a === 'branches'){ prefs.mapBranches = !prefs.mapBranches; savePrefs(); b.setAttribute('aria-pressed', prefs.mapBranches); $('#mapLeg').hidden = !prefs.mapBranches; mapSoon(); }
+  else if (a === 'all') step(() => { mp.yr = null; $('#mapYr').value = $('#mapYr').max; mapPick(); showCard(); mapSoon(); });
   else if (a === 'png'){
     const on = $('#mapCv'), c = document.createElement('canvas'), w = on.clientWidth, h = on.clientHeight, r = Math.min(4, 8000 / Math.max(w, h)); c.width = Math.round(w * r); c.height = Math.round(h * r); const hv = mp.hover; mp.hover = null; paintMap(c.getContext('2d'), w, h, r); mp.hover = hv;
     const blob = await new Promise(ok => c.toBlob(ok, 'image/png')); if (blob && await download(blob, 'Map.png')) toast('Map saved');
   }
 });
-pageEl.addEventListener('input', e => { if (e.target.id === 'mapYr'){ mp.yr = +e.target.value; mapPick(); showCard(); mapSoon(); } else if (e.target.id === 'mapWho'){ prefs.mapWho = e.target.value; savePrefs(); mapPick(); showCard(); mapSoon(); } });
+pageEl.addEventListener('input', e => { if (e.target.id === 'mapYr'){ mp.yr = +e.target.value; mapPick(); showCard(); mapSoon(); } else if (e.target.id === 'mapWho') step(() => { prefs.mapWho = e.target.value; savePrefs(); mapPick(); showCard(); mapSoon(); }); });
+pageEl.addEventListener('change', e => { if (e.target.id === 'mapYr') step(() => {}); }); // letting go of the slider is the step, not every year on the way
 
 /* =====================================================================
    A day in their life — one date, one person, and everyone around them
@@ -28922,8 +29051,8 @@ function ctxChart(e){
 }
 function ctxMap(e){
   const b = e.target.getBoundingClientRect(), q = mapHit(e), x = e.clientX - b.left, y = e.clientY - b.top;
-  if (q && q.items.length === 1){ const i = q.items[0], o = ctxPlace(i.s.key); o.sub = [o.sub, plural(i.pids.size, 'person', 'people')].filter(Boolean).join(' · '); o.it = o.it.filter(a => a[0] !== 'Show on the map'); o.it.unshift(['Who was here?', () => { mp.sel = {items: [i]}; showCard(); mapSoon(); }]); return o; }
-  if (q) return {title: q.name, sub: `${plural(q.items.length, 'place')} close together`, it: [['Zoom in on them', () => mapFit(q.items, undefined, MAP_MAX)], '-', ...q.items.slice(0, 8).map(i => [`${i.s.how === 'area' ? 'Somewhere in ' : ''}${i.s.name}`, () => { mp.sel = {items: [i]}; showCard(); mapSoon(); }])]};
+  if (q && q.items.length === 1){ const i = q.items[0], o = ctxPlace(i.s.key); o.sub = [o.sub, plural(i.pids.size, 'person', 'people')].filter(Boolean).join(' · '); o.it = o.it.filter(a => a[0] !== 'Show on the map'); o.it.unshift(['Who was here?', () => mapChoose({items: [i]})]); return o; }
+  if (q) return {title: q.name, sub: `${plural(q.items.length, 'place')} close together`, it: [['Zoom in on them', () => mapOpen(q)], ['Branches and places', () => mapChoose({items: q.items})], '-', ...q.items.slice(0, 8).map(i => [`${i.s.how === 'area' ? 'Somewhere in ' : ''}${i.s.name}`, () => mapChoose({items: [i]})])]};
   const one = mapPerson(mp.key); return {title: 'Map', it: [['Zoom in here', () => mapZoom(2, x, y, MOVE)], ['Zoom out', () => mapZoom(.5, x, y, MOVE)], ['Show all', () => mapFit(), {k: 'F'}], '-', one ? ['Show everyone', () => openBrowse('map')] : [prefs.mapMoves === false ? 'Show moves' : 'Hide moves', () => $('[data-mapdo=moves]').click()], [prefs.mapNames === false ? 'Show names' : 'Hide names', mapNames, {k: 'N'}], ['Save as image', () => $('[data-mapdo=png]').click()], '-', ['Back', goBack, {off: !(nav.i > 0)}]]};
 }
 async function savePhoto(img){ try { const b = await (await fetch(img.src)).blob(), ext = (b.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg').replace('svg+xml', 'svg'); if (await download(b, (img.title || img.alt || 'Photo').replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.' + ext)) toast('Photo saved'); } catch (e) { toast('Could not save this photo'); } }

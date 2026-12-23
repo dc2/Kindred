@@ -1,0 +1,28 @@
+// Links and steps: everything one can look at has a link that leads there again, and Back undoes every move.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(500);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`globalThis.who = fatherOf(fatherOf(P(state.home))).id; globalThis.spotNow = () => JSON.stringify([state.page, prefs.view, dlg.open ? state.dlg : null, mapOn() ? [mapSel(), mp.yr, prefs.mapWho || ''] : null, state.tt?.year ?? null])`);
+  const views = {
+    'fan chart': `setView('fan')`, 'timeline': `setView('time')`, 'pedigree': `setView('ped')`, 'lights': `setView('film')`, 'tree': `setView('tree')`, 'someone else': `goTo(who)`, 'started from them': `reroot(who)`, 'time travel': `setTT(true)`, 'time travel ended': `setTT(false)`,
+    'a profile': `openProfile(who)`, 'browse': `openBrowse()`, 'patterns': `openBrowse('patterns')`, 'people': `openBrowse('people')`, 'surnames': `openBrowse('surnames')`, 'a surname': `openBrowse('surnames', 'Lindqvist')`, 'a place': `openBrowse('places', 'Lyon, Rhône, France')`, 'a source': `openBrowse('sources', [...sourceIndex().keys()][1])`, 'the file': `openBrowse('file')`,
+    'the map': `openBrowse('map')`, 'a place on the map': `mapChoose({items: [mp.items.find(i => i.s.name === 'Lyon')]})`, 'years on the map': `(r => { r.value = 1700; r.dispatchEvent(new Event('input', {bubbles: true})); r.dispatchEvent(new Event('change', {bubbles: true})); })($('#mapYr'))`, 'all years': `$('#mapAll').click()`, 'ancestors on the map': `(w => { w.value = 'anc'; w.dispatchEvent(new Event('input', {bubbles: true})); })($('#mapWho'))`, 'everyone again': `(w => { w.value = ''; w.dispatchEvent(new Event('input', {bubbles: true})); })($('#mapWho'))`, 'a life on the map': `openBrowse('map', 'p:' + state.home)`,
+    'chain': `openChain()`, 'book': `openBook()`, 'poster': `openPoster()`, 'a day': `openDay(state.home)`, 'calendar': `openCal(6)`, 'DNA': `openDNA(state.home, 'x')`, 'open questions': `openClues('birth')`, 'notebook': `openNotes()`, 'back to the chart': `closePage()`,
+    'statistics': `showStats()`, 'research checks': `showChecks()`, 'direct lines': `showLines()`, 'ancestor list': `showAncestors()`, 'related': `openRelate(state.home, who)`, 'safe sharing': `openShare()`, 'image': `openExport()`, 'shortcuts': `showKeys()`,
+  };
+  const seen = [];
+  for (const [n, x] of Object.entries(views)){ const i = await ev(`nav.i`); await ev(x); await sleep(180); await check(`${n}: a step with a link`, `nav.i === ${i} + 1 && location.hash === '#' + linkNow() && /^#[A-Za-z0-9-]+$/.test(location.hash) || [nav.i, ${i}, location.hash, linkNow()]`); seen.push([n, await ev(`location.hash`), await ev(`spotNow()`)]); }
+  await check('no names in the links', `!/lindqvist|lyon/i.test(${JSON.stringify(seen.map(s => s[1]).join())})`);
+  // all the way back, one by one
+  for (let i = seen.length - 2; i >= 0; i--){ await ev0(`history.back()`); await sleep(150); await check(`Back to ${seen[i][0]}`, `spotNow() === ${JSON.stringify(seen[i][2])} && location.hash === '${seen[i][1]}' || [spotNow(), location.hash]`); }
+  // the links, pasted
+  for (const [n, h, was] of seen){ if (!was) console.log('FAIL nothing noted for', n, JSON.stringify([h, was])); await ev(`dlg.open && dlg.close(); overview()`); await sleep(60); await ev(`location.hash = '${h}'`); await sleep(180); const film = n === 'lights'; await check(`link to ${n}`, `linkNow() === '${h.slice(1)}' ${film ? '' : `&& (JSON.parse(spotNow())[0]?.k ?? null) === ${JSON.stringify(JSON.parse(was || '[]')[0]?.k ?? null)}`} || linkNow()`); }
+  // dialogs
+  await ev(`dlg.open && dlg.close(); overview()`); await sleep(100); const i0 = await ev(`nav.i`); await ev(`showStats()`); await sleep(60); await ev(`$('#dlgClose').click()`); await sleep(250); await check('closing a dialog leaves no step behind', `nav.i === ${i0} && !dlg.open && location.hash === '#' + linkNow() || [nav.i, ${i0}, location.hash]`);
+  await ev(`showAncestors(); $('#dlgBody details').open = true`); await sleep(150); await ev(`$('#dlgBody [data-go]').click()`); await sleep(250); await check('someone from a dialog', `!dlg.open && state.focus !== state.home`); await ev(`goBack()`); await sleep(400); await check('and Back opens the dialog again', `dlg.open && state.dlg === 'list'`); await ev(`goBack()`); await sleep(400); await check('and closes it', `!dlg.open && nav.i === ${i0}`);
+  // map: opening a group
+  await ev(`openBrowse('map'); mapFit(mp.items, 0)`); await sleep(200); const k = await ev(`mp.cam.k`); await ev(`mapSelect(mp.cl.find(q => q.items.length > 1))`); await sleep(500); await check('a group opened', `mp.cam.k > ${k} * 1.3`); await ev(`goBack()`); await sleep(600); await check('Back zooms out again', `mapOn() && Math.abs(mp.cam.k - ${k}) < .001`);
+  await ev(`location.hash = '#nothing-like-this'`); await sleep(150); await check('a link that means nothing changes nothing', `mapOn()`);
+  // a reload, or the link opened elsewhere
+  await ev(`openBrowse('map'); mapChoose({items: [mp.items.find(i => i.s.name === 'Lyon')]})`); await sleep(100); await send('Page.reload'); await sleep(2000); await check('a reload comes back to the same place on the map', `mapOn() && mapSel() === 'Lyon, Rhône, France' && !$('#mapCard').hidden || [location.hash, state.page]`);
+  await ev0(`history.back()`); await sleep(400); await check('the browser’s Back still works after it', `mapOn() && !mp.sel || [location.hash, mapSel()]`);
+};

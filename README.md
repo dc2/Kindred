@@ -48,7 +48,7 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Nothing stays hidden.** Every profile ends with “In the file”: each line recorded about the person, including those Kindred has no other use for. “The file” shows which program made it, what it contains and how complete it is.
 
-**A map of places.** See where everyone lived and how the family moved, for all years or one time, for everyone, your ancestors or a single life. It uses the coordinates in your file and knows countries and larger towns by name, so older files work too. Different spellings of a place with the same coordinates share one spot. The map is part of the page: your places are not sent to a map service, unless you click **Open in Google Maps** at a place, which opens that one place in a new tab.
+**A map of places.** See where everyone lived and how the family moved, for all years or one time, for everyone, your ancestors or a single life. It uses the coordinates in your file and knows countries and larger towns by name, so older files work too. Every place and every circle tells which branches of your tree its people belong to, and lights them up in the tree with a click; **Branches** colours the whole map that way. Different spellings of a place with the same coordinates share one spot. The map is part of the page: your places are not sent to a map service, unless you click **Open in Google Maps** at a place, which opens that one place in a new tab.
 
 ![Map of places](docs/map.png)
 
@@ -101,13 +101,16 @@ Every person has a **profile** with a life story written from the records, a fam
 | --- | --- | --- | --- |
 | `/` | Search people, places, surnames | `Backspace` | Back |
 | `H` | Overview | `P` | Open or close the profile |
-| `B` | Browse | `1` – `5` | Tree, fan chart, timeline, pedigree, lights |
+| `B` | Browse | `1` – `6` | Tree, fan chart, timeline, pedigree, lights, map |
 | `↑` / `⇧ ↑` | Father / mother | `↓` | Back toward the home person |
 | `L` | Direct lines | `A` | Ancestor list |
 | `K` | Chain of hands | `Space` | Play or pause the film in Lights |
 | `T` | Time travel | `E` | Export the view |
+| `N` | Names on the map | | |
 
 Press `?` in the app for all of them.
+
+**Links.** The address always names what you are looking at: a view, a profile, a place on the map, even an open dialog. Bookmark it or reload, and with the same file open you are back there. The browser's Back and Forward follow every step. Links hold record numbers and short codes, never names.
 
 Right-click anything (a person, a place, the chart, the map, a photo) for what you can do with it. Shift and right-click opens the browser's own menu.
 
