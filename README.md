@@ -21,12 +21,14 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 | View | What it is good for |
 | --- | --- |
 | **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. |
-| **Fan chart** | Up to 20 generations of ancestors in rings, coloured by grandparent line. |
+| **Fan chart** | Up to 20 generations in rings: ancestors above, coloured by grandparent line, and descendants below. |
 | **Timeline** | Everyone's life as a bar, so you can see who lived at the same time. |
 | **Pedigree** | One column per generation, for following long lines far back. |
 | **Lights** | Everyone as a light in the night sky, placed by birth year. Press play to watch the family grow. |
 
 ![Fan chart](docs/fan.png)
+
+**Look both ways.** Select anyone and press **Both ways** (`V`): they move to the middle, with all their ancestors on one side and all their descendants on the other, in the tree and in the fan chart. Start from your earliest ancestor to see everyone who came from them; the way down to you is outlined in the fan.
 
 **Watch the family film.** In Lights, press play: people light up when they are born, couples are joined when they marry, and lights go out at death, while the year and the events of the time pass by. Drag the slider to any year, or zoom in until every light has a name.
 
@@ -106,7 +108,7 @@ Every person has a **profile** with a life story written from the records, a fam
 | `L` | Direct lines | `A` | Ancestor list |
 | `K` | Chain of hands | `Space` | Play or pause the film in Lights |
 | `T` | Time travel | `E` | Export the view |
-| `N` | Names on the map | | |
+| `N` | Names on the map | `V` | Both ways: ancestors and descendants of the selected person |
 
 Press `?` in the app for all of them.
 

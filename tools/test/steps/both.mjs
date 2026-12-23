@@ -1,0 +1,22 @@
+// Both ways: one person in the middle, ancestors above, descendants below, in the fan and in the tree.
+export default async ({ev: ev0, shot, sleep}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  const lower = `[...fanLayer.querySelectorAll('.fseg[data-n^=d]')]`;
+  await ev(`globalThis.top0 = slotTree(state.home, 50).gens.at(-1)[0].pid; globalThis.midp = slotTree(state.home, 6).gens[5].find(s => hasParents(P(s.pid))).pid; setView('fan')`); await sleep(500); await shot('1-home');
+  await check('home person: children below, ancestors above', `${lower}.length === descDist(state.root).size - 1 && [...fanLayer.querySelectorAll('.fseg[data-n]')].some(g => +g.dataset.n > 1)`);
+  await ev(`bothWays(midp)`); await sleep(500); await shot('2-middle');
+  await check('every descendant is in it', `(s => [...descDist(midp).keys()].every(id => s.has(id)) || [s.size, descDist(midp).size])(new Set([midp, ...${lower}.map(g => g.dataset.pid)]))`);
+  await check('children hang from their parents', `${lower}.every(g => { const up = fanLayer.querySelector('.fseg[data-n="' + fanUpOf.get(g.dataset.n) + '"]'); return childrenOf(P(up.dataset.pid)).some(c => c.id === g.dataset.pid); })`);
+  await check('the halves do not touch', `(() => { const b = s => s.t2 - s.t1, d = descSegs(midp, 20), sh = fanShare(midp, fanDepth(), d); placeDesc(d, sh.down * Math.PI / 180); const kids = d.top.kids; return sh.up + sh.down <= 345 && Math.abs(kids.reduce((a, s) => a + b(s), 0) - b(d.top)) < 1e-6 && d.all.every(s => !s.kids.length || Math.abs(s.kids.reduce((a, c) => a + b(c), 0) - b(s)) < 1e-6 && s.kids.every(c => c.t1 >= s.t1 - 1e-9 && c.t2 <= s.t2 + 1e-9)); })()`);
+  await check('the way down to the home person is marked', `(l => l.length === 5 && l.some(g => g.dataset.pid === state.home) || l.length)([...fanLayer.querySelectorAll('.lin')])`);
+  await check('it fits the window', `(b => b.left >= -1 && b.top >= stage.getBoundingClientRect().top - 1 && b.bottom <= innerHeight + 1 || [b.left, b.top, b.bottom])(fanLayer.getBoundingClientRect())`);
+  await ev(`$('#downBtn').click()`); await sleep(300); await check('one step down stays in the chart', `state.root === midp && state.focus !== midp && !!fanLayer.querySelector('.sel')`);
+  await ev(`$('[data-step="fanDown:-1"]').click()`); await sleep(300); await check('fewer generations', `fanDownDepth() === fanDownMax() - 1 && !!fanLayer.querySelector('[data-n^=d] .fmore')`);
+  await ev(`for (let i = 0; i < 9; i++) $('[data-step="fanDown:-1"]').click()`); await sleep(200); await check('down to none: the usual fan', `${lower}.length === 0 && !$('#spanSeg').hidden && $('[data-step="fanDown:-1"]').disabled`);
+  await ev(`bothWays(midp); for (let i = 0; i < 9; i++) $('[data-step="fanGens:-1"]').click()`); await sleep(500); await shot('3-descendants'); await check('no ancestors: descendants all around', `fanDepth() === 0 && ${lower}.length > 0 && $('[data-step="fanGens:-1"]').disabled`);
+  await ev(`bothWays(top0)`); await sleep(500); await shot('4-first-ancestor'); await check('someone without parents', `fanPids.has(state.home) && prefs.fanGens === 6 && !!fanLayer.querySelector('.fempty')`);
+  await ev(`setView('tree'); bothWays(midp)`); await sleep(600); await shot('5-tree'); await check('the tree does the same', `state.root === midp && [...descDist(midp).keys()].every(id => cardEls.has(id)) && [...ancestorsDist(midp).keys()].every(id => cardEls.has(id))`);
+  await check('with them in view', `(c => { const x = c.x * cam.k + cam.x, y = c.y * cam.k + cam.y; return x > 0 && x < stage.clientWidth && y > 0 && y < stage.clientHeight; })(cardEls.get(midp))`);
+  await ev(`goBack()`); await sleep(500); await check('Back returns', `state.root !== midp || prefs.view !== 'tree' || nav.i > 0`);
+  await ev(`loadText(['0 HEAD','0 @I1@ INDI','1 NAME A /B/','1 FAMS @F1@','1 FAMC @F2@','0 @I2@ INDI','1 NAME C /B/','1 FAMC @F1@','1 FAMS @F2@','0 @F1@ FAM','1 HUSB @I1@','1 CHIL @I2@','0 @F2@ FAM','1 HUSB @I2@','1 CHIL @I1@','0 TRLR'].join('\\n'), 'x.ged', {save: false})`); await sleep(400); await ev(`setView('fan'); bothWays()`); await sleep(200); await check('someone who is their own ancestor', `${lower}.length === 1`);
+};
