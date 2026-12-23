@@ -271,7 +271,7 @@ dialog .x{position:absolute;right:12px;top:12px}
 dialog.wide{width:min(900px,94vw)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
 .kpi{background:var(--raise);border-radius:12px;padding:12px 14px}
-.kpi b{display:block;font:600 clamp(19px,2.6vw,26px)/1.1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.kpi b{display:block;font:600 clamp(19px,2.6vw,23px)/1.15 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
 .kpi span{font-size:13px;color:var(--muted)}
 .bars{display:grid;gap:6px;margin-bottom:22px}
 .barrow{display:grid;grid-template-columns:130px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:14px}
@@ -279,6 +279,9 @@ dialog.wide{width:min(900px,94vw)}
 .barrow .tr{height:10px;border-radius:5px;background:var(--raise);overflow:hidden}
 .barrow .tr i{display:block;height:100%;background:var(--brand-ink);border-radius:5px}
 .barrow .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.sttabs{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 18px}.sttabs button{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--cardline);border-radius:10px;background:none;font-size:14px;cursor:pointer}.sttabs button:hover{background:var(--raise)}.sttabs button[aria-pressed=true]{font-weight:600;border-color:var(--c,var(--brand-ink));background:color-mix(in oklab,var(--c,var(--brand-ink)) 14%,transparent)}.sttabs i,.stt th i{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.stb .barrow .tr i{background:var(--c)}.stf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0 24px;font-size:14.5px}.stf dt{color:var(--muted)}.stf dd{margin:0}
+.stt{overflow-x:auto;margin-bottom:14px}.stt table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}.stt tbody tr{border-top:1px solid var(--line)}.stt th,.stt td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;font-size:14.5px}.stt tbody th{font-weight:400;font-size:13.5px;color:var(--muted)}.stt td{font-weight:600;width:20%}.stt td u{display:block;height:4px;margin-top:4px;border-radius:2px;background:var(--c)}.stt thead button{border:0;padding:0;background:none;text-align:left;font-weight:600;cursor:pointer}.stt thead button:hover{text-decoration:underline}.stt th i{margin-right:6px}.stt small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;font-size:14px}
@@ -695,7 +698,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .mapcard{position:absolute;top:14px;right:14px;width:320px;max-height:calc(100% - 200px);overflow:auto;padding:18px;background:var(--card);border:1px solid var(--cardline);border-radius:14px;box-shadow:var(--shadow)}.mapcard h2{padding-right:44px;overflow-wrap:anywhere}.mapcard .hint{margin:6px 0 0}.mapcard .x{position:absolute;top:12px;right:12px;width:34px;height:34px}
 .brs{display:grid;gap:2px;margin:10px -8px 6px;max-width:520px}.brs button{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:0 9px;padding:5px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.brs button:hover{background:var(--raise)}.brs i,.mapleg i{width:10px;height:10px;border-radius:50%;background:var(--c)}.brs b{font-weight:600;overflow-wrap:anywhere}.brs small{color:var(--muted);font-weight:400;font-size:13px}.brs span{color:var(--muted);font-variant-numeric:tabular-nums}.brs u{grid-column:2/-1;height:4px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--c) 0 0) 0/var(--w) 100% no-repeat var(--raise)}.mapcard h3{margin:14px 0 0;font:600 13px var(--sans);color:var(--muted)}
 .mapleg{display:inline-flex;flex-wrap:wrap;gap:2px 12px}.mapleg span,.mapleg button{display:inline-flex;align-items:center;gap:5px}.mapleg button{pointer-events:auto;border:0;padding:1px 5px;margin:0 -5px;border-radius:6px;background:none;font-size:inherit;cursor:pointer}.mapleg button:hover{color:var(--ink)}.mapleg button[aria-pressed=true]{color:var(--ink);background:color-mix(in oklab,var(--c) 28%,transparent)}
-#mapSay{display:block;font-size:13.5px;color:var(--ink)}#mapSay i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--c)}
+#mapSay{display:block;font-size:13.5px;color:var(--ink)}#mapSay .link{margin-left:10px;font-size:13px}#mapSay i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--c)}
 .mapcard .off{opacity:.32}.mapcard.lit .mapl span{color:var(--c);font-weight:600}.brs button.on{background:color-mix(in oklab,var(--c) 16%,transparent)}.brs u{transition:background-size .12s}
 .mapl{margin:12px -8px}.mapl button{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.mapl button:hover{background:var(--raise)}.mapl b{flex:1;font-weight:600;overflow-wrap:anywhere}.mapl span{color:var(--muted)}.mapl small{flex-basis:100%;font-size:13px;color:var(--muted)}
 @media (max-width:720px){.mapcard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:45%}.mapyr{flex:1 1 180px}.mapbar .mapyr input{width:100%;min-width:0}.mapbar,.mapfld:has(.mapcard:not([hidden])) .mapbar{left:8px;top:8px;max-width:calc(100% - 16px)}.mapfld:has(.mapcard:not([hidden])) .ctl-zoom{display:none}}
@@ -25546,7 +25549,7 @@ const uncode = (keys, c) => { for (const k of keys) if (code(k) === c) return k;
 const LISTS = {places: () => placeIndex().keys(), surnames: () => surnameIndex().keys(), sources: () => sourceIndex().keys()};
 function linkNow(){
   const t = id => state.tok.get(id), g = state.page, [d, a, b] = dlg.open && state.dlg ? state.dlg.split('\n') : [];
-  if (d) return d === 'related' ? `related-${t(a)}-and-${t(b)}` : d === 'lines' || d === 'list' ? `${d}-${t(state.root)}` : d;
+  if (d) return d === 'related' ? `related-${t(a)}-and-${t(b)}` : d === 'lines' || d === 'list' ? `${d}-${t(state.root)}` : d === 'stats' && a ? `stats-${a}` : d;
   if (!g){ const y = prefs.view === 'film' ? (film.D === D ? film.year : null) : prefs.view === 'time' ? null : state.tt?.year; return `${prefs.view}-${t(state.focus)}${state.root === state.focus ? '' : `-from-${t(state.root)}`}${y > 0 ? `-y${Math.round(y)}` : ''}`; }
   if (g.k === 'day') return `day-${g.key}-${t(g.id)}`; if (g.k === 'dna') return `dna-${g.tab}-${t(g.id)}`; if (g.k === 'cal') return `cal-${g.key}`; if (g.k === 'clues') return `clues-${g.tab}`;
   if (g.k !== 'browse') return g.id ? `${g.k}-${t(g.id)}` : g.k; if (g.tab === 'start') return 'browse';
@@ -25569,12 +25572,13 @@ function readLink(h){ // the other way round; null if it means nothing in this f
   }
   if (h === 'browse') return page('browse', {tab: 'start', key: null}); if (Object.hasOwn(PAGE_TABS, h) && h !== 'start') return page('browse', {tab: h, key: null});
   if (m = /^(places|surnames|sources)-([a-z0-9]+)$/.exec(h)){ const key = uncode(LISTS[m[1]](), m[2]); return page('browse', {tab: m[1], key: key ?? null}); }
+  if (m = /^stats-([1-4]|all)$/.exec(h)) return {dlg: 'stats\n' + m[1]};
   if (['stats', 'checks', 'keys', 'share', 'export'].includes(h)) return {dlg: h};
   if ((m = /^(lines|list)-(.+)$/.exec(h)) && id(m[2])) return {dlg: m[1], root: id(m[2])};
   if ((m = /^related-(.+)-and-(.+)$/.exec(h)) && id(m[1]) && id(m[2])) return {dlg: `related\n${id(m[1])}\n${id(m[2])}`};
   return null;
 }
-const DIALOGS = {stats: () => showStats(), checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b)};
+const DIALOGS = {stats: b => showStats(b), checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b)};
 const reopen = d => { const [k, a, b] = d.split('\n'); DIALOGS[k](a, b); };
 const quietly = fn => { nav.deep++; try { return fn(); } finally { nav.deep--; } }; // moves around without leaving a step
 function followLink(l, start){ // start: this is where the history begins
@@ -25993,33 +25997,58 @@ dlg.addEventListener('close', () => { // closed by hand: go back to the step bef
 $('#dlgClose').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 const bars = (entries, max) => `<div class="bars">${entries.map(([l, v]) => `<div class="barrow"><span class="lb">${esc(l)}</span><span class="tr"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="v">${v.toLocaleString()}</span></div>`).join('')}</div>`;
-function showStats(){
-  const ppl = [...D.people.values()];
-  const count = (arr) => { const m = new Map(); for (const v of arr) if (v) m.set(v, (m.get(v) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
-  const sur = count(ppl.map(p => p.surname)), giv = count(ppl.map(p => (p.given || '').split(' ')[0]));
-  const years = ppl.flatMap(p => [p.birth?.date?.y, p.death?.date?.y]).filter(y => y && y > 0);
-  const places = count(ppl.flatMap(p => p.events.map(e => e.place && e.place.split(',').map(s => s.trim()).filter(Boolean).pop())));
-  const ages = ppl.map(p => ageBetween(p.birth?.date, p.death?.date)).filter(a => a && a.y >= 1).map(a => a.y);
-  const avg = ages.length ? Math.round(ages.reduce((s, v) => s + v, 0) / ages.length) : null;
-  const centuries = count(ppl.map(p => p.birth?.date?.y ? Math.floor(p.birth.date.y / 100) * 100 : null)).sort((a, b) => a[0] - b[0]).map(([c, v]) => [`${c}s`, v]);
-  const sex = count(ppl.map(p => p.sex));
-  const top = (a, n) => a.slice(0, n);
-  openDialog(`<h2>${esc(state.fileName)}</h2>
-    <div class="kpis">
-      <div class="kpi"><b>${D.people.size.toLocaleString()}</b><span>people</span></div>
-      <div class="kpi"><b>${D.families.size.toLocaleString()}</b><span>families</span></div>
-      <div class="kpi"><b>${years.length ? Math.min(...years) + '–' + Math.max(...years) : '—'}</b><span>years covered</span></div>
-      <div class="kpi"><b>${avg ?? '—'}</b><span>average lifespan</span></div>
-    </div>
-    <div class="cols2">
-      <div><h3>Most common surnames</h3>${sur.length ? bars(top(sur, 10), sur[0][1]) : '<p class="missing">None recorded.</p>'}</div>
-      <div><h3>Most common given names</h3>${giv.length ? bars(top(giv, 10), giv[0][1]) : '<p class="missing">None recorded.</p>'}</div>
-      <div><h3>Births by century</h3>${centuries.length ? bars(centuries, Math.max(...centuries.map(c => c[1]))) : '<p class="missing">No birth dates.</p>'}</div>
-      <div><h3>Countries and regions</h3>${places.length ? bars(top(places, 8), places[0][1]) : '<p class="missing">No places.</p>'}</div>
-    </div>
-    ${onThisDay()}${migrationSVG()}
-    <p class="missing">${sex.map(([s, v]) => `${v.toLocaleString()} ${s === 'M' ? 'male' : s === 'F' ? 'female' : 'unknown'}`).join(' · ')}${D.source ? ` · exported by ${esc(D.source)}` : ''}${D.version ? ` · GEDCOM ${esc(D.version)}` : ''}</p>`, '', 'stats');
+/* Statistics of everyone (b = 0) or of one of the four branches: its ancestors and everyone descended from them, as on the map.
+   'all' puts the branches side by side */
+const countOf = arr => { const m = new Map(); for (const v of arr) if (v) m.set(v, (m.get(v) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
+const branchSlots = i => homeSlots().gens.slice(1).flat().filter(s => i ? s.g > 1 && branchOf(s) === i : true);
+const around = p => (p.birth?.date || p.birthAlt?.date)?.qual ? 'about ' : '';
+function statsOf(b){
+  const ppl = b ? ofBranch(D.people.keys(), b).map(P) : [...D.people.values()], has = new Set(ppl.map(p => p.id)), slots = branchSlots(b), anc = new Set(slots.map(s => s.pid)), avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const fams = [...D.families.values()].filter(f => !b || has.has(f.husb) || has.has(f.wife)), NOW = new Date().getFullYear();
+  const lived = ppl.map(p => ({p, a: ageBetween(p.birth?.date, p.death?.date)})).filter(x => x.a && x.a.y >= 1), big = fams.reduce((m, f) => f.children.length > (m?.children.length || 0) ? f : m, null);
+  const wed = sex => ppl.filter(p => p.sex === sex).map(p => { const m = p.fams.map(id => F(id).marriage?.date).filter(d => d?.y).sort((x, z) => x.sort - z.sort)[0], a = m && ageBetween(p.birth?.date || p.birthAlt?.date, m); return a && a.y >= 12 ? a.y : null; }).filter(Boolean);
+  const kids = fams.filter(f => { const y = f.marriage?.date?.y || Math.min(...f.children.map(c => byYear(P(c)) || 9999)); return f.children.length && y < NOW - 45; }).map(f => f.children.length); // families that are complete by now
+  const rows = []; for (const s of slots) rows[s.g] = (rows[s.g] || 0) + 1;
+  const born = [...anc].map(P).filter(byYear).sort((x, y) => byYear(x) - byYear(y));
+  return {b, ppl, anc, fams, big, sur: countOf(ppl.map(p => p.surname)), giv: countOf(ppl.map(p => (p.given || '').split(' ')[0])), sex: countOf(ppl.map(p => p.sex)),
+    years: yearsText(ppl.flatMap(p => [p.birth?.date?.y, p.death?.date?.y]).filter(y => y > 0)), places: countOf(ppl.flatMap(p => p.events.map(e => countryOf(e.place)))),
+    jobs: countOf(ppl.flatMap(p => [...new Set(p.events.filter(e => e.tag === 'OCCU' && e.value).map(e => cap(e.value.trim())))])),
+    life: avg(lived.map(x => x.a.y)), oldest: lived.reduce((m, x) => !m || x.a.y > m.a.y ? x : m, null), wm: wed('M'), wf: wed('F'), kids: avg(kids), first: born[0], back: Math.max(0, ...slots.map(s => s.g)),
+    cent: countOf(ppl.map(p => p.birth?.date?.y > 0 ? Math.floor(p.birth.date.y / 100) * 100 : null)).sort((a, b) => a[0] - b[0]).map(([c, v]) => [`${c}s`, v]),
+    pc: {rows: rows.map((known, g) => ({g, known, total: 2 ** (g - (b ? 2 : 0))})).filter(Boolean)}};
 }
+function showStats(b = 0){
+  const info = branchInfo(), got = info.filter(x => branchSlots(x.i).length); b = b === 'all' ? got.length > 1 ? b : 0 : got.some(x => x.i === +b) ? +b : 0;
+  const tab = (k, label, c, title) => `<button data-stats="${k}" aria-pressed="${k === b}"${c ? ` style="--c:var(--b${c})"` : ''} title="${esc(title)}">${c ? '<i></i>' : ''}${esc(label)}</button>`;
+  const tabs = got.length ? `<div class="sttabs">${tab(0, 'Everyone', 0, 'The whole file')}${got.map(x => tab(x.i, x.name, x.i, `${cap(x.role)} of ${P(state.home).name}`)).join('')}${got.length > 1 ? tab('all', 'Side by side', 0, 'Compare the branches') : ''}</div>` : '';
+  const key = b ? 'stats\n' + b : 'stats', home = esc(firstName(P(state.home)));
+  if (b === 'all'){ openDialog(`<h2>Branches side by side</h2>${tabs}${statsTable(got)}`, '', key); return; }
+  const t = statsOf(b), x = b && info[b - 1], box = (title, a, n, none) => `<div><h3>${title}</h3>${a.length ? bars(a.slice(0, n), Math.max(...a.map(e => e[1]))) : `<p class="missing">${none}</p>`}</div>`;
+  const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`, who = p => `<button class="link" data-go="${esc(p.id)}">${esc(p.name)}</button>`, shared = b ? t.ppl.filter(p => branchBits(p.id) !== 1 << b - 1).length : 0;
+  const facts = [t.first && ['Earliest known ancestor', `${who(t.first)}, born ${around(t.first)}${byYear(t.first)}`], t.oldest && ['Longest life', `${who(t.oldest.p)}, ${t.oldest.a.approx ? 'about ' : ''}${t.oldest.a.y} years`],
+    t.big && (t.big.husb || t.big.wife) && ['Most children', `${[t.big.husb, t.big.wife].filter(Boolean).map(id => who(P(id))).join(' and ')}, ${t.big.children.length}`],
+    (t.wf.length >= 5 || t.wm.length >= 5) && ['Usual age at marriage', [t.wf.length >= 5 && `women ${median(t.wf)}`, t.wm.length >= 5 && `men ${median(t.wm)}`].filter(Boolean).join(', ')], t.kids && ['Children per couple', `${t.kids.toFixed(1)} on average`]].filter(Boolean);
+  openDialog(`<h2>${b ? `${esc(x.name)}’s branch` : esc(state.fileName)}</h2>${tabs}<div${b ? ` class="stb" style="--c:var(--b${b})"` : ''}>
+    ${b ? `<p class="missing">The ancestors of ${home} through ${x.id ? who(P(x.id)) : esc(x.role)}${x.id ? ` (${x.role})` : ''}, and everyone descended from them. Partners who married in are not counted.${shared ? ` ${shared.toLocaleString()} of them also belong to another branch.` : ''}</p>` : ''}
+    <div class="kpis">${kpi(t.ppl.length.toLocaleString(), b ? `people (${pct(t.ppl.length / D.people.size)})` : 'people')}${b ? kpi(t.anc.size.toLocaleString(), 'direct ancestors') : kpi(D.families.size.toLocaleString(), 'families')}${kpi(t.years || '—', 'years covered')}${kpi(t.life ? Math.round(t.life) : '—', 'average lifespan')}</div>
+    ${facts.length ? `<dl class="stf">${facts.map(([l, v]) => `<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
+    <div class="cols2">${box('Most common surnames', t.sur, 10, 'None recorded.')}${box('Most common given names', t.giv, 10, 'None recorded.')}${box('Births by century', t.cent, 99, 'No birth dates.')}${box('Countries and regions', t.places, 8, 'No places.')}</div>
+    ${t.jobs.length ? box('Occupations', t.jobs, 8, '') : ''}${t.anc.size ? `<h3>How far back ${b ? 'this branch' : `${home}’s ancestry`} is known</h3>${completenessHTML(t.pc)}` : ''}
+    ${b ? '' : onThisDay()}${migrationSVG(t.ppl)}
+    ${b ? `<div class="pa"><button class="btn sm" data-statsdo="tree">Show in the tree</button><button class="btn sm" data-statsdo="map">Show on the map</button></div>` : ''}
+    <p class="missing">${t.sex.map(([s, v]) => `${v.toLocaleString()} ${s === 'M' ? 'male' : s === 'F' ? 'female' : 'unknown'}`).join(' · ')}${!b && D.source ? ` · exported by ${esc(D.source)}` : ''}${!b && D.version ? ` · GEDCOM ${esc(D.version)}` : ''}</p></div>`, '', key);
+}
+function statsTable(got){
+  const ts = got.map(x => statsOf(x.i)), none = '<span class="missing">–</span>', top = a => a.length ? esc(a[0][0]) : none, mid = a => a.length >= 5 ? median(a) : none;
+  const rows = [['People', t => t.ppl.length.toLocaleString(), t => t.ppl.length], ['Direct ancestors', t => t.anc.size.toLocaleString(), t => t.anc.size], ['Generations back', t => t.back, t => t.back], ['Earliest known birth', t => t.first ? cap(around(t.first)) + byYear(t.first) : none], ['Average lifespan', t => t.life ? Math.round(t.life) : none, t => t.life], ['Women marry at', t => mid(t.wf)], ['Men marry at', t => mid(t.wm)], ['Children per couple', t => t.kids ? t.kids.toFixed(1) : none, t => t.kids], ['Top surname', t => top(t.sur)], ['Top given name', t => top(t.giv)], ['Main country or region', t => top(t.places)], ['Top occupation', t => top(t.jobs)]];
+  return `<div class="stt"><table><thead><tr><td></td>${got.map(x => `<th scope="col"><button data-stats="${x.i}" style="--c:var(--b${x.i})"><i></i>${esc(x.name)}<small>${x.role}</small></button></th>`).join('')}</tr></thead><tbody>${rows.map(([l, f, n]) => { const max = n && Math.max(...ts.map(t => n(t) || 0)); return `<tr><th scope="row">${l}</th>${ts.map(t => `<td style="--c:var(--b${t.b})">${f(t)}${max ? `<u style="width:${((n(t) || 0) / max * 100).toFixed(0)}%"></u>` : ''}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div><p class="missing">A branch is one grandparent’s ancestors and everyone descended from them, so ${esc(firstName(P(state.home)))} and close family count in more than one. Ages at marriage are the middle value, shown where at least five are known.</p>`;
+}
+dlg.addEventListener('click', e => {
+  const t = e.target.closest('[data-stats]'); if (t){ const k = t.dataset.stats; showStats(k); $(`#dlgBody .sttabs [data-stats="${k}"]`)?.focus({preventScroll: true}); return; }
+  const d = e.target.closest('[data-statsdo]'); if (!d) return; const b = +state.dlg.split('\n')[1]; dlg.close(); d.dataset.statsdo === 'map' ? branchOnMap(b) : branchInTree(b);
+});
+function branchInTree(b){ const ids = ofBranch(D.people.keys(), b); step(() => { state.page = null; if (prefs.view !== 'tree') setView('tree'); if (state.root !== state.home) reroot(state.home); lightUp(ids, `${branchInfo()[b - 1].name}’s branch: ${plural(ids.length, 'person', 'people')}`, 400); }); }
+function branchOnMap(b){ openBrowse('map'); mp.pin = b; litCard(); mapSoon(); }
 function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
@@ -26789,9 +26818,9 @@ dlg.addEventListener('click', e => {
 });
 
 /* ---------- statistics extras: migration and anniversaries ---------- */
-function migrationSVG(){
+function migrationSVG(ppl){
   const flows = new Map(), lt = new Map(), rt = new Map();
-  for (const p of D.people.values()){
+  for (const p of ppl){
     const a = countryOf(p.birth?.place), b = countryOf(p.death?.place);
     if (!a || !b) continue;
     lt.set(a, (lt.get(a) || 0) + 1); rt.set(b, (rt.get(b) || 0) + 1);
@@ -26799,7 +26828,7 @@ function migrationSVG(){
   const topL = [...lt].sort((x, y) => y[1] - x[1]).slice(0, 6).map(x => x[0]), topR = [...rt].sort((x, y) => y[1] - x[1]).slice(0, 6).map(x => x[0]);
   const kl = c => topL.includes(c) ? c : 'Other', kr = c => topR.includes(c) ? c : 'Other';
   let total = 0;
-  for (const p of D.people.values()){
+  for (const p of ppl){
     const a = countryOf(p.birth?.place), b = countryOf(p.death?.place);
     if (!a || !b) continue;
     const k = kl(a) + '\u0000' + kr(b); flows.set(k, (flows.get(k) || 0) + 1); total++;
@@ -27739,7 +27768,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers branches compare grandparents', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -28699,14 +28728,14 @@ function litCard(){
   for (const x of card.querySelectorAll('.brs [data-branch]')){ const n = ofBranch(all, +x.dataset.branch).length; x.querySelector('span').textContent = n.toLocaleString(); x.style.setProperty('--w', (n / all.length * 100).toFixed(1) + '%'); x.classList.toggle('on', +x.dataset.branch === i); x.classList.toggle('off', !n); }
   for (const x of document.querySelectorAll('#mapLeg [data-lit]')) x.setAttribute('aria-pressed', mp.pin === +x.dataset.lit);
   if (!i) return; const here = mp.items.map(x => [x, ofBranch(x.pids.keys(), i)]).filter(x => x[1].length), who = new Set(here.flatMap(x => x[1])), ys = yearsText(here.flatMap(([x, l]) => l.flatMap(id => x.pids.get(id).map(e => e.y))));
-  say.style.setProperty('--c', `var(--b${i})`); say.innerHTML = `<i></i>${esc(b.name)}’s branch: ${plural(who.size, 'person', 'people')} in ${plural(here.length, 'place')}${ys ? `, ${ys}` : ''}`;
+  say.style.setProperty('--c', `var(--b${i})`); say.innerHTML = `<i></i>${esc(b.name)}’s branch: ${plural(who.size, 'person', 'people')} in ${plural(here.length, 'place')}${ys ? `, ${ys}` : ''}${mp.pin && i === mp.pin ? ` <button class="link" data-branchstats="${i}">Statistics</button> <button class="link" data-unpin>Show all</button>` : ''}`;
 }
 {
   const over = t => { if (!mapOn()) return; const b = t.closest?.('#mapCard [data-branch],#mapLeg [data-lit]'), p = t.closest?.('#mapCard [data-mapsel]'); mapLit(b ? +(b.dataset.lit || b.dataset.branch) || 0 : 0, p ? mp.items.find(x => x.s.key === p.dataset.mapsel)?.s || null : null); };
   pageEl.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.id !== 'mapCv') over(e.target); else if (mp.lit || mp.litSpot) mapLit(0); });
   pageEl.addEventListener('pointerleave', () => { if (mapOn()) mapLit(0); });
   pageEl.addEventListener('focusin', e => { if (e.target.matches?.(':focus-visible')) over(e.target); }); pageEl.addEventListener('focusout', () => { if (mapOn()) mapLit(0); });
-  pageEl.addEventListener('click', e => { const b = e.target.closest('#mapLeg [data-lit]'); if (!b) return; mp.pin = mp.pin === +b.dataset.lit ? 0 : +b.dataset.lit; mp.lit = 0; litCard(); mapSoon(); });
+  pageEl.addEventListener('click', e => { const st = e.target.closest('[data-branchstats]'); if (st){ showStats(st.dataset.branchstats); return; } if (e.target.closest('[data-unpin]')){ mp.pin = mp.lit = 0; litCard(); mapSoon(); return; } const b = e.target.closest('#mapLeg [data-lit]'); if (!b) return; mp.pin = mp.pin === +b.dataset.lit ? 0 : +b.dataset.lit; mp.lit = 0; litCard(); mapSoon(); });
 }
 function mapLines(){ // the busiest moves between circles, worked out once per zoom
   if (mp.lines?.cl === mp.cl) return mp.lines.l;
@@ -29125,9 +29154,10 @@ function ctxPerson(pid, key){
   if (pid !== state.home) it.push([`How related to ${firstName(P(state.home))}?`, () => openRelate(state.home, pid)]);
   if (n){ it.push('-'); if (n.up) it.push(['Open all ancestors', () => expand(pid, 'up', k, true)]); if (n.upOpen) it.push(['Hide ancestors', () => collapse(pid, 'up', k)]); if (n.down) it.push(['Open all descendants', () => expand(pid, 'down', k, true)]); if (n.downOpen) it.push(['Hide descendants', () => collapse(pid, 'down', k)]); if (n.sib) it.push(['Show brothers and sisters', () => expand(pid, 'sib', k)]); if (n.sibOpen) it.push(['Hide brothers and sisters', () => collapse(pid, 'sib', k)]); }
   it.push('-'); if (pid !== state.root || !charted) it.push([`Start the ${cxView()} from ${nm}`, () => reroot(pid)]); it.push(['Ancestors and descendants', () => bothWays(pid), {k: pid === state.focus ? 'V' : ''}]); if (pid !== state.home) it.push(['Set as home person', () => setHome(pid)]); it.push([quick.isStar(pid) ? 'Remove star' : 'Add star', () => quick.toggle(pid)]);
-  it.push('-'); if (hasParents(p)) it.push(['Make a poster…', () => openPoster(pid)]); it.push(['Copy name and dates', () => copyText([p.name, lifespan(p)].filter(Boolean).join(', ')), {stay: true}]);
+  const bi = [1, 2, 4, 8].indexOf(branchBits(pid)) + 1; it.push('-'); if (bi) it.push([`Statistics: ${branchInfo()[bi - 1].name}’s branch`, () => showStats(bi)]); if (hasParents(p)) it.push(['Make a poster…', () => openPoster(pid)]); it.push(['Copy name and dates', () => copyText([p.name, lifespan(p)].filter(Boolean).join(', ')), {stay: true}]);
   return {title: p.name, sub: lifespan(p), it};
 }
+const ctxBranch = i => { const b = branchInfo()[i - 1]; return {title: `${b.name}’s branch`, sub: b.id ? b.role : '', it: [['Statistics', () => showStats(i)], ['Show in the tree', () => branchInTree(i)], ['Show on the map', () => branchOnMap(i)]]}; };
 function ctxPlace(key){
   const n = placeIndex().get(key), it = [['Everyone in this place', () => openBrowse('places', key)]]; if (n && n.evs.some(x => placeFix().fix.has(placeKey(x.e.place)))) it.push(['Show on the map', () => openBrowse('map', 'l:' + key)]);
   const g = gmapsURL(key); if (g) it.push(['Open in Google Maps', null, {href: g}]); it.push('-', ['Copy place name', () => copyText(key), {stay: true}]); return {title: placeParts(key)[0] || key, sub: placeParts(key).slice(1).join(', '), it};
@@ -29162,6 +29192,7 @@ function ctxFor(e, t){
   if (!D) return {it: [['Open GEDCOM file…', () => act('open'), {k: 'O'}], ['Load sample family', () => act('sample')], '-', ['Keyboard shortcuts', showKeys, {k: '?'}]]};
   const ph = near('.gal img'); if (ph) return {title: ph.title || 'Photo', it: [['View larger', () => zoomImage({target: ph})], ['Save photo', () => savePhoto(ph)]]};
   if (d){ const id = d.go || d.profile || d.chain; if (id && D.people.has(id)) return ctxPerson(id); if (d.place != null || d.mapsel != null) return ctxPlace(d.place ?? d.mapsel); if (d.sur != null) return ctxSurname(d.sur); if (d.src != null) return ctxSource(d.src); }
+  const bb = near('[data-lit],[data-branch],[data-stats]'), bi = bb && +(bb.dataset.lit || bb.dataset.branch || bb.dataset.stats); if (bi) return ctxBranch(bi);
   const hit = near('.res[data-i]'); if (hit){ const h = hits[+hit.dataset.i], id = h?.id ?? h?.p?.id; if (id && D.people.has(id)) return ctxPerson(id); if (h) return {title: h.name, it: [['Open', () => choose(+hit.dataset.i)]]}; }
   if (inDlg) return {it: [['Close', () => dlg.close(), {k: 'Esc'}]]};
   if (near('#psImg')) return {title: 'Poster', it: [['Download PNG', () => $('[data-posterdo=png]').click()], ['Download SVG', () => $('[data-posterdo=svg]').click()], '-', ...Object.entries(POSTERS).filter(([k]) => k !== poster.style).map(([k, l]) => [`Style: ${l}`, () => $(`[data-poster=${k}]`).click()])]};

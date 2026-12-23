@@ -1,0 +1,21 @@
+// Statistics for everyone, for each branch, and side by side.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(500);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`act('stats')`); await sleep(200); await shot('1-everyone');
+  await check('everyone first, with a tab for each branch', `state.dlg === 'stats' && $('.kpi b').textContent === '951' && document.querySelectorAll('.sttabs button').length === 6`);
+  await ev(`$('.sttabs [data-stats="3"]').click()`); await sleep(200); await shot('2-branch');
+  await check('a branch has its own numbers', `$('.kpi b').textContent === ofBranch(D.people.keys(), 3).length.toLocaleString() && $('#dlgBody h2').textContent.includes(branchInfo()[2].name)`);
+  await check('its ancestors are those above the grandparent', `[1, 2, 3, 4].every(i => { const a = statsOf(i).anc, up = new Set(ancestorsDist(branchInfo()[i - 1].id).keys()); return a.size === up.size && [...a].every(x => up.has(x)); })`);
+  await check('no generation knows more than there can be', `[0, 1, 2, 3, 4].every(i => statsOf(i).pc.rows.every(r => r.known > 0 && r.known <= r.total))`);
+  await check('the generations add up to the whole', `statsOf(0).pc.rows.filter(r => r.g > 1).every(r => r.known === [1, 2, 3, 4].reduce((a, i) => a + (statsOf(i).pc.rows.find(x => x.g === r.g)?.known || 0), 0))`);
+  await ev(`$('#dlgBody').scrollTop = 700`); await sleep(100); await shot('3-branch-below');
+  await ev(`$('.sttabs [data-stats=all]').click()`); await sleep(200); await shot('4-side-by-side'); await check('side by side', `document.querySelectorAll('.stt thead button').length === 4 && $('.stt').scrollWidth <= $('.stt').clientWidth + 1`);
+  await ev(`goBack()`); await sleep(400); await check('Back returns to the branch', `dlg.open && state.dlg === 'stats\\n3'`);
+  await ev(`$('[data-statsdo=tree]').click()`); await sleep(500); await check('shown in the tree', `!dlg.open && prefs.view === 'tree' && state.hl.pids.size === ofBranch(D.people.keys(), 3).length`); await shot('5-tree');
+  await ev(`showStats(3); $('[data-statsdo=map]').click()`); await sleep(500); await shot('6-map'); await check('shown on the map', `!dlg.open && mapOn() && mp.pin === 3 && !$('#mapSay').hidden`);
+  await ev(`$('[data-branchstats]').click()`); await sleep(200); await check('and from the map to the statistics', `state.dlg === 'stats\\n3'`); await ev(`$('#dlgClose').click()`); await sleep(300);
+  await ev(`$('[data-unpin]').click()`); await check('all branches again', `mp.pin === 0 && $('#mapSay').hidden`);
+  await check('a right click on someone of one branch', `ctxPerson(branchInfo()[1].id).it.some(x => /^Statistics/.test(x[0]))`);
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await ev(`showStats(1)`); await sleep(300); await shot('7-phone'); await check('fits a phone', `$('#dlgBody').scrollWidth <= $('#dlgBody').clientWidth`);
+  await ev(`dlg.close(); loadText(['0 HEAD','0 @I1@ INDI','1 NAME A /B/','0 TRLR'].join('\\n'), 'x.ged', {save: false})`); await sleep(400); await ev(`showStats(2)`); await check('a file without ancestors', `state.dlg === 'stats' && !$('.sttabs')`);
+};
