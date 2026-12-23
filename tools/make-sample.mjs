@@ -371,6 +371,50 @@ const MERGE = new Set([2, 4, 6]); // here one line runs into an existing family:
   }
 }
 
+// ---------- where the four branches meet ----------
+// Two kinds: a daughter who moved and became an ancestor in another branch, so that her parents are ancestors twice,
+// and brothers and sisters of ancestors who married across branches. No random numbers and no new people here either.
+{
+  const at = new Map(); // ancestor -> generations above Maja
+  const climb = (p, g) => { if (!p || at.get(p) >= g) return; at.set(p, g); if (p.famc) { climb(p.famc.husb, g + 1); climb(p.famc.wife, g + 1); } };
+  climb(maja, 0);
+  const above = (p) => (p && p.famc ? 1 + Math.max(above(p.famc.husb), above(p.famc.wife)) : 0);
+  const has = (p, x) => !!p && (p === x || (!!p.famc && (has(p.famc.husb, x) || has(p.famc.wife, x))));
+  const daughter = (from, to, y1, y2, note) => {
+    const women = [...at.keys()].filter((p) => p.region === to && p.sex === 'f' && !p.famc && p.birth.date.y >= y1 && p.birth.date.y <= y2).sort((a, b) => at.get(a) - at.get(b) || a.birth.date.y - b.birth.date.y);
+    const homes = fams.filter((f) => f.husb && f.wife && at.has(f.husb) && at.has(f.wife) && f.husb.region === from && f.wife.region === from).sort((a, b) => at.get(a.husb) - at.get(b.husb));
+    for (const w of women) for (const f of homes) {
+      const y = w.birth.date.y, m = f.wife.birth.date.y;
+      if (m + 19 > y || m + 42 < y || f.husb.birth.date.y + 20 > y || at.get(w) + 1 + Math.max(above(f.husb), above(f.wife)) > 16 || has(f.husb, w) || has(f.wife, w)) continue;
+      if (f.children.some((c) => Math.abs(c.birth.date.y - y) < 1)) continue;
+      w.surname = f.husb.surname; w.given = R[from].f.find((g) => !f.children.some((c) => c.given === g)); w.famc = f; f.children.push(w);
+      f.children.sort((a, b) => a.birth.date.y - b.birth.date.y);
+      w.birth.place = f.children.find((c) => c !== w).birth.place; w.birth.src = R[from].src;
+      for (const e of w.events) if (e.tag === 'CHR') e.place = w.birth.place;
+      for (const p of [f.husb, f.wife]) if (p.deathYear < y) { p.deathYear = y + 2; if (p.death) p.death.date = { y: y + 2, q: 'ABT' }; p.events = p.events.filter((e) => e.tag !== 'BURI'); }
+      w.notes.push(note);
+      console.log(`  ${from} -> ${to}: ${w.given} ${w.surname}, born ${y}, ${at.get(w)} generations back; parents also ${at.get(f.husb)} back`);
+      return;
+    }
+    throw new Error(`no daughter found from ${from} to ${to}`);
+  };
+  daughter('se', 'de', 1648, 1719, 'Came to Bremen while the duchy belonged to Sweden; her father is said to have served in the garrison. Through her, the Swedish and the German branch share ancestors.');
+  daughter('fr', 'de', 1640, 1700, 'From a Huguenot family that left the Dauphiné for northern Germany. Through her, the French and the German branch share ancestors.');
+  daughter('it', 'fr', 1560, 1760, 'Daughter of a Genoese family who settled in Lyon with the silk trade. Through her, the Italian and the French branch share ancestors.');
+  const couple = (a, b, y1, y2, town, note) => {
+    const free = (reg, sex) => people.filter((p) => p.region === reg && p.sex === sex && !at.has(p) && !p.fams.length && p.famc && at.has(p.famc.husb) && at.has(p.famc.wife) && p.birth.date.y >= y1 && p.birth.date.y <= y2 && (!p.deathYear || p.deathYear > p.birth.date.y + 40));
+    for (const h of free(a, 'm')) for (const w of free(b, 'f')) {
+      const y = Math.max(h.birth.date.y, w.birth.date.y) + 24; if (Math.abs(h.birth.date.y - w.birth.date.y) > 9) continue;
+      const f = newFam({ husb: h, wife: w, marr: { date: { y, m: 6, d: 12 }, place: town } }); h.fams.push(f); w.fams.push(f); h.notes.push(note);
+      console.log(`  ${h.given} ${h.surname} (${a}) and ${w.given} ${w.surname} (${b}) married ${y}`);
+      return;
+    }
+    throw new Error(`no couple found between ${a} and ${b}`);
+  };
+  couple('se', 'de', 1890, 1910, 'Minneapolis, Hennepin, Minnesota, USA', 'Married into the German side of the family, long before the two lines met again.');
+  couple('it', 'fr', 1885, 1910, 'Montréal, Québec, Canada', 'The French and the Italian families knew each other from the same parish in Montréal.');
+}
+
 // ---------- write GEDCOM ----------
 const L = [];
 const line = (lvl, tag, val) => L.push(`${lvl} ${tag}${val !== undefined && val !== '' ? ' ' + val : ''}`);

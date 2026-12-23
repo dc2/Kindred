@@ -507,6 +507,8 @@
 2 DATE 22 DEC 1947
 2 PLAC Stillwater, Washington, Minnesota, USA
 1 FAMC @F12@
+1 FAMS @F294@
+1 NOTE Married into the German side of the family, long before the two lines met again.
 0 @I38@ INDI
 1 NAME Erik /Lindqvist/
 2 GIVN Erik
@@ -3631,6 +3633,7 @@
 2 DATE 10 AUG 1960
 2 PLAC Watertown, Wisconsin, USA
 1 FAMC @F53@
+1 FAMS @F294@
 0 @I206@ INDI
 1 NAME Meta /Brandt/
 2 GIVN Meta
@@ -4821,6 +4824,7 @@
 2 DATE 25 JAN 1970
 2 PLAC Sherbrooke, Québec, Canada
 1 FAMC @F72@
+1 FAMS @F295@
 0 @I276@ INDI
 1 NAME Henri /Moreau/
 2 GIVN Henri
@@ -5657,6 +5661,8 @@
 2 DATE 5 JUN 1984
 2 PLAC Laval, Québec, Canada
 1 FAMC @F84@
+1 FAMS @F295@
+1 NOTE The French and the Italian families knew each other from the same parish in Montréal.
 0 @I324@ INDI
 1 NAME Luigi /Rinaldi/
 2 GIVN Luigi
@@ -7907,21 +7913,24 @@
 2 PLAC Bremen, Germany
 1 FAMS @F117@
 0 @I447@ INDI
-1 NAME Anna /Meyer/
+1 NAME Anna /Lund/
 2 GIVN Anna
-2 SURN Meyer
+2 SURN Lund
 1 SEX F
 1 BIRT
 2 DATE 14 DEC 1709
-2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
+2 PLAC Fläckebo, Västmanland, Sweden
+2 SOUR @S1@
 1 DEAT
 2 DATE ABT 1783
 2 PLAC Verden, Lower Saxony, Germany
 1 BURI
 2 DATE ABT 1783
 2 PLAC Verden, Lower Saxony, Germany
+1 FAMC @F148@
 1 FAMS @F117@
+1 NOTE Came to Bremen while the duchy belonged to Sweden; her father is said to have served in the garrison. Through her, the 
+2 CONC Swedish and the German branch share ancestors.
 0 @I448@ INDI
 1 NAME Otto /Schröder/
 2 GIVN Otto
@@ -8919,21 +8928,24 @@
 1 FAMC @F150@
 1 FAMS @F134@
 0 @I503@ INDI
-1 NAME Anne /Lefèvre/
-2 GIVN Anne
-2 SURN Lefèvre
+1 NAME Maria /Colombo/
+2 GIVN Maria
+2 SURN Colombo
 1 SEX F
 1 BIRT
 2 DATE 25 JUN 1736
-2 PLAC Villeurbanne, Rhône, France
-2 SOUR @S3@
+2 PLAC Savona, Liguria, Italy
+2 SOUR @S5@
 1 DEAT
 2 DATE 13 JUL 1823
 2 PLAC Givors, Rhône, France
 1 BURI
 2 DATE 16 JUL 1823
 2 PLAC Givors, Rhône, France
+1 FAMC @F107@
 1 FAMS @F134@
+1 NOTE Daughter of a Genoese family who settled in Lyon with the silk trade. Through her, the Italian and the French branch 
+2 CONC share ancestors.
 0 @I504@ INDI
 1 NAME François /Fontaine/
 2 GIVN François
@@ -10063,17 +10075,17 @@
 2 PLAC Bremen, Germany
 1 FAMS @F154@
 0 @I567@ INDI
-1 NAME Catharina /Brandt/
-2 GIVN Catharina
-2 SURN Brandt
+1 NAME Marie /Garnier/
+2 GIVN Marie
+2 SURN Garnier
 1 SEX F
 1 BIRT
 2 DATE 3 APR 1673
-2 PLAC Bremen, Germany
-2 SOUR @S2@
+2 PLAC Villeurbanne, Rhône, France
+2 SOUR @S3@
 1 CHR
 2 DATE 12 APR 1673
-2 PLAC Bremen, Germany
+2 PLAC Villeurbanne, Rhône, France
 1 OCCU Domestic servant
 1 DEAT
 2 DATE 20 JUN 1730
@@ -10081,7 +10093,10 @@
 1 BURI
 2 DATE 27 JUN 1730
 2 PLAC Achim, Lower Saxony, Germany
+1 FAMC @F214@
 1 FAMS @F154@
+1 NOTE From a Huguenot family that left the Dauphiné for northern Germany. Through her, the French and the German branch share 
+2 CONC ancestors.
 0 @I568@ INDI
 1 NAME Heinrich /Becker/
 2 GIVN Heinrich
@@ -17891,6 +17906,7 @@
 1 MARR
 2 DATE 15 JAN 1740
 2 PLAC Genova, Liguria, Italy
+1 CHIL @I503@
 1 CHIL @I367@
 1 CHIL @I418@
 0 @F108@ FAM
@@ -18205,6 +18221,7 @@
 1 MARR
 2 DATE 19 NOV 1712
 2 PLAC Köping, Västmanland, Sweden
+1 CHIL @I447@
 1 CHIL @I444@
 1 CHIL @I548@
 0 @F149@ FAM
@@ -18670,6 +18687,7 @@
 1 MARR
 2 DATE ABT 1680
 2 PLAC Villeurbanne, Rhône, France
+1 CHIL @I567@
 1 CHIL @I638@
 0 @F215@ FAM
 1 HUSB @I739@
@@ -19197,6 +19215,18 @@
 1 CHIL @I929@
 1 CHIL @I950@
 1 CHIL @I951@
+0 @F294@ FAM
+1 HUSB @I37@
+1 WIFE @I205@
+1 MARR
+2 DATE 12 JUN 1928
+2 PLAC Minneapolis, Hennepin, Minnesota, USA
+0 @F295@ FAM
+1 HUSB @I323@
+1 WIFE @I275@
+1 MARR
+2 DATE 12 JUN 1921
+2 PLAC Montréal, Québec, Canada
 0 @S1@ SOUR
 1 TITL Parish registers, Västmanland
 1 PUBL Household examination and birth records
