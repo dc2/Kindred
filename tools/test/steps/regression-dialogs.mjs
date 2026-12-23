@@ -5,7 +5,7 @@ export default async ({ev: ev0, shot, sleep}) => {
   await ev(`act('checks')`); await sleep(800); await shot('13-checks');
   await ev(`$('#dlgBody').scrollTop=900`); await sleep(300); await shot('14-checks2');
   await ev(`dlg.close(); act('stats')`); await sleep(1200);
-  await ev(`$('#dlgBody').scrollTop=99999`); await sleep(400); await shot('15-stats');
+  await ev(`pageEl.scrollTop=99999`); await sleep(400); await shot('15-stats');
   console.log('otd/sankey:', await ev(`!!document.querySelector('.otd') + ' ' + !!document.querySelector('.sankey')`));
   await ev(`dlg.close()`);
   await ev(`showPath(kinship([...D.people.keys()].find(id=>kinship(id,state.root).label==='2nd cousin'),state.root).path,'x')`); await sleep(500);

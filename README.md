@@ -86,7 +86,7 @@ Every person has a **profile** with a life story written from the records, a fam
 
   ![Where lines meet](docs/meet.png)
 
-- **Statistics, for each branch too.** Choose a grandparent in Statistics to see their branch alone: names, places, occupations, ages, who was first and how much is known of each generation. **Side by side** compares all four. Also on a right click on a branch.
+- **Statistics.** A page of its own: records (oldest person, longest marriage, most descendants, youngest and oldest parents, …), the longest chains from parent to child, ages and seasons, and tables of people, couples, surnames, first names, places and occupations that sort by any column, filter and save as CSV. All of it for everyone or for one grandparent's branch, and **Side by side** compares all four.
 - **Family patterns.** Names and trades passed down, twins, children named after a lost brother or sister, and how ages and family sizes changed by century.
 - **Family book.** Your ancestors told chapter by chapter, with an index of names, to print, save as PDF or download as a web page. Living people are left out unless you choose otherwise.
 - **Share safely.** Save a copy of your GEDCOM file without the details of living people. Read the copy through before you pass it on.
@@ -108,7 +108,7 @@ Every person has a **profile** with a life story written from the records, a fam
 | --- | --- | --- | --- |
 | `/` | Search people, places, surnames | `Backspace` | Back |
 | `H` | Overview | `P` | Open or close the profile |
-| `B` | Browse | `1` – `6` | Tree, fan chart, timeline, pedigree, lights, map |
+| `B` | Browse | `1` – `7` | Tree, fan chart, timeline, pedigree, lights, map, statistics |
 | `↑` / `⇧ ↑` | Father / mother | `↓` | Back toward the home person |
 | `L` | Direct lines | `A` | Ancestor list |
 | `K` | Chain of hands | `Space` | Play or pause the film in Lights |

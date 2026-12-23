@@ -282,7 +282,12 @@ dialog.wide{width:min(900px,94vw)}
 .sttabs{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 18px}.sttabs button{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--cardline);border-radius:10px;background:none;font-size:14px;cursor:pointer}.sttabs button:hover{background:var(--raise)}.sttabs button[aria-pressed=true]{font-weight:600;border-color:var(--c,var(--brand-ink));background:color-mix(in oklab,var(--c,var(--brand-ink)) 14%,transparent)}.sttabs i,.stt th i{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c)}
 .mfan{display:block;width:100%;height:auto}.mfan .bg{fill:color-mix(in oklab,var(--muted) 13%,transparent)}.stt .mfan{margin-bottom:8px}.st-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:22px}.st-top:not(:has(figure)){grid-template-columns:1fr}.st-top figure{margin:0}.st-top .mfan{margin:0 auto}.st-top .kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}.st-top .kpi{padding:14px 12px}.st-top .kpi b{font-size:20px}.stb .kpi{background:color-mix(in oklab,var(--c) 9%,var(--card))}.st-top figcaption,.rv figcaption{margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center}@media (max-width:560px){.st-top{grid-template-columns:minmax(0,1fr)}}
 .rv{margin:0 0 24px}.rv svg{display:block;width:100%;height:auto;overflow:visible}.rv svg path:not(.ax){opacity:.88;stroke:var(--card);stroke-width:1}.rv .ax{stroke:var(--card);stroke-width:1;opacity:.35}.rv text{fill:var(--muted);font:400 11.5px var(--sans)}
-.stb .barrow .tr i{background:var(--c)}.stf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0 24px;font-size:14.5px}.stf dt{color:var(--muted)}.stf dd{margin:0}
+.stb .barrow .tr i,.stb .hist i{background:var(--c)}.page .stp .sttabs{margin:16px 0 28px}.stp .st-top{align-items:center;gap:40px;margin-bottom:30px}.stp .st-top .kpis{margin-bottom:22px}.stp .st-top .kpi b{font-size:24px}.stp .stf{margin-bottom:12px}.stp .rv{margin-bottom:36px}.stp h3{margin:0 0 10px;font:600 17px/1.3 var(--serif)}.stp h3 .link{margin-left:8px;font:400 13px var(--sans)}.stp h3+.hint{margin:-4px 0 12px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px 48px;margin-bottom:20px}.stgrid>*{min-width:0}.stgrid .bars.pc .barrow{grid-template-columns:150px minmax(0,1fr) 118px}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px;margin:14px 0 36px}.rec{padding:16px 16px 10px;border:1px solid var(--cardline);border-radius:14px;background:var(--card);min-width:0}.rec h3{margin:0 0 10px;font:600 14px/1.3 var(--sans);color:var(--muted)}.rec h3 small{font-weight:400}.rec button{border:0;background:none;text-align:left;cursor:pointer;border-radius:10px;color:var(--ink)}.rec button:hover{background:var(--raise)}.rec1{display:flex;gap:12px;align-items:center;width:calc(100% + 16px);margin:0 -8px 8px;padding:8px}.rec1>span:last-child{min-width:0}.rec1 strong{display:block;font:600 21px/1.2 var(--serif);color:var(--c,var(--brand-ink))}.rec1 b,.rec1 small{display:block}.rec small{color:var(--muted);font-size:13px}.rec ol{margin:0;padding:6px 0 0 20px;border-top:1px solid var(--cardline);font-size:14px;color:var(--muted)}.rec li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;padding:5px 6px;font-size:14px}.rec li b{font-weight:500}.rec li span{font-weight:600;text-align:right}.rec li small{grid-column:1/-1}
+.chn{margin:0 0 34px}.chn h2{margin-bottom:0}.chn .hint{margin:4px 0 10px}.chn .big b{font:600 21px var(--serif);color:var(--c,var(--brand-ink))}.chn .big [data-stpath],.chn .big [data-chain]{margin-left:8px}.chn details{margin:6px 0}.chn summary{cursor:pointer;color:var(--muted);padding:4px 0}
+.page .stp h3{margin-top:0}.page .wrap.stp.wide{width:min(1560px,100%)}.stl .yr{display:flex;gap:10px}.tn{display:flex;gap:14px}.tn .csv{margin-left:auto}.sts th.n button{display:inline-flex;flex-direction:row-reverse;align-items:center}.sts th.n i{text-align:left}
+.stl label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}.stl label input{width:92px;flex:none}.stl .btn{height:42px}.stw{overflow-x:auto;border:1px solid var(--cardline);border-radius:14px;background:var(--card);margin-bottom:16px}.sts{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}.sts th,.sts td{padding:8px 12px;text-align:left;white-space:nowrap}.sts thead th,.sts thead td{border-bottom:1.5px solid var(--line);background:var(--raise);padding-top:4px;padding-bottom:4px}.sts tbody tr+tr{border-top:1px solid var(--cardline)}.sts tbody tr:hover{background:var(--raise)}.sts .n{text-align:right}.sts td:first-child{color:var(--muted);font-size:12.5px;text-align:right}.sts th button{border:0;background:none;padding:6px 0;font:600 13px var(--sans);color:var(--ink);cursor:pointer}.sts th button:hover{text-decoration:underline}.sts th i{display:inline-block;width:14px;font-style:normal;font-size:9px;text-align:right;color:var(--c,var(--brand-ink))}.sts .link.q{color:inherit;font-weight:400}.sts td:nth-child(2) .link{font-weight:600}.bd{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:50%;background:var(--c)}.stf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0 24px;font-size:14.5px}.stf dt{color:var(--muted)}.stf dd{margin:0}
 .stt{overflow-x:auto;margin-bottom:14px}.stt table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}.stt tbody tr{border-top:1px solid var(--line)}.stt th,.stt td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;font-size:14.5px}.stt tbody th{font-weight:400;font-size:13.5px;color:var(--muted)}.stt td{font-weight:600;width:20%}.stt td u{display:block;height:4px;margin-top:4px;border-radius:2px;background:var(--c)}.stt thead button{border:0;padding:0;background:none;text-align:left;font-weight:600;cursor:pointer}.stt thead button:hover{text-decoration:underline}.stt th i{margin-right:6px}.stt small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
@@ -529,7 +534,7 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .av.xxl{width:84px;height:84px;font-size:29px}
 .btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
 .btn[data-world][aria-pressed=true],.btn[data-pstar][aria-pressed=true]{color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,var(--card));border-color:color-mix(in oklab,var(--brand) 40%,var(--cardline))}
-#browseBtn{padding:0 14px}#browseBtn[aria-pressed=true]{color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,var(--card))}
+#browseBtn,#statsBtn{padding:0 14px}:is(#browseBtn,#statsBtn)[aria-pressed=true]{color:var(--brand-ink);background:color-mix(in oklab,var(--brand) 12%,var(--card))}
 
 .hero-p{background:linear-gradient(to bottom,color-mix(in oklab,var(--c) 13%,var(--card)),var(--card));padding:16px 0 14px}.page .hero-p h1{font-size:clamp(26px,2.6vw,34px);line-height:1.1}
 .hero-p .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
@@ -608,10 +613,12 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 .hist figcaption{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding-top:5px}
 .meet{display:flex;gap:24px;padding:24px 26px;border-radius:18px;border:1px solid var(--cardline);background:linear-gradient(120deg,color-mix(in oklab,var(--c) 13%,var(--card)),var(--card) 60%)}.meet h3{margin:0 0 4px}.meet .hint{margin:4px 0 10px}
 .peek{display:flex;gap:10px;align-items:flex-start}
-@media (max-width:1180px){#browseBtn{width:40px;padding:0}#browseBtn span{display:none}}
+@media (max-width:1320px){#browseBtn,#statsBtn{width:40px;padding:0}:is(#browseBtn,#statsBtn) span{display:none}}
+@media (max-width:1220px){.file-chip,.brand span{display:none}}
+@media (min-width:721px) and (max-width:940px){.bar{flex-wrap:wrap}.bar .seg{margin-right:auto}.bar .search{order:5;flex:1 1 calc(100% - 146px)}#browseBtn,#statsBtn{order:6}}
 @media (max-width:900px){.rings{display:none}.hero-p .wrap{grid-template-columns:auto minmax(0,1fr)}}
 @media (max-width:720px){
-  .search{flex:1 1 calc(100% - 100px)}#browseBtn{order:6;width:40px;flex:none}
+  .search{flex:1 1 calc(100% - 146px)}#browseBtn,#statsBtn{order:6;width:40px;flex:none}
   .page .wrap{padding-left:16px;padding-right:16px}.hero-p{padding:12px 0}.hero-p .wrap{gap:14px;align-items:start}.av.xxl{width:52px;height:52px;font-size:19px}
   .two,.two.even{grid-template-columns:minmax(0,1fr)}.prose{font-size:17px}
   .fr{gap:0 6px}.fr .fc:not(.self){flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:5px}.fr .fc .n{font-size:13px}.fr .fc .y,.fr .fc .r{font-size:12px}
@@ -650,9 +657,11 @@ button.lt-row{cursor:pointer}button.lt-row:hover u{filter:brightness(1.1)}
 .page .body h2+.hint{margin:4px 0 14px}.page .body>h2{margin-top:38px}
 .pt-e{overflow-x:auto}.pt-e table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}.pt-e th{text-align:left;font-weight:600;font-size:13.5px;color:var(--muted);padding:8px 14px 8px 0;vertical-align:bottom}.pt-e tbody th{color:var(--ink);font-size:16px}.pt-e small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
 .pt-e tbody tr{border-top:1px solid var(--line)}.pt-e td{padding:8px 14px 8px 0;width:17%}.pt-e td b{font:600 20px/1.2 var(--serif)}.pt-e td i{display:block;height:4px;border-radius:2px;background:var(--brand-ink);opacity:.7;margin-top:4px}
-.pt-l{margin:0 0 18px}.pt-l h4{margin:0 0 7px;font:600 15px/1.3 var(--sans)}.pt-l>div{display:flex;flex-wrap:wrap;gap:8px 22px}
-.pt-l button{position:relative;padding:8px 13px;border:1px solid var(--cardline);border-left:3px solid var(--c);border-radius:10px;background:var(--card);text-align:left;cursor:pointer}.pt-l button:hover{border-color:var(--brand-ink)}.pt-l button b,.pt-l button span{display:block;line-height:1.3}.pt-l button span{font-size:13px;color:var(--muted)}
-.pt-l button+button::before{content:"";position:absolute;left:-20px;top:50%;width:14px;height:1.5px;background:var(--line)}
+/* a line of descent: one thread, a bead for each person, names underneath */
+.pt-l{margin:0 0 22px}.pt-l h4{margin:0 0 10px;font:600 15px/1.3 var(--sans)}.pt-l>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:18px 0}
+.pt-l button{position:relative;border:0;background:none;padding:22px 14px 0 0;text-align:left;align-self:start;color:var(--ink);cursor:pointer}.pt-l button b,.pt-l button span{display:block;line-height:1.35;overflow-wrap:anywhere}.pt-l button b{font-weight:600}.pt-l button span{font-size:13px;color:var(--muted)}.pt-l button:hover b{text-decoration:underline;text-underline-offset:3px}
+.pt-l button::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:color-mix(in oklab,var(--muted) 38%,transparent)}.pt-l button:last-child::before{right:auto;width:6px}.pt-l button::after{content:"";position:absolute;left:0;top:2px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+@media (max-width:720px){.pt-l>div{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.pt-l button{font-size:14.5px}}
 .pt-m figcaption span{flex:1;text-align:center}
 
 /* ---------- family book ---------- */
@@ -686,7 +695,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 
 /* ---------- compare ---------- */
 .cx-a{margin:0 0 24px}.cx-h{margin:26px 0 8px!important;color:var(--ink)!important;font-size:15.5px!important}.cx-h .link{display:inline;font:inherit}.cx-h span{font-weight:400;color:var(--muted);margin-left:6px}
-.cx{border:1px solid var(--cardline);border-left:3px solid var(--c);border-radius:10px;background:var(--card);margin:0 0 4px}.cx summary{padding:10px 15px;cursor:pointer;overflow-wrap:anywhere}.cx summary span{color:var(--muted);margin-left:10px;font-size:14px}.cx summary em{float:right;font-style:normal;color:var(--muted);font-size:14px;margin-left:12px}.cx>.exd,.cx>table,.cx>p,.cx>.btn{margin:0 16px 14px}
+.cx summary b::before{content:"";display:inline-block;width:9px;height:9px;margin:0 9px 1px 3px;border-radius:50%;background:var(--c)}.cx{border:1px solid var(--cardline);border-radius:10px;background:var(--card);margin:0 0 4px}.cx summary{padding:10px 15px;cursor:pointer;overflow-wrap:anywhere}.cx summary span{color:var(--muted);margin-left:10px;font-size:14px}.cx summary em{float:right;font-style:normal;color:var(--muted);font-size:14px;margin-left:12px}.cx>.exd,.cx>table,.cx>p,.cx>.btn{margin:0 16px 14px}
 .cx table{border-collapse:collapse;width:calc(100% - 32px);table-layout:fixed}.cx th,.cx td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-line}.cx th{font-weight:400;color:var(--muted);font-size:14px;width:26%}.cx thead th{border:0;width:auto}.cx thead th:first-child{width:26%}
 @media (max-width:720px){.cx summary em{float:none;display:block;margin:2px 0 0 16px}.cx summary span{white-space:nowrap}.cx th,.cx td{padding-right:8px;font-size:13.5px}.cx th,.cx thead th:first-child{width:31%}}
 
@@ -715,7 +724,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .dyc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px}.dyc .mapyr input{width:min(360px,60vw)}.dys button[aria-current=true]{background:var(--brand);color:#fff;border-color:transparent}.dys button[aria-current=true] i{color:inherit}
 .dayp .dyh{margin:40px 0 10px}.dye{margin:0;padding:0;list-style:none}.dye li{padding:5px 0;line-height:1.5}.dye b{font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}.dyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:4px 34px}.dyg h3{margin-top:14px}
 .row.dy.dead,.row.dy.unborn,.row.dy.unk{opacity:.62}.row.dy.dead .b,.row.dy.unborn .b{font-style:italic}
-.case{padding:18px 20px;margin:0 0 12px;border:1px solid var(--cardline);border-left:3px solid var(--c);border-radius:12px;background:var(--card)}.case header{display:flex;gap:14px;align-items:center}.page .case h3{margin:0;font:600 18px/1.25 var(--serif);color:var(--ink)}.case h3 .link{font:inherit;color:inherit;text-align:left}.case header .hint{margin:2px 0 0}.case h4{margin:14px 0 4px;font:600 13.5px var(--sans);color:var(--muted)}.case ul{margin:0;padding:0 0 0 18px}.case li{padding:2px 0;line-height:1.5}.case li small{display:block;color:var(--muted);font-size:13.5px}.case .plc{display:inline}
+.case{padding:18px 20px;margin:0 0 12px;border:1px solid var(--cardline);border-radius:12px;background:var(--card)}.case header{display:flex;gap:14px;align-items:center}.page .case h3{margin:0;font:600 18px/1.25 var(--serif);color:var(--ink)}.case h3 .link{font:inherit;color:inherit;text-align:left}.case header .hint{margin:2px 0 0}.case h4{margin:14px 0 4px;font:600 13.5px var(--sans);color:var(--muted)}.case ul{margin:0;padding:0 0 0 18px}.case li{padding:2px 0;line-height:1.5}.case li small{display:block;color:var(--muted);font-size:13.5px}.case .plc{display:inline}
 
 /* ---------- poster ---------- */
 .pst{display:grid;grid-template-columns:minmax(260px,350px) minmax(0,1fr);gap:44px;align-items:start}.pst-o>label:not(.chk){display:block;margin:16px 0 0;font-weight:600;font-size:14px}.pst-o input[type=text],.pst-o select{display:block;width:100%;height:40px;margin-top:6px;padding:0 12px;border:1px solid var(--cardline);border-radius:10px;background:var(--card);color:inherit;font:500 15px var(--sans)}.pst-o .chk{margin:18px 0 0}.pst-o .pa{margin-top:20px}.pst-s{width:max-content;max-width:100%}
@@ -735,7 +744,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .cal-o{align-items:center;margin-bottom:16px}.cal-o select{height:32px;padding:0 10px;border:1px solid var(--cardline);border-radius:8px;background:var(--card);color:var(--ink);font:600 13px var(--sans)}.cal-o s{width:9px;height:9px;border-radius:50%;background:var(--k)}.cal-o [aria-pressed=false]{opacity:.55}.cal-o [aria-pressed=false] s{background:none;box-shadow:inset 0 0 0 1.5px var(--k)}.cal-o [data-calact]{margin-left:auto}
 .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--cardline);border:1px solid var(--cardline);border-radius:12px;overflow:hidden}.cal-g em{padding:7px 10px;background:var(--raise);font:600 12.5px var(--sans);color:var(--muted)}
 .cd{display:flex;flex-direction:column;gap:3px;min-height:98px;padding:7px;border:0;background:var(--card);text-align:left}button.cd{cursor:pointer}button.cd:hover{background:var(--raise)}.cd.no{background:var(--bg)}.cd b{font-weight:600;font-size:13.5px;padding-left:3px}.cd.today b{align-self:flex-start;margin:-2px 0;padding:2px 8px;border-radius:20px;background:var(--brand);color:#fff}
-.cd span{padding:1px 6px;border-radius:5px;font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in oklab,var(--k) 13%,transparent)}.cd span.rd{font-weight:700;box-shadow:inset 2px 0 var(--k)}.cd small{font-size:12px;color:var(--muted);padding-left:6px}
+.cd span{padding:1px 6px;border-radius:5px;font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in oklab,var(--k) 13%,transparent)}.cd span.rd{font-weight:700;background:color-mix(in oklab,var(--k) 30%,transparent)}.cd small{font-size:12px;color:var(--muted);padding-left:6px}
 .cdh{margin:18px 0 4px!important;scroll-margin-top:66px}.tagr{font-style:normal;color:var(--accent)}
 @media (max-width:720px){.cal-m{grid-template-columns:repeat(6,1fr)}.cd{min-height:58px;padding:5px 3px;align-items:center}.cd span{width:7px;height:7px;padding:0;border-radius:50%;background:var(--k);font-size:0}.cal-o [data-calact]{margin-left:0}.cal-g em{padding:6px 0;text-align:center}}
 [aria-label="Kind of DNA"]{width:fit-content;max-width:100%;margin-top:18px;overflow-x:auto;scrollbar-width:none}.dna{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:36px;align-items:start;margin-top:22px}.dna svg{width:100%;height:auto;display:block}.dna path{stroke:var(--bg);stroke-width:1.5;cursor:pointer}.dna path:hover{stroke:var(--ink)}.dna svg text{font:600 11.5px var(--sans);fill:var(--ink);text-anchor:middle;pointer-events:none}.dna svg text.on{fill:#fff}.dna ol{margin:8px 0 18px;padding:0;list-style:none}.dna ol li{padding:7px 0;border-bottom:1px solid var(--cardline)}.dna ol small{display:block;color:var(--muted)}.dna figure{margin:0;position:sticky;top:74px}.dna figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
@@ -765,6 +774,9 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
     </div>
     <button class="btn" id="browseBtn" data-act="browse" title="Browse people, surnames, places and sources (B)" aria-pressed="false" hidden>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg><span>Browse</span>
+    </button>
+    <button class="btn" id="statsBtn" data-act="stats" title="Statistics: records, longest chains, tables (7)" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>Statistics</span>
     </button>
     <div class="seg" id="viewSeg" role="tablist" hidden>
       <button role="tab" data-view="tree" aria-selected="true">Tree</button>
@@ -798,7 +810,6 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <div class="mc">
           <div class="mg" role="group" aria-labelledby="mgSee"><h4 id="mgSee">Family</h4>
             <button data-act="cal" role="menuitem" data-need="file">Calendar</button>
-            <button data-act="stats" role="menuitem" data-need="file">Statistics</button>
             <button data-act="lines" role="menuitem" data-need="file">Direct lines <kbd>L</kbd></button>
             <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
             <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
@@ -824,7 +835,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
             <button data-act="keys" role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
         </div>
         <div hidden><!-- one click away elsewhere, listed so that the search box finds them -->
-            <button data-act="map">Map of places</button><button data-act="film">Family film</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
+            <button data-act="map">Map of places</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
         </div>
       </div>
     </div>
@@ -25592,9 +25603,10 @@ const uncode = (keys, c) => { for (const k of keys) if (code(k) === c) return k;
 const LISTS = {places: () => placeIndex().keys(), surnames: () => surnameIndex().keys(), sources: () => sourceIndex().keys()};
 function linkNow(){
   const t = id => state.tok.get(id), g = state.page, [d, a, b] = dlg.open && state.dlg ? state.dlg.split('\n') : [];
-  if (d) return d === 'related' ? `related-${t(a)}-and-${t(b)}` : d === 'lines' || d === 'list' ? `${d}-${t(state.root)}` : d === 'stats' && a ? `stats-${a}` : d;
+  if (d) return d === 'related' ? `related-${t(a)}-and-${t(b)}` : d === 'lines' || d === 'list' ? `${d}-${t(state.root)}` : d;
   if (!g){ const y = prefs.view === 'film' ? (film.D === D ? film.year : null) : prefs.view === 'time' ? null : state.tt?.year; return `${prefs.view}-${t(state.focus)}${state.root === state.focus ? '' : `-from-${t(state.root)}`}${y > 0 ? `-y${Math.round(y)}` : ''}`; }
   if (g.k === 'day') return `day-${g.key}-${t(g.id)}`; if (g.k === 'dna') return `dna-${g.tab}-${t(g.id)}`; if (g.k === 'cal') return `cal-${g.key}`; if (g.k === 'clues') return `clues-${g.tab}`;
+  if (g.k === 'stats') return `stats${g.tab ? `-${g.tab}` : ''}${g.key !== 'overview' ? `-${g.key}` : ''}`;
   if (g.k !== 'browse') return g.id ? `${g.k}-${t(g.id)}` : g.k; if (g.tab === 'start') return 'browse';
   if (g.tab === 'map'){ const sel = mp.sel?.items.length === 1 ? mp.sel.items[0].s.key : null, pid = mapPerson(g.key); return `map${pid ? `-p-${t(pid)}` : g.key?.startsWith('l:') ? `-l-${code(g.key.slice(2))}` : ''}${prefs.mapWho === 'anc' && !pid ? '-anc' : ''}${sel ? `-at-${code(sel)}` : ''}${mp.yr != null && !pid ? `-y${mp.yr}` : ''}`; }
   return g.tab === 'find' ? 'people' : g.tab + (g.key != null && LISTS[g.tab] ? '-' + code(g.key) : '');
@@ -25615,13 +25627,13 @@ function readLink(h){ // the other way round; null if it means nothing in this f
   }
   if (h === 'browse') return page('browse', {tab: 'start', key: null}); if (Object.hasOwn(PAGE_TABS, h) && h !== 'start') return page('browse', {tab: h, key: null});
   if (m = /^(places|surnames|sources)-([a-z0-9]+)$/.exec(h)){ const key = uncode(LISTS[m[1]](), m[2]); return page('browse', {tab: m[1], key: key ?? null}); }
-  if (m = /^stats-([1-4]|all)$/.exec(h)) return {dlg: 'stats\n' + m[1]};
-  if (['stats', 'checks', 'keys', 'share', 'export'].includes(h)) return {dlg: h};
+  if ((m = /^stats(?:-([1-4]|all))?(?:-([a-z]+))?$/.exec(h)) && (!m[2] || Object.hasOwn(ST_SECS, m[2]))) return page('stats', {tab: m[1] === 'all' ? 'all' : +m[1] || 0, key: m[2] || 'overview'});
+  if (['checks', 'keys', 'share', 'export'].includes(h)) return {dlg: h};
   if ((m = /^(lines|list)-(.+)$/.exec(h)) && id(m[2])) return {dlg: m[1], root: id(m[2])};
   if ((m = /^related-(.+)-and-(.+)$/.exec(h)) && id(m[1]) && id(m[2])) return {dlg: `related\n${id(m[1])}\n${id(m[2])}`};
   return null;
 }
-const DIALOGS = {stats: b => showStats(b), checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b)};
+const DIALOGS = {checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b)};
 const reopen = d => { const [k, a, b] = d.split('\n'); DIALOGS[k](a, b); };
 const quietly = fn => { nav.deep++; try { return fn(); } finally { nav.deep--; } }; // moves around without leaving a step
 function followLink(l, start){ // start: this is where the history begins
@@ -25728,7 +25740,7 @@ function overview(){
     render({fit: true}); renderPanel();
   });
 }
-const DLG_NAMES = {stats: 'statistics', checks: 'research checks', keys: 'shortcuts', share: 'safe sharing', export: 'image', lines: 'direct lines', list: 'ancestor list', related: 'how related'};
+const DLG_NAMES = {checks: 'research checks', keys: 'shortcuts', share: 'safe sharing', export: 'image', lines: 'direct lines', list: 'ancestor list', related: 'how related'};
 function drawTrail(){
   const bar = $('#trail'); bar.hidden = !D; if (!D) return;
   const prev = nav.i > 0 && nav.list[nav.i - 1], b = $('#backBtn'), hp = P(state.home);
@@ -26075,47 +26087,206 @@ function statsOf(b){
   return {b, ppl, anc, fams, big, sur: countOf(ppl.map(p => p.surname)), giv: countOf(ppl.map(p => (p.given || '').split(' ')[0])), sex: countOf(ppl.map(p => p.sex)),
     years: yearsText(ppl.flatMap(p => [p.birth?.date?.y, p.death?.date?.y]).filter(y => y > 0)), places: countOf(ppl.flatMap(p => p.events.map(e => countryOf(e.place)))),
     jobs: countOf(ppl.flatMap(p => [...new Set(p.events.filter(e => e.tag === 'OCCU' && e.value).map(e => cap(e.value.trim())))])),
-    life: avg(lived.map(x => x.a.y)), oldest: lived.reduce((m, x) => !m || x.a.y > m.a.y ? x : m, null), wm: wed('M'), wf: wed('F'), kids: avg(kids), first: born[0], back: Math.max(0, ...slots.map(s => s.g)),
+    life: avg(lived.map(x => x.a.y)), oldest: lived.map(x => ({p: x.p, a: exactAge(x.p.birth.date, x.p.death.date)})).reduce((m, x) => !m || x.a.v > m.a.v ? x : m, null), wm: wed('M'), wf: wed('F'), kids: avg(kids), first: born[0], back: Math.max(0, ...slots.map(s => s.g)),
     cent: countOf(ppl.map(p => p.birth?.date?.y > 0 ? Math.floor(p.birth.date.y / 100) * 100 : null)).sort((a, b) => a[0] - b[0]).map(([c, v]) => [`${c}s`, v]),
     pc: {rows: rows.map((known, g) => ({g, known, total: 2 ** (g - (b ? 2 : 0))})).filter(Boolean)}};
 }
-function showStats(b = 0){
-  const info = branchInfo(), got = info.filter(x => branchSlots(x.i).length); b = b === 'all' ? got.length > 1 ? b : 0 : got.some(x => x.i === +b) ? +b : 0;
+/* The statistics page: {k: 'stats', tab: b, key: section}. Everything is worked out for the people of the scope b and kept per file */
+const ST_SECS = {overview: 'Overview', records: 'Records', chains: 'Longest chains', life: 'Ages and seasons', people: 'People', couples: 'Couples', surnames: 'Surnames', given: 'First names', places: 'Places', jobs: 'Occupations'};
+const statScopes = () => branchInfo().filter(x => branchSlots(x.i).length);
+function showStats(b = 0, key = state.page?.k === 'stats' ? state.page.key : 'overview'){
+  if (!D) return; const got = statScopes(); b = b === 'all' ? got.length > 1 ? b : 0 : got.some(x => x.i === +b) ? +b : 0; step(() => { state.page = {k: 'stats', tab: b, key: b === 'all' ? 'overview' : key}; });
+}
+const stMemo = (name, b, make) => memo(`st:${name}:${b}:${b ? state.home : ''}`, make);
+// an age in years with the part of a year behind the point where both days are known, so that close ages rank rightly
+function exactAge(a, b){
+  const g = ageBetween(a, b); if (!g) return null; if (g.approx || !a.d || !b.d) return {v: g.y, y: g.y, approx: g.approx};
+  let m = b.m - a.m - (b.d < a.d ? 1 : 0); if (m < 0) m += 12; return {v: g.y + (m + ((b.d - a.d + 31) % 31) / 31) / 12, y: g.y, m};
+}
+const ageText = a => `${a.approx ? 'about ' : ''}${plural(a.y, 'year')}${a.m ? `, ${plural(a.m, 'month')}` : ''}`;
+const today = () => { const t = new Date(); return {y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate()}; };
+const statPeople = b => stMemo('people', b, () => {
+  const ppl = b ? ofBranch(D.people.keys(), b).map(P) : [...D.people.values()], living = livingPeople(), slots = homeSlots().by, now = today(), big = D.people.size > 30000;
+  const kidsOf = p => [...new Set(childrenOf(p))].filter(c => c.id !== p.id);
+  const below = p => { const seen = new Set([p.id]), q = [p]; while (q.length) for (const c of childrenOf(q.pop())) if (!seen.has(c.id)){ seen.add(c.id); q.push(c); } return seen.size - 1; };
+  return ppl.map(p => {
+    const bd = birthOf(p), dd = deathOf(p), kids = kidsOf(p), wed = p.fams.map(id => F(id).marriage?.date).filter(d => d?.y).sort((x, y) => x.sort - y.sort)[0], fa = fatherOf(p), mo = motherOf(p), o = slots.get(p.id);
+    const at = x => x && bd && birthOf(x) ? exactAge(birthOf(x), bd) : null, age = exactAge(bd, dd), wa = wed && exactAge(bd, wed), alive = !dd && !p.deceased && living.has(p.id);
+    return {p, bd, dd, age, alive, now: alive && bd ? exactAge(bd, now) : null, kids: kids.length, grand: new Set(kids.flatMap(k => childrenOf(k).map(c => c.id))).size, desc: big ? null : kids.length ? below(p) : 0, weds: p.fams.filter(id => spouseIn(F(id), p.id)).length, wed, wa: wa && wa.y >= 12 ? wa : null, moAge: at(mo), faAge: at(fa), fa, mo, gen: o ? o.slots[0].g : null, bits: branchBits(p.id)};
+  });
+});
+const statCouples = b => stMemo('couples', b, () => {
+  const has = new Set(statPeople(b).map(x => x.p.id)), living = livingPeople(), now = today(), out = [];
+  for (const f of D.families.values()){
+    if (!f.husb || !f.wife || !(has.has(f.husb) || has.has(f.wife))) continue; const h = P(f.husb), w = P(f.wife), wed = f.marriage?.date?.y ? f.marriage.date : null, hb = birthOf(h), wb = birthOf(w), ends = [deathOf(h), deathOf(w)].filter(d => d?.y).sort((x, y) => x.sort - y.sort);
+    const ys = f.children.map(c => byYear(P(c))).filter(Boolean), both = !f.divorced && living.has(h.id) && living.has(w.id), last = deathOf(ends[0] === deathOf(h) ? w : h);
+    out.push({f, h, w, wed, place: f.marriage?.place, ha: wed && hb ? exactAge(hb, wed) : null, wa: wed && wb ? exactAge(wb, wed) : null, gap: hb?.y && wb?.y ? Math.abs(hb.y - wb.y) : null, len: wed && !f.divorced ? ends.length ? exactAge(wed, ends[0]) : both ? exactAge(wed, now) : null : null, sofar: both && !ends.length, widow: ends.length > 1 ? {a: exactAge(ends[0], last), p: ends[0] === deathOf(h) ? w : h} : null, kids: f.children.length, span: ys.length > 1 ? Math.max(...ys) - Math.min(...ys) : null, first: ys.length ? Math.min(...ys) : null});
+  } return out;
+});
+const kmApart = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(h))); };
+
+/* ---- records ---- */
+function statRecords(b){
+  const L = statPeople(b), C = statCouples(b), {fix} = placeFix(), top = (list, val, ok = v => v > 0, dir = 1) => list.map(x => ({x, v: val(x)})).filter(o => o.v != null && ok(o.v)).sort((p, q) => (q.v - p.v) * dir).slice(0, 5);
+  const one = (o, val, sub = '') => ({p: o.x.p, name: o.x.p.name, val, sub: sub || lifespan(o.x.p)}), two = (o, val, sub = '') => ({p: o.x.h, name: `${o.x.h.name} and ${o.x.w.name}`, val, sub: sub || (o.x.wed ? `married ${o.x.wed.y}` : '')});
+  const yrs = a => ageText(a), parent = (list, k, dir, lo, hi) => { const seen = new Set(); return list.map(x => ({x, a: x[k]})).filter(o => o.a && o.a.y >= lo && o.a.y <= hi).sort((p, q) => (q.a.v - p.a.v) * dir).filter(o => { const id = (k === 'moAge' ? o.x.mo : o.x.fa).id; return !seen.has(id) && seen.add(id); }).slice(0, 5).map(o => { const m = k === 'moAge' ? o.x.mo : o.x.fa; return {p: m, name: m.name, val: yrs(o.a), sub: `at the birth of ${firstName(o.x.p)}${byYear(o.x.p) ? `, ${byYear(o.x.p)}` : ''}`}; }); };
+  const far = L.map(x => { const a = x.p.birth?.place && fix.get(placeKey(x.p.birth.place)), z = x.p.death?.place && fix.get(placeKey(x.p.death.place)); return {x, v: a && z && a !== z && a.how !== 'area' && z.how !== 'area' ? kmApart(a, z) : 0, a, z}; }).filter(o => o.v >= 1).sort((p, q) => q.v - p.v).slice(0, 5);
+  const sibs = [...D.families.values()].filter(f => f.children.length > 1 && L.length && (!b || f.children.some(c => branchBits(c) & 1 << b - 1))).map(f => { const k = f.children.map(P).filter(byYear).sort((x, y) => birthOf(x).sort - birthOf(y).sort); return {k, v: k.length > 1 ? byYear(k.at(-1)) - byYear(k[0]) : 0}; }).filter(o => o.v > 0 && o.v < 45).sort((p, q) => q.v - p.v).slice(0, 5);
+  return [
+    ['Long lives', [
+      ['Oldest person', 'by age at death', top(L, x => x.age?.v).map(o => one(o, yrs(o.x.age)))],
+      ['Oldest living', 'no death recorded', top(L, x => x.now?.v).map(o => one(o, yrs(o.x.now)))],
+      ['Earliest birth', '', L.filter(x => x.bd?.y > 0).sort((p, q) => p.bd.sort - q.bd.sort).slice(0, 5).map(x => ({p: x.p, name: x.p.name, val: around(x.p) + x.bd.y, sub: shortPlace(x.p.birth?.place) || lifespan(x.p)}))],
+      ['Longest widowed', 'years after the partner’s death', top(C, x => x.widow?.a?.v, v => v >= 1).map(o => ({p: o.x.widow.p, name: o.x.widow.p.name, val: yrs(o.x.widow.a), sub: `after ${firstName(o.x.widow.p === o.x.h ? o.x.w : o.x.h)}`}))]]],
+    ['Families', [
+      ['Most children', 'with one partner', top(C, x => x.kids, v => v > 1).map(o => two(o, plural(o.v, 'child', 'children')))],
+      ['Most grandchildren', '', top(L, x => x.grand, v => v > 1).map(o => one(o, o.v.toLocaleString()))],
+      ['Most descendants', 'known in this file', top(L, x => x.desc, v => v > 1).map(o => one(o, o.v.toLocaleString()))],
+      ['Eldest to youngest', 'years between brothers and sisters', sibs.map(o => ({p: o.k[0], name: `${firstName(o.k[0])} and ${firstName(o.k.at(-1))} ${o.k.at(-1).surname}`, val: plural(o.v, 'year'), sub: `${byYear(o.k[0])} and ${byYear(o.k.at(-1))}`}))],
+      ['Youngest mothers', '', parent(L, 'moAge', -1, 12, 60)], ['Oldest mothers', '', parent(L, 'moAge', 1, 12, 60)], ['Youngest fathers', '', parent(L, 'faAge', -1, 12, 90)], ['Oldest fathers', '', parent(L, 'faAge', 1, 12, 90)]]],
+    ['Marriages', [
+      ['Longest marriage', 'until the first death', top(C, x => x.len?.v, v => v >= 1).map(o => two(o, yrs(o.x.len) + (o.x.sofar ? ' so far' : '')))],
+      ['Largest age difference', '', top(C, x => x.gap, v => v > 1 && v < 60).map(o => two(o, plural(o.v, 'year')))],
+      ['Youngest at marriage', '', top(L, x => x.wa?.v, v => v > 0, -1).map(o => one(o, yrs(o.x.wa), `in ${o.x.wed.y}`))], ['Oldest at first marriage', '', top(L, x => x.wa?.v).map(o => one(o, yrs(o.x.wa), `in ${o.x.wed.y}`))],
+      ['Most partners', '', top(L, x => x.weds, v => v > 1).map(o => one(o, String(o.v)))]]],
+    ['On the move', [['Furthest from birth to death', 'as the crow flies', far.map(o => ({p: o.x.p, name: o.x.p.name, val: `${Math.round(o.v).toLocaleString()} km`, sub: `${o.a.name} to ${o.z.name}`}))],
+      ['Most places in one life', '', L.map(x => ({x, v: new Set((journeys().get(x.p.id) || []).filter(s => s.s.how !== 'area').map(s => s.s)).size})).filter(o => o.v > 2).sort((p, q) => q.v - p.v).slice(0, 5).map(o => one(o, plural(o.v, 'place')))]]]
+  ].map(([t, l]) => [t, l.filter(x => x[2].length)]).filter(x => x[1].length);
+}
+const recordsHTML = b => statRecords(b).map(([t, l]) => `<h2>${t}</h2><div class="recs">${l.map(([title, note, [a, ...rest]]) => `<section class="rec"><h3>${title}${note ? ` <small>${note}</small>` : ''}</h3><button class="rec1 s-${a.p.sex}" data-go="${esc(a.p.id)}">${avatar(a.p)}<span><strong>${esc(a.val)}</strong><b>${esc(a.name)}</b><small>${esc(a.sub)}</small></span></button>${rest.length ? `<ol start="2">${rest.map(o => `<li><button data-go="${esc(o.p.id)}"><b>${esc(o.name)}</b><span>${esc(o.val)}</span><small>${esc(o.sub)}</small></button></li>`).join('')}</ol>` : ''}</section>`).join('')}</div>`).join('') || '<p class="missing">There are not enough dates in this file.</p>';
+
+/* ---- chains: the longest runs from parent to child in which something holds ---- */
+const statChains = b => stMemo('chains', b, () => {
+  const L = statPeople(b), by = new Map(L.map(x => [x.p.id, x])), out = [], both = p => [fatherOf(p), motherOf(p)].filter(Boolean);
+  const run = (title, note, ok, ups, min) => {
+    const best = new Map(), go = p => { if (best.has(p.id)) return best.get(p.id); best.set(p.id, null); const x = by.get(p.id); if (!x || !ok(x)) return null; let u = null; for (const q of ups(p)){ const r = go(q); if (r && (!u || r.n > u.n)) u = r; } const r = {n: u ? u.n + 1 : 1, id: p.id, up: u}; best.set(p.id, r); return r; };
+    for (const x of L) go(x.p); const used = new Set(), found = [];
+    for (const r of [...best.values()].filter(r => r && r.n >= min).sort((x, y) => y.n - x.n)){ const ids = []; for (let q = r; q; q = q.up) ids.unshift(q.id); if (ids.some(id => used.has(id))) continue; ids.forEach(id => used.add(id)); found.push(ids); if (found.length === 3) break; }
+    if (found.length) out.push({title, note, runs: found});
+  };
+  const town = p => p.birth?.place && placeParts(p.birth.place).length > 1 ? placeKey(p.birth.place) : null, firstborn = x => { const f = parentFamily(x.p), k = f && f.children.map(P).filter(byYear); return !!k && k.length > 1 && byYear(x.p) && k.every(c => c === x.p || birthOf(c).sort > birthOf(x.p).sort); };
+  run('Longest known line', 'From parent to child, through fathers and mothers alike.', () => true, both, 3);
+  run('Father to son', 'The longest unbroken male line.', x => x.p.sex === 'M', p => [fatherOf(p)].filter(Boolean), 3);
+  run('Mother to daughter', 'The longest unbroken female line. Mitochondrial DNA travels this way.', x => x.p.sex === 'F', p => [motherOf(p)].filter(Boolean), 3);
+  run('Born in the same town', 'Parent and child born in the same place, again and again.', x => town(x.p), p => both(p).filter(q => town(q) === town(p)), 3);
+  run('Long lives in a row', 'Everyone in the line reached 70.', x => x.age?.y >= 70, both, 3);
+  run('First-born of first-born', 'Each the eldest of several children with known births.', firstborn, both, 3);
+  run('Big families', 'Everyone in the line had five children or more.', x => x.kids >= 5, both, 3);
+  const pt = patternsOf(), keep = l => l.filter(x => x.ids.every(id => by.has(id))).slice(0, 3);
+  const names = keep(pt.names), jobs = keep(pt.trades); if (names.length) out.push({title: 'The same first name', note: 'Handed on from a parent or grandparent.', runs: names.map(x => x.ids)}); if (jobs.length) out.push({title: 'The same trade', note: 'The occupation passed from parent to child.', runs: jobs.map(x => x.ids), tags: jobs.map(x => cap(x.k))});
+  return out;
+});
+function chainsHTML(b){
+  const l = statChains(b), hand = !b && handSteps().at(-1);
+  const strip = ids => `<div class="pt-l"><div>${ids.map(id => { const p = P(id); return `<button class="s-${p.sex}" data-go="${esc(id)}"><b>${esc(firstName(p))} ${esc(p.surname)}</b><span>${esc(lifespan(p))}</span></button>`; }).join('')}</div></div>`;
+  return `${hand ? `<section class="chn"><h2>Chain of hands</h2><p class="hint">Close relatives whose lives overlapped, so that each could have met the next.</p><p class="big"><b>${plural(hand.d, 'handshake')}</b> from ${plink(P(state.home))} back to ${plink(P(hand.id))}, born about ${hand.y}. <button class="link" data-chain="${esc(hand.id)}">See the chain</button></p></section>` : ''}
+    ${l.map((c, i) => `<section class="chn"><h2>${c.title}</h2><p class="hint">${c.note}</p>${c.runs.map((ids, k) => { const ys = yearsText(ids.map(id => byYear(P(id)))), head = `<b>${plural(ids.length, /name/.test(c.title) ? 'time' : 'generation')}</b>${c.tags ? `, ${esc(c.tags[k])}` : ''}${ys ? `, born ${ys}` : ''} <button class="link" data-stpath="${i}:${k}">Show in the tree</button>`; return k ? `<details><summary>${k + 1}. ${plural(ids.length, 'generation')}${c.tags ? `, ${esc(c.tags[k])}` : ''}: ${esc(P(ids[0]).name)} to ${esc(P(ids.at(-1)).name)}</summary><p>${head}</p>${strip(ids)}</details>` : `<p class="big">${head}</p>${strip(ids)}`; }).join('')}</section>`).join('')}${l.length || hand ? '' : '<p class="missing">No line of three generations or more.</p>'}`;
+}
+
+/* ---- ages and seasons ---- */
+const colsHTML = (title, note, entries, tip) => { const max = Math.max(...entries.map(e => e[1])), n = entries.reduce((a, e) => a + e[1], 0); return n < 5 ? '' : `<section><h3>${title}</h3><p class="hint">${note}</p><figure class="hist pt-m"><div>${entries.map(([l, v]) => `<i style="height:${v ? Math.max(2, v / max * 100).toFixed(1) : 0}%" data-tip="${esc(tip(l, v))}"></i>`).join('')}</div><figcaption>${entries.map(([l]) => `<span>${esc(String(l))}</span>`).join('')}</figcaption></figure></section>`; };
+function lifeHTML(b){
+  const L = statPeople(b), C = statCouples(b), ages = L.filter(x => x.age), bin = (vals, st, a, z, last) => { const n = Array(Math.floor((z - a) / st) + 1).fill(0); for (const v of vals) if (v >= a) n[Math.min(n.length - 1, Math.floor((v - a) / st))]++; return n.map((v, i) => [last && i === n.length - 1 ? `${a + i * st}+` : a + i * st, v]); }, mon = ds => MN.slice(1).map((m, i) => [m, ds.filter(d => d?.m === i + 1 && !d.qual).length]), most = l => { const t = l.reduce((x, y) => y[1] > x[1] ? y : x); return MONTH_FULL[MN.indexOf(t[0])]; };
+  const cent = new Map(), at = y => { const c = Math.floor(y / 100) * 100; return cent.get(c) || cent.set(c, {c, age: [], adult: [], wm: [], wf: []}).get(c); }; for (const x of L){ if (!x.bd?.y || x.bd.y < 1) continue; const e = at(x.bd.y); if (x.age && x.bd.y < today().y - 100){ e.age.push(x.age.y); if (x.age.y >= 20) e.adult.push(x.age.y); } if (x.wa) (x.p.sex === 'M' ? e.wm : x.p.sex === 'F' ? e.wf : []).push(x.wa.y); }
+  const cs = [...cent.values()].sort((x, y) => x.c - y.c), mid = a => a.length >= 5 ? median(a) : null, by = (title, note, k) => { const l = cs.map(e => [`${e.c}s`, mid(e[k])]).filter(e => e[1] != null); return l.length > 1 ? `<section><h3>${title}</h3><p class="hint">${note}</p>${bars(l, Math.max(...l.map(e => e[1])))}</section>` : ''; };
+  const births = mon(L.map(x => x.bd)), deaths = mon(L.map(x => x.dd)), weds = mon(C.map(x => x.wed)), kids = bin(C.filter(x => x.kids && (x.first || 9999) < today().y - 45).map(x => x.kids), 1, 1, 12, true), pt = (l, w) => `${most(l)} has the most ${w}.`;
+  const html = [colsHTML('Age at death', `The middle is ${median(ages.map(x => x.age.y)) ?? '–'} years, of ${plural(ages.length, 'person', 'people')} with both dates.`, bin(ages.map(x => x.age.y), 10, 0, 100, true), (l, v) => `${String(l).includes('+') ? l : `${l} to ${l + 9}`} years: ${plural(v, 'person', 'people')}`),
+    colsHTML('Age at first marriage', 'Women and men together.', bin(L.filter(x => x.wa).map(x => x.wa.y), 5, 15, 60, true), (l, v) => `${String(l).includes('+') ? l : `${l} to ${l + 4}`} years: ${plural(v, 'person', 'people')}`), colsHTML('Children per couple', 'Couples with children, complete by now.', kids, (l, v) => `${l} ${l === 1 ? 'child' : 'children'}: ${plural(v, 'couple')}`),
+    colsHTML('Births by month', pt(births, 'births'), births, (l, v) => `${l}: ${plural(v, 'birth')}`), colsHTML('Marriages by month', pt(weds, 'marriages'), weds, (l, v) => `${l}: ${plural(v, 'marriage')}`), colsHTML('Deaths by month', pt(deaths, 'deaths'), deaths, (l, v) => `${l}: ${plural(v, 'death')}`),
+    by('Lifespan by century of birth', 'Middle age at death, children included, where at least five are known.', 'age'), by('Lifespan of those who reached 20', 'The same without early deaths.', 'adult'), by('Women marry at', 'Middle age at first marriage, by century of birth.', 'wf'), by('Men marry at', 'Middle age at first marriage, by century of birth.', 'wm')].join('');
+  return html ? `<div class="stgrid">${html}</div>` : '<p class="missing">There are not enough dates in this file.</p>';
+}
+
+/* ---- tables: every column sorts, and the filters stay while one looks around ---- */
+let stT = {D: null, by: {}};
+const yCell = d => d?.y ? `<span title="${esc(d.text || '')}">${d.qual ? 'c. ' : ''}${d.y}</span>` : '', aCell = a => a ? `${a.approx ? 'c. ' : ''}${a.y}` : '', dotsOf = bits => [1, 2, 3, 4].filter(i => bits & 1 << i - 1).map(i => `<i class="bd" style="--c:var(--b${i})" title="${esc(branchInfo()[i - 1].name)}"></i>`).join(''), bitNames = bits => branchInfo().filter(x => bits & 1 << x.i - 1).map(x => x.name).join('; ');
+// a column: k, label, v: what it sorts by, h: how it shows, t: what goes into the CSV file, n: a number
+const col = (k, label, v, h, o = {}) => ({k, label, v, h: h || (x => esc(String(v(x) ?? ''))), t: o.t || v, n: o.n});
+const numCol = (k, label, v, o = {}) => col(k, label, v, x => v(x) ? v(x).toLocaleString() : v(x) === 0 && !o.blank ? '<span class="missing">0</span>' : '', {n: true, ...o}), dateCol = (k, label, d) => col(k, label, x => d(x)?.sort ?? null, x => yCell(d(x)), {n: true, t: x => d(x)?.text || d(x)?.y}), ageCol = (k, label, a) => col(k, label, x => a(x)?.v ?? null, x => aCell(a(x)), {n: true, t: x => a(x)?.y}), pCol = (k, label, p) => col(k, label, x => norm(`${p(x).surname} ${p(x).given}`), x => `<button class="link" data-go="${esc(p(x).id)}">${esc(p(x).name)}</button>`, {t: x => p(x).name}), plCol = (k, label, pl) => col(k, label, x => pl(x) ? norm(placeKey(pl(x))) : null, x => pl(x) ? `<button class="link q" data-place="${esc(placeKey(pl(x)))}" title="${esc(pl(x))}">${esc(shortPlace(pl(x)))}</button>` : '', {t: pl});
+const groupRows = (list, keyOf, more) => { const m = new Map(); for (const x of list) for (const k of keyOf(x)) if (k){ const g = m.get(k); g ? g.push(x) : m.set(k, [x]); } return [...m].map(([k, l]) => { const ys = minMax(l.map(x => x.bd?.y)), ages = l.filter(x => x.age?.y >= 1).map(x => x.age.y); return {k, l, n: l.length, a: ys?.[0] ?? null, z: ys?.[1] ?? null, life: ages.length >= 3 ? median(ages) : null, bits: l.reduce((s, x) => s | x.bits, 0), ...more?.(l, k)}; }); };
+const topOf = a => countOf(a)[0]?.[0] || null;
+const branchCol = col('branch', 'Branch', x => x.bits || null, x => dotsOf(x.bits), {t: x => bitNames(x.bits)}), nameCols = [numCol('a', 'First birth', x => x.a, {blank: true}), numCol('z', 'Last birth', x => x.z, {blank: true}), numCol('life', 'Usual age at death', x => x.life, {blank: true})];
+for (const c of nameCols.slice(0, 2)) c.h = x => c.v(x) ?? '';
+const ST_TABLES = {
+  people: {what: ['person', 'people'], sort: ['born', 1], rows: statPeople, find: x => `${x.p.name} ${x.p.birth?.place || ''} ${x.p.death?.place || ''}`, year: x => x.bd?.y, yl: 'Born',
+    cols: () => [pCol('name', 'Name', x => x.p), dateCol('born', 'Born', x => x.bd), plCol('where', 'Birthplace', x => x.p.birth?.place), dateCol('died', 'Died', x => x.dd), ageCol('age', 'Age', x => x.age || x.now), ageCol('wed', 'Married at', x => x.wa), numCol('kids', 'Children', x => x.kids), numCol('grand', 'Grandchildren', x => x.grand), numCol('desc', 'Descendants', x => x.desc), ageCol('mo', 'Mother’s age', x => x.moAge), ageCol('fa', 'Father’s age', x => x.faAge), col('gen', 'Generation', x => x.gen, x => x.gen == null ? '' : genTag(genOf(state.home) + x.gen), {n: true}), branchCol],
+    picks: [['sex', 'Women and men', [['F', 'Women'], ['M', 'Men']], (x, v) => x.p.sex === v], ['who', 'Everyone', [['anc', 'Direct ancestors'], ['blood', 'Related by blood'], ['in', 'Not related by blood'], ['alive', 'Presumably living'], ['full', 'Birth and death known']], (x, v) => v === 'anc' ? x.gen > 0 : v === 'blood' ? x.bits > 0 : v === 'in' ? !x.bits : v === 'alive' ? x.alive : !!x.age], ['kids', 'Any number of children', [['0', 'No children'], ['1', '1 to 4 children'], ['5', '5 or more']], (x, v) => v === '0' ? !x.kids : v === '1' ? x.kids > 0 && x.kids < 5 : x.kids > 4]]},
+  couples: {what: ['couple', 'couples'], sort: ['len', -1], rows: statCouples, find: x => `${x.h.name} ${x.w.name} ${x.place || ''}`, year: x => x.wed?.y, yl: 'Married',
+    cols: () => [pCol('h', 'Husband', x => x.h), pCol('w', 'Wife', x => x.w), dateCol('wed', 'Married', x => x.wed), plCol('where', 'Place', x => x.place), ageCol('ha', 'His age', x => x.ha), ageCol('wa', 'Her age', x => x.wa), numCol('gap', 'Age difference', x => x.gap), col('len', 'Years married', x => x.len?.v ?? null, x => aCell(x.len) + (x.sofar && x.len ? ' so far' : ''), {n: true, t: x => x.len?.y}), numCol('kids', 'Children', x => x.kids), numCol('span', 'First to last child', x => x.span, {blank: true})],
+    picks: [['kids', 'Any number of children', [['0', 'No children'], ['1', '1 to 4 children'], ['5', '5 or more']], (x, v) => v === '0' ? !x.kids : v === '1' ? x.kids > 0 && x.kids < 5 : x.kids > 4], ['end', 'All marriages', [['div', 'Divorced'], ['long', '50 years or more']], (x, v) => v === 'div' ? !!x.f.divorced : x.len?.y >= 50]]},
+  surnames: {what: ['surname', 'surnames'], sort: ['n', -1], rows: b => stMemo('sur', b, () => groupRows(statPeople(b), x => [x.p.surname], l => ({pl: topOf(l.map(x => x.p.birth?.place)), g: topOf(l.map(x => x.p.given && firstName(x.p)))}))), find: x => x.k, year: x => x.a, yl: 'First birth',
+    cols: () => [col('k', 'Surname', x => norm(x.k), x => `<button class="link" data-sur="${esc(x.k)}">${esc(x.k)}</button>`, {t: x => x.k}), numCol('n', 'People', x => x.n), ...nameCols, plCol('pl', 'Most often born in', x => x.pl), col('g', 'Top first name', x => x.g), branchCol]},
+  given: {what: ['name', 'names'], sort: ['n', -1], rows: b => stMemo('giv', b, () => groupRows(statPeople(b), x => x.p.given ? [firstName(x.p)] : [], l => ({f: l.filter(x => x.p.sex === 'F').length, m: l.filter(x => x.p.sex === 'M').length, s: topOf(l.map(x => x.p.surname))}))), find: x => x.k, year: x => x.a, yl: 'First birth',
+    cols: () => [col('k', 'First name', x => norm(x.k), x => `<b>${esc(x.k)}</b>`, {t: x => x.k}), numCol('n', 'People', x => x.n), numCol('f', 'Women', x => x.f), numCol('m', 'Men', x => x.m), ...nameCols, col('s', 'Top surname', x => x.s), branchCol], picks: [['sex', 'Women and men', [['F', 'Women'], ['M', 'Men']], (x, v) => v === 'F' ? x.f > x.m : x.m > x.f]]},
+  places: {what: ['place', 'places'], sort: ['n', -1], rows: b => stMemo('pla', b, () => { const by = new Map(statPeople(b).map(x => [x.p.id, x])), m = new Map(); for (const e of allEvents()){ if (!e.e.place) continue; const on = [e.pid, e.pid2].filter(id => by.has(id)); if (!on.length) continue; const k = placeKey(e.e.place), g = m.get(k) || m.set(k, {k, ids: new Set(), ev: 0, births: 0, weds: 0, deaths: 0, ys: []}).get(k); g.ev++; on.forEach(id => g.ids.add(id)); if (e.e.date?.y) g.ys.push(e.e.date.y); if (e.e.tag === 'BIRT') g.births++; if (e.e.tag === 'MARR') g.weds++; if (e.e.tag === 'DEAT') g.deaths++; } return [...m.values()].map(g => { const r = minMax(g.ys); return {...g, n: g.ids.size, a: r?.[0] ?? null, z: r?.[1] ?? null, s: topOf([...g.ids].map(id => P(id).surname)), bits: [...g.ids].reduce((t, id) => t | branchBits(id), 0), c: countryOf(g.k)}; }); }), find: x => x.k, year: x => x.a, yl: 'First event',
+    cols: () => [col('k', 'Place', x => norm(x.k), x => `<button class="link" data-place="${esc(x.k)}" title="${esc(x.k)}">${esc(placeParts(x.k)[0])}</button>`, {t: x => x.k}), col('c', 'Country or region', x => x.c), numCol('n', 'People', x => x.n), numCol('ev', 'Events', x => x.ev), numCol('births', 'Births', x => x.births), numCol('weds', 'Marriages', x => x.weds), numCol('deaths', 'Deaths', x => x.deaths), col('a', 'First', x => x.a, null, {n: true}), col('z', 'Last', x => x.z, null, {n: true}), col('s', 'Top surname', x => x.s), branchCol]},
+  jobs: {what: ['occupation', 'occupations'], sort: ['n', -1], rows: b => stMemo('job', b, () => groupRows(statPeople(b), x => [...new Set(x.p.events.filter(e => e.tag === 'OCCU' && e.value).map(e => cap(e.value.trim())))], l => ({f: l.filter(x => x.p.sex === 'F').length, m: l.filter(x => x.p.sex === 'M').length, s: topOf(l.map(x => x.p.surname))}))), find: x => x.k, year: x => x.a, yl: 'First birth',
+    cols: () => [col('k', 'Occupation', x => norm(x.k), x => `<b>${esc(x.k)}</b>`, {t: x => x.k}), numCol('n', 'People', x => x.n), numCol('f', 'Women', x => x.f), numCol('m', 'Men', x => x.m), ...nameCols, col('s', 'Top surname', x => x.s), branchCol]}
+};
+const tState = k => { if (stT.D !== D) stT = {D, by: {}}; return stT.by[k] ??= {sort: ST_TABLES[k].sort[0], dir: ST_TABLES[k].sort[1], q: '', from: '', to: '', pick: {}, n: 100}; };
+function tRows(k, b){
+  const T = ST_TABLES[k], s = tState(k), c = T.cols().find(c => c.k === s.sort) || T.cols()[0], words = norm(s.q).split(/\s+/).filter(Boolean), from = +s.from || null, to = +s.to || null;
+  const l = T.rows(b).filter(x => (!words.length || (t => words.every(w => t.includes(w)))(norm(T.find(x)))) && (!from && !to || (y => y != null && (!from || y >= from) && (!to || y <= to))(T.year(x))) && (T.picks || []).every(([id, , , ok]) => !s.pick[id] || ok(x, s.pick[id])));
+  return l.map(x => [x, c.v(x)]).sort(([, p], [, q]) => p == null || q == null ? (p == null) - (q == null) : (typeof p === 'string' ? p.localeCompare(q) : p - q) * s.dir).map(x => x[0]); // the unknown always come last
+}
+function tableBody(k, b){
+  const T = ST_TABLES[k], s = tState(k), cols = T.cols(), l = tRows(k, b), all = T.rows(b).length, on = s.q || s.from || s.to || Object.values(s.pick).some(Boolean);
+  return `<p class="hint tn" role="status">${l.length === all ? plural(all, ...T.what) : `${l.length.toLocaleString()} of ${plural(all, ...T.what)}`}${on ? ' <button class="link" data-stclear>Clear filters</button>' : ''}${l.length ? '<button class="link csv" data-stcsv>Save as CSV</button>' : ''}</p>
+    ${l.length ? `<div class="stw"><table class="sts"><thead><tr><td></td>${cols.map(c => `<th scope="col"${c.n ? ' class="n"' : ''} aria-sort="${s.sort === c.k ? s.dir > 0 ? 'ascending' : 'descending' : 'none'}"><button data-stsort="${c.k}">${c.label}<i>${s.sort === c.k ? s.dir > 0 ? '▲' : '▼' : ''}</i></button></th>`).join('')}</tr></thead><tbody>${l.slice(0, s.n).map((x, i) => `<tr><td>${(i + 1).toLocaleString()}</td>${cols.map(c => `<td${c.n ? ' class="n"' : ''}>${c.h(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${l.length > s.n ? `<button class="btn" data-stmore>Show ${Math.min(200, l.length - s.n)} more (${(l.length - s.n).toLocaleString()} left)</button>` : ''}` : '<p class="missing">Nothing matches these filters.</p>'}`;
+}
+function tableHTML(k, b){
+  const T = ST_TABLES[k], s = tState(k), opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  return `<div class="lh stl"><input type="search" data-stf="q" value="${esc(s.q)}" placeholder="Filter ${T.what[1]}…" aria-label="Filter ${T.what[1]}" autocomplete="off" spellcheck="false">${(T.picks || []).map(([id, any, os]) => `<select data-stp="${id}" aria-label="${any}">${opt('', any, s.pick[id] || '')}${os.map(([v, l]) => opt(v, l, s.pick[id])).join('')}</select>`).join('')}<span class="yr"><label>${T.yl} <input type="number" data-stf="from" value="${esc(s.from)}" placeholder="from" aria-label="${T.yl} from year"></label><label>to <input type="number" data-stf="to" value="${esc(s.to)}" placeholder="year" aria-label="${T.yl} to year"></label></span></div><div id="stBody">${tableBody(k, b)}</div>`;
+}
+const drawTable = () => { const g = state.page; $('#stBody').innerHTML = tableBody(g.key, g.tab); };
+
+function statsHTML(b, sec){
+  const info = branchInfo(), got = statScopes(); if (b !== 'all' && b && !got.some(x => x.i === b) || b === 'all' && got.length < 2) b = 0; if (!ST_SECS[sec]) sec = 'overview';
   const tab = (k, label, c, title) => `<button data-stats="${k}" aria-pressed="${k === b}"${c ? ` style="--c:var(--b${c})"` : ''} title="${esc(title)}">${c ? '<i></i>' : ''}${esc(label)}</button>`;
   const tabs = got.length ? `<div class="sttabs">${tab(0, 'Everyone', 0, 'The whole file')}${got.map(x => tab(x.i, x.name, x.i, `${cap(x.role)} of ${P(state.home).name}`)).join('')}${got.length > 1 ? tab('all', 'Side by side', 0, 'Compare the branches') : ''}</div>` : '';
-  const key = b ? 'stats\n' + b : 'stats', home = esc(firstName(P(state.home)));
-  if (b === 'all'){ openDialog(`<h2>Branches side by side</h2>${tabs}${riverSVG([...D.people.values()].filter(p => branchBits(p.id)))}${statsTable(got)}`, '', key); return; }
-  const t = statsOf(b), x = b && info[b - 1], box = (title, a, n, none) => `<div><h3>${title}</h3>${a.length ? bars(a.slice(0, n), Math.max(...a.map(e => e[1]))) : `<p class="missing">${none}</p>`}</div>`;
-  const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`, who = p => `<button class="link" data-go="${esc(p.id)}">${esc(p.name)}</button>`, shared = b ? t.ppl.filter(p => branchBits(p.id) !== 1 << b - 1).length : 0;
-  const facts = [t.first && ['Earliest known ancestor', `${who(t.first)}, born ${around(t.first)}${byYear(t.first)}`], t.oldest && ['Longest life', `${who(t.oldest.p)}, ${t.oldest.a.approx ? 'about ' : ''}${t.oldest.a.y} years`],
-    t.big && (t.big.husb || t.big.wife) && ['Most children', `${[t.big.husb, t.big.wife].filter(Boolean).map(id => who(P(id))).join(' and ')}, ${t.big.children.length}`],
-    (t.wf.length >= 5 || t.wm.length >= 5) && ['Usual age at marriage', [t.wf.length >= 5 && `women ${median(t.wf)}`, t.wm.length >= 5 && `men ${median(t.wm)}`].filter(Boolean).join(', ')], t.kids && ['Children per couple', `${t.kids.toFixed(1)} on average`]].filter(Boolean);
-  openDialog(`<h2>${b ? `${esc(x.name)}’s branch` : esc(state.fileName)}</h2>${tabs}<div${b ? ` class="stb" style="--c:var(--b${b})"` : ''}>
-    ${b ? `<p class="missing">The ancestors of ${home} through ${x.id ? who(P(x.id)) : esc(x.role)}${x.id ? ` (${x.role})` : ''}, and everyone descended from them. Partners who married in are not counted.${shared ? ` ${shared.toLocaleString()} of them also belong to another branch.` : ''}</p>` : ''}
-    <div class="st-top">${t.anc.size ? `<figure>${miniFan(b)}<figcaption>${b ? 'Known ancestors in this branch' : `${home}’s known ancestors`}, up to nine generations</figcaption></figure>` : ''}<div class="kpis">${kpi(t.ppl.length.toLocaleString(), b ? `people (${pct(t.ppl.length / D.people.size)})` : 'people')}${b ? kpi(t.anc.size.toLocaleString(), 'direct ancestors') : kpi(D.families.size.toLocaleString(), 'families')}${kpi(t.years || '—', 'years covered')}${kpi(t.life ? Math.round(t.life) : '—', 'average lifespan')}</div></div>${riverSVG(t.ppl, b)}
-    ${facts.length ? `<dl class="stf">${facts.map(([l, v]) => `<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
-    <div class="cols2">${box('Most common surnames', t.sur, 10, 'None recorded.')}${box('Most common given names', t.giv, 10, 'None recorded.')}${box('Births by century', t.cent, 99, 'No birth dates.')}${box('Countries and regions', t.places, 8, 'No places.')}</div>
-    ${t.jobs.length ? box('Occupations', t.jobs, 8, '') : ''}${t.anc.size ? `<h3>How far back ${b ? 'this branch' : `${home}’s ancestry`} is known</h3>${completenessHTML(t.pc)}` : ''}
+  const x = b && b !== 'all' && info[b - 1], home = esc(firstName(P(state.home))), who = p => `<button class="link" data-go="${esc(p.id)}">${esc(p.name)}</button>`;
+  const body = b === 'all' ? `${riverSVG([...D.people.values()].filter(p => branchBits(p.id)))}${statsTable(got)}` : sec === 'overview' ? overviewHTML(b) : sec === 'records' ? recordsHTML(b) : sec === 'chains' ? chainsHTML(b) : sec === 'life' ? lifeHTML(b) : tableHTML(sec, b);
+  const lead = b === 'all' ? 'The four branches compared.' : b ? `The ancestors of ${home} through ${x.id ? `${who(P(x.id))} (${x.role})` : x.role}, and everyone descended from them. Partners who married in are not counted.` : `Everyone in ${esc(state.fileName)}.`;
+  return `<nav class="pnav top"><div class="wrap"><div class="chips tabs">${Object.entries(ST_SECS).map(([k, l]) => `<button data-stsec="${k}" aria-current="${b !== 'all' && k === sec}">${l}</button>`).join('')}</div>${closeBtn()}</div></nav><div class="wrap body stp${b !== 'all' && ST_TABLES[sec] ? ' wide' : ''}${b && b !== 'all' ? ' stb' : ''}"${b && b !== 'all' ? ` style="--c:var(--b${b})"` : ''}><h1>${b === 'all' ? 'Branches side by side' : b ? `${esc(x.name)}’s branch` : 'Statistics'}</h1><p class="lead">${lead}</p>${tabs}${body}</div>`;
+}
+function overviewHTML(b){
+  const t = statsOf(b), home = esc(firstName(P(state.home))), who = p => `<button class="link" data-go="${esc(p.id)}">${esc(p.name)}</button>`, all = sec => `<button class="link" data-stsec="${sec}">See all</button>`;
+  const box = (title, a, n, none, sec) => `<div><h3>${title}${sec && a.length > n ? ` ${all(sec)}` : ''}</h3>${a.length ? bars(a.slice(0, n), Math.max(...a.map(e => e[1]))) : `<p class="missing">${none}</p>`}</div>`, kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`, shared = b ? t.ppl.filter(p => branchBits(p.id) !== 1 << b - 1).length : 0, line = statChains(b)[0];
+  const facts = [t.first && ['Earliest known ancestor', `${who(t.first)}, born ${around(t.first)}${byYear(t.first)}`], t.oldest && ['Longest life', `${who(t.oldest.p)}, ${t.oldest.a.approx ? 'about ' : ''}${t.oldest.a.y} years`], t.big && (t.big.husb || t.big.wife) && ['Most children', `${[t.big.husb, t.big.wife].filter(Boolean).map(id => who(P(id))).join(' and ')}, ${t.big.children.length}`],
+    line && ['Longest line', `${plural(line.runs[0].length, 'generation')}, ${who(P(line.runs[0][0]))} to ${who(P(line.runs[0].at(-1)))}`], (t.wf.length >= 5 || t.wm.length >= 5) && ['Usual age at marriage', [t.wf.length >= 5 && `women ${median(t.wf)}`, t.wm.length >= 5 && `men ${median(t.wm)}`].filter(Boolean).join(', ')], t.kids && ['Children per couple', `${t.kids.toFixed(1)} on average`]].filter(Boolean);
+  return `<div class="st-top">${t.anc.size ? `<figure>${miniFan(b, 440)}<figcaption>${b ? 'Known ancestors in this branch' : `${home}’s known ancestors`}, up to nine generations</figcaption></figure>` : ''}<div><div class="kpis">${kpi(t.ppl.length.toLocaleString(), b ? `people (${pct(t.ppl.length / D.people.size)})` : 'people')}${b ? kpi(t.anc.size.toLocaleString(), 'direct ancestors') : kpi(D.families.size.toLocaleString(), 'families')}${kpi(t.years || '—', 'years covered')}${kpi(t.life ? Math.round(t.life) : '—', 'average lifespan')}</div>
+      ${facts.length ? `<dl class="stf">${facts.map(([l, v]) => `<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl><p><button class="link" data-stsec="records">All records</button> · <button class="link" data-stsec="chains">Longest chains</button></p>` : ''}</div></div>${riverSVG(t.ppl, b)}
+    <div class="stgrid">${box('Most common surnames', t.sur, 10, 'None recorded.', 'surnames')}${box('Most common first names', t.giv, 10, 'None recorded.', 'given')}${box('Births by century', t.cent, 99, 'No birth dates.')}${box('Countries and regions', t.places, 8, 'No places.', 'places')}${t.jobs.length ? box('Occupations', t.jobs, 8, '', 'jobs') : ''}${t.anc.size ? `<div><h3>How far back ${b ? 'this branch' : `${home}’s ancestry`} is known</h3>${completenessHTML(t.pc)}</div>` : ''}</div>
     ${b ? '' : onThisDay()}${migrationSVG(t.ppl)}
     ${b ? `<div class="pa"><button class="btn sm" data-statsdo="tree">Show in the tree</button><button class="btn sm" data-statsdo="map">Show on the map</button></div>` : ''}
-    <p class="missing">${t.sex.map(([s, v]) => `${v.toLocaleString()} ${s === 'M' ? 'male' : s === 'F' ? 'female' : 'unknown'}`).join(' · ')}${!b && D.source ? ` · exported by ${esc(D.source)}` : ''}${!b && D.version ? ` · GEDCOM ${esc(D.version)}` : ''}</p></div>`, '', key);
+    <p class="missing">${t.sex.map(([s, v]) => `${v.toLocaleString()} ${s === 'M' ? 'male' : s === 'F' ? 'female' : 'unknown'}`).join(' · ')}${shared ? ` · ${shared.toLocaleString()} also belong to another branch` : ''}${!b && D.source ? ` · exported by ${esc(D.source)}` : ''}${!b && D.version ? ` · GEDCOM ${esc(D.version)}` : ''}</p>`;
 }
 function statsTable(got){
   const ts = got.map(x => statsOf(x.i)), none = '<span class="missing">–</span>', top = a => a.length ? esc(a[0][0]) : none, mid = a => a.length >= 5 ? median(a) : none;
   const rows = [['People', t => t.ppl.length.toLocaleString(), t => t.ppl.length], ['Direct ancestors', t => t.anc.size.toLocaleString(), t => t.anc.size], ['Generations back', t => t.back, t => t.back], ['Earliest known birth', t => t.first ? cap(around(t.first)) + byYear(t.first) : none], ['Average lifespan', t => t.life ? Math.round(t.life) : none, t => t.life], ['Women marry at', t => mid(t.wf)], ['Men marry at', t => mid(t.wm)], ['Children per couple', t => t.kids ? t.kids.toFixed(1) : none, t => t.kids], ['Top surname', t => top(t.sur)], ['Top given name', t => top(t.giv)], ['Main country or region', t => top(t.places)], ['Top occupation', t => top(t.jobs)]];
   return `<div class="stt"><table><thead><tr><td></td>${got.map(x => `<th scope="col"><button data-stats="${x.i}" style="--c:var(--b${x.i})">${miniFan(x.i, 110)}<i></i>${esc(x.name)}<small>${x.role}</small></button></th>`).join('')}</tr></thead><tbody>${rows.map(([l, f, n]) => { const max = n && Math.max(...ts.map(t => n(t) || 0)); return `<tr><th scope="row">${l}</th>${ts.map(t => `<td style="--c:var(--b${t.b})">${f(t)}${max ? `<u style="width:${((n(t) || 0) / max * 100).toFixed(0)}%"></u>` : ''}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div><p class="missing">A branch is one grandparent’s ancestors and everyone descended from them, so ${esc(firstName(P(state.home)))} and close family count in more than one. Ages at marriage are the middle value, shown where at least five are known.</p>`;
 }
-dlg.addEventListener('click', e => {
-  const t = e.target.closest('[data-stats]'); if (t){ const k = t.dataset.stats; showStats(k); $(`#dlgBody .sttabs [data-stats="${k}"]`)?.focus({preventScroll: true}); return; }
-  const d = e.target.closest('[data-statsdo]'); if (!d) return; const b = +state.dlg.split('\n')[1]; dlg.close(); d.dataset.statsdo === 'map' ? branchOnMap(b) : branchInTree(b);
+async function saveTable(k, b){
+  const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; }, cols = ST_TABLES[k].cols(), l = tRows(k, b);
+  if (await download(new Blob(['\ufeff' + [cols.map(c => c.label), ...l.map(x => cols.map(c => c.t(x)))].map(r => r.map(cell).join(',')).join('\r\n')], {type: 'text/csv'}), `${ST_SECS[k]}${b ? ` ${branchInfo()[b - 1].name}` : ''}.csv`)) toast(`Saved ${plural(l.length, ...ST_TABLES[k].what)}`);
+}
+pageEl.addEventListener('click', e => {
+  const g = state.page, b = e.target.closest('button'); if (g?.k !== 'stats' || !b) return; const d = b.dataset, again = s => pageEl.querySelector(s)?.focus({preventScroll: true});
+  if (d.stats){ showStats(d.stats); again(`.sttabs [data-stats="${d.stats}"]`); } else if (d.stsec){ showStats(g.tab === 'all' ? 0 : g.tab, d.stsec); again(`.tabs [data-stsec="${d.stsec}"]`); }
+  else if (d.statsdo) d.statsdo === 'map' ? branchOnMap(g.tab) : branchInTree(g.tab);
+  else if (d.stpath){ const [i, k] = d.stpath.split(':'), c = statChains(g.tab)[i], ids = c.runs[k]; showPath(ids, `${c.title}: ${P(ids[0]).name} to ${P(ids.at(-1)).name}`); }
+  else if (d.stsort){ const s = tState(g.key), c = ST_TABLES[g.key].cols().find(c => c.k === d.stsort); if (s.sort === c.k) s.dir = -s.dir; else { s.sort = c.k; s.dir = c.n && c.k !== 'born' && c.k !== 'a' ? -1 : 1; } const x = $('.stw').scrollLeft; drawTable(); $('.stw').scrollLeft = x; again(`[data-stsort="${c.k}"]`); }
+  else if (d.stmore != null){ tState(g.key).n += 200; drawTable(); } else if (d.stcsv != null) saveTable(g.key, g.tab);
+  else if (d.stclear != null){ Object.assign(tState(g.key), {q: '', from: '', to: '', pick: {}, n: 100}); refreshPage(); }
 });
+pageEl.addEventListener('input', e => { const g = state.page, d = e.target.dataset; if (g?.k !== 'stats' || !(d.stf || d.stp)) return; const s = tState(g.key); if (d.stf) s[d.stf] = e.target.value; else s.pick[d.stp] = e.target.value; s.n = 100; drawTable(); });
 function branchInTree(b){ const ids = ofBranch(D.people.keys(), b); step(() => { state.page = null; if (prefs.view !== 'tree') setView('tree'); if (state.root !== state.home) reroot(state.home); lightUp(ids, `${branchInfo()[b - 1].name}’s branch: ${plural(ids.length, 'person', 'people')}`, 400); }); }
 function branchOnMap(b){ openBrowse('map'); mp.pin = b; litCard(); mapSoon(); }
 function showKeys(){
   const k = (keys, what) => `<div>${keys.map(x => `<kbd>${x}</kbd>`).join('')}</div><div>${what}</div>`;
   openDialog(`<h2>Keyboard shortcuts</h2><div class="keys">
     ${k(['/'], 'Search')}${k(['Backspace'], 'Back to where you were')}${k(['H'], 'Overview: return to the home person')}${k(['Enter'], 'Start from the selected person')}${k(['V'], 'Both ways: ancestors and descendants of the selected person')}${k(['R'], 'Reset the tree')}${k(['↑'], 'Go to father')}${k(['⇧', '↑'], 'Go to mother')}${k(['↓'], 'Back down toward the home person, or to the first child')}
-    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4', '5', '6'], 'Tree, fan chart, timeline, pedigree, lights, map')}${k(['N'], 'Names on the map')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['Space'], 'Play or pause the family film in Lights')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
+    ${k(['←', '→'], 'Previous or next sibling')}${k(['1', '2', '3', '4', '5', '6'], 'Tree, fan chart, timeline, pedigree, lights, map')}${k(['7'], 'Statistics')}${k(['N'], 'Names on the map')}${k(['P'], 'Open or close the profile')}${k(['B'], 'Browse people, surnames, places and sources')}${k(['Space'], 'Play or pause the family film in Lights')}${k(['K'], 'Chain of hands')}${k(['L'], 'Direct lines')}${k(['A'], 'Ancestor list')}${k(['T'], 'Time travel')}${k(['M'], 'Minimap')}${k(['S'], 'Star the selected person')}${k(['E'], 'Download the view as an image')}${k(['Esc'], 'Clear a highlight')}
     ${k(['+', '−'], 'Zoom')}${k(['F'], 'Fit to screen')}${k(['C'], 'Center on person')}${k(['I'], 'Toggle details panel')}${k(['O'], 'Open a file')}
   </div><p class="missing" style="margin-top:18px">Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. Right-click anything for what you can do with it; Shift and right-click opens the browser’s own menu. The trail at the top leads back to the home person from anywhere.</p>`, '', 'keys');
 }
@@ -26160,7 +26331,7 @@ async function loadText(text, name, opts = {}){
   if (recalled?.exp && recalled.root === state.root){ const set = a => new Set((a || []).filter(id => D.people.has(id))); state.exp = {up: set(recalled.exp.up), down: set(recalled.exp.down), sib: set(recalled.exp.sib)}; }
   $('#fileName').textContent = name;
   $('#fileCount').textContent = `${D.people.size.toLocaleString()} people`;
-  for (const id of ['fileChip', 'browseBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'lensBox', 'trail']) $('#' + id).hidden = false;
+  for (const id of ['fileChip', 'browseBtn', 'statsBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'lensBox', 'trail']) $('#' + id).hidden = false;
   $('#welcome').hidden = true;
   lensCache = null; state.hl = null; state.tt = null;
   clearLayers();
@@ -26184,7 +26355,7 @@ function closeFile(){
   idb.del();
   state.hl = null; lensCache = null; clearLayers(); setTT(false);
   stage.classList.remove('dimmed'); rail.hidden = genHead.hidden = true;
-  for (const id of ['fileChip', 'browseBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'genTree', 'genFan', 'genTime', 'genPed', 'genFilm', 'filmHud', 'lensBox', 'legend', 'hlPill']) $('#' + id).hidden = true;
+  for (const id of ['fileChip', 'browseBtn', 'statsBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'genTree', 'genFan', 'genTime', 'genPed', 'genFilm', 'filmHud', 'lensBox', 'legend', 'hlPill']) $('#' + id).hidden = true;
   app.classList.add('no-panel');
   $('#welcome').hidden = false;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -26307,6 +26478,7 @@ document.addEventListener('keydown', e => {
     case '4': setView('ped'); break;
     case '5': setView('film'); break;
     case '6': if (!mapOn()) openBrowse('map'); break;
+    case '7': state.page?.k === 'stats' ? closePage() : showStats(); break;
     case 't': case 'T': if (prefs.view !== 'time' && prefs.view !== 'film') setTT(!state.tt); break;
   }
 });
@@ -27463,12 +27635,13 @@ function showAncestors(){
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
 const PAGE_TABS = {start: 'Highlights', patterns: 'Patterns', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources', file: 'The file'};
-const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'poster' ? 'poster' : g.k === 'cal' ? 'calendar' : g.k === 'dna' ? 'DNA' : g.k === 'notes' ? 'notebook' : g.k === 'meet' ? 'where lines meet' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'poster' ? 'poster' : g.k === 'cal' ? 'calendar' : g.k === 'dna' ? 'DNA' : g.k === 'notes' ? 'notebook' : g.k === 'meet' ? 'where lines meet' : g.k === 'stats' ? 'statistics' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
   app.classList.toggle('paged', !!g); pageEl.hidden = !g;
   $('#browseBtn').setAttribute('aria-pressed', g?.k === 'browse' && g.tab !== 'map');
+  $('#statsBtn').setAttribute('aria-pressed', g?.k === 'stats');
   app.classList.toggle('who', g?.k === 'person'); markViews();
   shownPage = g; shownData = D;
   if (!g){ if (changed) pageEl.innerHTML = ''; return; }
@@ -27479,7 +27652,7 @@ function syncPage(scroll = 0){
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
 const BACK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : g.k === 'meet' ? meetHTML() : browseHTML(g); if (g.k !== 'person') pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : g.k === 'meet' ? meetHTML() : g.k === 'stats' ? statsHTML(g.tab, g.key) : browseHTML(g); if (g.k !== 'person') pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
 pageEl.addEventListener('click', e => { if (e.target.closest('[data-navback]')) goBack(); });
@@ -27831,7 +28004,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers branches compare grandparents', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;

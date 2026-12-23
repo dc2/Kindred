@@ -34,7 +34,7 @@ export const run = async (what, {ev: ev0, shot, sleep}) => {
   console.log('load stress ms:', await ev(`(async () => { const s = __stress(); prefs.view = 'tree'; clearLayers(); const t = performance.now(); await loadText(s, 'stress.ged', {save: false}); return Math.round(performance.now() - t) + ' for ' + D.people.size; })()`));
   await go('stress', views);
   // pages: first visit builds the lists, later ones reuse them
-  for (const [n, x] of [['highlights', `openBrowse()`], ['people', `openBrowse('people')`], ['places', `openBrowse('places')`], ['places again', `openBrowse('surnames'); openBrowse('places')`], ['profile', `openProfile(D.home)`], ['search', `q.value = 'an'; showResults()`]])
+  for (const [n, x] of [['highlights', `openBrowse()`], ['people', `openBrowse('people')`], ['places', `openBrowse('places')`], ['places again', `openBrowse('surnames'); openBrowse('places')`], ['stats records', `showStats(0, 'records')`], ['stats chains', `showStats(0, 'chains')`], ['stats table', `showStats(0, 'people')`], ['profile', `openProfile(D.home)`], ['search', `q.value = 'an'; showResults()`]])
     console.log(`stress page ${n}:`, await ev(`(() => { const t = performance.now(); ${x}; pageEl.getBoundingClientRect(); return Math.round(performance.now() - t) + ' ms'; })()`));
   await ev(`setView('film')`); await sleep(400);
   console.log('stress lights:', await ev(`(async () => { const fps = async f => { let n = 0; const s = performance.now(); while (performance.now() - s < 1000){ await new Promise(requestAnimationFrame); f(n++); } return n; };
