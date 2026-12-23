@@ -887,7 +887,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <span class="shown" id="tlOut"></span>
       </div>
       <div class="ctl ctl-gen" id="genTree" hidden>
-        <div class="seg" role="group" aria-label="How the tree looks"><button data-shape="tree" title="Everyone on a card">Cards</button><button data-shape="leaf" title="The tree as on the poster: ancestors as leaves, descendants as roots">Botanical</button></div>
+        <button class="tog" data-shape aria-pressed="false" title="Show the tree as on the poster: ancestors as leaves, descendants as roots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/></svg>Botanical</button>
         <button class="tog" data-both title="Put the selected person in the middle: ancestors above, descendants below (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 6V2.5M9.5 4.5 12 2l2.5 2.5M12 18v3.5M9.5 19.5 12 22l2.5-2.5"/></svg>Both ways</button>
         <button class="tog" id="resetBtn" title="Back to the depth Kindred chooses, with nothing opened or closed (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
         <div class="step"><label title="Generations of ancestors shown"><span class="lf">Ancestors</span><span class="ls" aria-hidden="true">↑</span></label><button data-depth="up:-1" aria-label="One generation fewer: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output data-depth-out="up"></output><button data-depth="up:1" aria-label="One generation more: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
@@ -911,7 +911,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <button class="tog" data-tt aria-pressed="false" aria-label="Time travel" title="Time travel: who was alive in a given year (T)">Time travel</button>
       </div>
       <div class="ctl ctl-gen" id="genFan" hidden>
-        <div class="seg leafonly" role="group" aria-label="How the tree looks"><button data-shape="tree" title="Everyone on a card">Cards</button><button data-shape="leaf" title="The tree as on the poster: ancestors as leaves, descendants as roots">Botanical</button></div>
+        <button class="tog leafonly" data-shape aria-pressed="true" title="Show the tree as on the poster: ancestors as leaves, descendants as roots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/></svg>Botanical</button>
         <button class="tog" data-both title="Put the selected person in the middle: ancestors above, descendants below (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 6V2.5M9.5 4.5 12 2l2.5 2.5M12 18v3.5M9.5 19.5 12 22l2.5-2.5"/></svg>Both ways</button>
         <div class="step" id="fanUpBox"><label title="Generations of ancestors shown"><span class="lf">Ancestors</span><span class="ls" aria-hidden="true">↑</span></label><button data-step="fanGens:-1" aria-label="One generation fewer: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanOut"></output><button data-step="fanGens:1" aria-label="One generation more: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <div class="step" id="fanDownBox"><label title="Generations of descendants shown"><span class="lf">Descendants</span><span class="ls" aria-hidden="true">↓</span></label><button data-step="fanDown:-1" aria-label="One generation fewer: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanDownOut"></output><button data-step="fanDown:1" aria-label="One generation more: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
@@ -25944,7 +25944,7 @@ function render(opts = {}){
   app.dataset.view = prefs.view;
   markViews();
   for (const [id, v] of [['genTree', 'tree'], ['genFan', 'fan'], ['genTime', 'time'], ['genPed', 'ped'], ['genFilm', 'film'], ['filmHud', 'film']]) $('#' + id).hidden = v === 'fan' ? !onFan() : prefs.view !== v;
-  for (const b of document.querySelectorAll('[data-shape]')) b.setAttribute('aria-selected', b.dataset.shape === prefs.view);
+  for (const b of document.querySelectorAll('[data-shape]')) b.setAttribute('aria-pressed', prefs.view === 'leaf');
   $('#lensSel').value = prefs.lens || 'default';
   for (const b of document.querySelectorAll('#spanSeg button')) b.setAttribute('aria-selected', +b.dataset.span === prefs.fanSpan);
   if (prefs.view === 'tree'){
@@ -25989,7 +25989,7 @@ const markViews = () => { for (const b of document.querySelectorAll('#viewSeg bu
 for (const b of document.querySelectorAll('#viewSeg [data-view]')) b.onclick = () => b.dataset.view === 'tree' ? openTree() : setView(b.dataset.view);
 // the tree comes back in the shape last chosen; whatever opens the tree to show something on it calls setView('tree') for the cards
 const openTree = () => setView(prefs.shape === 'leaf' ? 'leaf' : 'tree');
-for (const b of document.querySelectorAll('[data-shape]')) b.onclick = () => { if (b.dataset.shape === prefs.view) return; prefs.shape = b.dataset.shape; setView(prefs.shape); };
+for (const b of document.querySelectorAll('[data-shape]')) b.onclick = () => { prefs.shape = prefs.view === 'leaf' ? 'tree' : 'leaf'; setView(prefs.shape); };
 for (const b of document.querySelectorAll('[data-step]')) b.onclick = () => { const [k, x] = b.dataset.step.split(':'); if (k === 'fanGens') prefs.fanGens = clamp(fanDepth() + +x, 0, FAN_MAX); else { const v = clamp(fanDownDepth() + +x, 0, FAN_MAX); prefs.fanDown = v >= fanDownMax() ? 99 : v; } savePrefs(); render({refit: true}); };
 // the selected person in the middle, with ancestors on one side and descendants on the other
 function bothWays(pid = state.focus){

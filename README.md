@@ -20,7 +20,7 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 
 | View | What it is good for |
 | --- | --- |
-| **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. Switch to **Botanical** and it becomes the tree of the poster: ancestors as leaves, descendants as roots, to explore like any other view. |
+| **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. Switch on **Botanical** and it becomes the tree of the poster: ancestors as leaves, descendants as roots, to explore like any other view. |
 | **Fan chart** | Up to 20 generations in rings: ancestors above, coloured by grandparent line, and descendants below. **Generations** puts numbered bands with their birth years behind it. |
 | **Timeline** | Everyone's life as a bar, so you can see who lived at the same time. |
 | **Pedigree** | One column per generation, for following long lines far back. |
