@@ -52,7 +52,7 @@ TYPE    Fraunces for names and titles, Figtree for everything else
   --b3:light-dark(#b5623a,#c06f45);
   --b4:light-dark(#7a4a76,#93608f);
   --fanbase:light-dark(#ffffff,#0d1410);
-  --bark:light-dark(#7a6248,#8d7456);
+  --bark:light-dark(#80664b,#84694e); --bark-d:light-dark(#46331f,#33251a); --bark-l:light-dark(#b89a76,#b39570); --canopy:light-dark(#6f9b52,#4f8048); --soil:light-dark(#8a6a48,#6b4f35); --grass:light-dark(#7c9c57,#3f6a3c);
   --shadow:0 1px 2px rgb(10 30 20/.07),0 6px 18px -8px rgb(10 30 20/.25);
   --serif:'Fraunces',Georgia,'Times New Roman',serif;
   --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -180,11 +180,6 @@ a.btn{color:inherit;text-decoration:none}
 .fmore{fill:var(--line)}
 .fband{fill:color-mix(in oklab,var(--ink) 5%,transparent)}.fband.odd{fill:color-mix(in oklab,var(--ink) 1.5%,transparent)}.fring{fill:none;stroke:color-mix(in oklab,var(--ink) 20%,transparent);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .flab{pointer-events:none}.flab rect{fill:var(--card);stroke:var(--cardline);stroke-width:1}.flab text{font:600 13px var(--sans);fill:var(--ink)}.flab text.y{font-weight:400;font-size:11px;fill:var(--muted)}
-/* botanical tree: the same people on the fan's layer, as leaves and roots */
-.lb{fill:none;stroke:var(--bark);stroke-linecap:round}.lt{fill:var(--bark)}.lg{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}.lhit{fill:none;stroke:transparent;stroke-width:14;stroke-linecap:round}
-.leafy .fseg text{pointer-events:auto;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}.leafy .fseg text.y{fill:var(--muted);font-weight:400;opacity:1}
-.lfp{transition:filter .15s}.fseg:hover .lfp{filter:brightness(1.15) saturate(1.2)}.fseg:hover .lb{stroke:color-mix(in oklab,var(--bark) 60%,var(--brand-ink))}.leafy .fseg.sel .lfp{fill:var(--brand-ink)!important}.leafy .fseg.sel text{fill:var(--brand-ink)}.leafy .fseg.sel .lb,.leafy .fseg.lin .lb{stroke:var(--brand-ink)}
-.lplate rect{fill:var(--brand);stroke:var(--bg);stroke-width:3}.leafy .lplate text,.leafy .lplate.sel text{fill:#fff;stroke:none}
 @container stage (max-width:1180px){#genFan .tog .lf{display:none}}
 [data-view=leaf] .fanonly,[data-view=fan] .leafonly{display:none!important}
 
@@ -24621,12 +24616,13 @@ function flushCam(){
   while (g < 14) g *= 2; // keep the dot grid airy when zoomed far out
   stage.style.backgroundSize = `${g}px ${g}px`;
   stage.style.backgroundPosition = `${cam.x}px ${cam.y}px`;
-  if (!D || (prefs.view !== 'tree' && prefs.view !== 'ped' && prefs.view !== 'film')) paintFrame();
+  if (!D || (prefs.view !== 'tree' && prefs.view !== 'ped' && prefs.view !== 'film' && prefs.view !== 'leaf')) paintFrame();
   if (!D) return;
   if (prefs.view === 'tree'){ syncCards(); drawTree(); }
   else if (prefs.view === 'ped') drawPed();
   else if (prefs.view === 'film') drawFilm();
   else if (prefs.view === 'time'){ syncBars(); updateAxis(); }
+  else if (prefs.view === 'leaf') drawLeaf();
   else cullFan();
   placeRail(); drawMinimap(); rememberSoon();
 }
@@ -24729,7 +24725,7 @@ const sexVar = p => `var(--${p.sex === 'M' ? 'm' : p.sex === 'F' ? 'f' : 'u'})`;
 function hitAt(e){
   if (!D || e.target.closest('.card,.ctl,.welcome,.hlpill,.rail,.genhead')) return null;
   const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-  return prefs.view === 'ped' ? hitPed(x, y) : prefs.view === 'film' ? hitFilm(x, y) : prefs.view === 'tree' && cam.k < FAR ? hitFar(x, y) : null;
+  return prefs.view === 'ped' ? hitPed(x, y) : prefs.view === 'leaf' ? hitLeaf(x, y) : prefs.view === 'film' ? hitFilm(x, y) : prefs.view === 'tree' && cam.k < FAR ? hitFar(x, y) : null;
 }
 let farClick = 0;
 stage.addEventListener('click', e => {
@@ -24738,7 +24734,8 @@ stage.addEventListener('click', e => {
   hideTip();
   if (prefs.view === 'tree') farClick = performance.now();
   if (prefs.view === 'ped'){ if (hit.pid === state.focus) setPanel(true); pedState.selFor = hit.pid; pedState.sel = hit.slot; applyCam(); }
-  select(hit.pid, {key: hit.key});
+  if (prefs.view === 'leaf' && hit.pid === state.focus){ markLeaf(hit.n); setPanel(true); return; }
+  select(hit.pid, {key: hit.key, slot: prefs.view === 'leaf' ? hit.n : undefined});
 });
 stage.addEventListener('dblclick', e => {
   if (e.target.closest('.card,.fseg,.ctl,.welcome,.rail,.genhead') || performance.now() - farClick < 700) return;
@@ -24749,12 +24746,12 @@ stage.addEventListener('dblclick', e => {
 });
 let hoverSlot = null;
 stage.addEventListener('pointermove', e => {
-  if ((prefs.view !== 'ped' && prefs.view !== 'film' && !(prefs.view === 'tree' && cam.k < FAR)) || (drag && dragDist > 4)) return;
+  if ((prefs.view !== 'ped' && prefs.view !== 'film' && prefs.view !== 'leaf' && !(prefs.view === 'tree' && cam.k < FAR)) || (drag && dragDist > 4)) return;
   const hit = hitAt(e);
   stage.style.cursor = hit ? 'pointer' : '';
-  if (prefs.view === 'ped' && hoverSlot !== hit){ hoverSlot = hit; applyCam(); }
+  if ((prefs.view === 'ped' || prefs.view === 'leaf') && hoverSlot !== hit){ hoverSlot = hit; applyCam(); }
   if (!hit){ if (!e.target.closest('.rail,.genhead')) hideTip(); return; }
-  showTip(e, personTip(P(hit.pid), hit.n ? relation(hit.n) : ''));
+  showTip(e, personTip(P(hit.pid), String(hit.n)[0] === 'd' ? descTip(hit.pid) : hit.n > 1 ? relation(hit.n) : ''));
 });
 stage.addEventListener('pointerleave', () => { stage.style.cursor = ''; hideTip(); if (hoverSlot){ hoverSlot = null; applyCam(); } });
 const personTip = (p, rel) => `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${rel ? `<span>${esc(rel)}</span>` : ''}${p.birth?.place ? `<span>${esc(p.birth.place)}</span>` : ''}`;
@@ -25445,7 +25442,8 @@ const fanDownDepth = () => clamp(prefs.fanDown ?? 99, prefs.fanGens < 1 ? 1 : 0,
 const fanDepth = () => Math.max(fanDownMax() ? 0 : 1, Math.min(prefs.fanGens, FAN_MAX, reach(state.root).g || 1));
 const fanFitted = () => prefs.fanFit ?? fanDepth() > 7;
 function renderFan(opts = {}){
-  const leafy = prefs.view === 'leaf', {html, bounds, pids, spots, both} = leafy ? leafSVG(state.root, fanDepth(), fanDownDepth()) : fanSVG(state.root, fanDepth(), prefs.fanSpan, null, fanFitted(), fanDownDepth()); $('#spanSeg').hidden = !!both; fanLayer.classList.toggle('leafy', leafy);
+  if (prefs.view === 'leaf') return renderLeaf(opts);
+  const {html, bounds, pids, spots, both} = fanSVG(state.root, fanDepth(), prefs.fanSpan, null, fanFitted(), fanDownDepth()); $('#spanSeg').hidden = both;
   fanLayer.innerHTML = html; fanPids = pids; marksAt = null;
   spots.forEach((s, i) => { s.el = fanLayer.children[i + 1]; s.on = true; }); fanSpots = spots; // child 0 holds <defs> and whatever lies behind the people
   lastBounds = bounds;
@@ -25455,6 +25453,7 @@ function renderFan(opts = {}){
 }
 // outline the selected ancestor and everyone between them and the centre
 function markFan(n){
+  if (prefs.view === 'leaf') return markLeaf(n);
   const segs = new Map([...fanLayer.querySelectorAll('.fseg[data-pid]')].map(g => [g.dataset.n, g])), of = id => { for (const [k, g] of segs) if (g.dataset.pid === id) return k; }, next = k => k[0] === 'd' ? fanUpOf.get(k) : k === '1' ? null : String(k >> 1);
   for (const g of segs.values()) g.classList.remove('sel', 'lin');
   n = n ? String(n) : of(state.focus); let first = true;
@@ -25967,7 +25966,7 @@ function render(opts = {}){
   applyCam();
 }
 function clearLayers(){
-  dropCards(); cardEls = new Map(); treeRows = new Map(); treeLinks = []; railRows = []; pedState = null; playFilm(false); fanLayer.innerHTML = ''; fanSpots = [];
+  dropCards(); cardEls = new Map(); treeRows = new Map(); treeLinks = []; railRows = []; pedState = leafNow = leafSel = leafPic = leafAll = null; playFilm(false); fanLayer.innerHTML = ''; fanSpots = [];
   tlLayer.innerHTML = ''; tlState = null; hoverSlot = null; stage.style.cursor = '';
   state.hover = null; hideScrub(); tlAxis.hidden = true;
   scheduleMinimap(); applyCam();
@@ -26015,7 +26014,7 @@ $('#zoomCtl').addEventListener('click', e => {
   else if (z === 'fit') fitView();
   else if (z === 'focus'){
     if (prefs.view === 'fan') fitView();
-    else if (prefs.view === 'leaf'){ const o = fanSpots.find(o => o.el.classList.contains('sel')) || fanSpots.find(o => o.el.dataset.pid === state.focus); if (o) animateCam(camFor(...(o.at || o), Math.max(cam.k, .9))); else fitView(); }
+    else if (prefs.view === 'leaf') leafSel && state.focus !== state.root ? animateCam(camFor(...leafSel.p, Math.max(cam.k, .9))) : fitView();
     else if (prefs.view === 'time') showBar(state.focus);
     else if (prefs.view === 'film') filmVisible(state.focus, true);
     else if (prefs.view === 'ped'){ const s = slotOf(state.focus) || pedState.top, k = Math.max(cam.k, .75); animateCam(camFor((s.g + .5) * PED.col, (s.y + s.rows / 2) * PED.row, k)); }
@@ -27452,7 +27451,7 @@ function showQuick(){
 /* =====================================================================
    Export — the current view as SVG or PNG
    ===================================================================== */
-const EXPORT_VARS = ['--bg', '--card', '--cardline', '--ink', '--muted', '--line', '--brand', '--brand-ink', '--m', '--f', '--u', '--b1', '--b2', '--b3', '--b4', '--fanbase', '--bark', '--raise', '--accent'];
+const EXPORT_VARS = ['--bg', '--card', '--cardline', '--ink', '--muted', '--line', '--brand', '--brand-ink', '--m', '--f', '--u', '--b1', '--b2', '--b3', '--b4', '--fanbase', '--bark', '--bark-d', '--bark-l', '--canopy', '--soil', '--grass', '--raise', '--accent'];
 const xml = new XMLSerializer();
 function exportCards(){
   const {W, H} = LAY, out = [], LZ = lens();
@@ -27494,7 +27493,7 @@ function exportSVG(){
     body = pedSVG();
   } else if (lights){
     body = lights.body;
-  } else if (onFan()) { for (const s of fanSpots){ s.on = true; s.el.style.display = ''; } sizeMarks(1); body = `<g class="${fanLayer.getAttribute('class') || ''}">${ser(fanLayer)}</g>`; applyCam(); }
+  } else if (onFan()) { for (const s of fanSpots){ s.on = true; s.el.style.display = ''; } sizeMarks(1); body = (prefs.view === 'leaf' ? leafSVG() : '') + ser(fanLayer); applyCam(); }
   else {
     syncBars(true); body = ser(tlLayer); tlState.drawn = null; applyCam();
     if (tlState) for (let yr = Math.ceil(tlState.y0 / 10) * 10; yr <= tlState.y1; yr += 10)
@@ -29330,16 +29329,17 @@ function posterSVG(id){
 // branches grow upwards, a leaf for every ancestor
 function posterTree({gens, G, slots, nameOf, short, lifeOf, pal, root, living}){
   const cx = 500, cy = 985, span = Math.PI * 1.12, shrink = .86, tot = (1 - shrink ** Math.max(1, G)) / (1 - shrink), rho = g => .1 + .9 * (1 - shrink ** g) / (1 - shrink) / tot, greens = ['#5f7f4a', '#7d9a55', '#47705a', '#93a35c', '#6c8f6b', '#a08d4a', '#587a3c', '#88a878'];
-  const pt = (t, r) => { const a = (t - .5) * span; return [cx + (G > 8 ? 400 : 345) * r * Math.sin(a), cy - (G > 8 ? 830 : 790) * r * Math.cos(a) * (.9 + .1 * Math.cos(a))]; }, wd = s => .7 + 1.45 * Math.sqrt(s.w), out = [], leaves = [], names = []; let named = 0;
-  const top = gens[0][0]; top.p = [cx, cy - 70]; const tw = wd(top) * 1.25;
-  out.push(`<path d="M${f1(cx - tw * 1.9)} ${cy + 118}C${f1(cx - tw * .7)} ${cy + 60} ${f1(cx - tw * .55)} ${cy} ${f1(cx - tw / 2)} ${cy - 72}L${f1(cx + tw / 2)} ${cy - 72}C${f1(cx + tw * .55)} ${cy} ${f1(cx + tw * .7)} ${cy + 60} ${f1(cx + tw * 1.9)} ${cy + 118}Z" fill="#7a6248"/><path d="M${cx - 190} ${cy + 118}H${cx + 190}" stroke="${pal.line}" stroke-width="1.4"/>`);
+  const pt = (t, r) => { const a = (t - .5) * span; return [cx + (G > 8 ? 400 : 345) * r * Math.sin(a), cy - (G > 8 ? 830 : 790) * r * Math.cos(a) * (.9 + .1 * Math.cos(a))]; }, wd = s => .9 + 1.7 * Math.sqrt(s.w), out = [], leaves = [], names = []; let named = 0;
+  const top = gens[0][0], rnd = seeded(5 + slots.length), tone = ['#7d6349', '#45321f', '#b59773']; top.p = [cx, cy - 70]; const tw = wd(top) * 1.5; top.wd = tw;
   for (const gen of gens.slice(1)) for (const s of gen){
-    s.p = pt(s.at, rho(s.g)); const k = s.kid.p, up = s.g === 1 ? [cx, cy - 130] : pt(s.kid.at, (rho(s.g) + rho(s.g - 1)) / 2), dn = pt(s.at, rho(s.g) - (rho(s.g) - rho(s.g - 1)) * .55);
-    out.push(`<path d="M${f1(k[0])} ${f1(k[1])}C${f1(up[0])} ${f1(up[1])} ${f1(dn[0])} ${f1(dn[1])} ${f1(s.p[0])} ${f1(s.p[1])}" fill="none" stroke="#7a6248" stroke-width="${f1(wd(s))}" stroke-linecap="round"/>`);
+    s.p = pt(s.at, rho(s.g)); s.wd = wd(s); const c = s.kid.p, up = s.g === 1 ? [cx, cy - 130] : pt(s.kid.at, (rho(s.g) + rho(s.g - 1)) / 2), dn = pt(s.at, rho(s.g) - (rho(s.g) - rho(s.g - 1)) * .55), w0 = Math.min(s.wd * 1.18, s.kid.wd * .94), x = up[0] - c[0], y = up[1] - c[1], l = Math.hypot(x, y) || 1, off = Math.sign(x * (s.p[1] - c[1]) - y * (s.p[0] - c[0])) * Math.max(0, s.kid.wd * .92 - w0) * .5, back = s.kid.wd * (s.g === 1 ? .9 : .5);
+    out.push(woodSVG(wood([c[0] - y / l * off - x / l * back, c[1] + x / l * off - y / l * back], [up[0] - y / l * off, up[1] + x / l * off], dn, s.p, w0, s.wd * .84, rnd), 1, tone));
   }
+  const foot = cy + 118, bole = []; for (const z of [-1, 1, -.55, .5]) bole.push(woodSVG(wood([cx + tw * .42 * z, foot - tw * .75], [cx + tw * .6 * z, foot - tw * .2], [cx + tw * 1.1 * z, foot - 2], [cx + tw * 1.75 * z, foot + 3], tw * .5, 1.2, rnd, .1, true), 1, tone));
+  bole.push(woodSVG(wood([cx, foot + 2], [cx + tw * .05, foot - 70], [cx - tw * .06, foot - 130], top.p, tw * 1.25, tw * .74, rnd, .75, true), 1, tone), `<path d="M${cx - 190} ${foot}Q${cx} ${foot - 10} ${cx + 190} ${foot}Q${cx} ${foot + 12} ${cx - 190} ${foot}Z" fill="#93a35c" fill-opacity=".8"/>`); out.unshift(...bole);
   for (const s of slots){
     const [x, y] = s.p, k = pt(s.at, rho(s.g) - .02), an = Math.atan2(y - k[1], x - k[0]), room = (s.b - s.a) * span * 560 * rho(s.g), L = clamp(Math.min(34 - s.g * 1.9, 9 + room * .7), 5, 32), h = L * .3, col = greens[(branchOf(s) * 2 + (s.n & 1) + s.g) % 8], deg = f1(an * 180 / Math.PI);
-    leaves.push(`<path transform="translate(${f1(x)} ${f1(y)}) rotate(${deg})" d="M0 0C${f1(L * .3)} ${f1(-h)} ${f1(L * .7)} ${f1(-h)} ${f1(L)} 0C${f1(L * .7)} ${f1(h)} ${f1(L * .3)} ${f1(h)} 0 0Z" fill="${col}" fill-opacity="${living.has(s.pid) ? .45 : .92}"/>`);
+    leaves.push(`<g fill-opacity="${living.has(s.pid) ? .45 : .95}">${leafletSVG(leafShape(x, y, an, L, (s.n & 1 ? 1 : -1) * .07), col, L < 12)}</g>`);
     const flip = Math.cos(an) < 0, end = s.fa || s.mo, space = s.g < G ? Math.hypot(...[0, 1].map(i => pt(s.at, rho(s.g + 1))[i] - s.p[i])) - L * .6 : 130, wall = ((Math.cos(an) < 0 ? x - 50 : 950 - x) / Math.max(.05, Math.abs(Math.cos(an)))) - L - 6, roof = (Math.sin(an) < 0 ? (y - 50) / Math.max(.05, -Math.sin(an)) : 999) - L - 6, most = Math.min(space, wall, roof); let t = nameOf(s); if (!t) continue; let fs = clamp(room * .62, 0, 15.5 - s.g * .75);
     if (textW(t, `600 ${fs}px Figtree`) > most) t = short(s); const tl = textW(t, `600 ${fs}px Figtree`); if (tl > most) fs *= Math.max(0, most) / tl; if (fs < 4.2) continue; named++;
     const yr = lifeOf(s), y2 = yr && fs > 7 && room > fs * 2.6; names.push(`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${flip ? f1(+deg + 180) : deg})" text-anchor="${flip ? 'end' : 'start'}" style="paint-order:stroke;stroke:${pal.bg};stroke-width:${f1(fs * .28)}px;stroke-linejoin:round;fill:${pal.ink}"><text x="${flip ? f1(-L - 3) : f1(L + 3)}" y="${f1(y2 ? fs * .02 : fs * .35)}" style="font:600 ${f1(fs)}px Figtree,sans-serif">${esc(t)}</text>${y2 ? `<text x="${flip ? f1(-L - 3) : f1(L + 3)}" y="${f1(fs * .98)}" style="font:400 ${f1(fs * .74)}px Figtree,sans-serif;fill:${pal.soft}">${esc(yr)}</text>` : ''}</g>`);
@@ -29816,44 +29816,159 @@ pageEl.addEventListener('click', e => { const b = e.target.closest('[data-meetin
 
 /* =====================================================================
    Botanical tree: the tree of the poster to walk around in. Ancestors are leaves, descendants grow down as roots.
-   It draws on the fan's layer with the fan's markup (.fseg, data-pid, data-n), so selecting, highlights, time travel and menus are the same
+   leafPlan() works out every shape once, as path data in plain colours: the canvas draws it (leafPaint), exports write it as SVG (leafSVG).
    ===================================================================== */
-const LEAF_GREENS = ['#5f7f4a', '#7d9a55', '#47705a', '#93a35c', '#6c8f6b', '#a08d4a', '#587a3c', '#88a878'], ROOT_TONES = ['#a9794f', '#b98a55', '#94694a', '#c09a62'];
-function leafSVG(root, G, Gd){
-  const all = G ? posterSlots(root, G) : [[{...slotTree(root, 0).top, w: 1, at: .5}]], top = all[0][0], up = all.slice(1).flat(), depth = all.length - 1, {top: dtop, all: down} = descSegs(root, Gd), dd = Math.max(0, ...down.map(s => s.g)), L = lens();
+const LEAF_GREENS = ['#5f8a45', '#83a350', '#3f7a58', '#9aa84f', '#5c9468', '#b09a45', '#4d7d35', '#7fae6a'], ROOT_TONES = ['#b07d50', '#c4935a', '#98693f', '#c9a566'];
+const smooth = pts => { let d = ''; for (let i = 1; i < pts.length - 1; i++) d += `Q${f1(pts[i][0])} ${f1(pts[i][1])} ${f1((pts[i][0] + pts[i + 1][0]) / 2)} ${f1((pts[i][1] + pts[i + 1][1]) / 2)}`; const e = pts.at(-1); return d + `L${f1(e[0])} ${f1(e[1])}`; };
+const curve = pts => `M${f1(pts[0][0])} ${f1(pts[0][1])}` + smooth(pts), ribbon = (a, b) => curve(a) + `L${f1(b.at(-1)[0])} ${f1(b.at(-1)[1])}` + smooth([...b].reverse()) + 'Z';
+/* A piece of wood along a cubic, w0 wide at the start and w1 at the end: outline, shadow away from the light (upper left), a lit edge, grain and knots */
+function wood(p, c1, c2, q, w0, w1, rnd, flare = .18, flat = false){ // flat: cut straight at the start
+  const N = clamp(Math.round((Math.hypot(c1[0] - p[0], c1[1] - p[1]) + Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) + Math.hypot(q[0] - c2[0], q[1] - c2[1])) / 13), 5, 22), rough = w0 > 4 ? .07 : 0, mid = [];
+  for (let i = 0; i <= N; i++){
+    const t = i / N, u = 1 - t, xy = [0, 1].map(j => u * u * u * p[j] + 3 * u * u * t * c1[j] + 3 * u * t * t * c2[j] + t * t * t * q[j]), d = [0, 1].map(j => u * u * (c1[j] - p[j]) + 2 * u * t * (c2[j] - c1[j]) + t * t * (q[j] - c2[j])), l = Math.hypot(...d) || 1;
+    const h = (w0 + (w1 - w0) * t ** .8 + w0 * flare * u ** 5) / 2, e = i && i < N ? 1 : 0; mid.push({x: xy[0], y: xy[1], nx: -d[1] / l, ny: d[0] / l, a: h * (1 + e * rough * (rnd() * 2 - 1)), b: h * (1 + e * rough * (rnd() * 2 - 1)), h});
+  }
+  const at = (m, f) => [m.x + m.nx * (f > 0 ? m.a : m.b) * f, m.y + m.ny * (f > 0 ? m.a : m.b) * f], along = f => mid.map(m => at(m, f)), strip = (f, g) => ribbon(mid.map((m, i) => at(m, g + (f - g) * Math.min(1, i / 4))), along(g)), m = mid[N >> 1], dark = m.nx * .5 + m.ny * .85 > 0 ? 1 : -1, r = f1(mid[N].h);
+  const L = along(1), R = along(-1), r0 = f1(mid[0].h), body = curve(L) + `A${r} ${r} 0 0 0 ${f1(R[N][0])} ${f1(R[N][1])}` + smooth([...R].reverse()) + (flat ? 'Z' : `A${r0} ${r0} 0 0 0 ${f1(L[0][0])} ${f1(L[0][1])}Z`), big = Math.max(w0, w1), out = {body, mid, w: big, line: curve(mid.map(m => [m.x, m.y]))};
+  if (big > 2.4){ out.shade = strip(dark * .98, dark * .3); out.lit = strip(-dark * .82, -dark * .45); }
+  if (big > 5){
+    let g = '', k = ''; const n = clamp(Math.round(big / 2.6), 2, 26);
+    for (let i = 0; i < n; i++){ const f = -.86 + 1.72 * (i + rnd() * .8) / n, a = Math.floor(rnd() * N * .5), b = Math.min(N, a + 3 + Math.floor(rnd() * N)); if (b - a > 1) g += curve(mid.slice(a, b + 1).map(m => at(m, clamp(f + (rnd() - .5) * .16, -.93, .93)))); }
+    if (big > 15) for (let i = 0; i < Math.min(3, big / 18); i++){ const j = 1 + Math.floor(rnd() * (N - 2)), m = mid[j], f = (rnd() - .5) * .9, [x, y] = at(m, f), s = m.h * (.13 + rnd() * .1), an = f1(Math.atan2(m.nx, -m.ny) * 180 / Math.PI); for (const z of [1, .5]) k += `M${f1(x - m.ny * s * 1.9 * z)} ${f1(y + m.nx * s * 1.9 * z)}A${f1(s * 1.9 * z)} ${f1(s * z)} ${an} 1 0 ${f1(x + m.ny * s * 1.9 * z)} ${f1(y - m.nx * s * 1.9 * z)}A${f1(s * 1.9 * z)} ${f1(s * z)} ${an} 1 0 ${f1(x - m.ny * s * 1.9 * z)} ${f1(y + m.nx * s * 1.9 * z)}`; }
+    out.grain = g + k;
+  }
+  return out;
+}
+/* A leaf with a slight bend, its darker half, and its veins */
+function leafShape(x, y, an, len, bend = .08){
+  const c = Math.cos(an), s = Math.sin(an), M = (u, v) => { const X = u * len, Y = (v + bend * 4 * u * (1 - u)) * len; return `${f1(x + X * c - Y * s)} ${f1(y + X * s + Y * c)}`; }, up = `C${M(.16, -.3)} ${M(.62, -.34)} ${M(1, 0)}`, low = `C${M(.62, .34)} ${M(.16, .3)} ${M(0, 0)}`, rib = `C${M(.3, 0)} ${M(.7, 0)}`;
+  return {body: `M${M(0, 0)}${up}${low}Z`, half: `M${M(0, 0)}${rib} ${M(1, 0)}${low}Z`, veins: `M${M(-.12, 0)}L${M(0, 0)}${rib} ${M(.94, 0)}` + [.22, .42, .62].map(u => `M${M(u, 0)}L${M(u + .17, -.15 + u * .06)}M${M(u, 0)}L${M(u + .17, .15 - u * .06)}`).join('')};
+}
+let leafNow = null, leafSel = null, leafMemo = null;
+function leafPlan(root, G, Gd){
+  if (leafMemo && leafMemo.D === D && leafMemo.key === root + G + '/' + Gd) return leafMemo;
+  const all = G ? posterSlots(root, G) : [[{...slotTree(root, 0).top, w: 1, at: .5}]], top = all[0][0], up = all.slice(1).flat(), depth = all.length - 1, {top: dtop, all: down} = descSegs(root, Gd), dd = Math.max(0, ...down.map(s => s.g)), rnd = seeded(11 + up.length);
   // each half is as large as its names need: room along the edge for the ends, and for every generation on the way out
   const half = (n, gens, span) => { const q = .95, tot = gens ? (1 - q ** gens) / (1 - q) : 1; return {span, rho: g => g ? .09 + .91 * (1 - q ** g) / (1 - q) / tot : 0, R: gens ? clamp(Math.max(gens * 116 + 90, n * 15 / span), 260, 14000) : 0}; };
   const tips = up.filter(s => !s.fa && !s.mo), U = half(tips.length, depth, Math.PI * 1.1), W = half(dtop.w, dd, Math.PI * .92);
   if (up.length) U.R = clamp(Math.max(U.R, ...tips.map(s => 10 / ((s.b - s.a) * U.span * U.rho(s.g)))), 260, Math.max(U.R * 1.8, 700));
   dtop.a = 0; dtop.b = 1; for (const s of [dtop, ...down]){ let t = s.a; for (const c of s.kids){ c.a = t; t += (s.b - s.a) * c.w / s.w; c.b = t; } s.at = (s.a + s.b) / 2; } // eldest on the left
-  const size = clamp(U.R / 700, .55, 3.2), thick = w => (.9 + 1.5 * Math.sqrt(w)) * Math.min(size, 1.7), trunk = Math.max(thick(top.w), thick(dtop.w), 7) * 1.2, hi = up.length ? 150 * Math.max(.75, Math.min(size, 1.6)) : 60, base = [0, -hi];
-  const pu = (t, g) => { const a = (t - .5) * U.span, r = U.R * U.rho(g); return [r * .98 * Math.sin(a), -hi - r * .92 * Math.cos(a) * (.9 + .1 * Math.cos(a))]; }, pd = (t, g) => { const a = (t - .5) * W.span, r = W.R * W.rho(g); return [r * 1.08 * Math.sin(a), 44 + r * .8 * Math.cos(a)]; };
-  const pids = new Set([root]), spots = [], parts = [], b = {x1: -200, x2: 200, y1: -hi - 40, y2: 90}; fanUpOf = new Map(down.map(s => [s.n, s.up.n || '1'])); top.p = base; dtop.p = [0, 20];
+  const size = clamp(U.R / 700, .6, 3), thick = w => (1.2 + 2.2 * w ** .6) * Math.min(size, 1.7), trunk = Math.max(up.length ? thick(top.w) * 1.5 : 0, thick(dtop.w) * 1.2, 18), hi = up.length ? Math.max(150 * Math.max(.75, Math.min(size, 1.6)), trunk * 2.4) : 80, ground = 52, base = [0, -hi];
+  const pu = (t, g) => { const a = (t - .5) * U.span, r = U.R * U.rho(g); return [r * .98 * Math.sin(a), -hi - r * .92 * Math.cos(a) * (.9 + .1 * Math.cos(a))]; }, pd = (t, g) => { const a = (t - .5) * W.span, r = W.R * W.rho(g); return [r * 1.08 * Math.sin(a), ground + 12 + r * .8 * Math.cos(a)]; };
+  const b = {x1: -220, x2: 220, y1: -hi - 60, y2: 110}, items = [], of = new Map(); fanUpOf = new Map(down.map(s => [s.n, s.up.n || '1']));
+  top.p = base; top.wd = trunk; dtop.p = [0, ground - 6]; dtop.wd = trunk * .9;
   const add = (s, at, H, G0) => {
-    const p = P(s.pid), below = !!s.down, kid = below ? s.up : s.kid, k = kid.p, g = s.g, q = at(s.at, g), dg = f => at(kid.at + (s.at - kid.at) * f[0], g - 1 + f[1]); s.p = q;
-    const c1 = g === 1 ? [0, below ? 60 : -hi - H.R * H.rho(1) * .45] : dg([0, .5]), c2 = dg([1, .45]), an = Math.atan2(q[1] - c2[1], q[0] - c2[0]), deg = f1(an * 180 / Math.PI), room = (s.b - s.a) * H.span * H.R * H.rho(g), len = clamp(8 + room * .5, 9, 36), lh = len * .3, d = `M${f1(k[0])} ${f1(k[1])}C${f1(c1[0])} ${f1(c1[1])} ${f1(c2[0])} ${f1(c2[1])} ${f1(q[0])} ${f1(q[1])}`;
-    const lc = L.color(p), tone = below ? ROOT_TONES[s.col % 4] : LEAF_GREENS[(branchOf(s) * 2 + (s.n & 1) + g) % 8], fill = lc || (L.keyOf ? 'color-mix(in oklab,var(--u) 40%,var(--bg))' : tone), open = below ? s.kids.length : s.fa || s.mo, more = below ? g === Gd && hasChildren(p) : g === G && hasParents(p);
-    const nx = open ? at(s.at, g + 1) : null, space = nx ? Math.hypot(nx[0] - q[0], nx[1] - q[1]) - len - 8 : 170, flip = Math.cos(an) < 0, sur = surnameOf(p), full = p.name, short = [firstName(p), sur].filter(Boolean).join(' '), yr = lifespan(p);
-    let fs = clamp(room * .6, 6.5, 14.5), t = full; if (textW(t, `600 ${fs}px Figtree`) > space) t = short; const wide = textW(t, `600 ${fs}px Figtree`); if (wide > space) fs *= Math.max(0, space) / wide; if (fs < 6){ fs = 6; t = fitText(short, `600 6px ${FF}`, Math.max(0, space)); }
-    const two = yr && room > fs * 2.3 && fs > 7, x = flip ? -len - 5 : len + 5, label = t ? `<g transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${flip ? f1(+deg + 180) : deg})" text-anchor="${flip ? 'end' : 'start'}"><text x="${f1(x)}" y="${f1(two ? 0 : fs * .35)}" style="font-size:${f1(fs)}px;stroke-width:${f1(fs * .3)}px">${esc(t)}</text>${two ? `<text class="y" x="${f1(x)}" y="${f1(fs * .95)}" style="font-size:${f1(fs * .78)}px;stroke-width:${f1(fs * .25)}px">${esc(yr)}</text>` : ''}</g>` : '';
-    const leaf = below ? `<ellipse class="lfp" transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${deg})" cx="${f1(len * .36)}" rx="${f1(len * .36)}" ry="${f1(len * .25)}" style="fill:${fill}"/>` : `<path class="lfp" transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${deg})" d="M0 0C${f1(len * .3)} ${f1(-lh)} ${f1(len * .7)} ${f1(-lh)} ${f1(len)} 0C${f1(len * .7)} ${f1(lh)} ${f1(len * .3)} ${f1(lh)} 0 0Z" style="fill:${fill}"/>`;
-    const bud = more ? `<circle class="fmore" cx="${f1(q[0] + Math.cos(an) * -5)}" cy="${f1(q[1] + Math.sin(an) * -5)}" r="3"/>` : '', far = len + (t ? Math.min(space, textW(t, `600 ${fs}px Figtree`)) : 0) + 14, ex = q[0] + Math.cos(an) * far, ey = q[1] + Math.sin(an) * far;
-    b.x1 = Math.min(b.x1, q[0], ex); b.x2 = Math.max(b.x2, q[0], ex); b.y1 = Math.min(b.y1, q[1], ey); b.y2 = Math.max(b.y2, q[1], ey); pids.add(s.pid);
-    const spot = [(k[0] + ex) / 2, (k[1] + ey) / 2, Math.max(Math.hypot(ex - k[0], ey - k[1]), Math.hypot(q[0] - k[0], q[1] - k[1])) / 2 + 60]; spot.at = q;
-    parts.push([g, spot, `<g class="fseg" data-pid="${esc(s.pid)}" data-n="${s.n}"><path class="lhit" d="${d}"/><path class="lb" d="${d}" stroke-width="${f1(thick(s.w))}"/>${leaf}${bud}${label}</g>`]);
+    const p = P(s.pid), below = !!s.down, kid = below ? s.up : s.kid, g = s.g, q = at(s.at, g), dg = f => at(kid.at + (s.at - kid.at) * f[0], g - 1 + f[1]); s.p = q; s.wd = thick(s.w);
+    const c1 = g === 1 ? below ? [0, ground + 50] : [0, -hi - H.R * H.rho(1) * .45] : dg([0, .5]), c2 = dg([1, .45]), an = Math.atan2(q[1] - c2[1], q[0] - c2[0]), room = (s.b - s.a) * H.span * H.R * H.rho(g), len = clamp(9 + room * .55, 11, 38);
+    // a branch leaves its limb on the side it grows to
+    const w0 = Math.min(s.wd * 1.18, kid.wd * .94), tx = c1[0] - kid.p[0], ty = c1[1] - kid.p[1], tl = Math.hypot(tx, ty) || 1, side = Math.sign(tx * (q[1] - kid.p[1]) - ty * (q[0] - kid.p[0])), off = side * Math.max(0, kid.wd * .92 - w0) * .5, back = kid.wd * (g === 1 ? .9 : .5), k = [kid.p[0] - ty / tl * off - tx / tl * back, kid.p[1] + tx / tl * off - ty / tl * back];
+    const w = wood(k, [c1[0] - ty / tl * off, c1[1] + tx / tl * off], c2, q, w0, s.wd * .84, rnd), next = below ? s.kids.length : (s.fa ? 1 : 0) + (s.mo ? 1 : 0), more = below ? g === Gd && hasChildren(p) : g === G0 && hasParents(p);
+    const lone = next === 1, turn = lone ? (s.n % 2 || q[0] < 0 ? 1 : -1) * .62 : 0, a2 = an + turn, start = next ? s.wd * .3 : 0, lx = q[0] + Math.cos(a2) * start, ly = q[1] + Math.sin(a2) * start, nx = next ? at(s.at, g + 1) : null, space = nx ? Math.hypot(nx[0] - q[0], nx[1] - q[1]) - len - start - 8 : 170;
+    const flip = Math.cos(a2) < 0, sur = surnameOf(p), short = [firstName(p), sur].filter(Boolean).join(' '), yr = lifespan(p);
+    let fs = clamp(room * .6, 6.5, 14.5), t = p.name; if (textW(t, `600 ${fs}px Figtree`) > space) t = short; const wide = textW(t, `600 ${fs}px Figtree`); if (wide > space) fs *= Math.max(0, space) / wide; if (fs < 6){ fs = 6; t = fitText(short, `600 6px ${FF}`, Math.max(0, space)); } fs = Math.floor(fs * 4) / 4;
+    const two = !!yr && !!t && room > fs * 2.3 && fs > 7, tw = t ? Math.max(textW(t, `600 ${fs}px Figtree`), two ? textW(yr, `400 ${fs * .78}px Figtree`) : 0) : 0, far = len + 5 + tw, ex = lx + Math.cos(a2) * far, ey = ly + Math.sin(a2) * far;
+    const leaves = below ? [] : [leafShape(lx, ly, a2, len, (s.n % 2 ? 1 : -1) * .07)]; if (!below && !next) for (const z of [1, -1]) leaves.push(leafShape(q[0] - Math.cos(an) * len * .3, q[1] - Math.sin(an) * len * .3, an + z * .95, len * .5, z * .1)); // whoever ends a line gets a small spray
+    const bulb = below ? {x: q[0] + Math.cos(a2) * len * .32, y: q[1] + Math.sin(a2) * len * .32, rx: len * .36, ry: len * .25, an: a2} : null;
+    const m = 16 + s.wd, xs = [k[0], q[0], ex, c1[0], c2[0]], ys = [k[1], q[1], ey, c1[1], c2[1]], it = {pid: s.pid, n: below ? s.n : s.n, g, s, below, up: below ? s.up.n : s.kid.n, p: q, w, leaves, bulb, more, lx, ly, a: a2, flip, len, t, fs, yr: two ? yr : '', tw, tip: !next, room, tone: below ? ROOT_TONES[s.col % 4] : LEAF_GREENS[(branchOf(s) * 2 + (s.n & 1) + g) % 8], x1: Math.min(...xs) - m, x2: Math.max(...xs) + m, y1: Math.min(...ys) - m, y2: Math.max(...ys) + m};
+    b.x1 = Math.min(b.x1, q[0], ex); b.x2 = Math.max(b.x2, q[0], ex); b.y1 = Math.min(b.y1, q[1], ey); b.y2 = Math.max(b.y2, q[1], ey); items.push(it); of.set(String(it.n), it);
   };
   for (const s of up) add(s, pu, U, G); for (const s of down) add(s, pd, W, Gd);
-  parts.sort((x, y) => y[0] - x[0]); // the far ones first, so that the leaves nearer to the trunk lie on top
-  const w = trunk / 2, ground = 52, p = P(root), nm = fitText(p.name, '600 17px Fraunces, Georgia', 300), life = lifespan(p), pw = Math.max(110, textW(nm, '600 17px Fraunces'), textW(life, `500 12px Figtree`)) + 34;
-  const stem = `<path class="lg" d="M${f1(-w * 6 - 120)} ${ground}H${f1(w * 6 + 120)}"/><path class="lt" d="M${f1(-w * 3)} ${ground}C${f1(-w * 1.3)} ${ground - 30} ${f1(-w)} ${f1(-hi * .35)} ${f1(-w * .85)} ${f1(-hi)}L${f1(w * .85)} ${f1(-hi)}C${f1(w)} ${f1(-hi * .35)} ${f1(w * 1.3)} ${ground - 30} ${f1(w * 3)} ${ground}Z"/>`;
-  const grid = prefs.fanGrid ? leafGrid(pu, pd, depth, dd) : {back: '', front: ''}, plate = `<g class="fseg lplate" data-pid="${esc(root)}" data-n="1"><rect x="${f1(-pw / 2)}" y="-14" width="${f1(pw)}" height="${life ? 48 : 34}" rx="12"/><text x="0" y="8" text-anchor="middle" style="font:600 17px var(--serif)">${esc(nm)}</text>${life ? `<text x="0" y="25" text-anchor="middle" style="font:500 12px var(--sans);opacity:.85">${esc(life)}</text>` : ''}</g>`;
-  const mid = [0, 10, pw]; mid.at = [0, 10]; spots.push(...parts.map(x => x[1]), mid);
-  return {html: `<g>${grid.back}${stem}</g>${parts.map(x => x[2]).join('')}${plate}${grid.front}`, pids, spots, both: false, bounds: {x1: b.x1 - 10, x2: b.x2 + 10, y1: b.y1 - 10, y2: b.y2 + 10}};
+  items.sort((x, y) => x.g - y.g); // every branch starts inside the thicker one it leaves and lies on top of it
+  const bole = [wood([0, ground + 6], [trunk * .05, ground - hi * .4], [-trunk * .06, -hi * .5], base, trunk * 1.25, trunk * .74, rnd, .75, true)], feet = [-1, 1, -.55, .5].map(z => wood([trunk * .42 * z, ground - trunk * .75], [trunk * .6 * z, ground - trunk * .2], [trunk * 1.1 * z, ground - 2], [trunk * 1.75 * z, ground + 5 + 4 * Math.abs(z)], trunk * .5, 1.5, rnd, .1, true));
+  const gw = Math.max(210, trunk * 5), gy = x => ground - 9 * (1 - (x / gw) ** 2); let blades = ''; for (let i = 0; i < 90; i++){ const x = (rnd() * 2 - 1) * gw * .96, y = gy(x) + rnd() * 9, h = 5 + rnd() * 9; blades += `M${f1(x)} ${f1(y)}Q${f1(x + rnd() * 2 - 1)} ${f1(y - h * .6)} ${f1(x + (rnd() - .5) * 9)} ${f1(y - h)}`; }
+  const p = P(root), nm = fitText(p.name, '600 17px Fraunces, Georgia', 300), life = lifespan(p), pw = Math.max(110, textW(nm, '600 17px Fraunces'), textW(life, `500 12px Figtree`)) + 34;
+  const blobs = up.filter(s => s.g > 1 || depth < 3).map(s => { const r = clamp((s.b - s.a) * U.span * U.R * U.rho(s.g) * 1.7, 80, 260); return [s.p[0], s.p[1], r]; });
+  return leafMemo = {D, key: root + G + '/' + Gd, root, items, of, pu, pd, depth, dd, bole: [...feet, ...bole], grass: `M${-gw} ${ground}Q0 ${ground - 18} ${gw} ${ground}Q0 ${ground + 20} ${-gw} ${ground}Z`, blades, ground, blobs, soil: {rx: Math.max(gw * 1.15, dd ? W.R * 1.25 : 0), ry: dd ? W.R * 1.05 : 60}, plate: {nm, life, w: pw, h: life ? 48 : 34, sc: clamp(trunk / 55, 1, 3)}, pids: new Set([root, ...items.map(i => i.pid)]), bounds: {x1: b.x1 - 14, x2: b.x2 + 14, y1: b.y1 - 14, y2: b.y2 + 14}};
 }
-// the generations here: a line through all the leaves of one, with its number and years at the left end
-function leafGrid(pu, pd, G, Gd){
-  let back = '', front = ''; const line = (at, g, n) => { const pts = Array.from({length: 61}, (_, i) => at(i / 60, g)); back += `<path class="fring" d="M${pts.map(q => q.map(f1).join(' ')).join('L')}"/>`; const [x, y] = at(-.03, g); front += genMark(x, y, n); };
-  for (let g = 1; g <= G; g++) line(pu, g, g); for (let g = 1; g <= Gd; g++) line(pd, g, -g); return {back, front};
+const leafFill = it => { const L = lens(); return L.keyOf ? L.color(P(it.pid)) || 'var(--u)' : it.tone; };
+const leafLine = n => { const l = [], pl = leafNow; for (let it = pl?.of.get(String(n)); it; it = pl.of.get(String(it.up))) l.push(it); return l; };
+// everything but selection and pointer; z: pixels per unit, box: the part to draw
+function leafPaint(c, pl, z, [bx1, by1, bx2, by2]){
+  const bark = rc('var(--bark)'), dark = rc('var(--bark-d)'), lit = rc('var(--bark-l)'), bg = rc('var(--bg)'), ink = rc('var(--ink)'), muted = rc('var(--muted)'), P2 = (o, k) => o['_' + k] ??= new Path2D(o[k]), quiet = state.hl ? .4 : 1;
+  const glow = (col, x, y, rx, ry, a) => { c.globalAlpha = a; c.drawImage(leafGlow(col), x - rx, y - ry, 2 * rx, 2 * ry); };
+  const paintWood = (w, a) => {
+    c.globalAlpha = a; const px = w.w * z; if (px < 1.6){ c.strokeStyle = bark; c.lineWidth = Math.max(w.w * .8, .5 / z); c.stroke(P2(w, 'line')); return; }
+    c.fillStyle = bark; c.fill(P2(w, 'body')); if (px < 3 || !w.shade) return; c.globalAlpha = a * .5; c.fillStyle = dark; c.fill(P2(w, 'shade')); c.globalAlpha = a * .55; c.fillStyle = lit; c.fill(P2(w, 'lit'));
+    if (px > 9 && w.grain){ c.globalAlpha = a * .55; c.strokeStyle = dark; c.lineWidth = Math.max(.7, .6 / z); c.stroke(P2(w, 'grain')); }
+  };
+  c.lineCap = c.lineJoin = 'round';
+  const inn = o => o.x2 > bx1 && o.x1 < bx2 && o.y2 > by1 && o.y1 < by2, seen = pl.items.filter(inn);
+  for (const [x, y, r] of pl.blobs) if (x + r > bx1 && x - r < bx2 && y + r > by1 && y - r < by2) glow('var(--canopy)', x, y, r, r * .9, .2 * quiet);
+  c.save(); c.beginPath(); c.rect(-1e5, pl.ground, 2e5, 1e5); c.clip(); glow('var(--soil)', 0, pl.ground, pl.soil.rx, pl.soil.ry, .5); c.restore();
+  if (prefs.fanGrid){ c.globalAlpha = .22; c.strokeStyle = ink; c.lineWidth = 1.1 / z; const line = (at, g) => { c.beginPath(); for (let i = 0; i <= 60; i++) c.lineTo(...at(i / 60, g)); c.stroke(); }; for (let g = 1; g <= pl.depth; g++) line(pl.pu, g); for (let g = 1; g <= pl.dd; g++) line(pl.pd, g); }
+  for (const it of seen) if (it.below) paintWood(it.w, nodeAlpha(it.pid));
+  c.globalAlpha = .9 * quiet; c.fillStyle = rc('var(--grass)'); c.fill(new Path2D(pl.grass));
+  for (const w of pl.bole) paintWood(w, state.hl && !state.hl.pids.has(pl.root) ? .4 : 1);
+  for (const it of seen) if (!it.below) paintWood(it.w, nodeAlpha(it.pid));
+  if (z > .25){ c.globalAlpha = quiet; c.strokeStyle = rc('var(--grass)'); c.lineWidth = 1.5; c.stroke(new Path2D(pl.blades)); }
+  for (const it of seen){
+    const a = nodeAlpha(it.pid), fill = rc(leafFill(it)), px = it.len * z; c.globalAlpha = a; c.fillStyle = fill;
+    if (it.bulb){ const u = it.bulb; c.beginPath(); c.ellipse(u.x, u.y, u.rx, u.ry, u.an, 0, 7); c.fill(); if (px > 6){ c.globalAlpha = a * .35; c.fillStyle = '#fff'; c.beginPath(); c.ellipse(u.x - u.rx * .1, u.y - u.ry * .35, u.rx * .55, u.ry * .28, u.an, 0, 7); c.fill(); } }
+    else for (const l of it.leaves){ c.globalAlpha = a; c.fillStyle = fill; c.fill(P2(l, 'body')); if (px < 5) continue; c.globalAlpha = a * .2; c.fillStyle = '#0c2410'; c.fill(P2(l, 'half')); if (px > 11){ c.globalAlpha = a * .5; c.strokeStyle = '#f2f7dc'; c.lineWidth = .7; c.stroke(P2(l, 'veins')); } }
+    if (it.more){ c.globalAlpha = a * .7; c.fillStyle = muted; c.beginPath(); c.arc(it.p[0] - Math.cos(it.a) * 6, it.p[1] - Math.sin(it.a) * 6, 2.4, 0, 7); c.fill(); }
+  }
+  c.textBaseline = 'alphabetic'; for (const it of seen) if (it.t && it.fs * z >= 4) leafText(c, it, nodeAlpha(it.pid), ink, muted, bg, z);
+  c.globalAlpha = 1;
+}
+function leafText(c, it, a, ink, muted, bg, z){
+  const x = it.flip ? -it.len - 5 : it.len + 5, y = it.yr ? 0 : it.fs * .35; c.save(); c.translate(it.lx, it.ly); c.rotate(it.flip ? it.a + Math.PI : it.a); c.textAlign = it.flip ? 'right' : 'left'; c.globalAlpha = a;
+  const put = (t, y, fs, w, col) => { c.font = `${w} ${fs}px ${FF}`; if (fs * z > 5){ c.strokeStyle = bg; c.lineWidth = fs * .3; c.strokeText(t, x, y); } c.fillStyle = col; c.fillText(t, x, y); };
+  put(it.t, y, it.fs, 600, ink); if (it.yr) put(it.yr, it.fs * .95, it.fs * .78, 400, muted); c.restore();
+}
+const glows = new Map();
+function leafGlow(v){ const col = rc(v); let g = glows.get(col); if (g) return g; g = document.createElement('canvas'); g.width = g.height = 128; const c = g.getContext('2d'), r = c.createRadialGradient(64, 64, 0, 64, 64, 64), t = a => `color-mix(in srgb,${col} ${a}%,transparent)`; r.addColorStop(0, rc(t(100))); r.addColorStop(.35, rc(t(66))); r.addColorStop(.7, rc(t(18))); r.addColorStop(1, rc(t(0))); c.fillStyle = r; c.fillRect(0, 0, 128, 128); glows.set(col, g); return g; }
+/* Moving costs one picture: the tree is drawn once for the window and a margin around it, and while the camera moves that picture is moved and stretched.
+   Once it rests, it is drawn again as sharp as the screen. A small picture of the whole tree fills what the other does not reach. */
+let leafPic = null, leafAll = null, leafRest = 0;
+function leafShot(old, pl, z, r, x1, y1, w, h){ const cv = old?.cv || document.createElement('canvas'); cv.width = Math.ceil(w * r); cv.height = Math.ceil(h * r); const c = cv.getContext('2d'); c.setTransform(z * r, 0, 0, z * r, -x1 * z * r, -y1 * z * r); leafPaint(c, pl, z, [x1, y1, x1 + w / z, y1 + h / z]); return {cv, z, r, x1, y1, w, h}; }
+function drawLeaf(){
+  const {w, h} = paintFrame(), pl = leafNow, k = cam.k; if (!pl) return; sizeMarks();
+  const r = under.width / w, look = [pl.key, prefs.lens, !!prefs.fanGrid, state.tt?.year, rc('var(--bg)'), r, w, h].join(), same = leafPic && leafPic.pl === pl && leafPic.hl === state.hl && leafPic.look === look, [vx1, vy1, vx2, vy2] = worldView(0);
+  const covers = o => vx1 >= o.x1 - .5 && vy1 >= o.y1 - .5 && vx2 <= o.x1 + o.w / o.z + .5 && vy2 <= o.y1 + o.h / o.z + .5, moving = !!camTo || !!pinch || performance.now() - leafRest < 110, zoomed = same && Math.abs(k / leafPic.z - 1) > 1e-6;
+  if (zoomed && !camTo && leafPic.goal !== k){ leafPic.goal = k; leafRest = performance.now(); setTimeout(applyCam, 120); }
+  const wait = same && zoomed && (moving || performance.now() - leafRest < 110) && leafPic.z / k < 4 && k / leafPic.z < 6;
+  if (!same || (!wait && (zoomed || !covers(leafPic)))){
+    const m = clamp((Math.sqrt(26e6 / (w * h * r * r)) - 1) / 2, .05, .4); leafPic = Object.assign(leafShot(leafPic, pl, k, r, vx1 - w * m / k, vy1 - h * m / k, w * (1 + 2 * m), h * (1 + 2 * m)), {pl, look, hl: state.hl});
+    if (!same) leafAll = null;
+  }
+  const put = o => { const f = k / o.z, x = o.x1 * k + cam.x, y = o.y1 * k + cam.y; ctx.drawImage(o.cv, f === 1 ? Math.round(x * r) / r : x, f === 1 ? Math.round(y * r) / r : y, o.cv.width / o.r * f, o.cv.height / o.r * f); return [x, y, o.w * f, o.h * f]; };
+  if (!covers(leafPic)){ if (!leafAll){ const b = pl.bounds, bw = b.x2 - b.x1 + 200, bh = b.y2 - b.y1 + 200, z = Math.min(1, 1600 / Math.max(bw, bh)); leafAll = leafShot(null, pl, z, 1, b.x1 - 100, b.y1 - 100, bw * z, bh * z); } put(leafAll); ctx.clearRect(leafPic.x1 * k + cam.x, leafPic.y1 * k + cam.y, leafPic.w * k / leafPic.z, leafPic.h * k / leafPic.z); }
+  put(leafPic);
+  // the way to the selected person and to whoever the pointer is on, over the wood so that the bark still shows
+  ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(k, k); ctx.lineCap = ctx.lineJoin = 'round'; const brand = rc('var(--brand-ink)'), P2 = (o, x) => o['_' + x] ??= new Path2D(o[x]);
+  const mark = (l, a) => { const all = new Path2D(); ctx.globalAlpha = a; ctx.fillStyle = ctx.strokeStyle = brand; for (const it of l) if (it.w.w * k < 2.6){ ctx.lineWidth = Math.max(it.w.w, 2.4 / k); ctx.stroke(P2(it.w, 'line')); } else all.addPath(P2(it.w, 'body')); ctx.fill(all); };
+  if (hoverSlot?.it && hoverSlot.it !== leafSel) mark(leafLine(hoverSlot.it.n), .28); if (leafSel) mark(leafLine(leafSel.n), .6);
+  for (const it of [hoverSlot?.it, leafSel]) if (it){ ctx.globalAlpha = 1; ctx.fillStyle = it === leafSel ? brand : rc(leafFill(it)); ctx.strokeStyle = rc('var(--bg)'); ctx.lineWidth = 2; if (it.bulb){ const u = it.bulb; ctx.beginPath(); ctx.ellipse(u.x, u.y, u.rx * 1.12, u.ry * 1.2, u.an, 0, 7); ctx.stroke(); ctx.fill(); } else for (const l of it.leaves){ ctx.stroke(P2(l, 'body')); ctx.fill(P2(l, 'body')); ctx.globalAlpha = .5; ctx.strokeStyle = '#f2f7dc'; ctx.lineWidth = .7; ctx.stroke(P2(l, 'veins')); ctx.globalAlpha = 1; ctx.strokeStyle = rc('var(--bg)'); ctx.lineWidth = 2; } if (it.t) leafText(ctx, it, 1, it === leafSel ? brand : rc('var(--ink)'), rc('var(--muted)'), rc('var(--bg)'), 9); }
+  const t = pl.plate, a = state.hl && !state.hl.pids.has(pl.root) ? .4 : 1; ctx.globalAlpha = a; ctx.translate(0, 34 - (t.h - 14) * t.sc); ctx.scale(t.sc, t.sc); ctx.beginPath(); ctx.roundRect(-t.w / 2, -14, t.w, t.h, 12); ctx.fillStyle = rc('var(--brand)'); ctx.fill(); ctx.strokeStyle = rc('var(--bg)'); ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.font = '600 17px Fraunces, Georgia, serif'; ctx.fillText(t.nm, 0, 8); if (t.life){ ctx.globalAlpha = a * .85; ctx.font = `500 12px ${FF}`; ctx.fillText(t.life, 0, 25); }
+  ctx.restore();
+}
+function hitLeaf(px, py){
+  const pl = leafNow; if (!pl) return null; const k = cam.k, x = (px - cam.x) / k, y = (py - cam.y) / k, t = pl.plate, pad = 5 / k; if (Math.abs(x) < t.w / 2 * t.sc && y < 34 && y > 34 - t.h * t.sc) return {pid: pl.root, n: 1};
+  let best = null, bd = Infinity;
+  for (const it of pl.items){
+    if (x < it.x1 || x > it.x2 || y < it.y1 || y > it.y2) continue;
+    const dx = x - it.lx, dy = y - it.ly, u = dx * Math.cos(it.a) + dy * Math.sin(it.a), v = Math.abs(dy * Math.cos(it.a) - dx * Math.sin(it.a)); let d = Infinity;
+    if (u > -pad && u < it.len + 5 + it.tw + pad && v < Math.max(it.fs * (it.yr ? 1.1 : .7), u < it.len ? it.len * .28 : 0) + pad / 2) d = v * .2 - 1;
+    else { let m = Infinity; for (let i = 1; i < it.w.mid.length; i++){ const a = it.w.mid[i - 1], b = it.w.mid[i], lx = b.x - a.x, ly = b.y - a.y, f = clamp(((x - a.x) * lx + (y - a.y) * ly) / (lx * lx + ly * ly || 1), 0, 1); m = Math.min(m, Math.hypot(x - a.x - lx * f, y - a.y - ly * f) - a.h); } if (m < pad) d = Math.max(0, m); }
+    if (d < bd){ bd = d; best = it; }
+  }
+  return best && (best.hit ??= {pid: best.pid, n: best.n, it: best});
+}
+function renderLeaf(opts){
+  const G = fanDepth(), Gd = fanDownDepth(); leafNow = leafPlan(state.root, G, Gd); fanPids = leafNow.pids; fanSpots = []; marksAt = null; hoverSlot = null; $('#spanSeg').hidden = false;
+  let marks = ''; if (prefs.fanGrid){ for (let g = 1; g <= leafNow.depth; g++) marks += genMark(...leafNow.pu(-.03, g), g); for (let g = 1; g <= leafNow.dd; g++) marks += genMark(...leafNow.pd(-.03, g), -g); } fanLayer.innerHTML = marks;
+  lastBounds = leafNow.bounds; if (opts.initial || opts.refit || opts.reroot || opts.fit) animateCam(fitBounds(lastBounds, 1.2), opts.initial ? 0 : MOVE);
+  renderLegend([...fanPids]); markLeaf(); applyHL(); applyTT();
+}
+function markLeaf(n){ const pl = leafNow; if (!pl) return; const first = id => pl.items.find(i => i.pid === id); leafSel = n && pl.of.get(String(n)) || (state.focus === state.root ? state.home !== state.root && first(state.home) : first(state.focus)) || null; applyCam(); }
+// the same as SVG, for exports
+const woodSVG = (w, a = 1, c = ['var(--bark)', 'var(--bark-d)', 'var(--bark-l)']) => `<g${a < 1 ? ` opacity="${a}"` : ''}><path d="${w.body}" style="fill:${c[0]}"/>${w.shade ? `<path d="${w.shade}" style="fill:${c[1]}" fill-opacity=".5"/><path d="${w.lit}" style="fill:${c[2]}" fill-opacity=".55"/>` : ''}${w.grain ? `<path d="${w.grain}" fill="none" style="stroke:${c[1]}" stroke-opacity=".55" stroke-width=".7" stroke-linecap="round"/>` : ''}</g>`;
+const leafletSVG = (l, fill, small) => `<path d="${l.body}" style="fill:${fill}"/><path d="${l.half}" fill="#0c2410" fill-opacity=".2"/>${small ? '' : `<path d="${l.veins}" fill="none" stroke="#f2f7dc" stroke-opacity=".5" stroke-width=".7" stroke-linecap="round"/>`}`;
+function leafSVG(){
+  const pl = leafNow, line = new Set(leafSel ? leafLine(leafSel.n) : []), glow = (id, v) => `<radialGradient id="${id}"><stop offset="0" style="stop-color:${v}"/><stop offset=".35" style="stop-color:${v}" stop-opacity=".66"/><stop offset=".7" style="stop-color:${v}" stop-opacity=".18"/><stop offset="1" style="stop-color:${v}" stop-opacity="0"/></radialGradient>`, brand = 'var(--brand-ink)';
+  const ring = (at, g) => `<path class="fring" d="M${Array.from({length: 61}, (_, i) => at(i / 60, g).map(f1).join(' ')).join('L')}"/>`, rings = prefs.fanGrid ? Array.from({length: pl.depth}, (_, i) => ring(pl.pu, i + 1)).join('') + Array.from({length: pl.dd}, (_, i) => ring(pl.pd, i + 1)).join('') : '', woods = below => pl.items.filter(i => i.below === below).map(i => woodSVG(i.w, nodeAlpha(i.pid))).join('') + `<path d="${pl.items.filter(i => i.below === below && line.has(i)).map(i => i.w.body).join('')}" style="fill:${brand}" fill-opacity=".6"/>`;
+  const heads = pl.items.map(i => { const fill = i === leafSel ? brand : leafFill(i), u = i.bulb, deg = f1(i.a * 180 / Math.PI), x = i.flip ? f1(-i.len - 5) : f1(i.len + 5), tx = (t, y, fs, st) => `<text x="${x}" y="${f1(y)}" style="font:${st};font-size:${f1(fs)}px;stroke-width:${f1(fs * .3)}px">${esc(t)}</text>`; return `<g opacity="${nodeAlpha(i.pid)}">${u ? `<ellipse transform="translate(${f1(u.x)} ${f1(u.y)}) rotate(${deg})" rx="${f1(u.rx)}" ry="${f1(u.ry)}" style="fill:${fill}"/>` : i.leaves.map(l => leafletSVG(l, fill)).join('')}${i.t ? `<g transform="translate(${f1(i.lx)} ${f1(i.ly)}) rotate(${i.flip ? f1(+deg + 180) : deg})" text-anchor="${i.flip ? 'end' : 'start'}" style="paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;fill:${i === leafSel ? brand : 'var(--ink)'}">${tx(i.t, i.yr ? 0 : i.fs * .35, i.fs, '600 10px var(--sans)')}${i.yr ? `<g style="fill:var(--muted)">${tx(i.yr, i.fs * .95, i.fs * .78, '400 10px var(--sans)')}</g>` : ''}</g>` : ''}</g>`; }).join('');
+  const t = pl.plate, s = pl.soil; return `<defs>${glow('lfCan', 'var(--canopy)')}${glow('lfSoil', 'var(--soil)')}<clipPath id="lfClip"><rect x="${f1(-s.rx)}" y="${pl.ground}" width="${f1(2 * s.rx)}" height="${f1(s.ry)}"/></clipPath></defs>${pl.blobs.map(([x, y, r]) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r)}" ry="${f1(r * .9)}" fill="url(#lfCan)" opacity=".2"/>`).join('')}<ellipse cx="0" cy="${pl.ground}" rx="${f1(s.rx)}" ry="${f1(s.ry)}" fill="url(#lfSoil)" opacity=".5" clip-path="url(#lfClip)"/>${rings}${woods(true)}<path d="${pl.grass}" style="fill:var(--grass)" opacity=".9"/>${pl.bole.map(w => woodSVG(w)).join('')}${woods(false)}<path d="${pl.blades}" fill="none" style="stroke:var(--grass)" stroke-width="1.5" stroke-linecap="round"/>${heads}<g transform="translate(0 ${f1(34 - (t.h - 14) * t.sc)}) scale(${f1(t.sc)})"><rect x="${f1(-t.w / 2)}" y="-14" width="${f1(t.w)}" height="${t.h}" rx="12" style="fill:var(--brand);stroke:var(--bg);stroke-width:3"/><text x="0" y="8" text-anchor="middle" style="font:600 17px var(--serif);fill:#fff">${esc(t.nm)}</text><text x="0" y="25" text-anchor="middle" style="font:500 12px var(--sans);fill:#fff" opacity=".85">${esc(t.life)}</text></g>`;
 }
 
 /* ---------- start ---------- */
