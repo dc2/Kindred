@@ -99,6 +99,7 @@ kbd{font:600 11px/1 var(--sans);padding:3px 6px;border:1px solid var(--cardline)
 .seg button{border:0;background:none;padding:0 14px;height:32px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600;white-space:nowrap}
 .seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--cardline);background:var(--card);cursor:pointer;font-weight:600;white-space:nowrap}
+a.btn{color:inherit;text-decoration:none}
 .btn:hover{border-color:var(--line)}
 .btn.icon{width:40px;padding:0}
 .btn.icon svg{width:19px;height:19px}
@@ -705,8 +706,8 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 /* ---------- context menu ---------- */
 .ctx{position:fixed;z-index:200;min-width:200px;max-width:min(320px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;padding:6px;background:var(--card);color:var(--ink);border:1px solid var(--cardline);border-radius:12px;box-shadow:var(--shadow);user-select:none;-webkit-user-select:none}
 .ctx-t{padding:6px 12px 8px}.ctx-t b{display:block;font-weight:600;overflow-wrap:anywhere}.ctx-t span{font-size:13px;color:var(--muted)}
-.ctx button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;padding:7px 12px;border:0;border-radius:8px;background:none;color:inherit;text-align:left;cursor:pointer;outline:none}.ctx button:focus{background:var(--raise);box-shadow:inset 0 0 0 1px var(--cardline)}.ctx button:disabled{opacity:.45;cursor:default}.ctx hr{border:0;border-top:1px solid var(--cardline);margin:5px 8px}
-@media (pointer:coarse){.ctx button{padding:10px 12px}}
+.ctx button,.ctx a{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;padding:7px 12px;border:0;border-radius:8px;background:none;color:inherit;text-align:left;text-decoration:none;cursor:pointer;outline:none}.ctx button:focus,.ctx a:focus{background:var(--raise);box-shadow:inset 0 0 0 1px var(--cardline)}.ctx button:disabled{opacity:.45;cursor:default}.ctx hr{border:0;border-top:1px solid var(--cardline);margin:5px 8px}
+@media (pointer:coarse){.ctx button,.ctx a{padding:10px 12px}}
 
 /* ---------- calendar, DNA, notebook ---------- */
 .kBIRT{--k:var(--brand-ink)}.kMARR{--k:var(--accent)}.kDEAT{--k:var(--u)}
@@ -27522,7 +27523,7 @@ function placePage(key){
   const up = []; for (let u = n.up; u; u = placeIndex().get(u).up) up.unshift(u);
   const kids = [...n.kids].map(k => placeIndex().get(k)).sort((a, b) => b.pids.size - a.pids.size), sur = countBy([...n.pids].map(id => P(id).surname)).slice(0, 10);
   const evs = n.evs.slice().sort((a, b) => (a.e.date?.sort ?? 9e9) - (b.e.date?.sort ?? 9e9));
-  return `${crumbTo('places', 'Places', up.map(u => ` › <button class="link" data-place="${esc(u)}">${esc(placeIndex().get(u).name)}</button>`).join(''))}<h1>${esc(n.name)}</h1><p class="lead">${plural(n.pids.size, 'person', 'people')} and ${plural(n.evs.length, 'event')}${yearsText(n.evs.map(x => x.e.date?.y)) ? `, ${yearsText(n.evs.map(x => x.e.date?.y))}` : ''}.</p>${n.evs.some(x => placeFix().fix.has(placeKey(x.e.place))) ? `<div class="pa"><button class="btn sm" data-map="l:${esc(key)}">Show on the map</button></div>` : ''}${histogram(n.evs.map(x => x.e.date?.y), 'event')}
+  return `${crumbTo('places', 'Places', up.map(u => ` › <button class="link" data-place="${esc(u)}">${esc(placeIndex().get(u).name)}</button>`).join(''))}<h1>${esc(n.name)}</h1><p class="lead">${plural(n.pids.size, 'person', 'people')} and ${plural(n.evs.length, 'event')}${yearsText(n.evs.map(x => x.e.date?.y)) ? `, ${yearsText(n.evs.map(x => x.e.date?.y))}` : ''}.</p>${n.evs.some(x => placeFix().fix.has(placeKey(x.e.place))) ? `<div class="pa"><button class="btn sm" data-map="l:${esc(key)}">Show on the map</button>${gmapsBtn(key)}</div>` : ''}${histogram(n.evs.map(x => x.e.date?.y), 'event')}
     ${kids.length ? `<h3>Within ${esc(n.name)}</h3><div class="tags">${kids.slice(0, 40).map(k => `<button data-place="${esc(k.key)}">${esc(k.name)} <i>${k.pids.size}</i></button>`).join('')}</div>` : ''}
     <h3>Families here</h3><div class="tags">${sur.map(([s, c]) => `<button data-sur="${esc(s)}">${esc(s)} <i>${c}</i></button>`).join('')}</div>
     <h3>What happened here</h3><div class="rows">${rowsHTML(evs, x => { const p = P(x.pid), q2 = x.pid2 && P(x.pid2); return `<button class="row ev-row s-${p.sex}" data-go="${esc(p.id)}"><span class="w">${esc(x.e.date?.text || 'undated')}</span><span class="a"><b>${esc(p.name)}${q2 ? ` and ${esc(q2.name)}` : ''}</b><small>${esc(x.e.label)}${x.e.value ? `: ${esc(x.e.value)}` : ''}</small></span><span class="b">${kids.length ? esc(placeParts(x.e.place)[0]) : ''}</span></button>`; })}</div>`;
@@ -28401,16 +28402,27 @@ function lookUp(parts){
   if (iso){ cs = cs.filter(o => o.iso === iso); if (st && st.iso !== 'GB'){ cs = cs.filter(o => get(o.state, 'state', iso).includes(st)); } return cs.length === 1 ? {o: cs[0]} : null; }
   cs.sort((a, b) => b.pop - a.pop); return n === 1 && cs.length && cs[0].pop >= 300 && (!cs[1] || cs[0].pop >= cs[1].pop * 5) ? {o: cs[0]} : null; // a bare "Hamburg", but not a bare "Springfield"
 }
+// Google Maps for a place: its own coordinates, or the name of a known town; null if only the region is known. A plain link, nothing is loaded before the click
+const gmapsURL = key => { const c = fileCoords().get(key), l = c ? null : lookUp(placeParts(key)); return c || (l && !l.area) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c ? c.join() : key) : null; };
+const gmapsBtn = key => { const u = gmapsURL(key); return u ? `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>` : ''; };
+// "Testdorf" and "Testdorf, St. Anna" with the same coordinates are one spot, under the shortest spelling. Names without a word in common stay apart, and so do a place and its own region
+function sameSpots(keys, own){
+  const at = new Map(), main = new Map(), words = k => { const ps = placeParts(k), w = s => norm(s).split(/[^\p{L}\p{N}]+/u).filter(x => x.length > 2); return {k, first: w(ps[0]), all: w(k).sort().join(' '), name: norm(ps[0])}; };
+  const alike = (a, b) => !a.k.endsWith(', ' + b.k) && !b.k.endsWith(', ' + a.k) && (a.name === b.name || a.all === b.all || a.first.some(x => b.first.includes(x)));
+  for (const o of keys.map(words).sort((a, b) => a.k.length - b.k.length)){ const c = own.get(o.k).join(), l = at.get(c) || at.set(c, []).get(c), g = l.find(g => g.every(x => !o.k.endsWith(', ' + x.k)) && g.some(x => alike(x, o))); if (g) g.push(o); else l.push([o]); main.set(o.k, (g || [o])[0].k); }
+  return main;
+}
 // every place of the file → where it goes on the map; how: 'file' (its own coordinates), 'name' (a town known by name), 'area' (only the region or country is known)
 const placeFix = () => memo('fix', () => {
   const idx = placeIndex(), own = fileCoords(), hit = new Map(), region = new Map(), fix = new Map(), lost = [], spots = new Map();
   for (const k of idx.keys()){ const c = own.get(k); if (c) hit.set(k, {lat: c[0], lon: c[1], how: 'file'}); else { const l = lookUp(placeParts(k)); if (l) hit.set(k, {lat: l.o.lat, lon: l.o.lon, how: l.area ? 'area' : 'name'}); } }
   const below = k => { const out = [], go = x => { for (const c of idx.get(x).kids){ const h = hit.get(c); if (h && h.how !== 'area') out.push(h); else go(c); } }; go(k); return out; };
   const areaOf = k => { if (region.has(k)) return region.get(k); let r = hit.get(k) || null; if (!r){ const b = below(k); if (b.length) r = {lat: b.reduce((s, x) => s + x.lat, 0) / b.length, lon: b.reduce((s, x) => s + x.lon, 0) / b.length}; } region.set(k, r); return r; };
-  for (const k of new Set(allEvents().map(x => x.e.place && placeKey(x.e.place)).filter(Boolean))){
+  const used = new Set(allEvents().map(x => x.e.place && placeKey(x.e.place)).filter(Boolean)), same = sameSpots([...used].filter(k => own.has(k)), own);
+  for (const k of used){
     let h = hit.get(k), at = k; if (!h){ if (idx.get(k).kids.size) h = areaOf(k); for (let u = idx.get(k).up; !h && u; u = idx.get(u).up){ h = areaOf(u); at = u; } if (h) h = {...h, how: 'area'}; }
     if (!h){ lost.push(k); continue; }
-    let s = spots.get(at); if (!s) spots.set(at, s = {key: at, name: idx.get(at).name, how: h.how, lat: h.lat, lon: h.lon, x: mercX(h.lon), y: mercY(h.lat), places: []});
+    at = same.get(at) ?? at; let s = spots.get(at); if (!s) spots.set(at, s = {key: at, name: idx.get(at).name, how: h.how, lat: h.lat, lon: h.lon, x: mercX(h.lon), y: mercY(h.lat), places: []});
     s.places.push(k); fix.set(k, s);
   }
   return {fix, lost, spots};
@@ -28441,7 +28453,7 @@ function mountMap(){ // after the page was drawn
   if (fresh){ mp.sel = mp.hover = null; } mp.D = D; mp.key = key; mp.ro?.disconnect(); mp.ro = new ResizeObserver(() => { mapSoon(); }); mp.ro.observe(cv);
   mapPick();
   if (fresh){
-    const old = viewMem.map, at = key?.startsWith('l:') && key.slice(2), its = at ? mp.items.filter(i => i.s.key === at || i.s.key.endsWith(', ' + at) || i.s.places.includes(at)) : mp.items;
+    const old = viewMem.map, at = key?.startsWith('l:') && key.slice(2), its = at ? mp.items.filter(i => i.s.key === at || i.s.key.endsWith(', ' + at) || i.s.places.includes(at) || (i.s.how === 'file' && i.s.places.some(k => k.endsWith(', ' + at)))) : mp.items;
     if (at && its.length === 1) mp.sel = {items: its}; showCard();
     if (key == null && old) mp.cam = {...old}; else mapFit(its.length ? its : mp.items, 0);
   } else showCard();
@@ -28554,7 +28566,8 @@ function showCard(){
   if (its.length > 1){ card.innerHTML = `${close}<h2>${plural(its.length, 'place')} close together</h2><div class="mapl">${its.map(i => `<button data-mapsel="${esc(i.s.key)}"><b>${i.s.how === 'area' ? 'Somewhere in ' : ''}${esc(i.s.name)}</b><span>${i.pids.size}</span></button>`).join('')}</div>`; return; }
   const {s, pids} = its[0], up = placeParts(s.key).slice(1).join(', '), ppl = [...pids].map(([id, st]) => ({p: P(id), st})).sort((a, b) => (a.st[0].t ?? 9e9) - (b.st[0].t ?? 9e9)), ys = yearsText(ppl.flatMap(x => x.st.map(e => e.y))), only = s.places.length === 1 && s.places[0] === s.key;
   const how = s.how === 'file' ? '' : s.how === 'name' ? 'Found by its name; the file has no coordinates for it.' : only ? 'Only the region or country is recorded.' : `Placed roughly: the file has no coordinates for ${listJoin(s.places.slice(0, 4).map(k => k === s.key ? 'the region itself' : placeParts(k)[0]).concat(s.places.length > 4 ? [`${s.places.length - 4} more`] : []))}.`;
-  card.innerHTML = `${close}<h2>${s.how === 'area' ? 'Somewhere in ' : ''}${esc(s.name)}</h2><p class="hint">${esc([up, plural(pids.size, 'person', 'people'), ys].filter(Boolean).join(' · '))}</p>${how ? `<p class="hint">${esc(how)}</p>` : ''}<div class="mapl">${ppl.slice(0, 60).map(({p, st}) => `<button data-go="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc([...new Set(st.map(e => e.e.label + (e.y ? ' ' + e.y : '')))].slice(0, 4).join(', '))}</small></button>`).join('')}</div>${ppl.length > 60 ? `<p class="hint">and ${(ppl.length - 60).toLocaleString()} more</p>` : ''}<button class="btn sm" data-place="${esc(s.key)}">All about ${esc(s.name)}</button>`;
+  const also = s.how === 'file' ? s.places.filter(k => k !== s.key) : [];
+  card.innerHTML = `${close}<h2>${s.how === 'area' ? 'Somewhere in ' : ''}${esc(s.name)}</h2><p class="hint">${esc([up, plural(pids.size, 'person', 'people'), ys].filter(Boolean).join(' · '))}</p>${how ? `<p class="hint">${esc(how)}</p>` : ''}${also.length ? `<p class="hint">Also recorded as ${also.slice(0, 8).map(k => `<button class="link" data-place="${esc(k)}">${esc(k)}</button>`).join(' · ')}${also.length > 8 ? ` and ${also.length - 8} more` : ''}</p>` : ''}<div class="mapl">${ppl.slice(0, 60).map(({p, st}) => `<button data-go="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc([...new Set(st.map(e => e.e.label + (e.y ? ' ' + e.y : '')))].slice(0, 4).join(', '))}</small></button>`).join('')}</div>${ppl.length > 60 ? `<p class="hint">and ${(ppl.length - 60).toLocaleString()} more</p>` : ''}<div class="pa"><button class="btn sm" data-place="${esc(s.key)}">All about ${esc(s.name)}</button>${s.how === 'area' ? '' : gmapsBtn(s.key)}</div>`;
   card.scrollTop = 0;
 }
 function mapSelect(q){ // a circle of several places opens up first, if that can separate them
@@ -28874,7 +28887,7 @@ function ctxPerson(pid, key){
 }
 function ctxPlace(key){
   const n = placeIndex().get(key), it = [['Everyone in this place', () => openBrowse('places', key)]]; if (n && n.evs.some(x => placeFix().fix.has(placeKey(x.e.place)))) it.push(['Show on the map', () => openBrowse('map', 'l:' + key)]);
-  it.push('-', ['Copy place name', () => copyText(key), {stay: true}]); return {title: placeParts(key)[0] || key, sub: placeParts(key).slice(1).join(', '), it};
+  const g = gmapsURL(key); if (g) it.push(['Open in Google Maps', null, {href: g}]); it.push('-', ['Copy place name', () => copyText(key), {stay: true}]); return {title: placeParts(key)[0] || key, sub: placeParts(key).slice(1).join(', '), it};
 }
 const ctxSurname = s => { const ps = surnameIndex().get(s) || []; return {title: s, sub: plural(ps.length, 'person', 'people'), it: [['Open surname page', () => openBrowse('surnames', s)], [`Highlight in the ${cxView()}`, () => step(() => { state.page = null; state.hl = {pids: new Set(ps.map(p => p.id)), pairs: null, label: `${s}: ${plural(ps.length, 'person', 'people')}`}; applyHL(); })], '-', ['Copy surname', () => copyText(s), {stay: true}]]}; };
 const ctxSource = id => { const t = sourceIndex().get(id)?.title || id; return {title: t, sub: 'Source', it: [['Open source page', () => openBrowse('sources', id)], '-', ['Copy title', () => copyText(t), {stay: true}]]}; };
@@ -28920,10 +28933,10 @@ function ctxFor(e, t){
 function closeCtx(back){ if (cx.hidden) return; cx.hidden = true; if (back) cxBack?.focus?.({preventScroll: true}); cxBack = null; }
 function openCtx(m, x, y){
   cxRun = []; const tidy = m.it.filter((a, i, l) => a !== '-' || (i && i < l.length - 1 && l[i - 1] !== '-')); // no lines at the ends or twice
-  cx.innerHTML = (m.title ? `<div class="ctx-t"><b>${esc(m.title)}</b>${m.sub ? `<span>${esc(m.sub)}</span>` : ''}</div>` : '') + tidy.map(a => { if (a === '-') return '<hr>'; const [l, fn, o = {}] = a; cxRun.push([fn, o]); return `<button role="menuitem" data-cx="${cxRun.length - 1}"${o.off ? ' disabled' : ''}><span>${esc(l)}</span>${o.k ? `<kbd>${esc(o.k)}</kbd>` : ''}</button>`; }).join('');
+  cx.innerHTML = (m.title ? `<div class="ctx-t"><b>${esc(m.title)}</b>${m.sub ? `<span>${esc(m.sub)}</span>` : ''}</div>` : '') + tidy.map(a => { if (a === '-') return '<hr>'; const [l, fn, o = {}] = a; cxRun.push([fn, o]); if (o.href) return `<a role="menuitem" data-cx="${cxRun.length - 1}" href="${esc(o.href)}" target="_blank" rel="noopener noreferrer"><span>${esc(l)}</span></a>`; return `<button role="menuitem" data-cx="${cxRun.length - 1}"${o.off ? ' disabled' : ''}><span>${esc(l)}</span>${o.k ? `<kbd>${esc(o.k)}</kbd>` : ''}</button>`; }).join('');
   cxBack = document.activeElement; (dlg.open ? dlg : document.body).append(cx); cx.hidden = false; cx.style.maxHeight = innerHeight - 16 + 'px'; cx.style.left = cx.style.top = '0px';
   const r = cx.getBoundingClientRect(), px = clamp(x + r.width + 8 > innerWidth ? x - r.width : x, 8, Math.max(8, innerWidth - r.width - 8)), py = clamp(y + r.height + 8 > innerHeight ? y - r.height : y, 8, Math.max(8, innerHeight - r.height - 8)); cx.style.left = px - r.left + 'px'; cx.style.top = py - r.top + 'px'; cx.scrollTop = 0;
-  cx.querySelector('button:not([disabled])')?.focus({preventScroll: true});
+  cx.querySelector('a,button:not([disabled])')?.focus({preventScroll: true});
 }
 document.addEventListener('contextmenu', e => {
   if (e.shiftKey && performance.now() - cxKey > 600) return; // Shift and right click still reaches the browser's own menu
@@ -28937,12 +28950,12 @@ document.addEventListener('contextmenu', e => {
   openCtx(m, x, y);
 });
 document.addEventListener('keydown', e => { if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) cxKey = performance.now(); }, true);
-cx.addEventListener('click', e => { const b = e.target.closest('[data-cx]'); if (!b) return; e.stopPropagation(); const [fn, o] = cxRun[+b.dataset.cx]; closeCtx(true); if (dlg.open && !o.stay) dlg.close(); fn(); });
+cx.addEventListener('click', e => { const b = e.target.closest('[data-cx]'); if (!b) return; const [fn, o] = cxRun[+b.dataset.cx]; if (o.href){ closeCtx(true); return; } e.stopPropagation(); closeCtx(true); if (dlg.open && !o.stay) dlg.close(); fn(); });
 cx.addEventListener('keydown', e => {
-  e.stopPropagation(); const all = [...cx.querySelectorAll('button:not([disabled])')], i = all.indexOf(document.activeElement), to = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1}[e.key];
-  if (to != null){ e.preventDefault(); all[(to + all.length) % all.length]?.focus(); } else if (e.key === 'Escape' || e.key === 'Tab'){ e.preventDefault(); closeCtx(true); }
+  e.stopPropagation(); const all = [...cx.querySelectorAll('a,button:not([disabled])')], i = all.indexOf(document.activeElement), to = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1}[e.key];
+  if (to != null){ e.preventDefault(); all[(to + all.length) % all.length]?.focus(); } else if (e.key === 'Escape' || e.key === 'Tab'){ e.preventDefault(); closeCtx(true); } else if (e.key === ' ' && document.activeElement.matches('.ctx a')){ e.preventDefault(); document.activeElement.click(); }
 });
-cx.addEventListener('pointermove', e => { const b = e.target.closest('button:not([disabled])'); if (b && b !== document.activeElement) b.focus({preventScroll: true}); });
+cx.addEventListener('pointermove', e => { const b = e.target.closest('a,button:not([disabled])'); if (b && b !== document.activeElement) b.focus({preventScroll: true}); });
 document.addEventListener('pointerdown', e => { // a click elsewhere only closes the menu
   if (cx.hidden || cx.contains(e.target)) return; closeCtx(); if (e.button) return; e.preventDefault(); e.stopPropagation();
   const eat = c => { c.preventDefault(); c.stopPropagation(); }; document.addEventListener('click', eat, {capture: true, once: true}); setTimeout(() => document.removeEventListener('click', eat, true), 500);
