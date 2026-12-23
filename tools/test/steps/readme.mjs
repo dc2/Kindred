@@ -9,5 +9,6 @@ export default async ({ev: ev0, shot, sleep, send}) => {
   await ev(`openBrowse()`); await sleep(300); await shot('browse');
   await ev(`openDay(em.id)`); await sleep(300); await shot('day'); await ev(`openPoster(state.home)`); await sleep(700); await shot('poster');  await ev(`openCal(6)`); await sleep(200); await shot('calendar'); await ev(`openDNA(state.home, 'x')`); await sleep(200); await shot('dna');
   await ev(`openBrowse('map')`); await sleep(400); await shot('map');
+  await ev(`openMeets()`); await sleep(400); await shot('meet');
   await ev(`closePage(); setPanel(false); setView('film')`); await sleep(400); await ev(`filmYear(1880)`); await sleep(300); await shot('lights');
 };

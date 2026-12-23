@@ -698,7 +698,12 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .mapcard{position:absolute;top:14px;right:14px;width:320px;max-height:calc(100% - 200px);overflow:auto;padding:18px;background:var(--card);border:1px solid var(--cardline);border-radius:14px;box-shadow:var(--shadow)}.mapcard h2{padding-right:44px;overflow-wrap:anywhere}.mapcard .hint{margin:6px 0 0}.mapcard .x{position:absolute;top:12px;right:12px;width:34px;height:34px}
 .brs{display:grid;gap:2px;margin:10px -8px 6px;max-width:520px}.brs button{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:0 9px;padding:5px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.brs button:hover{background:var(--raise)}.brs i,.mapleg i{width:10px;height:10px;border-radius:50%;background:var(--c)}.brs b{font-weight:600;overflow-wrap:anywhere}.brs small{color:var(--muted);font-weight:400;font-size:13px}.brs span{color:var(--muted);font-variant-numeric:tabular-nums}.brs u{grid-column:2/-1;height:4px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--c) 0 0) 0/var(--w) 100% no-repeat var(--raise)}.mapcard h3{margin:14px 0 0;font:600 13px var(--sans);color:var(--muted)}
 .mapleg{display:inline-flex;flex-wrap:wrap;gap:2px 12px}.mapleg span,.mapleg button{display:inline-flex;align-items:center;gap:5px}.mapleg button{pointer-events:auto;border:0;padding:1px 5px;margin:0 -5px;border-radius:6px;background:none;font-size:inherit;cursor:pointer}.mapleg button:hover{color:var(--ink)}.mapleg button[aria-pressed=true]{color:var(--ink);background:color-mix(in oklab,var(--c) 28%,transparent)}
-#mapSay{display:block;font-size:13.5px;color:var(--ink)}#mapSay .link{margin-left:10px;font-size:13px}#mapSay i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--c)}
+#mapSay{display:block;font-size:13.5px;color:var(--ink)}.mt{cursor:pointer}.mt path{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.mt path.h{stroke:var(--card);stroke-width:10}.mt path.t{stroke-width:3;stroke-dasharray:7 8}.mt circle{fill:var(--c);stroke:var(--card);stroke-width:2.5}.mt text{fill:#fff;font-family:var(--sans);font-weight:700;pointer-events:none}.mt.off{opacity:.25}.mt.on path:not(.h,.t){stroke-width:7}.ctl .tog i{font-style:normal;font-weight:500;opacity:.8}
+.mt-f{margin:10px 0 34px}.mt-f svg:has(.mt:hover) .mt:not(:hover){opacity:.12}.mt-f svg{display:block;width:100%;max-height:78vh}.mt-f .thin path{fill:none;stroke-width:1.2;opacity:.45}.mt-f figcaption{max-width:70ch;margin:10px auto 0;font-size:13.5px;color:var(--muted)}
+.mt-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:18px;margin:14px 0 34px}.mt-c{padding:18px;border:1px solid var(--cardline);border-top:4px solid var(--c);border-radius:14px;background:var(--card);scroll-margin-top:80px;min-width:0}.mt-c h3{display:flex;gap:10px;margin:0 0 6px;font:600 18px/1.3 var(--serif);color:var(--ink)}.mt-c h3 b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/24px var(--sans);text-align:center}.mt-c>p{margin:0 0 14px;font-size:14.5px}.mt-d{white-space:nowrap;font-weight:600}.mt-d i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--c)}
+.mt-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-bottom:14px}.mt-g>.mt-t{grid-column:1/-1;display:flex;justify-content:center;gap:10px}.mt-t .fc{flex:0 1 calc(50% - 5px);min-width:0}.mt-g>u{grid-column:1/-1;height:16px;margin:0 calc(25% - 5px);border:3px solid var(--c);border-bottom:0;border-radius:12px 12px 0 0;margin-top:8px}.mt-g>u.z{border:3px solid var(--c);border-top:0;border-radius:0 0 12px 12px;margin-top:0;margin-bottom:8px}.mt-g>div:not(.mt-t){display:flex;flex-direction:column;gap:12px;align-items:stretch;background:linear-gradient(var(--c),var(--c)) 50% 0/3px 100% no-repeat}.mt-g>div:not(.mt-t) .hint{margin:auto;background:var(--card)}.mt-g .fc{width:100%;background:var(--card)}
+.mt-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 50px;gap:14px;padding:10px 0;border-bottom:1px solid var(--cardline)}.mt-r small{display:block;color:var(--muted)}.mt-r span{text-align:right;color:var(--muted)}.mt-n{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:7px 26px;font-variant-numeric:tabular-nums}.mt-n span{color:var(--muted)}.mt-n b{font-weight:600}
+#mapSay .link{margin-left:10px;font-size:13px}#mapSay i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--c)}
 .mapcard .off{opacity:.32}.mapcard.lit .mapl span{color:var(--c);font-weight:600}.brs button.on{background:color-mix(in oklab,var(--c) 16%,transparent)}.brs u{transition:background-size .12s}
 .mapl{margin:12px -8px}.mapl button{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.mapl button:hover{background:var(--raise)}.mapl b{flex:1;font-weight:600;overflow-wrap:anywhere}.mapl span{color:var(--muted)}.mapl small{flex-basis:100%;font-size:13px;color:var(--muted)}
 @media (max-width:720px){.mapcard{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:45%}.mapyr{flex:1 1 180px}.mapbar .mapyr input{width:100%;min-width:0}.mapbar,.mapfld:has(.mapcard:not([hidden])) .mapbar{left:8px;top:8px;max-width:calc(100% - 16px)}.mapfld:has(.mapcard:not([hidden])) .ctl-zoom{display:none}}
@@ -794,6 +799,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
             <button data-act="lines" role="menuitem" data-need="file">Direct lines <kbd>L</kbd></button>
             <button data-act="list" role="menuitem" data-need="file">Ancestor list <kbd>A</kbd></button>
             <button data-act="chain" role="menuitem" data-need="file">Chain of hands <kbd>K</kbd></button>
+            <button data-act="meet" role="menuitem" data-need="file">Where lines meet</button>
           </div>
         </div>
         <div class="mc">
@@ -878,6 +884,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
       </div>
       <div class="ctl ctl-gen" id="genPed" hidden>
         <span class="shown" id="pedOut"></span>
+        <button class="tog" data-meets hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3C3 8 3 16 12 21M12 3c9 5 9 13 0 18"/></svg><span class="lf">Meeting lines</span> <i></i></button>
         <button class="tog" data-act="lines" title="Follow one line through the generations (L)">Direct lines</button>
         <button class="tog" data-act="list" title="Every ancestor, numbered (A)">List</button>
         <button class="tog" data-tt aria-pressed="false" aria-label="Time travel" title="Time travel: who was alive in a given year (T)">Time travel</button>
@@ -887,6 +894,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <div class="step" id="fanUpBox"><label title="Generations of ancestors shown"><span class="lf">Ancestors</span><span class="ls" aria-hidden="true">↑</span></label><button data-step="fanGens:-1" aria-label="One generation fewer: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanOut"></output><button data-step="fanGens:1" aria-label="One generation more: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <div class="step" id="fanDownBox"><label title="Generations of descendants shown"><span class="lf">Descendants</span><span class="ls" aria-hidden="true">↓</span></label><button data-step="fanDown:-1" aria-label="One generation fewer: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanDownOut"></output><button data-step="fanDown:1" aria-label="One generation more: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <button class="tog" data-tt aria-pressed="false" aria-label="Time travel" title="Time travel: who was alive in a given year (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lf">Time travel</span></button>
+        <button class="tog" data-meets hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3C3 8 3 16 12 21M12 3c9 5 9 13 0 18"/></svg><span class="lf">Meeting lines</span> <i></i></button>
         <button class="tog" id="fanFit" title="Give well-researched lines more room, so far generations stay readable">Fit to known</button>
         <div class="seg" id="spanSeg"><button data-span="180">Half</button><button data-span="270">¾</button><button data-span="360">Full</button></div>
       </div>
@@ -25146,6 +25154,7 @@ function drawPed(){
     ctx.fillStyle = sel ? '#fff' : ink; ctx.font = `600 ${tall ? 13 : 12}px ${FF}`; ctx.fillText(s.t[0], tx, tall ? cy - 8 : cy + .5);
     if (s.t[1]){ ctx.fillStyle = sel ? 'rgb(255 255 255 / .8)' : muted; ctx.font = `400 ${tall ? 12 : 11.5}px ${FF}`; tall ? ctx.fillText(s.t[1], tx, cy + 9) : ctx.fillText(s.t[1], tx + s.nw + 6, cy + .5); }
   }
+  drawPedMeets(X, Y, w, h);
   ctx.globalAlpha = 1; ctx.strokeStyle = rc('var(--brand-ink)'); ctx.lineWidth = 2;
   for (const [x, y, bh, gap] of outline){ ctx.beginPath(); ctx.roundRect(x + 2, y + gap + 1, cw - 4, Math.max(1, bh - 2 * gap - 2), Math.min(5, bh / 4)); ctx.stroke(); }
 }
@@ -25279,10 +25288,10 @@ function fanShare(root, G, down){
 function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
   const desc = Gd ? descSegs(focus, Gd) : null, share = desc && desc.all.length ? fanShare(focus, G, desc) : null; if (share) spanDeg = share.up;
   const span = spanDeg * Math.PI / 180, a0 = -span / 2, dspan = share ? share.down * Math.PI / 180 : 0;
-  const lower = share ? placeDesc(desc, dspan) : []; if (!deco) fanUpOf = new Map(lower.map(s => [s.n, s.up.n || '1']));
+  const upper = fanSegs(focus, G, a0, span, fitted, deco), lower = share ? placeDesc(desc, dspan) : []; if (!deco) fanUpOf = new Map(lower.map(s => [s.n, s.up.n || '1']));
   const R = [62]; for (let g = 1; g <= Math.max(G, Gd); g++) R[g] = R[g - 1] + fanW(g);
   let defs = '', out = ''; const spots = [], pids = new Set(focus ? [focus] : []), L = deco ? null : lens();
-  for (const s of [...fanSegs(focus, G, a0, span, fitted, deco), ...lower]){
+  for (const s of [...upper, ...lower]){
     const {n, g, pid, t1, t2} = s, r1 = R[g - 1], r2 = R[g], rm = (r1 + r2) / 2, da = t2 - t1;
     if (da * r2 < 1.6) continue; // too thin to see or click
     spots.push([rm * Math.sin((t1 + t2) / 2), -rm * Math.cos((t1 + t2) / 2), Math.max(r2 - r1, Math.min(da, Math.PI) * r2) / 2 + 12]);
@@ -25354,6 +25363,7 @@ function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
     let y = -total / 2;
     out += `<g class="fseg fcenter" data-pid="${esc(focus)}" data-n="1"><circle r="${R[0]}"/>` +
       rows.map(([t, st, h]) => { y += h; return `<text text-anchor="middle" x="0" y="${(y - 4).toFixed(1)}" style="${st}">${esc(t)}</text>`; }).join('') + '</g>';
+    out = out.replace(/<g class="fseg fcenter"/, () => fanMeets(focus, upper, R) + '<g class="fseg fcenter"');
   }
   // how far a sector reaches to the side and past the middle
   const side = (h, r) => h >= Math.PI / 2 ? r : r * Math.sin(h), past = (h, r) => Math.max(R[0], h > Math.PI / 2 ? -r * Math.cos(h) : 0), hu = span / 2, hd = dspan / 2, ru = R[G], rd = dspan ? R[Math.max(...lower.map(s => s.g))] : R[0];
@@ -25407,7 +25417,7 @@ fanLayer.addEventListener('click', e => {
 fanLayer.addEventListener('dblclick', e => { const g = e.target.closest('.fseg[data-pid]'); if (g && g.dataset.pid !== state.root) reroot(g.dataset.pid); });
 fanLayer.addEventListener('pointermove', e => {
   if (drag && dragDist > 4) return;
-  const g = e.target.closest('.fseg[data-pid]');
+  const g = e.target.closest('.fseg[data-pid]'), mt = e.target.closest('.mt'); if (mt){ const l = meetsOf(state.root).loops[mt.dataset.meetgo - 1]; showTip(e, `<b>${esc(meetTops(l))}</b><span>${l.tops.length > 1 ? 'the same couple' : 'the same person'}, reached by two lines that meet in ${esc(P(l.m.pid).name)}</span>`); return; }
   if (!g){ hideTip(); return; }
   showTip(e, personTip(P(g.dataset.pid), g.dataset.n[0] === 'd' ? descTip(g.dataset.pid) : +g.dataset.n > 1 ? relation(+g.dataset.n) : ''));
 });
@@ -25479,7 +25489,7 @@ function renderPanel(){
     if (k) h += `<div class="kin"><b>${esc(k.text[0].toUpperCase() + k.text.slice(1))}${k.side ? ` <span class="side">${esc(k.side)}</span>` : ''}</b>` +
       (k.path ? `<button class="link" data-showkin>Show the connection</button>` : '') + `<button class="link" data-relate>Compare with someone…</button></div>`;
   }
-  h += `<p class="place">${esc(placeLine(p.id))}</p>`;
+  h += `<p class="place">${esc(placeLine(p.id))}${homeSlots().by.get(p.id)?.slots.length > 1 ? ' · <button class="link" data-meetgo="' + meetNo(p.id) + '">Where these lines meet</button>' : ''}</p>`;
   const acts = `<button class="btn primary" data-profile="${esc(p.id)}" title="Open the full profile (P)">Open profile</button>` + (state.focus !== state.root ? `<button class="btn" data-reroot><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Start from here</button>` : '') + (state.focus !== state.home ? `<button class="btn" data-home>Set as home person</button>` : '');
   h += `<div class="pact">${acts}</div>`;
   const story = storyOf(p);
@@ -25595,7 +25605,7 @@ function readLink(h){ // the other way round; null if it means nothing in this f
   if ((m = /^day-(\d{5,8})-(.+)$/.exec(h)) && id(m[2]) && lifeRange(P(id(m[2])))) return page('day', {id: id(m[2]), key: +m[1]});
   if ((m = /^cal-(\d+)$/.exec(h)) && m[1] >= 1 && m[1] <= 12) return page('cal', {key: +m[1]});
   if ((m = /^clues-(\w+)$/.exec(h)) && Object.hasOwn(CASES, m[1])) return page('clues', {tab: m[1]});
-  if (h === 'notes') return page('notes');
+  if (h === 'notes' || h === 'meet') return page(h);
   if (m = /^map(?:-p-(.+?)|-l-([a-z0-9]+))?(-anc)?(?:-at-([a-z0-9]+))?(?:-y(\d{1,4}))?$/.exec(h)){
     const pid = m[1] && id(m[1]), pl = m[2] && uncode(LISTS.places(), m[2]), at = m[4] && uncode(placeFix().spots.keys(), m[4]);
     return {...page('browse', {tab: 'map', key: pid ? 'p:' + pid : pl ? 'l:' + pl : null}), map: {sel: at || '', who: m[3] ? 'anc' : '', yr: m[5] ? +m[5] : null}};
@@ -25900,7 +25910,7 @@ function render(opts = {}){
     const dd = fanDownDepth(), dm = fanDownMax(); $('#fanDownBox').hidden = !dm; $('#fanDownOut').textContent = `${dd}/${dm}`;
     for (const b of document.querySelectorAll('[data-step]')){ const [k, x] = b.dataset.step.split(':'), up = k === 'fanGens', v = (up ? d : dd) + +x; b.disabled = v < (up ? dd ? 0 : 1 : d ? 0 : 1) || v > (up ? max : dm); }
   }
-  if (prefs.view === 'tree' || prefs.view === 'time') showDepth();
+  if (prefs.view === 'tree' || prefs.view === 'time') showDepth(); showMeetBtn();
   updateAxis();
   if (prefs.view === 'time') applyTT();
   applyCam();
@@ -26198,6 +26208,7 @@ function act(a){
   else if (a === 'stats' && D) showStats();
   else if (a === 'relate' && D) openRelate();
   else if (a === 'chain' && D) openChain();
+  else if (a === 'meet' && D) openMeets();
   else if (a === 'file' && D) openBrowse('file');
   else if (a === 'compare' && D) openCompare();
   else if (a === 'map' && D) openBrowse('map');
@@ -27430,7 +27441,7 @@ function showAncestors(){
    ===================================================================== */
 const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key);
 const PAGE_TABS = {start: 'Highlights', patterns: 'Patterns', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources', file: 'The file'};
-const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'poster' ? 'poster' : g.k === 'cal' ? 'calendar' : g.k === 'dna' ? 'DNA' : g.k === 'notes' ? 'notebook' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'poster' ? 'poster' : g.k === 'cal' ? 'calendar' : g.k === 'dna' ? 'DNA' : g.k === 'notes' ? 'notebook' : g.k === 'meet' ? 'where lines meet' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
 let shownPage = null, shownData = null;
 function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
@@ -27446,7 +27457,7 @@ function syncPage(scroll = 0){
 }
 function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
 const BACK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : browseHTML(g); if (g.k !== 'person') pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
+function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : g.k === 'meet' ? meetHTML() : browseHTML(g); if (g.k !== 'person') pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
 function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 function openBrowse(tab = 'start', key = null){ if (D) step(() => { state.page = {k: 'browse', tab, key}; }); }
 pageEl.addEventListener('click', e => { if (e.target.closest('[data-navback]')) goBack(); });
@@ -27798,7 +27809,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers branches compare grandparents', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers branches compare grandparents', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -29463,6 +29474,109 @@ pageEl.addEventListener('click', async e => {
   else if (a === 'ged'){ const r = gedWithNotes(), name = state.fileName.replace(/\.(ged|gedcom|txt)$/i, '') + ' (with notes).ged'; if (await download(new Blob([r.text], {type: 'text/plain'}), name)) toast(`Saved ${name} with ${plural(r.count, 'note')}`); return; }
   noteGone = null; refreshPage(); if (a === 'edit') pageEl.querySelector(`[data-notetext="${k}"]`)?.focus({preventScroll: true});
 });
+
+/* =====================================================================
+   Where lines meet — ancestors who appear more than once (pedigree collapse), and how the branches are tied together.
+   A loop: two lines go up from the parents of one person (m) and arrive at the same couple or ancestor (tops).
+   a, b: the slots of the two lines, from the top down to m's parents
+   ===================================================================== */
+let meetMemo = null, meetSel = null;
+function meetsOf(root){
+  if (meetMemo?.D === D && meetMemo.root === root) return meetMemo;
+  const {gens} = slotTree(root, PED.max), at = new Map(), found = new Map();
+  for (const s of gens.slice(1).flat()) at.has(s.pid) ? at.get(s.pid).push(s) : at.set(s.pid, [s]);
+  for (const [pid, all] of at){
+    if (all.length < 2 || new Set(all.map(s => s.kid.pid)).size < 2) continue; // only where two lines arrive, not everyone above
+    const l = all.slice(0, 24);
+    for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length && found.size < 400; j++){
+      if (l[i].kid.pid === l[j].kid.pid) continue;
+      const a = [], b = []; let x = l[i], y = l[j]; while (x !== y){ if (x.g >= y.g){ a.push(x); x = x.kid; } else { b.push(y); y = y.kid; } }
+      if (!a.length || !b.length) continue; // someone recorded as their own ancestor
+      const on = new Set(a.slice(1).map(s => s.pid)); if (b.slice(1).some(s => on.has(s.pid))) continue; // they had met before
+      const key = [x.pid, ...a.slice(1).map(s => s.pid), '', ...b.slice(1).map(s => s.pid)].join('|'), had = found.get(key);
+      if (had){ if (!had.tops.includes(pid)){ had.tops.push(pid); had.ta.push(l[i]); had.tb.push(l[j]); } } else found.set(key, {key, m: x, tops: [pid], ta: [l[i]], tb: [l[j]], a, b, deep: Math.max(l[i].g, l[j].g), ba: branchOf(a[0]), bb: branchOf(b[0])});
+    }
+  }
+  const loops = [...found.values()].sort((x, y) => (x.m.g > 1) - (y.m.g > 1) || x.deep - y.deep || x.m.g - y.m.g); loops.forEach((l, i) => { l.no = i + 1; l.c = catColor(i); l.cross = l.m.g < 2; });
+  return meetMemo = {D, root, loops, gens, at};
+}
+const meetKin = l => bloodLabel(l.a.length, l.b.length, P(l.a.at(-1).pid).sex, l.tops.length < 2); // what one parent was to the other through this loop
+const meetTops = l => listJoin(l.tops.map(id => P(id).name));
+/* The loops as curves. pos(slot, top): where someone is, or null; bend(p, q): the curve between two such places; tie(p, q): the two places of the same couple */
+function meetPaths(loops, pos, bend, tie){
+  const out = []; for (const l of loops){
+    const pa = pos(l.ta), pb = pos(l.tb), m = pos([l.m]); if (!pa || !pb || !m) continue;
+    const run = (line, top) => { let p = top, d = ''; for (const s of [...line.slice(1), l.m]){ const q = s === l.m ? m : pos([s]); if (!q) return null; d += bend(p, q); p = q; } return d; }, a = run(l.a, pa), b = run(l.b, pb);
+    if (a != null && b != null) out.push({l, d: a + b, tie: tie(pa, pb), ends: [pa, pb]});
+  } return out;
+}
+const meetSVG = (paths, xy, size = 1) => paths.map(({l, d, tie, ends}) => `<g class="mt${meetSel ? meetSel === l.key ? ' on' : ' off' : ''}" data-meetgo="${l.no}" style="--c:${l.c}"><path class="h" d="${d}"/><path d="${d}"/><path class="t" d="${tie}"/>${ends.map(p => { const [x, y] = xy(p); return `<circle cx="${x}" cy="${y}" r="${11 * size}"/><text x="${x}" y="${y + 4 * size}" text-anchor="middle" style="font-size:${12 * size}px">${l.no}</text>`; }).join('')}</g>`).join('');
+// round charts: places are [radius, angle]
+const roundBend = (p, q) => { const rm = (p[0] + q[0]) / 2; return `M${polar(...p)}C${polar(rm, p[1])} ${polar(rm, q[1])} ${polar(...q)}`; };
+const roundTie = out => (p, q) => { let d = ''; const n = 40; for (let i = 0; i <= n; i++) d += (i ? 'L' : 'M') + polar(p[0] + (q[0] - p[0]) * i / n + (i && i < n ? out : 0), p[1] + (q[1] - p[1]) * i / n); return d; };
+const roundPos = (by, R) => ss => { const l = ss.map(s => s.g ? by.get(s.n) : {t1: 0, t2: 0, g: 0}); if (l.some(x => !x)) return null; const g = l[0].g, r = g ? (R[g - 1] + R[g]) / 2 : 0; return [r, l.length > 1 ? (Math.min(...l.map(x => x.t1)) + Math.max(...l.map(x => x.t2))) / 2 : (l[0].t1 + l[0].t2) / 2]; };
+function fanMeets(root, segs, R){ // drawn over the fan chart
+  const loops = meetsOf(root).loops; if (prefs.fanMeet === false || !loops.length) return '';
+  const by = new Map(segs.filter(s => s.pid && !s.down).map(s => [s.n, s])); return meetSVG(meetPaths(loops.slice(0, 40), roundPos(by, R), roundBend, roundTie(44)), p => polar(...p), 1.3);
+}
+function pedMeets(X, Y){ // the same for the pedigree: along the left edge of each block, a little below the name
+  const loops = meetsOf(state.root).loops; if (prefs.fanMeet === false || !loops.length) return [];
+  const by = pedState.nos ??= new Map(pedState.gens.flat().map(s => [s.n, s]));
+  const pos = ss => { const l = ss.map(s => by.get(s.n)); if (l.some(x => !x)) return null; const y1 = Math.min(...l.map(s => Y(s.y))), y2 = Math.max(...l.map(s => Y(s.y + s.rows))); return [X(l[0].g), (y1 + y2) / 2 + (l.length > 1 ? 0 : Math.min((y2 - y1) / 2 - 2, 16))]; };
+  return meetPaths(loops.slice(0, 40), pos, (p, q) => { const x = (p[0] + q[0]) / 2; return `M${p}C${x},${p[1]} ${x},${q[1]} ${q}`; }, (p, q) => { const x = Math.max(p[0], q[0]) + X(1) - X(0); return `M${p}H${x - 24}C${x + 26},${p[1]} ${x + 26},${q[1]} ${x - 24},${q[1]}H${q[0]}`; });
+}
+function drawPedMeets(X, Y, w, h){
+  for (const {l, d, tie, ends} of pedMeets(X, Y)){
+    const ys = [...l.a, ...l.b, l.m].map(s => Y(pedState.nos.get(s.n).y)); if (Math.max(...ys) < -400 || Math.min(...ys) > h + 400) continue;
+    const c = rc(l.c), off = meetSel && meetSel !== l.key, path = new Path2D(d); ctx.globalAlpha = off ? .25 : 1; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = rc('var(--card)'); ctx.lineWidth = 6; ctx.stroke(path); ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.stroke(path);
+    ctx.setLineDash([5, 5]); ctx.lineWidth = 2; ctx.stroke(new Path2D(tie)); ctx.setLineDash([]);
+    for (const [x, y] of ends){ ctx.beginPath(); ctx.arc(x, y, 10, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `700 11px ${FF}`; ctx.textAlign = 'center'; ctx.fillText(l.no, x, y + .5); } ctx.textAlign = 'left';
+  } ctx.globalAlpha = 1;
+}
+const meetSeen = () => { const all = meetsOf(state.root).loops, G = prefs.view === 'fan' ? fanDepth() : PED.max; return {all: all.length, now: all.filter(l => l.deep <= G).length, first: Math.min(...all.map(l => l.deep))}; };
+function showMeetBtn(){ // the switch in the bars of fan chart and pedigree; hidden where no lines meet
+  if (prefs.view !== 'fan' && prefs.view !== 'ped') return; const m = meetSeen();
+  for (const b of document.querySelectorAll('[data-meets]')){ b.hidden = !m.all; b.setAttribute('aria-pressed', prefs.fanMeet !== false && m.now > 0); b.querySelector('i').textContent = m.now < m.all ? `${m.now}/${m.all}` : m.all; b.title = m.now ? 'Show where two lines arrive at the same ancestors' : `The nearest is ${m.first} generations back: press to open the chart that far`; }
+}
+for (const b of document.querySelectorAll('[data-meets]')) b.onclick = () => {
+  const m = meetSeen(), on = b.getAttribute('aria-pressed') !== 'true'; prefs.fanMeet = on; meetSel = null; if (on && prefs.view === 'fan' && !m.now) prefs.fanGens = Math.min(FAN_MAX, m.first); savePrefs(); render(on && !m.now ? {refit: true} : {});
+};
+function meetIn(view, l){ // one loop in a chart, the others faint
+  step(() => {
+    state.page = null; if (prefs.view !== view) setView(view); if (state.root !== state.home) reroot(state.home); prefs.fanMeet = true; meetSel = l.key;
+    if (view === 'fan'){ prefs.fanGens = Math.max(prefs.fanGens, Math.min(FAN_MAX, l.deep)); savePrefs(); render({refit: true}); return; }
+    savePrefs(); if (view === 'ped'){ render({fit: true}); return; }
+    const A = [...chainOf(l.m), ...l.a.map(s => s.pid).reverse()], B = [...chainOf(l.m), ...l.b.map(s => s.pid).reverse()], pairs = p => p.slice(1).map((v, i) => [p[i], v]); state.exp = openPath(B, openPath(A, copyExp())); render({anchor: state.root});
+    const pids = new Set([...A, ...B, ...l.tops]); state.hl = {pids, pairs: [...pairs(A), ...pairs(B)], label: `Two lines to ${meetTops(l)}`}; applyHL(); const to = fitPids([...pids]); if (to) animateCam(to);
+  });
+}
+const meetNo = id => meetsOf(state.home).loops.find(l => l.tops.includes(id) || [...l.a, ...l.b].some(s => s.pid === id))?.no || 0;
+function openMeets(no){ if (!D) return; step(() => { state.page = {k: 'meet'}; }); if (no) $('#meet' + no)?.scrollIntoView({block: 'start'}); }
+document.addEventListener('click', e => { const g = e.target.closest('[data-meetgo]'); if (g && !(fanLayer.contains(g) && dragDist > 5)) openMeets(+g.dataset.meetgo || 0); });
+// couples of two blood relatives of the home person who are not both ancestors: brothers, sisters and cousins who married across
+const tieCouples = () => { const by = homeSlots().by; return [...D.families.values()].filter(f => f.husb && f.wife && !(by.has(f.husb) && by.has(f.wife)) && branchBits(f.husb) && branchBits(f.wife)).map(f => ({f, a: branchBits(f.husb), b: branchBits(f.wife), y: f.marriage?.date?.y || null})).sort((x, y) => !!(x.a & x.b) - !!(y.a & y.b) || (x.y || 9999) - (y.y || 9999)); };
+function meetFigure(m){ // every known ancestor as a thin line, the loops on top
+  const G = Math.min(FAN_MAX, m.gens.length - 1), step1 = 34, R = [14]; for (let g = 1; g <= G; g++) R[g] = R[g - 1] + step1; const span = 300 * Math.PI / 180, segs = fanSegs(m.root, G, -span / 2, span, true).filter(s => s.pid), by = new Map(segs.map(s => [s.n, s])), pos = roundPos(by, R), thin = ['', '', '', '', ''];
+  for (const s of segs) if ((s.t2 - s.t1) * R[s.g] > .4) thin[branchOf(s)] += roundBend(pos([s]), pos([s.kid]));
+  const paths = meetPaths(m.loops.slice(0, 40), pos, roundBend, roundTie(20)), xr = R[G] + 24, yb = Math.max(40, -R[G] * Math.cos(span / 2) + 24), was = meetSel; meetSel = null; const html = meetSVG(paths, p => polar(...p), 1.25); meetSel = was;
+  return `<figure class="mt-f"><svg viewBox="${-xr} ${-xr} ${2 * xr} ${xr + yb}" role="img" aria-label="All known ancestors as lines, with the lines that meet drawn thick"><g class="thin">${thin.map((d, i) => d ? `<path d="${d}" style="stroke:var(--b${i})"/>` : '').join('')}</g>${html}<circle r="13" style="fill:var(--brand)"/></svg><figcaption>${esc(P(m.root).name)} is in the middle and each ring is a generation. Thin lines are all known ancestors, in the colours of the four branches. A thick loop leads up two ways to the same ancestors; the dashed line joins the two places where they stand. Point at a loop to see it alone, click it to read about it.</figcaption></figure>`;
+}
+function meetCard(l){
+  const info = branchInfo(), pa = P(l.a.at(-1).pid), pb = P(l.b.at(-1).pid), m = P(l.m.pid), kin = meetKin(l), dot = i => `<span class="mt-d" style="--c:var(--b${i})"><i></i>${esc(info[i - 1].name)}</span>`;
+  const col = line => { const ids = line.slice(1).map(s => s.pid); return `<div>${ids.length ? ids.map(id => fcard(P(id))).join('') : '<p class="hint">directly</p>'}</div>`; }, same = pa.id === l.tops[0] || pb.id === l.tops[0];
+  return `<section class="mt-c" id="meet${l.no}" style="--c:${l.c}"><h3><b>${l.no}</b>${esc(meetTops(l))}</h3><p>${l.cross && l.ba !== l.bb ? `${dot(l.ba)} and ${dot(l.bb)} meet here. ` : `Within ${l.ba ? dot(l.ba) : 'the family'}. `}${same ? '' : `${plink(pa)} was the ${esc(kin)} of ${plink(pb)}; `}${esc(m.name)} descends from ${l.tops.length > 1 ? 'this couple' : esc(firstName(P(l.tops[0])))} on both sides.</p>
+    <div class="mt-g"><div class="mt-t">${l.tops.map(id => fcard(P(id))).join('')}</div><u></u>${col(l.a)}${col(l.b)}<u class="z"></u><div class="mt-t">${fcard(m, l.m.g ? `${genName(l.m.g).toLowerCase().replace(/s$/, '')} of ${firstName(P(state.home))}` : 'Home person')}</div></div>
+    <div class="pa">${l.deep <= FAN_MAX ? `<button class="btn sm" data-meetin="fan:${l.no}">In the fan chart</button>` : ''}<button class="btn sm" data-meetin="ped:${l.no}">In the pedigree</button><button class="btn sm" data-meetin="tree:${l.no}">In the tree</button></div></section>`;
+}
+function meetHTML(){
+  const m = meetsOf(state.home), hp = P(state.home), nm = esc(firstName(hp)), places = m.gens.slice(1).flat().length, ties = tieCouples(), info = branchInfo(), bn = bits => listJoin(info.filter(b => bits & 1 << b.i - 1).map(b => b.name)), cross = m.loops.filter(l => l.cross), inner = m.loops.filter(l => !l.cross), max = 60;
+  const rows = m.gens.map((gen, g) => ({g, n: gen.length, d: new Set(gen.map(s => s.pid)).size})).filter(r => r.g && r.n > r.d), list = (title, hint, l) => l.length ? `<h2>${title}</h2><p class="hint">${hint}</p><div class="mt-l">${l.slice(0, max).map(meetCard).join('')}</div>${l.length > max ? `<p class="hint">and ${(l.length - max).toLocaleString()} more</p>` : ''}` : '';
+  return pageFrame('Where lines meet', `<div class="wrap body"><h1>Where lines meet</h1><p class="lead">${m.loops.length ? `${nm}’s known ancestors fill ${places.toLocaleString()} places in the tree, but they are only ${m.at.size.toLocaleString()} different people: in ${plural(m.loops.length, 'case')}, two lines lead to the same ancestors${cross.length ? `, ${cross.length === m.loops.length ? 'always' : `${numw(cross.length)} of them`} linking different branches` : ''}.` : `No ancestor of ${esc(hp.name)} appears twice in this file: the known lines never meet.`}</p>
+    ${m.loops.length ? meetFigure(m) : ''}${list('Between branches', `Ancestors shared by two of ${nm}’s four grandparents.`, cross)}${list('Within a branch', 'Relatives who married, usually without knowing it when it was this far back.', inner)}
+    ${ties.length ? `<h2>Marriages that tie branches together</h2><p class="hint">Couples in which both were relatives of ${nm} by blood, though not both ancestors.</p><div class="rows">${ties.slice(0, 200).map(({f, a, b, y}) => { const h = P(f.husb), w = P(f.wife); return `<div class="mt-r"><div>${plink(h)}<small>${esc(bn(a))}</small></div><div>${plink(w)}<small>${esc(bn(b))}</small></div><span>${y || ''}</span></div>`; }).join('')}</div>` : ''}
+    ${rows.length ? `<h2>Generation by generation</h2><p class="hint">Where the number of different people is smaller than the number of places they fill. This is called pedigree collapse (German: Ahnenschwund).</p><div class="mt-n">${rows.map(r => `<span>${genName(r.g)}</span><b>${r.n.toLocaleString()} places</b><b>${r.d.toLocaleString()} people</b><span>${pct(1 - r.d / r.n)} fewer</span>`).join('')}</div>` : ''}</div>`);
+}
+pageEl.addEventListener('click', e => { const b = e.target.closest('[data-meetin]'); if (!b) return; const [v, no] = b.dataset.meetin.split(':'); meetIn(v, meetsOf(state.home).loops[no - 1]); });
 
 /* ---------- start ---------- */
 {

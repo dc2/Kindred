@@ -1,0 +1,23 @@
+// Where lines meet: ancestors who appear twice, on the page, in the fan chart, the pedigree and the tree.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(500);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`act('meet'); globalThis.M = meetsOf(state.home); 0`); await sleep(300); await shot('1-page');
+  await check('loops between and within branches', `M.loops.filter(l => l.cross).length >= 3 && M.loops.filter(l => !l.cross).length >= 3 || M.loops.length`);
+  await check('both lines are real', `M.loops.every(l => [l.a, l.b].every((x, i) => { const ids = x.map(s => s.pid).concat(l.m.pid); return l.tops.includes(ids[0]) && ids.slice(1).every((id, k) => { const f = parentFamily(P(id)); return f.husb === ids[k] || f.wife === ids[k]; }); }))`);
+  await check('the two lines share no one on the way', `M.loops.every(l => { const a = new Set(l.a.slice(1).map(s => s.pid)); return l.b.slice(1).every(s => !a.has(s.pid)); })`);
+  await check('everyone who appears twice is explained', `[...M.at].filter(([, s]) => s.length > 1).every(([id]) => M.loops.some(l => l.tops.some(t => t === id || ancestorsDist(t).has(id))))`);
+  await check('fewer people than places', `M.at.size === new Set(M.gens.slice(1).flat().map(s => s.pid)).size && M.at.size < M.gens.slice(1).flat().length`);
+  await check('all are drawn and have a card', `document.querySelectorAll('.mt-f .mt').length === M.loops.length && document.querySelectorAll('.mt-c').length === M.loops.length`);
+  await check('marriages across branches', `tieCouples().length >= 2 && tieCouples().slice(0, 2).every(t => !(t.a & t.b)) && document.querySelectorAll('.mt-r').length === tieCouples().length`);
+  await ev(`$('#meet1').scrollIntoView()`); await sleep(100); await shot('2-cards');
+  await ev(`$('[data-meetin="fan:1"]').click()`); await sleep(600); await shot('3-fan'); await check('in the fan chart', `prefs.view === 'fan' && !!fanLayer.querySelector('.mt.on') && fanDepth() >= M.loops[0].deep`);
+  await ev(`$('#genFan [data-meets]').click()`); await sleep(100); await check('switched off', `!fanLayer.querySelector('.mt') && prefs.fanMeet === false`);
+  await ev(`prefs.fanGens = 4; render({refit: true}); $('#genFan [data-meets]').click()`); await sleep(500); await check('switched on, it opens as far as needed', `!!fanLayer.querySelector('.mt') && fanDepth() === meetSeen().first`);
+  await ev(`prefs.fanGens = 16; render({refit: true})`); await sleep(500); await shot('4-fan-all'); await check('all of them at full depth', `fanLayer.querySelectorAll('.mt').length === M.loops.length`);
+  await ev(`goBack()`); await ev(`meetIn('ped', M.loops[0])`); await sleep(600); await shot('5-pedigree'); await check('in the pedigree', `prefs.view === 'ped' && pedMeets(g => g * 10, r => r).length === M.loops.length`);
+  await ev(`meetIn('tree', M.loops[0])`); await sleep(700); await shot('6-tree'); await check('in the tree', `prefs.view === 'tree' && [...M.loops[0].a, ...M.loops[0].b].every(s => state.hl.pids.has(s.pid) && cardEls.has(s.pid))`);
+  await ev(`goTo(M.loops[0].tops[0]); setPanel(true)`); await sleep(300); await ev(`$('#panel [data-meetgo]').click()`); await sleep(200); await check('and from the person to the page', `state.page?.k === 'meet'`);
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await sleep(300); await ev(`$('#meet1').scrollIntoView()`); await sleep(200); await shot('7-phone'); await check('fits a phone', `document.documentElement.scrollWidth <= innerWidth && pageEl.scrollWidth <= pageEl.clientWidth`);
+  await ev(`loadText(['0 HEAD','0 @I1@ INDI','1 NAME K /A/','1 FAMC @F1@','0 @I2@ INDI','1 NAME F /A/','1 SEX M','1 FAMC @F2@','1 FAMS @F1@','0 @I3@ INDI','1 NAME M /A/','1 SEX F','1 FAMC @F2@','1 FAMS @F1@','0 @I4@ INDI','1 NAME G /A/','1 SEX M','1 FAMS @F2@','0 @F1@ FAM','1 HUSB @I2@','1 WIFE @I3@','1 CHIL @I1@','0 @F2@ FAM','1 HUSB @I4@','1 CHIL @I2@','1 CHIL @I3@','0 TRLR'].join('\\n'), 'x.ged', {save: false})`); await sleep(400);
+  await ev(`setHome('@I1@'); openMeets()`); await sleep(200); await check('a very small loop', `(l => l.length === 1 && l[0].tops.length === 1 && l[0].a.length === 2)(meetsOf(state.home).loops) || meetsOf(state.home).loops.length`);
+};
