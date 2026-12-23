@@ -52,6 +52,7 @@ TYPE    Fraunces for names and titles, Figtree for everything else
   --b3:light-dark(#b5623a,#c06f45);
   --b4:light-dark(#7a4a76,#93608f);
   --fanbase:light-dark(#ffffff,#0d1410);
+  --bark:light-dark(#7a6248,#8d7456);
   --shadow:0 1px 2px rgb(10 30 20/.07),0 6px 18px -8px rgb(10 30 20/.25);
   --serif:'Fraunces',Georgia,'Times New Roman',serif;
   --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -119,7 +120,7 @@ a.btn{color:inherit;text-decoration:none}
 .main{grid-row:3;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
 
 /* ---------- stage ---------- */
-.stage{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+.stage{position:relative;container:stage/inline-size;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
   background-color:var(--bg);
   background-image:radial-gradient(circle at 1px 1px,color-mix(in oklab,var(--ink) 14%,transparent) 1px,transparent 1.5px);
   background-size:24px 24px}
@@ -177,6 +178,15 @@ a.btn{color:inherit;text-decoration:none}
 .fseg.sel path.f{fill:var(--brand)!important}.fseg.sel text{fill:#fff}
 .fseg.lin path.f{stroke:var(--brand-ink);stroke-width:3}
 .fmore{fill:var(--line)}
+.fband{fill:color-mix(in oklab,var(--ink) 5%,transparent)}.fband.odd{fill:color-mix(in oklab,var(--ink) 1.5%,transparent)}.fring{fill:none;stroke:color-mix(in oklab,var(--ink) 20%,transparent);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.flab{pointer-events:none}.flab rect{fill:var(--card);stroke:var(--cardline);stroke-width:1}.flab text{font:600 13px var(--sans);fill:var(--ink)}.flab text.y{font-weight:400;font-size:11px;fill:var(--muted)}
+/* botanical tree: the same people on the fan's layer, as leaves and roots */
+.lb{fill:none;stroke:var(--bark);stroke-linecap:round}.lt{fill:var(--bark)}.lg{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}.lhit{fill:none;stroke:transparent;stroke-width:14;stroke-linecap:round}
+.leafy .fseg text{pointer-events:auto;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}.leafy .fseg text.y{fill:var(--muted);font-weight:400;opacity:1}
+.lfp{transition:filter .15s}.fseg:hover .lfp{filter:brightness(1.15) saturate(1.2)}.fseg:hover .lb{stroke:color-mix(in oklab,var(--bark) 60%,var(--brand-ink))}.leafy .fseg.sel .lfp{fill:var(--brand-ink)!important}.leafy .fseg.sel text{fill:var(--brand-ink)}.leafy .fseg.sel .lb,.leafy .fseg.lin .lb{stroke:var(--brand-ink)}
+.lplate rect{fill:var(--brand);stroke:var(--bg);stroke-width:3}.leafy .lplate text,.leafy .lplate.sel text{fill:#fff;stroke:none}
+@container stage (max-width:1180px){#genFan .tog .lf{display:none}}
+[data-view=leaf] .fanonly,[data-view=fan] .leafonly{display:none!important}
 
 /* floating controls */
 .ctl{position:absolute;z-index:5;display:flex;align-items:center;gap:4px;padding:5px;background:var(--card);border:1px solid var(--cardline);border-radius:12px;box-shadow:var(--shadow);cursor:default}
@@ -185,7 +195,7 @@ a.btn{color:inherit;text-decoration:none}
 .ctl button:disabled{opacity:.35;cursor:default;background:none}
 .ctl svg{width:18px;height:18px}
 .ctl-zoom{right:14px;bottom:14px;flex-direction:column}
-.ctl-gen{left:14px;bottom:14px;flex-wrap:wrap;gap:2px 10px;padding:5px 10px}
+.ctl-gen{left:14px;bottom:14px;max-width:calc(100% - 90px);flex-wrap:wrap;gap:2px 10px;padding:5px 10px}
 .step{display:flex;align-items:center;gap:2px}
 .step label{font-size:13px;color:var(--muted);margin-right:4px;white-space:nowrap}
 .step output{min-width:20px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
@@ -836,7 +846,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
             <button data-act="keys" role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
         </div>
         <div hidden><!-- one click away elsewhere, listed so that the search box finds them -->
-            <button data-act="map">Map of places</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
+            <button data-act="map">Map of places</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
         </div>
       </div>
     </div>
@@ -882,6 +892,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <span class="shown" id="tlOut"></span>
       </div>
       <div class="ctl ctl-gen" id="genTree" hidden>
+        <div class="seg" role="group" aria-label="How the tree looks"><button data-shape="tree" title="Everyone on a card">Cards</button><button data-shape="leaf" title="The tree as on the poster: ancestors as leaves, descendants as roots">Botanical</button></div>
         <button class="tog" data-both title="Put the selected person in the middle: ancestors above, descendants below (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 6V2.5M9.5 4.5 12 2l2.5 2.5M12 18v3.5M9.5 19.5 12 22l2.5-2.5"/></svg>Both ways</button>
         <button class="tog" id="resetBtn" title="Back to the depth Kindred chooses, with nothing opened or closed (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
         <div class="step"><label title="Generations of ancestors shown"><span class="lf">Ancestors</span><span class="ls" aria-hidden="true">↑</span></label><button data-depth="up:-1" aria-label="One generation fewer: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output data-depth-out="up"></output><button data-depth="up:1" aria-label="One generation more: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
@@ -905,13 +916,15 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <button class="tog" data-tt aria-pressed="false" aria-label="Time travel" title="Time travel: who was alive in a given year (T)">Time travel</button>
       </div>
       <div class="ctl ctl-gen" id="genFan" hidden>
+        <div class="seg leafonly" role="group" aria-label="How the tree looks"><button data-shape="tree" title="Everyone on a card">Cards</button><button data-shape="leaf" title="The tree as on the poster: ancestors as leaves, descendants as roots">Botanical</button></div>
         <button class="tog" data-both title="Put the selected person in the middle: ancestors above, descendants below (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 6V2.5M9.5 4.5 12 2l2.5 2.5M12 18v3.5M9.5 19.5 12 22l2.5-2.5"/></svg>Both ways</button>
         <div class="step" id="fanUpBox"><label title="Generations of ancestors shown"><span class="lf">Ancestors</span><span class="ls" aria-hidden="true">↑</span></label><button data-step="fanGens:-1" aria-label="One generation fewer: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanOut"></output><button data-step="fanGens:1" aria-label="One generation more: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <div class="step" id="fanDownBox"><label title="Generations of descendants shown"><span class="lf">Descendants</span><span class="ls" aria-hidden="true">↓</span></label><button data-step="fanDown:-1" aria-label="One generation fewer: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanDownOut"></output><button data-step="fanDown:1" aria-label="One generation more: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <button class="tog" data-tt aria-pressed="false" aria-label="Time travel" title="Time travel: who was alive in a given year (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lf">Time travel</span></button>
-        <button class="tog" data-meets hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3C3 8 3 16 12 21M12 3c9 5 9 13 0 18"/></svg><span class="lf">Meeting lines</span> <i></i></button>
-        <button class="tog" id="fanFit" title="Give well-researched lines more room, so far generations stay readable">Fit to known</button>
-        <div class="seg" id="spanSeg"><button data-span="180">Half</button><button data-span="270">¾</button><button data-span="360">Full</button></div>
+        <button class="tog fanonly" data-meets hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3C3 8 3 16 12 21M12 3c9 5 9 13 0 18"/></svg><span class="lf">Meeting lines</span> <i></i></button>
+        <button class="tog" id="fanGrid" title="Rings all the way round, with the number and years of each generation">Generations</button>
+        <button class="tog fanonly" id="fanFit" title="Give well-researched lines more room, so far generations stay readable">Fit to known</button>
+        <div class="seg fanonly" id="spanSeg"><button data-span="180">Half</button><button data-span="270">¾</button><button data-span="360">Full</button></div>
       </div>
       <div class="ctl ctl-mm" id="minimap" hidden title="Drag to move around"><canvas aria-label="Overview of the whole view"></canvas></div>
       <div class="ctl ctl-zoom" id="zoomCtl" hidden>
@@ -24595,6 +24608,7 @@ const cam = {x: 0, y: 0, k: 1, ax: 1}; // ax: how much wider than high the Light
 let camRaf = 0, camDirty = 0, camTo = null;
 const MOVE = 240; // no camera move takes longer than this
 // the pedigree keeps its columns readable while the rows shrink, so x and y scale differently there
+const onFan = (v = prefs.view) => v === 'fan' || v === 'leaf'; // both draw on fanLayer, with the same steppers
 const kxOf = k => prefs.view === 'ped' ? clamp(k, .5, 1.3) : prefs.view === 'film' ? k * cam.ax : k;
 const kMin = () => prefs.view === 'ped' && lastBounds ? Math.min(.03, 500 / lastBounds.y2) : prefs.view === 'tree' && lastBounds ? Math.min(.03, 500 / (lastBounds.x2 - lastBounds.x1)) : .03;
 const clampK = k => clamp(k, kMin(), prefs.view === 'film' ? 12 : 2.5);
@@ -25383,11 +25397,36 @@ function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
   // how far a sector reaches to the side and past the middle
   const side = (h, r) => h >= Math.PI / 2 ? r : r * Math.sin(h), past = (h, r) => Math.max(R[0], h > Math.PI / 2 ? -r * Math.cos(h) : 0), hu = span / 2, hd = dspan / 2, ru = R[G], rd = dspan ? R[Math.max(...lower.map(s => s.g))] : R[0];
   const xr = Math.max(R[0], side(hu, ru), dspan ? side(hd, rd) : 0);
-  return {html: `<defs>${defs}</defs>${out}`, pids, spots, both: !!share, bounds: {x1: -xr, x2: xr, y1: -Math.max(ru, dspan ? past(hd, rd) : 0), y2: Math.max(past(hu, ru), dspan ? rd : 0)}};
+  const grid = !deco && prefs.fanGrid ? fanGrid(focus, R, G, dspan ? Math.max(...lower.map(s => s.g)) : 0, span, dspan) : {back: '', front: ''};
+  return {html: `<g><defs>${defs}</defs>${grid.back}</g>${out}${grid.front}`, pids, spots, both: !!share, bounds: {x1: -xr, x2: xr, y1: -Math.max(ru, dspan ? past(hd, rd) : 0), y2: Math.max(past(hu, ru), dspan ? rd : 0)}};
+}
+// years of birth of everyone n generations up (n > 0) or down (n < 0)
+function yearsAt(id, n){ const m = memo('yearsAt:' + id, () => { const o = new Map(), add = (g, pid) => (o.get(g) || o.set(g, []).get(g)).push(pid); for (const [pid, v] of ancestorsDist(id)) add(v.d, pid); for (const [pid, d] of descDist(id)) if (d) add(-d, pid); return new Map([...o].map(([g, l]) => [g, yearSpan(l)])); }); return m.get(n) || ''; }
+const genMark = (x, y, n, wide = true) => { const t = genTag(genOf(state.root) + n), yr = wide ? yearsAt(state.root, n) : ''; return `<g class="flab" data-n="${n}" data-at="${f1(x)} ${f1(y)}" transform="translate(${f1(x)} ${f1(y)})">${yr ? `<g class="full"><rect x="-38" y="-17" width="76" height="34" rx="8"/><text y="-2" text-anchor="middle">${t}</text><text class="y" y="11.5" text-anchor="middle">${yr}</text></g>` : ''}<g class="slim"${yr ? ' style="display:none"' : ''}><rect x="-17" y="-10" width="34" height="20" rx="8"/><text y="4.5" text-anchor="middle">${t}</text></g></g>`; };
+// the labels stay readable when zoomed out: never smaller than on a button, without years below k .7, and only as many as fit side by side
+let marksAt = null;
+function sizeMarks(k = cam.k){
+  if (marksAt === k) return; marksAt = k; const z = Math.max(1, 1 / k); let last = null, up = null;
+  for (const el of [...fanLayer.querySelectorAll('.flab')].sort((a, b) => (b.dataset.n > 0) - (a.dataset.n > 0) || Math.abs(b.dataset.n) - Math.abs(a.dataset.n))){
+    const [x, y] = el.dataset.at.split(' ').map(Number), full = el.querySelector('.full'), years = !!full && k >= .7, w = (years ? 80 : 38) * z, h = (years ? 38 : 24) * z; if (up !== el.dataset.n > 0){ up = el.dataset.n > 0; last = null; }
+    const on = !last || Math.abs(x - last[0]) >= (w + last[2]) / 2 || Math.abs(y - last[1]) >= (h + last[3]) / 2; el.style.display = on ? '' : 'none'; if (!on) continue;
+    last = [x, y, w, h]; el.setAttribute('transform', `translate(${x} ${y})${z > 1 ? ` scale(${z.toFixed(3)})` : ''}`); if (full){ full.style.display = years ? '' : 'none'; full.nextSibling.style.display = years ? 'none' : ''; }
+  }
+}
+/* Generations as rings all the way round, also where nobody is known. They lie behind the people and change neither the chart nor its size */
+function fanGrid(root, R, G, Gd, span, dspan){
+  const top = Math.max(G, Gd), side = r => dspan ? Math.PI : Math.min(Math.PI, span / 2 + 80 / r), arc = (r, h) => h >= Math.PI - .01 ? `<circle class="fring" r="${r}"/>` : (([a, b], [c, d]) => `<path class="fring" d="M${a},${b}A${r},${r} 0 ${h > Math.PI / 2 ? 1 : 0} 1 ${c},${d}"/>`)(polar(r, -h), polar(r, h));
+  let back = '', front = ''; const gap = (2 * Math.PI - span - dspan) / 4; // half of the gap on either side, when there are two halves
+  for (let g = 1; g <= top; g++){ const rm = (R[g - 1] + R[g]) / 2, h = side(rm); back += `<path class="fband${g % 2 ? ' odd' : ''}" d="${h >= Math.PI - .01 ? ringPath(R[g - 1], R[g], -Math.PI, 0) + ringPath(R[g - 1], R[g], 0, Math.PI) : ringPath(R[g - 1], R[g], -h, h)}"/>${arc(R[g], h)}`; }
+  const put = (g, n, t, room) => { const [x, y] = polar((R[g - 1] + R[g]) / 2, t); front += genMark(x, y, n, room > 60); };
+  for (let g = 1; g <= G; g++){ const rm = (R[g - 1] + R[g]) / 2, room = dspan ? 2 * gap * rm : (2 * Math.PI - span) * rm; put(g, g, dspan ? -span / 2 - gap : room < 90 ? -Math.PI : -span / 2 - 42 / rm, room); }
+  for (let g = 1; g <= Gd; g++) put(g, -g, span / 2 + gap, 2 * gap * (R[g - 1] + R[g]) / 2);
+  return {back, front};
 }
 let fanPids = new Set(), fanSpots = [];
 // segments outside the window are switched off, so a big fan pans smoothly when zoomed in
 function cullFan(){
+  sizeMarks();
   const [x1, y1, x2, y2] = worldView(60);
   for (const s of fanSpots){
     const on = s[0] + s[2] > x1 && s[0] - s[2] < x2 && s[1] + s[2] > y1 && s[1] - s[2] < y2;
@@ -25406,9 +25445,9 @@ const fanDownDepth = () => clamp(prefs.fanDown ?? 99, prefs.fanGens < 1 ? 1 : 0,
 const fanDepth = () => Math.max(fanDownMax() ? 0 : 1, Math.min(prefs.fanGens, FAN_MAX, reach(state.root).g || 1));
 const fanFitted = () => prefs.fanFit ?? fanDepth() > 7;
 function renderFan(opts = {}){
-  const {html, bounds, pids, spots, both} = fanSVG(state.root, fanDepth(), prefs.fanSpan, null, fanFitted(), fanDownDepth()); $('#spanSeg').hidden = both;
-  fanLayer.innerHTML = html; fanPids = pids;
-  spots.forEach((s, i) => { s.el = fanLayer.children[i + 1]; s.on = true; }); fanSpots = spots; // child 0 is <defs>
+  const leafy = prefs.view === 'leaf', {html, bounds, pids, spots, both} = leafy ? leafSVG(state.root, fanDepth(), fanDownDepth()) : fanSVG(state.root, fanDepth(), prefs.fanSpan, null, fanFitted(), fanDownDepth()); $('#spanSeg').hidden = !!both; fanLayer.classList.toggle('leafy', leafy);
+  fanLayer.innerHTML = html; fanPids = pids; marksAt = null;
+  spots.forEach((s, i) => { s.el = fanLayer.children[i + 1]; s.on = true; }); fanSpots = spots; // child 0 holds <defs> and whatever lies behind the people
   lastBounds = bounds;
   if (opts.initial || opts.refit || opts.reroot || opts.fit) animateCam(fitBounds(bounds, 1.2), opts.initial ? 0 : MOVE);
   renderLegend([...pids]);
@@ -25609,7 +25648,7 @@ function linkNow(){
 function readLink(h){ // the other way round; null if it means nothing in this file
   const id = t => state.untok.get(t), page = (k, more) => ({page: {k, ...more}}); let m;
   if (id(h)) return {focus: id(h)}; // links from before there were views in them
-  if ((m = /^(tree|fan|time|ped|film)-(.+?)(?:-from-(.+?))?(?:-y(\d{1,4}))?$/.exec(h)) && id(m[2])) return {view: m[1], focus: id(m[2]), root: id(m[3]) || id(m[2]), year: m[4] ? +m[4] : null};
+  if ((m = /^(tree|leaf|fan|time|ped|film)-(.+?)(?:-from-(.+?))?(?:-y(\d{1,4}))?$/.exec(h)) && id(m[2])) return {view: m[1], focus: id(m[2]), root: id(m[3]) || id(m[2]), year: m[4] ? +m[4] : null};
   if ((m = /^(person|chain|book|poster)-(.+)$/.exec(h)) && id(m[2])) return {...page(m[1], {id: id(m[2])}), ...m[1] === 'person' ? {focus: id(m[2])} : {}};
   if ((m = /^dna-(all|y|mt|x)-(.+)$/.exec(h)) && id(m[2])) return page('dna', {id: id(m[2]), tab: m[1]});
   if ((m = /^day-(\d{5,8})-(.+)$/.exec(h)) && id(m[2]) && lifeRange(P(id(m[2])))) return page('day', {id: id(m[2]), key: +m[1]});
@@ -25665,7 +25704,7 @@ let viewMem = {cams: {}}, viewTimer = 0;
 function camSpot(){ const {w, h} = viewSize(); return {x: (w / 2 - cam.x) / kxOf(cam.k), y: (h / 2 - cam.y) / cam.k, k: cam.k, ax: cam.ax, root: state.root, focus: state.focus}; }
 function rememberView(){
   clearTimeout(viewTimer); viewTimer = 0; if (!D || !state.fileKey) return;
-  if (!camTo && prefs.view !== 'fan') viewMem.cams[prefs.view] = camSpot();
+  if (!camTo && !onFan()) viewMem.cams[prefs.view] = camSpot();
   if (film.D === D) viewMem.year = film.on ? null : film.year;
   const who = {}; for (const id of [state.home, state.root, state.focus, ...quick.stars()]) who[id] = P(id).name;
   ls.set('kindred.view.' + state.fileKey, {...viewMem, root: state.root, exp: {up: [...state.exp.up], down: [...state.exp.down], sib: [...state.exp.sib]}, who});
@@ -25673,7 +25712,7 @@ function rememberView(){
 const rememberSoon = () => { if (!viewTimer && D) viewTimer = setTimeout(rememberView, 500); };
 addEventListener('pagehide', rememberView);
 function restoreCam(){ // only if the chart still starts from the same person, with the same one selected
-  const c = viewMem.cams[prefs.view]; if (!c || c.root !== state.root || c.focus !== state.focus || prefs.view === 'fan') return;
+  const c = viewMem.cams[prefs.view]; if (!c || c.root !== state.root || c.focus !== state.focus || onFan()) return;
   stopCam(); if (c.ax) cam.ax = c.ax; Object.assign(cam, camFor(c.x, c.y, clampK(c.k))); flushCam();
 }
 // a newer copy of a file with the same name carries on where the last one was, as far as the people are the same
@@ -25766,7 +25805,7 @@ $('#crumbs').addEventListener('click', e => { const b = e.target.closest('[data-
 $('#crumbs').addEventListener('wheel', e => { e.preventDefault(); $('#crumbs').scrollLeft += e.deltaY || e.deltaX; }, {passive: false});
 
 /* ---------- navigation ---------- */
-const VIEW_NAMES = {tree: 'tree', fan: 'fan chart', time: 'timeline', ped: 'pedigree', film: 'lights'};
+const VIEW_NAMES = {tree: 'tree', leaf: 'botanical tree', fan: 'fan chart', time: 'timeline', ped: 'pedigree', film: 'lights'};
 function buildTokens(){
   state.tok.clear(); state.untok.clear();
   for (const id of D.people.keys()){
@@ -25788,7 +25827,7 @@ function select(pid, opts = {}){
       if (c && cam.k < FAR) animateCam(camFor(c.x, c.y, .8));
       else if (c) ensureVisible({x1: c.x - W / 2, x2: c.x + W / 2, y1: c.y - H / 2, y2: c.y + H / 2}, null);
     } else if (prefs.view === 'time') showBar(pid);
-    else if (prefs.view === 'fan') markFan(opts.slot);
+    else if (onFan()) markFan(opts.slot);
     else if (prefs.view === 'film') filmVisible(pid);
     else pedVisible(pid);
     applyCam();
@@ -25848,7 +25887,7 @@ function relationKind(p, pid){
   if (f && f.children.includes(pid)) return 'sib';
   return null;
 }
-const shows = pid => prefs.view === 'tree' ? cardEls.has(pid) : prefs.view === 'fan' ? fanPids.has(pid) : prefs.view === 'ped' ? !!pedState && pedState.pids.has(pid) : prefs.view === 'film' ? filmData().by.has(pid) : true;
+const shows = pid => prefs.view === 'tree' ? cardEls.has(pid) : onFan() ? fanPids.has(pid) : prefs.view === 'ped' ? !!pedState && pedState.pids.has(pid) : prefs.view === 'film' ? filmData().by.has(pid) : true;
 // opens as many rings as someone needs to be in the fan; false if they are not in this family line or too far out
 function fanOpen(pid){ const a = fanNeeds(pid), d = descDist(state.root).get(pid); if (a) prefs.fanGens = Math.max(prefs.fanGens, a); else if (d && d <= FAN_MAX) prefs.fanDown = Math.max(prefs.fanDown ?? 99, d); else return false; savePrefs(); return true; }
 // rings the fan chart needs to include an ancestor, 0 if they are not one or too far out
@@ -25864,7 +25903,7 @@ function goTo(pid, opts = {}){
         const k = kinship(pid, state.root);
         if (k && k.path && k.path.length <= 60){ state.exp = openPath(k.path, copyExp()); render({anchor: cardEls.has(state.focus) ? state.focus : null}); }
       }
-      else if (prefs.view === 'fan' && fanOpen(pid)) render({refit: true});
+      else if (onFan() && fanOpen(pid)) render({refit: true});
       if (!shows(pid)) reroot(pid, opts);
     }
     select(pid, opts);
@@ -25905,7 +25944,8 @@ for (const b of document.querySelectorAll('[data-depth]')) b.onclick = () => { c
 function render(opts = {}){
   app.dataset.view = prefs.view;
   markViews();
-  for (const [id, v] of [['genTree', 'tree'], ['genFan', 'fan'], ['genTime', 'time'], ['genPed', 'ped'], ['genFilm', 'film'], ['filmHud', 'film']]) $('#' + id).hidden = prefs.view !== v;
+  for (const [id, v] of [['genTree', 'tree'], ['genFan', 'fan'], ['genTime', 'time'], ['genPed', 'ped'], ['genFilm', 'film'], ['filmHud', 'film']]) $('#' + id).hidden = v === 'fan' ? !onFan() : prefs.view !== v;
+  for (const b of document.querySelectorAll('[data-shape]')) b.setAttribute('aria-selected', b.dataset.shape === prefs.view);
   $('#lensSel').value = prefs.lens || 'default';
   for (const b of document.querySelectorAll('#spanSeg button')) b.setAttribute('aria-selected', +b.dataset.span === prefs.fanSpan);
   if (prefs.view === 'tree'){
@@ -25917,7 +25957,7 @@ function render(opts = {}){
   else {
     renderFan(opts);
     const d = fanDepth(), max = Math.max(1, Math.min(FAN_MAX, reach(state.root).g));
-    $('#fanOut').textContent = `${d}/${max}`; $('#fanFit').setAttribute('aria-pressed', fanFitted());
+    $('#fanOut').textContent = `${d}/${max}`; $('#fanFit').setAttribute('aria-pressed', fanFitted()); $('#fanGrid').setAttribute('aria-pressed', !!prefs.fanGrid);
     const dd = fanDownDepth(), dm = fanDownMax(); $('#fanDownBox').hidden = !dm; $('#fanDownOut').textContent = `${dd}/${dm}`;
     for (const b of document.querySelectorAll('[data-step]')){ const [k, x] = b.dataset.step.split(':'), up = k === 'fanGens', v = (up ? d : dd) + +x; b.disabled = v < (up ? dd ? 0 : 1 : d ? 0 : 1) || v > (up ? max : dm); }
   }
@@ -25940,30 +25980,34 @@ function setView(v){
     state.page = null; prefs.view = v; savePrefs();
     hideTip(); clearLayers();
     // the ancestor charts start from the selected person unless they already contain them
-    if ((v === 'fan' || v === 'ped') && !ancestorsDist(state.root).has(state.focus) && !(v === 'fan' && descDist(state.root).has(state.focus))){ state.root = state.focus; state.exp = autoExpansion(state.root); }
+    if ((onFan(v) || v === 'ped') && !ancestorsDist(state.root).has(state.focus) && !(onFan(v) && descDist(state.root).has(state.focus))){ state.root = state.focus; state.exp = autoExpansion(state.root); }
     render({initial: true});
-    if (v !== 'film' && !shows(state.focus)) v === 'tree' ? goTo(state.focus) : v === 'fan' ? fanOpen(state.focus) && render({initial: true}) : (prefs.fanGens = fanNeeds(state.focus), savePrefs(), render({initial: true}));
+    if (v !== 'film' && !shows(state.focus)) v === 'tree' ? goTo(state.focus) : onFan(v) ? fanOpen(state.focus) && render({initial: true}) : (prefs.fanGens = fanNeeds(state.focus), savePrefs(), render({initial: true}));
     restoreCam(); renderPanel();
   });
 }
-const markViews = () => { for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', b.dataset.view ? !state.page && b.dataset.view === prefs.view : !!D && mapOn()); };
-for (const b of document.querySelectorAll('#viewSeg [data-view]')) b.onclick = () => setView(b.dataset.view);
+const markViews = () => { for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', b.dataset.view ? !state.page && b.dataset.view === (prefs.view === 'leaf' ? 'tree' : prefs.view) : !!D && mapOn()); };
+for (const b of document.querySelectorAll('#viewSeg [data-view]')) b.onclick = () => b.dataset.view === 'tree' ? openTree() : setView(b.dataset.view);
+// the tree comes back in the shape last chosen; whatever opens the tree to show something on it calls setView('tree') for the cards
+const openTree = () => setView(prefs.shape === 'leaf' ? 'leaf' : 'tree');
+for (const b of document.querySelectorAll('[data-shape]')) b.onclick = () => { if (b.dataset.shape === prefs.view) return; prefs.shape = b.dataset.shape; setView(prefs.shape); };
 for (const b of document.querySelectorAll('[data-step]')) b.onclick = () => { const [k, x] = b.dataset.step.split(':'); if (k === 'fanGens') prefs.fanGens = clamp(fanDepth() + +x, 0, FAN_MAX); else { const v = clamp(fanDownDepth() + +x, 0, FAN_MAX); prefs.fanDown = v >= fanDownMax() ? 99 : v; } savePrefs(); render({refit: true}); };
 // the selected person in the middle, with ancestors on one side and descendants on the other
 function bothWays(pid = state.focus){
   if (!D) return;
   step(() => {
-    state.page = null; if (prefs.view !== 'tree' && prefs.view !== 'fan') setView('tree');
-    if (prefs.view === 'fan'){ if (prefs.fanGens < 1) prefs.fanGens = 6; prefs.fanDown = 99; savePrefs(); reroot(pid); return; }
+    state.page = null; if (prefs.view !== 'tree' && !onFan()) setView('tree');
+    if (onFan()){ if (prefs.fanGens < 1) prefs.fanGens = 6; prefs.fanDown = 99; savePrefs(); reroot(pid); return; }
     if (pid !== state.root) reroot(pid); else state.focus = pid; state.exp = expansionTo(pid, Infinity, Infinity, TREE_MAX); render({fit: true}); renderPanel();
     const c = cardEls.get(pid), f = fitBounds(lastBounds, 1.1); if (c && f.k < .3) animateCam(camFor(c.x, c.y, .3)); // too big to read at once: the person in the middle instead
   });
 }
 for (const b of document.querySelectorAll('[data-both]')) b.onclick = () => bothWays();
+$('#fanGrid').onclick = () => { prefs.fanGrid = !prefs.fanGrid; savePrefs(); render(); };
 $('#fanFit').onclick = () => { prefs.fanFit = !fanFitted(); savePrefs(); render({refit: true}); };
 $('#resetBtn').onclick = () => resetTree();
 for (const b of document.querySelectorAll('#spanSeg button')) b.onclick = () => { prefs.fanSpan = +b.dataset.span; savePrefs(); render({refit: true}); };
-const fitView = () => { if (lastBounds) animateCam(fitBounds(lastBounds, prefs.view === 'fan' ? 1.2 : 1.1)); };
+const fitView = () => { if (lastBounds) animateCam(fitBounds(lastBounds, onFan() ? 1.2 : 1.1)); };
 $('#zoomCtl').addEventListener('click', e => {
   const b = e.target.closest('[data-zoom]'); if (!b) return;
   const z = b.dataset.zoom;
@@ -25971,6 +26015,7 @@ $('#zoomCtl').addEventListener('click', e => {
   else if (z === 'fit') fitView();
   else if (z === 'focus'){
     if (prefs.view === 'fan') fitView();
+    else if (prefs.view === 'leaf'){ const o = fanSpots.find(o => o.el.classList.contains('sel')) || fanSpots.find(o => o.el.dataset.pid === state.focus); if (o) animateCam(camFor(...(o.at || o), Math.max(cam.k, .9))); else fitView(); }
     else if (prefs.view === 'time') showBar(state.focus);
     else if (prefs.view === 'film') filmVisible(state.focus, true);
     else if (prefs.view === 'ped'){ const s = slotOf(state.focus) || pedState.top, k = Math.max(cam.k, .75); animateCam(camFor((s.g + .5) * PED.col, (s.y + s.rows / 2) * PED.row, k)); }
@@ -26422,6 +26467,7 @@ function act(a){
   else if (a === 'patterns' && D) openBrowse('patterns');
   else if (a === 'book' && D) openBook();
   else if (a === 'film' && D) startFilm();
+  else if (a === 'leaf' && D){ prefs.shape = 'leaf'; savePrefs(); setView('leaf'); }
   else if (a === 'checks' && D) showChecks();
   else if (a === 'lines' && D) showLines();
   else if (a === 'browse' && D) openBrowse();
@@ -26477,7 +26523,7 @@ document.addEventListener('keydown', e => {
     case 'i': case 'I': setPanel(!prefs.panel); break;
     case 's': case 'S': quick.toggle(state.focus); break;
     case 'e': case 'E': openExport(); break;
-    case '1': setView('tree'); break;
+    case '1': openTree(); break;
     case 'Enter': if (state.focus !== state.root && !e.target.closest('button,a')) reroot(state.focus); break;
     case 'v': case 'V': bothWays(); break;
     case 'r': case 'R': if (prefs.view === 'tree') resetTree(); break;
@@ -27257,7 +27303,7 @@ function applyTT(){
   decorateAll(); applyCam();
   for (const el of segs){ el.classList.remove('tt-alive', 'tt-unborn', 'tt-gone', 'tt-unk'); if (on) el.classList.add('tt-' + ttState(el.dataset.pid)); }
   if (!on) return;
-  const y = state.tt.year, pids = prefs.view === 'tree' ? new Set(lastNodes.map(n => n.pid)) : prefs.view === 'fan' ? fanPids : pedState ? pedState.pids : [];
+  const y = state.tt.year, pids = prefs.view === 'tree' ? new Set(lastNodes.map(n => n.pid)) : onFan() ? fanPids : pedState ? pedState.pids : [];
   let alive = 0;
   for (const pid of pids) if (ttState(pid) === 'alive') alive++;
   const era = ERAS.find(([a, b]) => y >= a && y <= b);
@@ -27406,7 +27452,7 @@ function showQuick(){
 /* =====================================================================
    Export — the current view as SVG or PNG
    ===================================================================== */
-const EXPORT_VARS = ['--bg', '--card', '--cardline', '--ink', '--muted', '--line', '--brand', '--brand-ink', '--m', '--f', '--u', '--b1', '--b2', '--b3', '--b4', '--fanbase', '--raise', '--accent'];
+const EXPORT_VARS = ['--bg', '--card', '--cardline', '--ink', '--muted', '--line', '--brand', '--brand-ink', '--m', '--f', '--u', '--b1', '--b2', '--b3', '--b4', '--fanbase', '--bark', '--raise', '--accent'];
 const xml = new XMLSerializer();
 function exportCards(){
   const {W, H} = LAY, out = [], LZ = lens();
@@ -27448,14 +27494,14 @@ function exportSVG(){
     body = pedSVG();
   } else if (lights){
     body = lights.body;
-  } else if (prefs.view === 'fan') { for (const s of fanSpots){ s.on = true; s.el.style.display = ''; } body = ser(fanLayer); applyCam(); }
+  } else if (onFan()) { for (const s of fanSpots){ s.on = true; s.el.style.display = ''; } sizeMarks(1); body = `<g class="${fanLayer.getAttribute('class') || ''}">${ser(fanLayer)}</g>`; applyCam(); }
   else {
     syncBars(true); body = ser(tlLayer); tlState.drawn = null; applyCam();
     if (tlState) for (let yr = Math.ceil(tlState.y0 / 10) * 10; yr <= tlState.y1; yr += 10)
       body += `<text x="${tlState.X(yr)}" y="20" text-anchor="middle" style="font:${yr % 50 ? 400 : 600} 12px var(--sans);fill:${yr % 50 ? 'var(--muted)' : 'var(--ink)'}">${yr}</text>`;
   }
   const root = P(state.root), L = lens();
-  const title = prefs.view === 'fan' && fanDownDepth() ? `${root.name}’s ${fanDepth() && hasParents(root) ? 'ancestors and ' : ''}descendants` : prefs.view === 'fan' || prefs.view === 'ped' ? `${root.name}’s ancestors` : prefs.view === 'time' ? `Lives in ${root.name}’s family` : `${root.name}’s family tree`;
+  const title = onFan() && fanDownDepth() ? `${root.name}’s ${fanDepth() && hasParents(root) ? 'ancestors and ' : ''}descendants` : onFan() || prefs.view === 'ped' ? `${root.name}’s ancestors` : prefs.view === 'time' ? `Lives in ${root.name}’s family` : `${root.name}’s family tree`;
   const sub = [`${state.fileName}`, L.keyOf ? `coloured by ${LENS_NAMES[L.id].toLowerCase()}` : '', state.tt && prefs.view !== 'time' && prefs.view !== 'film' ? `as of ${state.tt.year}` : '', state.hl ? state.hl.label : '', `made with Kindred, ${new Date().toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'})}`].filter(Boolean).join(' · ');
   const vars = EXPORT_VARS.map(v => `${v}:${lights && FILM_VARS[v] || rc(`var(${v})`)}`).join(';');
   const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n') + `\n:root{${vars}}`;
@@ -27994,7 +28040,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', leaf: 'leaves roots branches', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -29768,6 +29814,48 @@ function meetHTML(){
 }
 pageEl.addEventListener('click', e => { const b = e.target.closest('[data-meetin]'); if (!b) return; const [v, no] = b.dataset.meetin.split(':'); meetIn(v, meetsOf(state.home).loops[no - 1]); });
 
+/* =====================================================================
+   Botanical tree: the tree of the poster to walk around in. Ancestors are leaves, descendants grow down as roots.
+   It draws on the fan's layer with the fan's markup (.fseg, data-pid, data-n), so selecting, highlights, time travel and menus are the same
+   ===================================================================== */
+const LEAF_GREENS = ['#5f7f4a', '#7d9a55', '#47705a', '#93a35c', '#6c8f6b', '#a08d4a', '#587a3c', '#88a878'], ROOT_TONES = ['#a9794f', '#b98a55', '#94694a', '#c09a62'];
+function leafSVG(root, G, Gd){
+  const all = G ? posterSlots(root, G) : [[{...slotTree(root, 0).top, w: 1, at: .5}]], top = all[0][0], up = all.slice(1).flat(), depth = all.length - 1, {top: dtop, all: down} = descSegs(root, Gd), dd = Math.max(0, ...down.map(s => s.g)), L = lens();
+  // each half is as large as its names need: room along the edge for the ends, and for every generation on the way out
+  const half = (n, gens, span) => { const q = .95, tot = gens ? (1 - q ** gens) / (1 - q) : 1; return {span, rho: g => g ? .09 + .91 * (1 - q ** g) / (1 - q) / tot : 0, R: gens ? clamp(Math.max(gens * 116 + 90, n * 15 / span), 260, 14000) : 0}; };
+  const tips = up.filter(s => !s.fa && !s.mo), U = half(tips.length, depth, Math.PI * 1.1), W = half(dtop.w, dd, Math.PI * .92);
+  if (up.length) U.R = clamp(Math.max(U.R, ...tips.map(s => 10 / ((s.b - s.a) * U.span * U.rho(s.g)))), 260, Math.max(U.R * 1.8, 700));
+  dtop.a = 0; dtop.b = 1; for (const s of [dtop, ...down]){ let t = s.a; for (const c of s.kids){ c.a = t; t += (s.b - s.a) * c.w / s.w; c.b = t; } s.at = (s.a + s.b) / 2; } // eldest on the left
+  const size = clamp(U.R / 700, .55, 3.2), thick = w => (.9 + 1.5 * Math.sqrt(w)) * Math.min(size, 1.7), trunk = Math.max(thick(top.w), thick(dtop.w), 7) * 1.2, hi = up.length ? 150 * Math.max(.75, Math.min(size, 1.6)) : 60, base = [0, -hi];
+  const pu = (t, g) => { const a = (t - .5) * U.span, r = U.R * U.rho(g); return [r * .98 * Math.sin(a), -hi - r * .92 * Math.cos(a) * (.9 + .1 * Math.cos(a))]; }, pd = (t, g) => { const a = (t - .5) * W.span, r = W.R * W.rho(g); return [r * 1.08 * Math.sin(a), 44 + r * .8 * Math.cos(a)]; };
+  const pids = new Set([root]), spots = [], parts = [], b = {x1: -200, x2: 200, y1: -hi - 40, y2: 90}; fanUpOf = new Map(down.map(s => [s.n, s.up.n || '1'])); top.p = base; dtop.p = [0, 20];
+  const add = (s, at, H, G0) => {
+    const p = P(s.pid), below = !!s.down, kid = below ? s.up : s.kid, k = kid.p, g = s.g, q = at(s.at, g), dg = f => at(kid.at + (s.at - kid.at) * f[0], g - 1 + f[1]); s.p = q;
+    const c1 = g === 1 ? [0, below ? 60 : -hi - H.R * H.rho(1) * .45] : dg([0, .5]), c2 = dg([1, .45]), an = Math.atan2(q[1] - c2[1], q[0] - c2[0]), deg = f1(an * 180 / Math.PI), room = (s.b - s.a) * H.span * H.R * H.rho(g), len = clamp(8 + room * .5, 9, 36), lh = len * .3, d = `M${f1(k[0])} ${f1(k[1])}C${f1(c1[0])} ${f1(c1[1])} ${f1(c2[0])} ${f1(c2[1])} ${f1(q[0])} ${f1(q[1])}`;
+    const lc = L.color(p), tone = below ? ROOT_TONES[s.col % 4] : LEAF_GREENS[(branchOf(s) * 2 + (s.n & 1) + g) % 8], fill = lc || (L.keyOf ? 'color-mix(in oklab,var(--u) 40%,var(--bg))' : tone), open = below ? s.kids.length : s.fa || s.mo, more = below ? g === Gd && hasChildren(p) : g === G && hasParents(p);
+    const nx = open ? at(s.at, g + 1) : null, space = nx ? Math.hypot(nx[0] - q[0], nx[1] - q[1]) - len - 8 : 170, flip = Math.cos(an) < 0, sur = surnameOf(p), full = p.name, short = [firstName(p), sur].filter(Boolean).join(' '), yr = lifespan(p);
+    let fs = clamp(room * .6, 6.5, 14.5), t = full; if (textW(t, `600 ${fs}px Figtree`) > space) t = short; const wide = textW(t, `600 ${fs}px Figtree`); if (wide > space) fs *= Math.max(0, space) / wide; if (fs < 6){ fs = 6; t = fitText(short, `600 6px ${FF}`, Math.max(0, space)); }
+    const two = yr && room > fs * 2.3 && fs > 7, x = flip ? -len - 5 : len + 5, label = t ? `<g transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${flip ? f1(+deg + 180) : deg})" text-anchor="${flip ? 'end' : 'start'}"><text x="${f1(x)}" y="${f1(two ? 0 : fs * .35)}" style="font-size:${f1(fs)}px;stroke-width:${f1(fs * .3)}px">${esc(t)}</text>${two ? `<text class="y" x="${f1(x)}" y="${f1(fs * .95)}" style="font-size:${f1(fs * .78)}px;stroke-width:${f1(fs * .25)}px">${esc(yr)}</text>` : ''}</g>` : '';
+    const leaf = below ? `<ellipse class="lfp" transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${deg})" cx="${f1(len * .36)}" rx="${f1(len * .36)}" ry="${f1(len * .25)}" style="fill:${fill}"/>` : `<path class="lfp" transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${deg})" d="M0 0C${f1(len * .3)} ${f1(-lh)} ${f1(len * .7)} ${f1(-lh)} ${f1(len)} 0C${f1(len * .7)} ${f1(lh)} ${f1(len * .3)} ${f1(lh)} 0 0Z" style="fill:${fill}"/>`;
+    const bud = more ? `<circle class="fmore" cx="${f1(q[0] + Math.cos(an) * -5)}" cy="${f1(q[1] + Math.sin(an) * -5)}" r="3"/>` : '', far = len + (t ? Math.min(space, textW(t, `600 ${fs}px Figtree`)) : 0) + 14, ex = q[0] + Math.cos(an) * far, ey = q[1] + Math.sin(an) * far;
+    b.x1 = Math.min(b.x1, q[0], ex); b.x2 = Math.max(b.x2, q[0], ex); b.y1 = Math.min(b.y1, q[1], ey); b.y2 = Math.max(b.y2, q[1], ey); pids.add(s.pid);
+    const spot = [(k[0] + ex) / 2, (k[1] + ey) / 2, Math.max(Math.hypot(ex - k[0], ey - k[1]), Math.hypot(q[0] - k[0], q[1] - k[1])) / 2 + 60]; spot.at = q;
+    parts.push([g, spot, `<g class="fseg" data-pid="${esc(s.pid)}" data-n="${s.n}"><path class="lhit" d="${d}"/><path class="lb" d="${d}" stroke-width="${f1(thick(s.w))}"/>${leaf}${bud}${label}</g>`]);
+  };
+  for (const s of up) add(s, pu, U, G); for (const s of down) add(s, pd, W, Gd);
+  parts.sort((x, y) => y[0] - x[0]); // the far ones first, so that the leaves nearer to the trunk lie on top
+  const w = trunk / 2, ground = 52, p = P(root), nm = fitText(p.name, '600 17px Fraunces, Georgia', 300), life = lifespan(p), pw = Math.max(110, textW(nm, '600 17px Fraunces'), textW(life, `500 12px Figtree`)) + 34;
+  const stem = `<path class="lg" d="M${f1(-w * 6 - 120)} ${ground}H${f1(w * 6 + 120)}"/><path class="lt" d="M${f1(-w * 3)} ${ground}C${f1(-w * 1.3)} ${ground - 30} ${f1(-w)} ${f1(-hi * .35)} ${f1(-w * .85)} ${f1(-hi)}L${f1(w * .85)} ${f1(-hi)}C${f1(w)} ${f1(-hi * .35)} ${f1(w * 1.3)} ${ground - 30} ${f1(w * 3)} ${ground}Z"/>`;
+  const grid = prefs.fanGrid ? leafGrid(pu, pd, depth, dd) : {back: '', front: ''}, plate = `<g class="fseg lplate" data-pid="${esc(root)}" data-n="1"><rect x="${f1(-pw / 2)}" y="-14" width="${f1(pw)}" height="${life ? 48 : 34}" rx="12"/><text x="0" y="8" text-anchor="middle" style="font:600 17px var(--serif)">${esc(nm)}</text>${life ? `<text x="0" y="25" text-anchor="middle" style="font:500 12px var(--sans);opacity:.85">${esc(life)}</text>` : ''}</g>`;
+  const mid = [0, 10, pw]; mid.at = [0, 10]; spots.push(...parts.map(x => x[1]), mid);
+  return {html: `<g>${grid.back}${stem}</g>${parts.map(x => x[2]).join('')}${plate}${grid.front}`, pids, spots, both: false, bounds: {x1: b.x1 - 10, x2: b.x2 + 10, y1: b.y1 - 10, y2: b.y2 + 10}};
+}
+// the generations here: a line through all the leaves of one, with its number and years at the left end
+function leafGrid(pu, pd, G, Gd){
+  let back = '', front = ''; const line = (at, g, n) => { const pts = Array.from({length: 61}, (_, i) => at(i / 60, g)); back += `<path class="fring" d="M${pts.map(q => q.map(f1).join(' ')).join('L')}"/>`; const [x, y] = at(-.03, g); front += genMark(x, y, n); };
+  for (let g = 1; g <= G; g++) line(pu, g, g); for (let g = 1; g <= Gd; g++) line(pd, g, -g); return {back, front};
+}
+
 /* ---------- start ---------- */
 {
   // decorative fan on the welcome screen: a believable, partly-known pedigree
@@ -29776,7 +29864,7 @@ pageEl.addEventListener('click', e => { const b = e.target.closest('[data-meetin
 }
 applyCam();
 let resizeRaf = 0;
-new ResizeObserver(() => { cancelAnimationFrame(resizeRaf); resizeRaf = requestAnimationFrame(() => { if (D && prefs.view === 'fan' && lastBounds) Object.assign(cam, fitBounds(lastBounds, 1.2)); applyCam(); }); }).observe(stage);
+new ResizeObserver(() => { cancelAnimationFrame(resizeRaf); resizeRaf = requestAnimationFrame(() => { if (D && onFan() && lastBounds) Object.assign(cam, fitBounds(lastBounds, 1.2)); applyCam(); }); }).observe(stage);
 (async () => {
   // text is measured while drawing, so the fonts come first
   try { await Promise.all(['500 14px Figtree', '600 17px Fraunces'].map(f => document.fonts.load(f, 'aå'))); } catch (e) {}

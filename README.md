@@ -20,17 +20,19 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 
 | View | What it is good for |
 | --- | --- |
-| **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. |
-| **Fan chart** | Up to 20 generations in rings: ancestors above, coloured by grandparent line, and descendants below. |
+| **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. Switch to **Botanical** and it becomes the tree of the poster: ancestors as leaves, descendants as roots, to explore like any other view. |
+| **Fan chart** | Up to 20 generations in rings: ancestors above, coloured by grandparent line, and descendants below. **Generations** puts numbered bands with their birth years behind it. |
 | **Timeline** | Everyone's life as a bar, so you can see who lived at the same time. |
 | **Pedigree** | One column per generation, for following long lines far back. |
 | **Lights** | Everyone as a light in the night sky, placed by birth year. Press play to watch the family grow. |
 
 ![Fan chart](docs/fan.png)
 
+![Botanical tree](docs/leaf.png)
+
 **Look both ways.** Select anyone and press **Both ways** (`V`): they move to the middle, with all their ancestors on one side and all their descendants on the other, in the tree and in the fan chart. Start from your earliest ancestor to see everyone who came from them; the way down to you is outlined in the fan.
 
-**Watch the family film.** In Lights, press play: people light up when they are born, couples are joined when they marry, and lights go out at death, while the year and the events of the time pass by. Drag the slider to any year, or zoom in until every light has a name.
+**Watch the family film.** In Lights, press play: people light up when they are born, couples are joined when they marry, and lights go out at death, while the years pass by. Drag the slider to any year, or zoom in until every light has a name.
 
 ![Lights, with the family in 1880](docs/lights.png)
 

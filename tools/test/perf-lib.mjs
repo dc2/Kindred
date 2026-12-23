@@ -18,7 +18,7 @@ export const run = async (what, {ev: ev0, shot, sleep}) => {
     for (const v of views){
       if (await ev(`prefs.view`) !== v) await ev(`setView('${v}')`);
       if (v === 'tree') await ev(`__all()`);
-      if (v === 'fan') await ev(`prefs.fanGens = typeof FAN_MAX === 'number' ? FAN_MAX : 8`);
+      if (v === 'fan' || v === 'leaf') await ev(`prefs.fanGens = typeof FAN_MAX === 'number' ? FAN_MAX : 8`);
       const t = await ev(`(() => { const t = performance.now(); render({initial: true, instant: true}); stage.getBoundingClientRect(); return Math.round(performance.now() - t); })()`);
       const n = await ev(`document.querySelectorAll('#cards .card, .fseg[data-pid], .tlbar').length`);
       console.log(`${name} ${v}: render ${t} ms, ${n} elements`);
@@ -29,7 +29,7 @@ export const run = async (what, {ev: ev0, shot, sleep}) => {
       }
     }
   };
-  const views = await ev(`[...document.querySelectorAll('#viewSeg button')].map(b => b.dataset.view)`);
+  const views = await ev(`[...document.querySelectorAll('#viewSeg button')].flatMap(b => b.dataset.view === 'fan' ? ['fan', 'leaf'] : b.dataset.view || [])`);
   if (what === 'sample') return go('sample', views);
   console.log('load stress ms:', await ev(`(async () => { const s = __stress(); prefs.view = 'tree'; clearLayers(); const t = performance.now(); await loadText(s, 'stress.ged', {save: false}); return Math.round(performance.now() - t) + ' for ' + D.people.size; })()`));
   await go('stress', views);

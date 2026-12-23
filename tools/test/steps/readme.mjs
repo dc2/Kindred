@@ -3,6 +3,7 @@ export default async ({ev: ev0, shot, sleep, send}) => {
   await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: 2, mobile: false}); const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(600);
   await shot('tree');
   await ev(`setView('fan'); prefs.fanGens = 9; prefs.fanFit = true; render({refit: true})`); await sleep(500); await shot('fan');
+  await ev(`prefs.fanGens = 7; setView('leaf')`); await sleep(500); await shot('leaf');
   await ev(`setView('ped'); setPanel(false); fitView()`); await sleep(500); await shot('pedigree');
   await ev(`globalThis.em = [...D.people.values()].find(p => p.events.some(e => e.tag === 'EMIG') && p.fams.length && childrenOf(p).length > 2 && fatherOf(p) && motherOf(p)); openProfile(em.id)`); await sleep(400); await shot('profile');
   await ev(`$('#sec-lifetimes').scrollIntoView()`); await sleep(200); await shot('lifetimes');
