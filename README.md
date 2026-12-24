@@ -78,6 +78,8 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Notebook.** Write your own notes on anyone and tick them off when done. They stay in your browser and follow you to a newer copy of the file. You can save them back into a GEDCOM copy.
 
+**Migration film.** The map by night: every ancestor is a glowing thread from their birthplace to their child's, and the years run until all lines meet at the home person. Map → Film.
+
 **Family crest.** Every surname gets a coat of arms of its own. Someone's shield joins those of their four grandparents, the border stands for the 16 great-great-grandparents, and the seal in the middle is theirs alone. Crests can also replace the initials all over Kindred.
 
 **Butterfly effect.** What if one ancestor had never lived? Right-click someone and watch the river go dark from them downwards, generation by generation, while the count of people never born goes up.

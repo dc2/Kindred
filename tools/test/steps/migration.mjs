@@ -1,0 +1,21 @@
+// Migration film: threads from birthplace to birthplace, until all lines have arrived.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`openBrowse('map')`); await sleep(300); await shot('0-map'); await ev(`globalThis.cam0 = JSON.stringify(mp.cam); $('[data-mapdo=film]').click()`); await sleep(1500);
+  await check('starts at the earliest birth and plays', `mig.on && mig.year > migration().y0 && mig.year < migration().y0 + 60 && $('#migPlay').textContent === 'Pause'`);
+  await check('every line leads on to the home person', `(M => M.edges.every(e => e.y2 === M.y1 || M.edges.some(f => f.a === e.b && f.y1 <= e.y2 && f.y2 > e.y2 - 1)))(migration())`);
+  await check('threads run forwards in time', `migration().edges.every(e => e.y1 < e.y2 && Number.isFinite(e.y1) && e.a.x > 0 && e.b.x > 0)`); await check('distances are sensible', `migration().km > 1000 && migration().km < 2e6 || migration().km`);
+  const at = async (y, name) => { await ev(`(i => { i.value = ${y}; i.dispatchEvent(new Event('input', {bubbles: true})); })($('#migAt'))`); await sleep(200); await shot(name); };
+  await at(1700, '1-1700'); await check('the slider stops the film there', `!mig.on && mig.year === 1700 && $('#migYear').textContent === '1700'`);
+  await check('all under way is in the picture', `(c => migNow().flatMap(e => [e.a, e.b]).every(s => { const x = (s.x - mp.cam.x) * mp.cam.k + c.clientWidth / 2, y = (s.y - mp.cam.y) * mp.cam.k + c.clientHeight / 2; return x > 0 && x < c.clientWidth && y > 0 && y < c.clientHeight; }))($('#mapCv'))`);
+  await at(1860, '2-1860'); await at(1925, '3-1925');
+  const t = await ev(`(() => { mig.year = 1850; const t = performance.now(); for (let i = 0; i < 20; i++) drawMap(); return (performance.now() - t) / 20; })()`); console.log(t < 30 ? 'ok  ' : 'FAIL', 'one picture takes', t.toFixed(1), 'ms');
+  await ev(`mig.year = migration().y1 - 3; playMigration(true)`); await sleep(5600); await shot('4-end'); await check('ends with everyone arrived', `!mig.on && mig.tail === 1 && migNow().length === 0 && $('#migPlay').textContent === 'Again' && $('#migText').textContent.includes('leads here')`);
+  await check('link', `location.hash.startsWith('#map-film') && readLink(location.hash.slice(1)).page.film === true`);
+  await ev(`$('#migPlay').click()`); await sleep(300); await check('again from the start', `mig.on && mig.year < migration().y0 + 40`); await ev(`mapZoom(2)`); await sleep(400); await check('moving the map leaves the camera alone', `!mig.follow && mig.on`);
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: ' ', code: 'Space'}); await sleep(100); await check('Space stops it', `!mig.on`);
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Escape', code: 'Escape'}); await sleep(300); await check('Escape leads back to the map as it was', `mapOn() && !state.page.film && !!$('#mapCard') && JSON.stringify(mp.cam) === cam0 || [JSON.stringify(mp.cam), cam0]`);
+  await ev(`goBack()`); await sleep(400); await check('Back shows the finished picture', `state.page.film && !mig.on && mig.tail === 1`); await ev(`goBack()`); await sleep(300); await check('and the map', `mapOn() && !state.page.film`);
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await ev(`openMigration()`); await sleep(300); await at(1860, '5-phone'); await check('fits a phone', `[...document.querySelectorAll('.migbar,.migsay,.mapbar')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })`);
+  await ev(`loadText('0 HEAD\\n0 @I1@ INDI\\n1 NAME A /B/\\n0 TRLR', 'x.ged', {save: false}); openMigration()`); await sleep(200); await check('without places it does not start', `!state.page?.film`);
+};

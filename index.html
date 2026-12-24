@@ -733,6 +733,8 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .mapbox{flex:1;min-height:0;display:flex;flex-direction:column}.mapbar{left:14px;top:14px;max-width:calc(100% - 28px);flex-wrap:wrap}.mapfld:has(.mapcard:not([hidden])) .mapbar{max-width:calc(100% - 362px)}.mapbar>b{padding:0 8px}
 .mapbar select{height:36px;max-width:220px;border:0;border-radius:8px;background:none;color:inherit;font:600 13px var(--sans);padding:0 6px;cursor:pointer}.mapbar select:hover{background:var(--raise)}.mapbar i{width:1px;height:20px;background:var(--cardline)}
 .mapyr{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}.mapyr input{width:220px;accent-color:var(--brand-ink)}.mapyr output{min-width:84px;font-variant-numeric:tabular-nums}.mapbar .mapyr{padding:0 8px;font-size:13px}.mapbar .mapyr input{width:170px}
+.night{color-scheme:dark;color:var(--ink);background:#0a1119}.migsay{position:absolute;left:28px;bottom:84px;pointer-events:none;text-shadow:0 1px 8px #0a1119,0 0 2px #0a1119}.migsay b{display:block;font:600 72px/1 var(--serif);font-variant-numeric:tabular-nums;color:#f6e7c8}.migsay{max-width:calc(100% - 100px)}.migsay span{display:block;min-height:2.8em;margin-top:6px;max-width:34ch;font-size:15px;line-height:1.4;color:#cdd6d8}
+.migbar{left:14px;bottom:14px;width:min(560px,calc(100% - 100px));gap:12px}.migbar .tog{min-width:76px;justify-content:center}.migbar input{flex:1;min-width:0;accent-color:#f0c75e}@media (max-width:720px){.migsay{left:18px}.migsay b{font-size:52px}}
 .mapfld{position:relative;flex:1;min-height:0}#mapCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#mapCv:active{cursor:grabbing}
 .mapnote{position:absolute;left:10px;bottom:8px;max-width:calc(100% - 90px);padding:3px 8px;border-radius:7px;background:color-mix(in oklab,var(--card) 80%,transparent);font-size:12px;color:var(--muted);pointer-events:none}.mapnote .link{pointer-events:auto;font-size:inherit}
 .mapcard{position:absolute;top:14px;right:14px;width:320px;max-height:calc(100% - 200px);overflow:auto;padding:18px;background:var(--card);border:1px solid var(--cardline);border-radius:14px;box-shadow:var(--shadow)}.mapcard h2{padding-right:44px;overflow-wrap:anywhere}.mapcard .hint{margin:6px 0 0}.mapcard .x{position:absolute;top:12px;right:12px;width:34px;height:34px}
@@ -866,7 +868,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
             <button data-act="keys" role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
         </div>
         <div hidden><!-- one click away elsewhere, listed so that the search box finds them -->
-            <button data-act="map">Map of places</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="sky">Night sky</button><button data-act="rings">Tree rings</button><button data-act="river">River</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
+            <button data-act="map">Map of places</button><button data-act="migration">Migration film</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="sky">Night sky</button><button data-act="rings">Tree rings</button><button data-act="river">River</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
         </div>
       </div>
     </div>
@@ -25648,6 +25650,7 @@ function linkNow(){
   const from = counting(g) ? `${g.wide ? '-wide' : ''}${hub() === state.home ? '' : `-from-${t(hub())}`}` : '';
   if (g.k === 'stats') return `stats${g.tab ? `-${g.tab}` : ''}${g.key !== 'overview' ? `-${g.key}` : ''}${from}`;
   if (g.k !== 'browse') return g.id ? `${g.k}-${t(g.id)}` : g.k; if (g.tab === 'start') return 'browse';
+  if (g.film) return `map-film${from}`;
   if (g.tab === 'map'){ const sel = mp.sel?.items.length === 1 ? mp.sel.items[0].s.key : null, pid = mapPerson(g.key); return `map${pid ? `-p-${t(pid)}` : g.key?.startsWith('l:') ? `-l-${code(g.key.slice(2))}` : ''}${sel ? `-at-${code(sel)}` : ''}${mp.yr != null && !pid ? `-y${mp.yr}` : ''}${from}`; }
   return g.tab === 'find' ? 'people' : g.tab + (g.key != null && LISTS[g.tab] ? '-' + code(g.key) : '');
 }
@@ -25661,6 +25664,7 @@ function readLink(h){ // the other way round; null if it means nothing in this f
   if ((m = /^cal-(\d+)$/.exec(h)) && m[1] >= 1 && m[1] <= 12) return page('cal', {key: +m[1]});
   if ((m = /^clues-(\w+)$/.exec(h)) && Object.hasOwn(CASES, m[1])) return page('clues', {tab: m[1]});
   if (h === 'notes' || h === 'meet') return page(h);
+  if ((m = /^map-film(-wide)?(?:-from-(.+))?$/.exec(h))) return page('browse', {tab: 'map', key: null, film: true, id: id(m[2]) || state.home, wide: !!m[1]});
   if (m = /^map(?:-p-(.+?)|-l-([a-z0-9]+))?(-anc)?(?:-at-([a-z0-9]+))?(?:-y(\d{1,4}))?(-wide)?(?:-from-(.+))?$/.exec(h)){ // -anc: from older links, now the usual
     const pid = m[1] && id(m[1]), pl = m[2] && uncode(LISTS.places(), m[2]), at = m[4] && uncode(placeFix().spots.keys(), m[4]);
     return {...page('browse', {tab: 'map', key: pid ? 'p:' + pid : pl ? 'l:' + pl : null, ...pid ? {} : {id: id(m[7]) || state.home, wide: !!m[6]}}), map: {sel: at || '', yr: m[5] ? +m[5] : null}};
@@ -26501,6 +26505,7 @@ function act(a){
   else if (a === 'file' && D) openBrowse('file');
   else if (a === 'compare' && D) openCompare();
   else if (a === 'map' && D) openBrowse('map');
+  else if (a === 'migration' && D) openMigration();
   else if (a === 'day' && D) openDay(state.page?.k === 'person' ? state.page.id : state.focus);
   else if (a === 'clues' && D) openClues();
   else if (a === 'poster' && D) openPoster();
@@ -27785,7 +27790,7 @@ function showAncestors(){
    Pages — a profile for everyone, and lists to browse the file by
    A page lies over the chart and is part of the history like any other step.
    ===================================================================== */
-const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key && !a.wide === !b.wide);
+const samePage = (a, b) => a === b || !!(a && b && a.k === b.k && a.id === b.id && a.tab === b.tab && a.key === b.key && !a.wide === !b.wide && !a.film === !b.film);
 /* Statistics and the map count from one person: the root of the chart they were opened from, kept in the page (id), so that links and Back know it.
    Everywhere else branches are those of the home person. kinScope(): who counts. The direct line, or with page.wide everyone connected by blood or marriage */
 const counting = g => !!g && (g.k === 'stats' || g.k === 'browse' && g.tab === 'map' && !mapPerson(g.key)), hub = () => counting(state.page) && D.people.has(state.page.id) ? state.page.id : state.home;
@@ -28141,7 +28146,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', without: 'what if never born missing history', crest: 'coat of arms shield heraldry seal avatar', film: 'animation lights', leaf: 'leaves roots branches', sky: 'stars constellations nightsky', rings: 'wood years', river: 'flow regions sources documented sourced', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', without: 'what if never born missing history', migration: 'map journey emigration animation moves play', crest: 'coat of arms shield heraldry seal avatar', film: 'animation lights', leaf: 'leaves roots branches', sky: 'stars constellations nightsky', rings: 'wood years', river: 'flow regions sources documented sourced', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -29009,17 +29014,19 @@ const mapPerson = key => key?.startsWith('p:') && D.people.has(key.slice(2)) ? k
 const mapBranchBtn = () => `<button class="tog" data-mapdo="branches" aria-pressed="${!!prefs.mapBranches}" title="Colour each circle by the branches of the tree its people belong to">Branches</button>`;
 const mapLegend = () => `<span class="mapleg" id="mapLeg"${prefs.mapBranches ? '' : ' hidden'}>${branchInfo().map(b => `<button data-lit="${b.i}" aria-pressed="${mp.pin === b.i}" style="--c:var(--b${b.i})" title="Show only this branch; click to keep it"><i></i>${esc(b.name)}</button>`).join('')}<span style="--c:var(--muted)"><i></i>not by blood</span></span>`;
 const mapNamesBtn = () => `<button class="tog" data-mapdo="names" aria-pressed="${prefs.mapNames !== false}" title="Names of places and towns (N). Zoomed out, only the main ones are named">Names</button>`;
+const mapZoomHTML = () => `<div class="ctl ctl-zoom">${[['in', 'Zoom in (+)', '<path d="M6 12h12M12 6v12"/>'], ['out', 'Zoom out (−)', '<path d="M6 12h12"/>'], ['fit', 'Show all (F)', '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'], ['png', 'Save as image', '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>']].map(([a, t, p]) => `<button data-mapdo="${a}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${p}</svg></button>`).join('')}</div>`;
 function mapHTML(key){
+  if (state.page.film) return filmMapHTML();
   const pid = mapPerson(key), {spots} = placeFix(), lost = lostHere(), ys = minMax(allEvents().filter(x => x.e.place).map(x => x.e.date?.y));
   if (!spots.size) return `<div class="wrap body"><h1>Map</h1><p class="lead">${lost.length ? 'None of the places in this file could be placed.' : 'No places are recorded in this file.'}</p><p class="hint">${lost.length ? 'Kindred uses the coordinates in the file and knows countries and larger towns by name. Places written as “Town, Region, Country” work best.' : ''}</p></div>`;
   return `<div class="mapbox"><div class="mapfld"><canvas id="mapCv" tabindex="0" role="img" aria-label="Map of the places in this file. The Places tab lists them."></canvas>
     <div class="ctl mapbar"><button data-navback aria-label="Back">${BACK_IC}</button><i></i>${pid ? `<b title="Everywhere recorded in this life, in order">${esc(P(pid).name)}</b><button class="tog" data-tab="map">Family map</button>${mapNamesBtn()}` : `<b title="The map counts from ${esc(P(hub()).name)}${state.page.wide ? '' : ': ancestors and descendants'}">${esc(P(hub()).name)}</b>${hubBtn('tog')}<button class="tog" data-kinwide aria-pressed="${!!state.page.wide}" title="Also count brothers and sisters, cousins, partners and their families">Indirectly related</button>
-    <button class="tog" data-mapdo="moves" aria-pressed="${prefs.mapMoves !== false}" title="Lines from one place to the next in each life">Moves</button>${mapNamesBtn()}${mapBranchBtn()}${ys && ys[1] > ys[0] ? `<label class="mapyr"><input type="range" id="mapYr" min="${ys[0]}" max="${ys[1]}" step="1" value="${mp.yr ?? ys[1]}" aria-label="Year"><output id="mapYrT"></output></label><button class="tog" data-mapdo="all" id="mapAll">All years</button>` : ''}`}</div>
-    <div class="ctl ctl-zoom">${[['in', 'Zoom in (+)', '<path d="M6 12h12M12 6v12"/>'], ['out', 'Zoom out (−)', '<path d="M6 12h12"/>'], ['fit', 'Show all (F)', '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'], ['png', 'Save as image', '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>']].map(([a, t, p]) => `<button data-mapdo="${a}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${p}</svg></button>`).join('')}</div>
+    <button class="tog" data-mapdo="moves" aria-pressed="${prefs.mapMoves !== false}" title="Lines from one place to the next in each life">Moves</button><button class="tog" data-mapdo="film" title="Watch the ancestors move, generation by generation, until they meet">Film</button>${mapNamesBtn()}${mapBranchBtn()}${ys && ys[1] > ys[0] ? `<label class="mapyr"><input type="range" id="mapYr" min="${ys[0]}" max="${ys[1]}" step="1" value="${mp.yr ?? ys[1]}" aria-label="Year"><output id="mapYrT"></output></label><button class="tog" data-mapdo="all" id="mapAll">All years</button>` : ''}`}</div>
+    ${mapZoomHTML()}
     <div class="mapnote"><b id="mapSay" role="status" hidden></b>${mapLegend()}<div>Hollow circles: only the region or country is known. Borders as they are today. Map: Natural Earth${!pid && placeFix().lost.length ? ` · <button class="link" data-mapdo="lost"${lost.length ? '' : ' style="visibility:hidden"'}>${plural(lost.length, 'place')} not on the map</button>` : ''}</div></div><aside class="mapcard" id="mapCard" hidden></aside></div></div>`;
 }
 function mountMap(){ // after the page was drawn
-  if (mp.D !== D) mp.pin = 0;
+  if (mp.D !== D) mp.pin = 0; if (state.page.film){ mountMigration(); return; } mig.on = false;
   const cv = $('#mapCv'), key = state.page.key ?? null, fresh = mp.D !== D || mp.key !== key; if (!cv){ mp.D = null; return; }
   if (mp.D !== D){ mp.yr = null; const r = $('#mapYr'); if (r) r.value = r.max; }
   if (fresh){ mp.sel = mp.hover = null; } mp.D = D; mp.key = key; mp.ro?.disconnect(); mp.ro = new ResizeObserver(() => { mapSoon(); }); mp.ro.observe(cv);
@@ -29121,7 +29128,7 @@ const mapSoon = () => { if (!mp.raf) mp.raf = requestAnimationFrame(() => { mp.r
 function drawMap(){
   const cv = $('#mapCv'); if (!cv || !cv.clientWidth) return; const r = Math.min(devicePixelRatio || 1, 3), [W, H] = onPixels(cv, r), w = W / r, h = H / r;
   if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
-  paintMap(cv.getContext('2d'), w, h, r); if (mp.key == null){ viewMem.map = {...mp.cam}; rememberSoon(); }
+  paintMap(cv.getContext('2d'), w, h, r); if (mp.key == null && !state.page.film){ viewMem.map = {...mp.cam}; rememberSoon(); }
 }
 const dotMemo = new Map();
 function dotImage(rad, r, fill, ring){
@@ -29129,15 +29136,16 @@ function dotImage(rad, r, fill, ring){
   c = document.createElement('canvas'); c.width = c.height = Math.ceil((rad + 2) * 2 * r); const g = c.getContext('2d'); g.scale(r, r); g.beginPath(); g.arc(c.width / 2 / r, c.width / 2 / r, rad, 0, 7); g.fillStyle = fill; g.fill(); g.lineWidth = 1.6; g.strokeStyle = ring; g.stroke(); dotMemo.set(key, c); return c;
 }
 function paintMap(g, w, h, r){
-  const W = atlas(), c = mp.cam; c.k = clamp(c.k, MAP_MIN, MAP_MAX); c.x = clamp(c.x, 0, WU); c.y = clamp(c.y, WU * .1, WU * .8);
+  const W = atlas(), c = mp.cam, night = !!state.page?.film; c.k = clamp(c.k, MAP_MIN, MAP_MAX); c.x = clamp(c.x, 0, WU); c.y = clamp(c.y, WU * .1, WU * .8);
   const k = c.k, x0 = c.x - w / 2 / k, y0 = c.y - h / 2 / k, x1 = x0 + w / k, y1 = y0 + h / k, vis = o => o.x2 > x0 && o.x1 < x1 && o.y2 > y0 && o.y1 < y1, X = x => (x - x0) * k, Y = y => (y - y0) * k;
-  const sea = rc('color-mix(in oklab,var(--m) 14%,var(--bg))'), edge = rc('color-mix(in oklab,var(--line) 75%,transparent)'), ink = rc('var(--ink)'), muted = rc('var(--muted)'), halo = rc('var(--card)'), dot = rc('var(--brand-ink)'), acc = rc('var(--accent)');
+  const sea = night ? '#0a1119' : rc('color-mix(in oklab,var(--m) 14%,var(--bg))'), edge = night ? '#2b3b47' : rc('color-mix(in oklab,var(--line) 75%,transparent)'), ink = rc('var(--ink)'), muted = rc('var(--muted)'), halo = night ? '#16212b' : rc('var(--card)'), dot = rc('var(--brand-ink)'), acc = rc('var(--accent)');
   g.setTransform(r, 0, 0, r, 0, 0); g.globalAlpha = 1; g.fillStyle = sea; g.fillRect(0, 0, w, h);
   g.setTransform(r * k, 0, 0, r * k, -x0 * k * r, -y0 * k * r); g.lineJoin = 'round'; g.lineWidth = .8 / k; g.strokeStyle = edge;
   g.fillStyle = halo; for (const o of W.land) if (vis(o)){ g.fill(o.path, 'evenodd'); g.stroke(o.path); }
   g.fillStyle = sea; for (const o of W.lakes) if (vis(o) && (o.x2 - o.x1) * k > 3){ g.fill(o.path, 'evenodd'); g.stroke(o.path); }
   for (const o of W.borders) if (vis(o)) g.stroke(o.path);
   g.setTransform(r, 0, 0, r, 0, 0);
+  if (night){ paintMigration(g, X, Y, w, h, k); return; }
   const groups = mapGroups(k), taken = new Map(), cells = (b, f) => { for (let i = b[0] >> 6; i <= b[2] >> 6; i++) for (let j = b[1] >> 6; j <= b[3] >> 6; j++) if (f(i * 1e4 + j)) return true; return false; }, take = b => cells(b, c => { const t = taken.get(c); t ? t.push(b) : taken.set(c, [b]); }), sel = mp.sel && new Set(mp.sel.items), here = groups.filter(q => { const x = X(q.x), y = Y(q.y); return x > -40 && x < w + 40 && y > -40 && y < h + 40; });
   const pid1 = mapPerson(mp.key), lit = mp.lit || mp.pin, tone = lit && rc(`var(--b${lit})`), part = q => (q.bits ??= (l => [1, 2, 3, 4, 0].map(i => ofBranch(l, i).length))([...q.pids]))[lit - 1];
   if (prefs.mapMoves !== false || pid1 || lit){
@@ -29184,6 +29192,7 @@ function mapGo(to, ms = MOVE){ // both ends in view terms: the middle and the zo
   const t0 = performance.now(), run = t => { const u = clamp((t - t0) / ms, 0, 1), e = 1 - (1 - u) ** 3, k = a.k * (b.k / a.k) ** e, f = Math.abs(b.k - a.k) < 1e-9 ? e : (1 / a.k - 1 / k) / (1 / a.k - 1 / b.k); mp.cam = {x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, k}; if (!mapOn()) return; drawMap(); if (u < 1) mp.fly = requestAnimationFrame(run); }; mp.fly = requestAnimationFrame(run);
 }
 function mapFit(items = mp.items, ms, most = 16){
+  if (state.page.film){ mig.follow = true; if (!mig.on) mapGo(migView(), ms); return; }
   const cv = $('#mapCv'); if (!cv || !items.length) return; let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const {s} of items){ x1 = Math.min(x1, s.x); x2 = Math.max(x2, s.x); y1 = Math.min(y1, s.y); y2 = Math.max(y2, s.y); }
   const w = cv.clientWidth, h = cv.clientHeight, card = $('#mapCard'), side = !card.hidden && w > 720 ? 340 : 0, low = !card.hidden && w <= 720 ? h * .45 : 0;
   const k = clamp(Math.min((w - side - Math.min(200, w * .3)) / (x2 - x1 || 1e-6), (h - low - 120) / (y2 - y1 || 1e-6)), MAP_MIN, x2 - x1 + y2 - y1 < .5 ? 10 : most); mapGo({x: (x1 + x2) / 2 + side / 2 / k, y: (y1 + y2) / 2 + low / 2 / k, k}, ms);
@@ -29220,7 +29229,7 @@ const mapHit = e => { const b = $('#mapCv').getBoundingClientRect(), x = e.clien
     if (pts.size === 2){ const o = all.find(x => x[0] !== e.pointerId)[1], b = e.target.getBoundingClientRect(), was = Math.hypot(p[0] - o[0], p[1] - o[1]), now = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (was > 10) mapZoom(now / was, (e.clientX + o[0]) / 2 - b.left, (e.clientY + o[1]) / 2 - b.top); }
     const n = pts.size; mp.cam.x -= dx / n / mp.cam.k; mp.cam.y -= dy / n / mp.cam.k; pts.set(e.pointerId, [e.clientX, e.clientY]); mapSoon();
   });
-  const up = e => { if (!pts.delete(e.pointerId) || pts.size || e.type !== 'pointerup' || moved >= 5 || !mapOn()) return; mapSelect(mapHit(e)); }; for (const t of ['pointerup', 'pointercancel']) pageEl.addEventListener(t, up);
+  const up = e => { if (!pts.delete(e.pointerId) || pts.size || e.type !== 'pointerup' || moved >= 5 || !mapOn()) return; if (state.page.film){ playMigration(!mig.on); return; } mapSelect(mapHit(e)); }; for (const t of ['pointerup', 'pointercancel']) pageEl.addEventListener(t, up);
   pageEl.addEventListener('dblclick', e => { if (cv(e) && !mapHit(e)){ const b = e.target.getBoundingClientRect(); mapZoom(2, e.clientX - b.left, e.clientY - b.top, MOVE); } });
   pageEl.addEventListener('pointerout', e => { if (cv(e) && mp.hover){ mp.hover = null; mapSoon(); } });
 }
@@ -29230,14 +29239,14 @@ const lostHere = () => { const who = kinScope(); return placeFix().lost.filter(k
 const lostSel = () => ({items: [], lost: lostHere().sort((x, y) => placeIndex().get(y).pids.size - placeIndex().get(x).pids.size)});
 const mapChoose = sel => step(() => { mp.sel = sel; showCard(); mapSoon(); }); // a place chosen, or none: something to come back to
 function mapRestore(m, ms = 0){
-  const r = $('#mapYr'), keys = new Set((m.sel || '').split('\n')); if (!$('#mapCv')) return;
+  const r = $('#mapYr'), keys = new Set((m.sel || '').split('\n')); if (!$('#mapCv') || state.page.film) return;
   mp.yr = m.yr != null && r ? clamp(m.yr, +r.min, +r.max) : null; if (r) r.value = mp.yr ?? r.max; mp.sel = null; mapPick();
   const its = mp.items.filter(i => keys.has(i.s.key)); mp.sel = m.sel === 'lost' ? lostSel() : its.length ? {items: its} : null; showCard();
   if (m.cam) mapGo(m.cam, ms); else if (its.length) mapGo({x: its[0].s.x, y: its[0].s.y, k: Math.max(mp.cam.k, 8)}, ms); else mapSoon();
 }
 function mapNames(){ prefs.mapNames = prefs.mapNames === false; savePrefs(); $('[data-mapdo=names]')?.setAttribute('aria-pressed', prefs.mapNames); mapSoon(); }
 function mapKey(e){
-  if (!$('#mapCv')) return false; const s = 80 / mp.cam.k, go = {ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s]}[e.key];
+  if (!$('#mapCv')) return false; if (state.page.film){ if (e.key === ' '){ e.preventDefault(); playMigration(!mig.on); return true; } if (e.key === 'Escape'){ leaveMigration(); return true; } } const s = 80 / mp.cam.k, go = {ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s]}[e.key];
   if (go){ e.preventDefault(); mp.cam.x += go[0]; mp.cam.y += go[1]; mapSoon(); return true; }
   if (e.key === '+' || e.key === '='){ mapZoom(1.6, null, null, MOVE); return true; } if (e.key === '-' || e.key === '_'){ mapZoom(1 / 1.6, null, null, MOVE); return true; } if (e.key === 'f' || e.key === 'F'){ mapFit(); return true; } if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey && !e.altKey){ mapNames(); return true; }
   if (e.key === 'Escape' && mp.sel){ mapChoose(null); return true; } return false;
@@ -29250,6 +29259,7 @@ pageEl.addEventListener('click', async e => {
   else if (a === 'lost') mapChoose(lostSel());
   else if (a === 'moves'){ prefs.mapMoves = prefs.mapMoves === false; savePrefs(); b.setAttribute('aria-pressed', prefs.mapMoves); mapSoon(); }
   else if (a === 'names') mapNames();
+  else if (a === 'film') openMigration();
   else if (a === 'branches'){ prefs.mapBranches = !prefs.mapBranches; savePrefs(); b.setAttribute('aria-pressed', prefs.mapBranches); $('#mapLeg').hidden = !prefs.mapBranches; if (!prefs.mapBranches) mp.pin = 0; litCard(); mapSoon(); }
   else if (a === 'all') step(() => { mp.yr = null; $('#mapYr').value = $('#mapYr').max; mapPick(); showCard(); mapSoon(); });
   else if (a === 'png'){
@@ -29257,8 +29267,75 @@ pageEl.addEventListener('click', async e => {
     const blob = await new Promise(ok => c.toBlob(ok, 'image/png')); if (blob && await download(blob, 'Map.png')) toast('Map saved');
   }
 });
-pageEl.addEventListener('input', e => { if (e.target.id === 'mapYr'){ mp.yr = +e.target.value; mapPick(); showCard(); mapSoon(); } });
+pageEl.addEventListener('input', e => { if (e.target.id === 'migAt'){ const y = +e.target.value; playMigration(false); mig.year = y; mig.tail = mig.year >= migration().y1 ? 1 : 0; mig.follow = true; if (!reduced) mp.cam = migView(); migSay(); mapSoon(); } if (e.target.id === 'mapYr'){ mp.yr = +e.target.value; mapPick(); showCard(); mapSoon(); } });
 pageEl.addEventListener('change', e => { if (e.target.id === 'mapYr') step(() => {}); }); // letting go of the slider is the step, not every year on the way
+
+/* ---------- migration film ---------- */
+/* The map by night: every ancestor of the person the map counts from is a thread from their birthplace to their child's, on its way from their own birth to the child's.
+   The lines run together until all of them arrive. Someone without a place is passed over, a missing year is guessed at 30 years before the child's. */
+const mig = {on: false, year: 0, tail: 0, follow: true, last: 0, at: null, raf: 0}, MIG_COL = ['#f6e7c8', '#f0c75e', '#e98a5e', '#76b7ee', '#98d189'];
+const migration = () => memo('migration:' + hub(), () => {
+  const js = journeys(), at = id => { const l = js.get(id); return l && (l.find(x => ['BIRT', 'CHR', 'BAPM'].includes(x.e.tag)) || l[0]).s; }, edges = [], seen = new Set(), yr = new Map(), now = new Date().getFullYear();
+  for (const s of homeSlots().gens.flat()){
+    yr.set(s, byYear(P(s.pid)) || (s.kid ? yr.get(s.kid) - 30 : now - 30)); if (!s.kid) continue;
+    const a = at(s.pid); let c = s.kid; while (c && !at(c.pid)) c = c.kid; if (!a || !c || seen.has(s.pid + '\n' + c.pid)) continue; seen.add(s.pid + '\n' + c.pid);
+    const b = at(c.pid), y2 = yr.get(c); edges.push({pid: s.pid, a, b, y1: Math.min(yr.get(s), y2 - 12), y2, i: s.g > 1 ? branchOf(s) : 0, stay: inside(a, b), bend: .08 + parseInt(code(s.pid), 36) % 7 * .03});
+  }
+  edges.sort((p, q) => p.y1 - q.y1); const go = edges.filter(e => !e.stay), pts = l => l.flatMap(e => [e.a, e.b]);
+  return {edges, go, y0: edges.length ? edges[0].y1 : 0, y1: edges.length ? Math.max(...edges.map(e => e.y2)) : 0, all: pts(go), km: go.reduce((n, e) => n + kmApart(e.a, e.b), 0)};
+});
+function openMigration(){
+  if (migration().go.length < 2){ toast('Too few birthplaces are known on the map for a film'); return; }
+  mig.year = migration().y0; mig.tail = 0; mig.fresh = true; step(() => { state.page = {k: 'browse', tab: 'map', key: null, film: true, ...countFrom()}; });
+}
+const leaveMigration = () => step(() => { const {film: _, ...g} = state.page; state.page = g; });
+const filmMapHTML = () => `<div class="mapbox night"><div class="mapfld"><canvas id="mapCv" tabindex="0" role="img" aria-label="Film of how the ancestors moved until their lines met"></canvas>
+  <div class="ctl mapbar"><button data-navback aria-label="Back">${BACK_IC}</button><i></i><b>The way to ${esc(P(hub()).name)}</b></div><div class="migsay"><b id="migYear"></b><span id="migText"></span></div>
+  <div class="ctl migbar"><button class="tog" id="migPlay" title="Space">Play</button><input type="range" id="migAt" min="${Math.floor(migration().y0)}" max="${Math.ceil(migration().y1)}" step="1" aria-label="Year"></div>${mapZoomHTML()}</div></div>`;
+function mountMigration(){
+  const cv = $('#mapCv'), M = migration(); mp.ro?.disconnect(); mp.ro = new ResizeObserver(() => { if (!$('#mapCv') || !state.page?.film) return; if (mig.follow) mp.cam = migView(); mapSoon(); }); mp.D = D; mp.key = undefined; mp.sel = mp.hover = null; mp.cl = []; mp.ck = null;
+  mig.follow = true; if (!(mig.year >= M.y0 && mig.year <= M.y1) || (!mig.fresh && !mig.year)) mig.year = M.y0; const go = mig.fresh; mig.fresh = false; mp.cam = migView(); mp.ro.observe(cv); $('#migPlay').onclick = () => playMigration(!mig.on); migSay(); drawMap();
+  if (go) playMigration(true); else { mig.on = false; mig.year = M.y1; mig.tail = 1; mp.cam = migView(); migSay(); drawMap(); } // by link or Back: the finished picture
+}
+const migNow = () => migration().edges.filter(e => e.y1 <= mig.year && e.y2 > mig.year);
+function migView(){ // everything under way, and at the end all of it
+  const M = migration(), cv = $('#mapCv'), w = cv.clientWidth, h = cv.clientHeight, now = reduced || mig.tail ? [] : M.edges.filter(e => e.y1 <= mig.year + 6 && e.y2 > mig.year), l = now.length ? now.flatMap(e => [e.a, e.b]) : M.all, xs = l.map(s => s.x), ys = l.map(s => s.y);
+  const [x1, x2, y1, y2] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], k = clamp(Math.min((w - Math.min(240, w * .25)) / (x2 - x1 || 1e-6), (h - 270) / (y2 - y1 || 1e-6)), MAP_MIN, 7); return {x: (x1 + x2) / 2, y: (y1 + y2) / 2 + 45 / k, k};
+}
+function migSay(){
+  const M = migration(), n = new Set(migNow().map(e => e.a.key)).size, end = mig.year >= M.y1; $('#migYear').textContent = Math.floor(mig.year); $('#migAt').value = mig.year; $('#migPlay').textContent = mig.on ? 'Pause' : end ? 'Again' : 'Play';
+  $('#migText').textContent = end ? `${plural(new Set(M.edges.map(e => e.pid)).size, 'ancestor')} from ${plural(new Set(M.edges.map(e => e.a.key)).size, 'place')}, about ${(+M.km.toPrecision(2)).toLocaleString()} km in all. Every line leads here.` : n === 1 ? 'All in one place' : `The ancestors of the time were born in ${n.toLocaleString()} places`;
+}
+function playMigration(on){
+  cancelAnimationFrame(mig.raf); mig.on = on; const M = migration(); if (!on){ if ($('#migPlay')) migSay(); return; }
+  if (mig.year >= M.y1){ mig.year = M.y0; mig.tail = 0; mig.follow = true; } cancelAnimationFrame(mp.fly); mig.last = performance.now(); mig.at = {...mp.cam}; const speed = Math.max(3, (M.y1 - M.y0) / 45);
+  const run = t => {
+    if (!mig.on) return; if (!mapOn() || !state.page.film || !$('#mapCv') || migration() !== M){ mig.on = false; return; }
+    const dt = clamp(t - mig.last, 0, 100); mig.last = t; if (mig.year < M.y1) mig.year = Math.min(M.y1, mig.year + dt / 1000 * speed); else mig.tail = Math.min(1, mig.tail + dt / 3500);
+    if (['x', 'y', 'k'].some(c => mp.cam[c] !== mig.at[c])) mig.follow = false; // moved by hand: leave the camera alone
+    if (mig.follow){ const to = migView(), f = reduced ? 1 : 1 - Math.exp(-dt / 900), c = mp.cam; c.x += (to.x - c.x) * f; c.y += (to.y - c.y) * f; c.k *= (to.k / c.k) ** f; }
+    if (mig.tail >= 1) mig.on = false; migSay(); drawMap(); mig.at = {...mp.cam}; if (mig.on) mig.raf = requestAnimationFrame(run);
+  };
+  migSay(); mig.raf = requestAnimationFrame(run);
+}
+function paintMigration(g, X, Y, w, h, k){
+  const M = migration(), y = mig.year, at = new Map(), mid = (a, b, t) => a + (b - a) * t; g.lineCap = 'round'; g.globalCompositeOperation = 'lighter';
+  for (const e of M.edges){
+    if (e.y1 > y) break; const live = e.y2 > y, col = MIG_COL[e.i]; if (live){ const o = at.get(e.a) || {n: 0, col}; o.n++; at.set(e.a, o); } if (e.stay) continue;
+    const u = clamp((y - e.y1) / (e.y2 - e.y1), 0, 1), t = u * u * (3 - 2 * u), ax = X(e.a.x), ay = Y(e.a.y), bx = X(e.b.x), by = Y(e.b.y), cx = (ax + bx) / 2 + (by - ay) * e.bend, cy = (ay + by) / 2 - (bx - ax) * e.bend, px = mid(ax, cx, t), py = mid(ay, cy, t), ex = mid(px, mid(cx, bx, t), t), ey = mid(py, mid(cy, by, t), t);
+    if (Math.max(ax, bx, cx) < -30 || Math.min(ax, bx, cx) > w + 30 || Math.max(ay, by, cy) < -30 || Math.min(ay, by, cy) > h + 30) continue;
+    const al = Math.max(live ? .95 : clamp(.75 - (y - e.y2) / 90, .2, .75), mig.tail * .7); g.strokeStyle = col; g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(px, py, ex, ey);
+    const len = Math.hypot(bx - ax, by - ay), thin = clamp(len / 60, .12, 1); if (len > 25){ g.globalAlpha = al * .16; g.lineWidth = 6; g.stroke(); } g.globalAlpha = live ? al : al * thin; // many short ones on one spot would add up to a white blot
+    g.lineWidth = live ? 1.8 : 1.2; g.stroke();
+    if (live && u > 0){ g.globalAlpha = 1; g.drawImage(leafGlow(col), ex - 13, ey - 13, 26, 26); g.fillStyle = '#fff'; g.beginPath(); g.arc(ex, ey, 1.8, 0, 7); g.fill(); }
+  }
+  const goal = M.edges.find(e => e.y2 === M.y1)?.b; if (goal && mig.year >= M.y1){ const r = 26 + 26 * mig.tail; g.globalAlpha = 1; g.drawImage(leafGlow(MIG_COL[0]), X(goal.x) - r, Y(goal.y) - r, 2 * r, 2 * r); at.set(goal, {n: 9, col: MIG_COL[0]}); }
+  g.globalCompositeOperation = 'source-over'; const taken = [], places = [...at].sort((a, b) => b[1].n - a[1].n);
+  for (const [s, o] of places){ g.globalAlpha = .95; g.fillStyle = o.col; g.beginPath(); g.arc(X(s.x), Y(s.y), 2 + Math.log2(o.n + 1) * .9, 0, 7); g.fill(); }
+  if (prefs.mapNames !== false){ g.font = '600 13px Figtree,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 3.5; g.strokeStyle = '#0a1119'; g.fillStyle = '#e9eef0'; g.globalAlpha = .92;
+    for (const [s] of places.slice(0, 40)){ const x = X(s.x) + 9, yy = Y(s.y), b = [x - 12, yy - 11, x + g.measureText(s.name).width + 8, yy + 11]; if (b[0] < 0 || b[2] > w - 60 || b[1] < 60 || b[3] > h - 60 || (b[0] < 340 && b[3] > h - 230) || taken.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) continue; taken.push(b); g.strokeText(s.name, x, yy); g.fillText(s.name, x, yy); if (taken.length > 13) break; } }
+  g.globalAlpha = 1;
+}
 
 /* =====================================================================
    A day in their life — one date, one person, and everyone around them
