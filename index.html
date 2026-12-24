@@ -373,7 +373,7 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .rpicks{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;margin-bottom:18px}
 .rpicks>.btn{margin-top:12px}
 .rpick{position:relative;min-width:0}
-.rp-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:color-mix(in oklab,var(--c) 9%,var(--raise));margin-bottom:6px}
+.rp-card{min-height:60px;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:color-mix(in oklab,var(--c) 9%,var(--raise));margin-bottom:6px}
 .rp-card .t{display:flex;flex-direction:column;min-width:0}
 .rp-card .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rp-card .y{font-size:13px;color:var(--muted)}
@@ -26731,13 +26731,15 @@ function stepWord(u, v){
   if (f && f.children.includes(v)) return {w: word(pv, 'brother', 'sister', 'sibling'), dl: 0};
   return {w: '', dl: 0};
 }
-function pathDiagram(path){
+function pathDiagram(path, room = 660){ // room: the width there is
   // generations run top to bottom; partners and siblings sit side by side
   const NW = 156, NH = 52, SY = 86;
   const lv = [0], words = [], dls = [];
   for (let i = 0; i < path.length - 1; i++){ const s = stepWord(path[i], path[i + 1]); words.push(s.w); dls.push(s.dl); lv.push(lv[i] + s.dl); }
-  const xs = [0];
-  for (let i = 0; i < dls.length; i++) xs.push(xs[i] + (dls[i] === 0 ? NW + 44 : Math.round(NW * .52)));
+  // a long line climbs more steeply, so that it fits; where it turns, both sides stay clear of each other
+  const FULL = Math.round(NW * .52), turn = i => dls[i] && (dls[i - 1] === -dls[i] || dls[i + 1] === -dls[i]), wide = dls.map((d, i) => d === 0 ? NW + 44 : turn(i) ? FULL : 0), free = wide.filter(w => !w).length;
+  const lean = free ? clamp(Math.floor((room - NW - 8 - wide.reduce((a, b) => a + b, 0)) / free), 0, FULL) : 0, xs = [0];
+  for (const w of wide) xs.push(xs.at(-1) + (w || lean));
   const minL = Math.min(...lv), maxL = Math.max(...lv);
   const W = xs[xs.length - 1] + NW + 8, H = (maxL - minL) * SY + NH + 8;
   const pos = path.map((id, i) => ({x: 4 + xs[i], y: 4 + (lv[i] - minL) * SY}));
@@ -26752,9 +26754,9 @@ function pathDiagram(path){
       const [t, u] = dls[i] > 0 ? [a, b] : [b, a];
       const x1 = t.x + NW / 2, y1 = t.y + NH, x2 = u.x + NW / 2, y2 = u.y, my = (y1 + y2) / 2;
       d = `M${x1},${y1}C${x1},${my} ${x2},${my} ${x2},${y2}`;
-      // label on the open side of the curve: upper-left when climbing, lower-right when descending
+      // label on the open side of the curve: upper left when climbing, upper right when descending
       const up = dls[i] < 0;
-      lx = (x1 + x2) / 2 + (up ? -10 : 10); ly = my + 4; anc = up ? 'end' : 'start';
+      lx = (x1 + x2) / 2 + (up ? -10 : 10); ly = my - 2; anc = up ? 'end' : 'start';
     }
     edges += `<path class="kd-e" style="--i:${i}" d="${d}"/><text class="kd-w" style="--i:${i}" x="${lx}" y="${ly}" text-anchor="${anc}">${esc(words[i])}</text>`;
   }
@@ -26794,7 +26796,7 @@ function drawRelOut(){
     const ca = P(k.ca), sp = ca.fams.map(fid => spouseIn(F(fid), ca.id)).filter(s => s && k.path.length > 2).map(P).find(s => ancestorsDist(relPair.a).has(s.id) && ancestorsDist(relPair.b).has(s.id));
     h += `<p class="missing">Closest common ancestor${sp ? 's' : ''}: <button class="link" data-go="${esc(ca.id)}">${esc(ca.name)}</button>${sp ? ` and <button class="link" data-go="${esc(sp.id)}">${esc(sp.name)}</button>` : ''} — ${k.a} generation${k.a > 1 ? 's' : ''} above ${esc(A.given || A.name)}, ${k.b} above ${esc(B.given || B.name)}.</p>`;
   }
-  if (k.path && k.path.length > 1) h += pathDiagram(k.path) + `<div class="acts2"><button class="btn primary" data-showpath>Show in tree</button></div>`;
+  if (k.path && k.path.length > 1) h += pathDiagram(k.path, out.clientWidth - 20) + `<div class="acts2"><button class="btn primary" data-showpath>Show in tree</button></div>`;
   out.innerHTML = h;
   out.querySelector('[data-showpath]')?.addEventListener('click', () => { dlg.close(); showPath(k.path, `${B.given || B.name} is ${k.text}`); });
 }
@@ -28285,7 +28287,7 @@ function chainHTML(id){
   if (!steps.length) return top(`<h1>No chain yet</h1><p class="lead">A chain needs birth and death years for ${plink(hp)} and close relatives. Choose another home person, or add the missing dates to the file.</p>`);
   const path = []; for (let x = m.has(id) ? id : null; x; x = m.get(x).prev) path.unshift(x);
   const ladder = `<h3>How far back can hands reach?</h3><div class="steps">${steps.map(s => `<button data-chain="${esc(s.id)}" aria-current="${s.id === id}"><b>${s.y}</b><span>${plural(s.d, 'handshake')}</span><small>${esc(P(s.id).name)}</small></button>`).join('')}</div>`;
-  if (path.length < 2) return top(`<h1>${id === state.home ? `It starts with ${hn}` : `No chain to ${esc(t.name)}`}</h1><p class="lead">${id === state.home ? 'Pick a year below.' : `The dates in the file do not link ${hn} to ${esc(firstName(t))} through relatives who lived at the same time.`}</p>${ladder}`);
+  if (path.length < 2) return top(`<h1>${id === hp.id ? `It starts with ${hn}` : `No chain to ${esc(t.name)}`}</h1><p class="lead">${id === hp.id ? 'Pick a year below.' : `The dates in the file do not link ${hn} to ${esc(firstName(t))} through relatives who lived at the same time.`}</p>${ladder}`);
   const ps = path.map(P), rs = ps.map(sureLife), a = Math.min(...rs.map(r => r.s)), b = Math.max(...rs.map(r => r.e)), X = y => ((y - a) / Math.max(1, b - a) * 100).toFixed(2), n = path.length - 1;
   const st = b - a > 260 ? 100 : b - a > 110 ? 50 : 20, ticks = []; for (let y = Math.ceil(a / st) * st; y <= b; y += st) ticks.push(y);
   const say = `${esc(firstName(ps[0]))} could have met ${plink(ps[1])}${n > 1 ? `, who could have met ${plink(ps[2])}` : ''}${n > 3 ? `, then ${ps.slice(3, -1).map(plink).join(', then ')}` : ''}${n > 2 ? ` and finally ${plink(ps[n])}` : ''}.`;
