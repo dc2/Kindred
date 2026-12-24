@@ -1,6 +1,14 @@
 // Pointing at someone in a shape of the tree must not move or change anything but the way to them, at any zoom and on any screen.
 export default async ({ev: ev0, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`);
-  for (const dpr of [1, 1.25, 1.5, 2]){
+  // a canvas between two pixels of the screen is stretched, and blocks of it jump: with the graphics card only, so the place is checked instead
+  const onPix = c => `(c => { const b = c.getBoundingClientRect(), d = devicePixelRatio, w = v => Math.abs(v - Math.round(v)) < .06, p = c.parentElement.getBoundingClientRect(); return w(b.left * d) && w(b.top * d) && Math.abs(b.width * d - c.width) < .06 && Math.abs(b.height * d - c.height) < .06 && b.left <= p.left + .02 && b.top <= p.top + .02 && b.right >= p.right - .02 && b.bottom >= p.bottom - .02 || [b.left * d, b.top * d, b.width * d, b.height * d, c.width, c.height]; })(${c})`;
+  for (const dpr of [1, 1.1, 1.25, 1.5, 1.6, 1.75, 2]) for (const [w, h] of [[1333, 861], [1291, 777]]){
+    await send('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: dpr, mobile: false}); await sleep(80); const out = [];
+    for (const [go, c] of [["closePage(); setView('river')", 'under'], ["setPanel(false)", 'under'], ["setPanel(true)", 'under'], ["openBrowse('map')", "$('#mapCv')"]]){ await ev(go); await sleep(120); out.push(await ev(onPix(c))); }
+    console.log(out.every(x => x === true) ? 'ok  ' : 'FAIL', `canvases on whole pixels at ${dpr}x, ${w}x${h}`, out.every(x => x === true) ? '' : JSON.stringify(out));
+  }
+  await ev(`closePage()`);
+  for (const dpr of [1, 1.25, 1.5, 1.6, 2]){
     await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 900, deviceScaleFactor: dpr, mobile: false}); await sleep(200);
     for (const v of ['river', 'sky']){
       await ev(`prefs.fanGens = 12; prefs.fanGrid = true; overview(); setView('${v}'); fitView()`); await sleep(450);

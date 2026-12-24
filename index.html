@@ -24673,10 +24673,17 @@ stage.addEventListener('wheel', e => {
 
 /* ---------- drawing surface under the cards ---------- */
 const under = $('#under'), ctx = under.getContext('2d');
+/* Puts a canvas that fills its parent on whole pixels of the screen, a part of one larger if need be, and says how many it has. With a display scale like 1.6 the parent begins and ends between two pixels;
+   the browser would stretch the picture by that part, and whole blocks of it would jump by a pixel whenever something is drawn again. */
+function onPixels(cv, r){
+  const p = cv.parentElement, b = p.getBoundingClientRect(), d = devicePixelRatio || 1, L = b.left + p.clientLeft, T = b.top + p.clientTop, x = Math.floor(L * d + .02), y = Math.floor(T * d + .02), W = Math.max(1, Math.ceil((L + p.clientWidth) * d - .02) - x), H = Math.max(1, Math.ceil((T + p.clientHeight) * d - .02) - y);
+  const st = [x / d - L, y / d - T, W / d, H / d].map(v => v.toFixed(4) + 'px'), key = st.join(); if (cv._at !== key){ cv._at = key; [cv.style.left, cv.style.top, cv.style.width, cv.style.height] = st; }
+  return [Math.round(W * r / d), Math.round(H * r / d)];
+}
 function paintFrame(){
   const {w, h} = viewSize(), r = Math.min(devicePixelRatio || 1, 4, Math.max(1, Math.sqrt(24e6 / (w * h)))); // as sharp as the screen, within reason
-  if (under.width !== Math.round(w * r) || under.height !== Math.round(h * r)){ under.width = Math.round(w * r); under.height = Math.round(h * r); }
-  ctx.setTransform(r, 0, 0, r, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, w, h);
+  const [W, H] = onPixels(under, r); if (under.width !== W || under.height !== H){ under.width = W; under.height = H; }
+  ctx.setTransform(r, 0, 0, r, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, w + 2, h + 2);
   return {w, h, r};
 }
 // how strongly to draw someone, given a highlight or the time-travel year
@@ -29100,8 +29107,8 @@ function mapLines(){ // the busiest moves between circles, worked out once per z
 }
 const mapSoon = () => { if (!mp.raf) mp.raf = requestAnimationFrame(() => { mp.raf = 0; if (mapOn()) drawMap(); }); };
 function drawMap(){
-  const cv = $('#mapCv'); if (!cv || !cv.clientWidth) return; const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(devicePixelRatio || 1, 3);
-  if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)){ cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  const cv = $('#mapCv'); if (!cv || !cv.clientWidth) return; const r = Math.min(devicePixelRatio || 1, 3), [W, H] = onPixels(cv, r), w = W / r, h = H / r;
+  if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
   paintMap(cv.getContext('2d'), w, h, r); if (mp.key == null){ viewMem.map = {...mp.cam}; rememberSoon(); }
 }
 const dotMemo = new Map();
@@ -30035,8 +30042,8 @@ const glows = new Map();
 function leafGlow(v){ const col = rc(v); let g = glows.get(col); if (g) return g; g = document.createElement('canvas'); g.width = g.height = 128; const c = g.getContext('2d'), r = c.createRadialGradient(64, 64, 0, 64, 64, 64), t = a => `color-mix(in srgb,${col} ${a}%,transparent)`; r.addColorStop(0, rc(t(100))); r.addColorStop(.35, rc(t(66))); r.addColorStop(.7, rc(t(18))); r.addColorStop(1, rc(t(0))); c.fillStyle = r; c.fillRect(0, 0, 128, 128); glows.set(col, g); return g; }
 /* Moving costs one picture: the tree is drawn once for the window and a margin around it, and while the camera moves that picture is moved and stretched.
    Once it rests, it is drawn again as sharp as the screen. A small picture of the whole tree fills what the other does not reach. */
-let leafPic = null, leafAll = null, leafRest = 0;
-function leafShot(old, pl, z, r, x1, y1, w, h){ const cv = old?.cv || document.createElement('canvas'); cv.width = Math.ceil(w * r); cv.height = Math.ceil(h * r); const c = cv.getContext('2d'); c.setTransform(z * r, 0, 0, z * r, -x1 * z * r, -y1 * z * r); SHAPES[pl.view].paint(c, pl, z, [x1, y1, x1 + w / z, y1 + h / z]); return {cv, z, r, x1, y1, w, h}; }
+let leafPic = null, leafAll = null, leafRest = 0, leafTop = null;
+function leafShot(old, pl, z, r, x1, y1, w, h){ const cv = old?.cv || document.createElement('canvas'); cv.width = Math.ceil(w * r); cv.height = Math.ceil(h * r); const c = cv.getContext('2d', {willReadFrequently: true}); c.setTransform(z * r, 0, 0, z * r, -x1 * z * r, -y1 * z * r); SHAPES[pl.view].paint(c, pl, z, [x1, y1, x1 + w / z, y1 + h / z]); return {cv, z, r, x1, y1, w, h}; }
 function drawLeaf(){
   const {w, h, r} = paintFrame(), pl = leafNow, k = cam.k; if (!pl) return; sizeMarks();
   const look = [pl.key, prefs.lens, !!prefs.fanGrid, state.tt?.year, rc('var(--bg)'), r, w, h].join(), same = leafPic && leafPic.pl === pl && leafPic.hl === state.hl && leafPic.look === look, [vx1, vy1, vx2, vy2] = worldView(0);
@@ -30049,13 +30056,22 @@ function drawLeaf(){
   }
   // a sharp picture lies on whole pixels; what is drawn over it moves along (snap), or lines and names would jump by a part of a pixel when pointed at
   const snap = (o, v) => Math.abs(k / o.z - 1) < 1e-6 ? Math.round(v * r) / r - v : 0;
-  const put = o => { const f = Math.abs(k / o.z - 1) < 1e-6 ? 1 : k / o.z, x = o.x1 * k + cam.x, y = o.y1 * k + cam.y; ctx.drawImage(o.cv, x + snap(o, x), y + snap(o, y), o.cv.width / o.r * f, o.cv.height / o.r * f); return [x, y, o.w * f, o.h * f]; };
+  const put = o => {
+    const x = o.x1 * k + cam.x, y = o.y1 * k + cam.y;
+    if (Math.abs(k / o.z - 1) < 1e-6){ // pixel by pixel: with parts of a pixel the graphics card rounds block by block, and some of them jump
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(o.cv, Math.round(x * r), Math.round(y * r)); ctx.restore(); return;
+    }
+    const f = k / o.z; ctx.drawImage(o.cv, x, y, o.cv.width / o.r * f, o.cv.height / o.r * f);
+  };
   if (!covers(leafPic)){ if (!leafAll){ const b = pl.bounds, bw = b.x2 - b.x1 + 200, bh = b.y2 - b.y1 + 200, z = Math.min(1, 1600 / Math.max(bw, bh)); leafAll = leafShot(null, pl, z, 1, b.x1 - 100, b.y1 - 100, bw * z, bh * z); } put(leafAll); ctx.clearRect(leafPic.x1 * k + cam.x, leafPic.y1 * k + cam.y, leafPic.w * k / leafPic.z, leafPic.h * k / leafPic.z); }
   put(leafPic); const dx = snap(leafPic, leafPic.x1 * k + cam.x), dy = snap(leafPic, leafPic.y1 * k + cam.y);
-  ctx.save(); ctx.translate(cam.x + dx, cam.y + dy); ctx.scale(k, k); ctx.lineCap = ctx.lineJoin = 'round'; ctx.textBaseline = 'alphabetic'; SHAPES[pl.view].over(pl, k); ctx.restore();
+  /* What lies on top is drawn without the graphics card and laid over as a finished picture. Drawing lines straight onto the canvas makes some cards (seen on AMD with Chromium) move everything in the box around them by a pixel. */
+  const cv = leafTop ??= document.createElement('canvas'), c = cv._c ??= cv.getContext('2d', {willReadFrequently: true}); if (cv.width !== under.width || cv.height !== under.height){ cv.width = under.width; cv.height = under.height; } else { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); }
+  c.setTransform(r, 0, 0, r, 0, 0); c.save(); c.translate(cam.x + dx, cam.y + dy); c.scale(k, k); c.lineCap = c.lineJoin = 'round'; c.textBaseline = 'alphabetic'; SHAPES[pl.view].over(c, pl, k); c.restore();
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(cv, 0, 0); ctx.restore();
 }
 // the way to the selected person and to whoever the pointer is on, over the wood so that the bark still shows
-function leafOver(pl, k){
+function leafOver(ctx, pl, k){
   const brand = rc('var(--brand-ink)'), P2 = (o, x) => o['_' + x] ??= new Path2D(o[x]);
   const mark = (l, a) => { const all = new Path2D(); ctx.globalAlpha = a; ctx.fillStyle = ctx.strokeStyle = brand; for (const it of l) if (it.w.w * k < 2.6){ ctx.lineWidth = Math.max(it.w.w, 2.4 / k); ctx.stroke(P2(it.w, 'line')); } else all.addPath(P2(it.w, 'body')); ctx.fill(all); };
   if (hoverSlot?.it && hoverSlot.it !== leafSel) mark(leafLine(hoverSlot.it.n), .28); if (leafSel) mark(leafLine(leafSel.n), .6);
@@ -30128,7 +30144,7 @@ function skyPaint(c, pl, z, box){
   c.globalAlpha = 1;
 }
 const SKY_SEL = '#ffd978';
-function skyOver(pl, k){
+function skyOver(ctx, pl, k){
   const way = (l, a) => { ctx.globalAlpha = a; ctx.strokeStyle = SKY_SEL; ctx.lineWidth = Math.max(2.4, 2 / k); ctx.beginPath(); for (const it of l){ ctx.moveTo(it.w.mid[0].x, it.w.mid[0].y); ctx.lineTo(...it.p); } ctx.stroke(); };
   if (hoverSlot?.it && hoverSlot.it !== leafSel) way(leafLine(hoverSlot.it.n), .4); if (leafSel) way(leafLine(leafSel.n), .8);
   for (const it of [hoverSlot?.it, leafSel]) if (it){ const r = Math.max(it.size * 1.25, 4 / k); ctx.globalAlpha = 1; ctx.fillStyle = it === leafSel ? SKY_SEL : rc(starFill(it)); ctx.strokeStyle = SKY.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(...it.p, r, 0, 7); ctx.stroke(); ctx.fill(); if (it.t) leafText(ctx, it, 1, it === leafSel ? SKY_SEL : '#fff', SKY.soft, SKY.bg, 9); }
@@ -30177,7 +30193,7 @@ function ringsPaint(c, pl, z, box){
   const f = Math.max(1, 1 / z); let last = {}; c.textAlign = 'center'; c.textBaseline = 'middle'; for (const [y, r, at] of pl.years){ if (r - (last[at] ?? pl.r0 - 8) < 20 * f) continue; last[at] = r; c.save(); c.translate(...onRing(at, r)); c.scale(f, f); c.globalAlpha = 1; c.fillStyle = RING.heart; c.strokeStyle = RING.bark; c.lineWidth = .7; c.beginPath(); c.roundRect(-18, -8, 36, 16, 8); c.fill(); c.stroke(); c.fillStyle = RING.ink; c.font = `600 11px ${FF}`; c.fillText(y, 0, .5); c.restore(); }
   c.globalAlpha = state.hl && !state.hl.pids.has(pl.root) ? .4 : 1; disc(pl.r0, RING.heart); c.strokeStyle = RING.bark; c.lineWidth = 1.2; arc(pl.r0, 0, 2 * Math.PI); c.fillStyle = RING.ink; c.textBaseline = 'alphabetic'; c.font = `600 ${pl.fs}px Fraunces, Georgia, serif`; c.fillText(pl.nm, 0, 2); c.font = `400 12px ${FF}`; c.fillText(pl.life, 0, 19); c.globalAlpha = 1;
 }
-function ringsOver(pl, k){
+function ringsOver(ctx, pl, k){
   const P2 = o => o._body ??= new Path2D(o.body), brand = rc('var(--brand)'), way = (l, a) => { ctx.globalAlpha = a; ctx.strokeStyle = brand; ctx.lineWidth = Math.max(3, 2 / k); for (const it of l) ctx.stroke(P2(it)); };
   if (hoverSlot?.it && hoverSlot.it !== leafSel){ const it = hoverSlot.it; way(leafLine(it.n), .45); ctx.globalAlpha = .3; ctx.fillStyle = '#fff'; ctx.fill(P2(it)); }
   if (leafSel){ way(leafLine(leafSel.n), 1); ctx.globalAlpha = 1; ctx.fillStyle = brand; ctx.fill(P2(leafSel)); ringText(ctx, leafSel, '#fff', k); }
@@ -30202,13 +30218,32 @@ function linkGrade(p){
 }
 const linkKey = p => hasParents(p) ? 'ln:' + linkGrade(p) : '', linkLegend = () => [2, 1, 0].map(g => ({key: 'ln:' + g, label: LINK_NAMES[g], title: ['No source for this person or the parents’ marriage', 'A source for something else, but none, or a doubtful one, for the birth or christening', 'A source or a scan for the birth or christening'][g], dash: LINK_DASH[g].join(' ')}));
 /* At most six regions for everyone around one person, whatever is shown at the moment, so that colours stay. Countries first; where one holds nearly the whole family, its own regions or towns instead */
+/* Regions by nearness, for families from many villages: up to six centres, with the smallest circle that takes in nearly everyone whose place is on the map. Whoever lives far from all of them stays outside.
+   Named after the place with the most people. A place known only by its area joins a group if nearly all known places of that area do. */
+function nearRegions(ids){
+  const {fix} = placeFix(), spots = new Map(), areas = new Map(); let n = 0;
+  for (const id of ids){ const b = bestPlace(P(id)), s = b && fix.get(b.key); if (!s) continue; const to = s.how === 'area' ? areas : spots; if (to === spots) n++; let o = to.get(s.key); if (!o) to.set(s.key, o = {key: s.key, lat: s.lat, lon: s.lon, ids: [], town: b.town}); o.ids.push(id); }
+  const all = [...spots.values()].sort((a, b) => b.ids.length - a.ids.length), heads = all.slice(0, 150), far = new Map(heads.map(h => [h, all.map(o => kmApart(h, o))])), most = RIVER.tones.length; let cs = [], R = 0; if (!n) return null;
+  for (R of [8, 12, 18, 27, 40, 60, 90, 135, 200, 300, 450]){
+    const left = all.map(o => o.ids.length); let got = 0; cs = [];
+    while (cs.length < most){ let best = null, bs = Math.max(1, n * .02); for (const h of heads){ const d = far.get(h); let s = 0; for (let i = 0; i < all.length; i++) if (d[i] <= R) s += left[i]; if (s > bs){ bs = s; best = h; } } if (!best) break; cs.push(best); got += bs; const d = far.get(best); for (let i = 0; i < all.length; i++) if (d[i] <= R) left[i] = 0; }
+    if (got >= n * .88) break;
+  }
+  const gs = cs.map(c => ({c, spots: []})); all.forEach((o, i) => { let g = null, bd = R * 1.6; for (const x of gs){ const d = far.get(x.c)[i]; if (d < bd){ bd = d; g = x; } } if (g){ g.spots.push(o); o.g = g; } });
+  for (const g of gs) g.l = g.spots.flatMap(o => o.ids);
+  for (const a of areas.values()){ const c = new Map(); let t = 0; for (const o of all) if (o.key.endsWith(', ' + a.key)){ t += o.ids.length; if (o.g) c.set(o.g, (c.get(o.g) || 0) + o.ids.length); } for (const [g, k] of c) if (k >= t * .8) g.l.push(...a.ids); }
+  return gs.filter(g => g.l.length > 1).map(g => { const towns = new Map(); for (const o of g.spots) towns.set(o.town, (towns.get(o.town) || 0) + o.ids.length); const l = [...towns].sort((a, b) => b[1] - a[1]), t = l.reduce((a, x) => a + x[1], 0); return {name: l[0][1] < t * .85 ? `Around ${l[0][0]}` : l[0][0], l: g.l, title: l.slice(0, 5).map(([k, c]) => `${k} (${c})`).join(', ') + (l.length > 5 ? ` and ${l.length - 5} more` : '')}; });
+}
 const riverRegions = root => memo('regions:' + root, () => {
   const ids = [...new Set([root, ...ancestorsDist(root).keys(), ...descDist(root).keys()])], at = new Map(ids.map(id => { const b = bestPlace(P(id)); return [id, b ? placeParts(b.key).reverse() : []]; })), known = ids.filter(id => at.get(id).length), least = Math.max(2, known.length * .06);
   const by = (l, d) => { const m = new Map(); for (const id of l){ const k = at.get(id)[d] || ''; (m.get(k) || m.set(k, []).get(k)).push(id); } return m; };
   let gs = [...by(known, 0)].map(([name, l]) => ({name, l, d: 1}));
   const split = g => { const rest = []; let l = g.l; for (let d = g.d; d < 6; d++){ const m = by(l, d), big = [...m].filter(([k, x]) => k && x.length >= least); if (!big.length) return null; for (const [k, x] of m) if (!k || x.length < least) rest.push(...x); if (big.length > 1) return [...big.map(([name, x]) => ({name, l: x, d: d + 1})), ...rest.length ? [{name: g.name, l: rest, d: 9}] : []]; l = big[0][1]; } return null; };
   for (;;){ const size = l => l.filter(g => g.l.length >= least).length, g = gs.filter(g => g.d < 6 && !g.whole && g.l.length > known.length * .7).sort((a, b) => b.l.length - a.l.length)[0]; if (!g) break; const parts = split(g), next = parts && [...gs.filter(x => x !== g), ...parts]; if (next && size(next) <= RIVER.tones.length) gs = next; else g.whole = true; }
-  gs.sort((a, b) => b.l.length - a.l.length); const of = new Map(), list = gs.slice(0, RIVER.tones.length).filter(g => g.l.length > 1).map((g, i) => ({key: 'rv:' + i, label: g.name, color: RIVER.tones[i], ids: g.l})); for (const r of list) for (const id of r.ids) of.set(id, r);
+  // countries and districts leave many out, or put nearly everyone in one: by nearness then, if enough places are on the map and it does better
+  gs.sort((a, b) => b.l.length - a.l.length); const share = l => l.slice(0, RIVER.tones.length).filter(g => g.l.length > 1).reduce((a, g) => a + g.l.length, 0) / (known.length || 1);
+  if (share(gs) < .85 || gs[0]?.l.length > known.length * .7){ const near = nearRegions(known); if (near?.length > 1 && share(near) >= Math.min(.85, share(gs) + .05)) gs = near.sort((a, b) => b.l.length - a.l.length); }
+  const of = new Map(), list = gs.slice(0, RIVER.tones.length).filter(g => g.l.length > 1).map((g, i) => ({key: 'rv:' + i, label: g.name, color: RIVER.tones[i], ids: g.l, title: g.title})); for (const r of list) for (const id of r.ids) of.set(id, r);
   const pat = new Set(); for (let p = P(root); p && !pat.has(p.id); p = fatherOf(p)) pat.add(p.id); if (pat.size < 2) pat.clear();
   return {list, of, pat};
 });
@@ -30281,7 +30316,7 @@ function riverPaint(c, pl, z, box){
   if (plain){ c.textAlign = 'center'; c.font = `600 ${pl.big}px Fraunces, Georgia, serif`; for (const n of pl.names){ c.globalAlpha = .95 * quiet; c.fillStyle = n.color; c.fillText(n.t, n.x, n.y + pl.big * .33); } }
   const a = state.hl && !state.hl.pids.has(pl.root) ? .4 : 1, tone = plain ? pl.tone : rc(riverFill({pid: pl.root})); c.globalAlpha = a * .7; c.drawImage(leafGlow(tone), -34, -34, 68, 68); c.globalAlpha = a; c.fillStyle = tone; c.beginPath(); c.arc(0, 0, Math.max(8, 2.5 / z), 0, 7); c.fill(); riverMe(c, pl); c.globalAlpha = 1;
 }
-function riverOver(pl, k){
+function riverOver(ctx, pl, k){
   const way = (all, a) => { ctx.globalAlpha = a; ctx.strokeStyle = RIVER.sel; for (const o of all) for (const w of o.w){ ctx.lineWidth = Math.max(o.wd * 1.3, 2.2 / k); ctx.setLineDash(LINK_DASH[w.grade].map(v => v * Math.max(1.4, .8 / k))); ctx.stroke(w.path ??= new Path2D(w.d)); } ctx.setLineDash([]); };
   if (hoverSlot?.it && hoverSlot.it !== leafSel) way(riverWays(hoverSlot.it), .5); if (leafSel) way(riverWays(leafSel), .95);
   for (const it of new Set([hoverSlot?.it, leafSel])) for (const o of riverWays(it)) riverText(ctx, o, nodeAlpha(o.pid), RIVER.ink, k); ctx.globalAlpha = 1; riverMe(ctx, pl);
