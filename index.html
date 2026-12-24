@@ -169,6 +169,7 @@ a.btn{color:inherit;text-decoration:none}
 .fseg{cursor:pointer}
 .fseg path.f{stroke:var(--fanbase);stroke-width:1.5;transition:filter .15s}
 .fseg:hover path.f{filter:brightness(1.1) saturate(1.1)}
+.fpl{stroke:var(--fanbase);stroke-width:1;pointer-events:none}.fpl.guess{fill-opacity:.45}
 .fseg text{font-family:var(--sans);font-weight:600;fill:var(--ink);pointer-events:none}
 .fseg.dk text{fill:#fff}
 .fseg text.y{opacity:.8}
@@ -220,7 +221,7 @@ a.btn{color:inherit;text-decoration:none}
 .ph{padding:26px 58px 18px 22px;display:flex;gap:16px;align-items:center;background:linear-gradient(to bottom,color-mix(in oklab,var(--c) 9%,var(--card)),var(--card))}
 .ph h2{font:600 25px/1.12 var(--serif);margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
 .ph .sub{color:var(--muted);font-size:14px}
-.ph .born{font-size:14px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}.ph .born.none{color:var(--muted)}.ph .born a{color:var(--brand-ink);font-weight:600;font-size:13px;white-space:nowrap}
+.ph .born{font-size:14px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}.ph .born.none,.ph .born .none{color:var(--muted)}.ph .born .none{display:block}.ph .born a{color:var(--brand-ink);font-weight:600;font-size:13px;white-space:nowrap}
 .ph .aka{font-size:13px;color:var(--muted);font-style:italic}
 .pact{display:flex;gap:8px;padding:0 22px 6px;flex-wrap:wrap}
 .pact .btn{height:34px;padding:0 12px;font-size:13px;border-radius:8px}
@@ -326,9 +327,11 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .ctl-lens{left:14px;top:14px;flex-direction:column;align-items:stretch;gap:4px;padding:5px;max-width:230px}
 .ctl-lens label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);padding-left:7px;white-space:nowrap}
 .ctl-lens label svg{width:16px;height:16px;flex:none}
+.ctl-lens #placesBtn{justify-content:flex-start;height:30px;padding:0 7px;font-size:13px}.ctl-lens #placesBtn svg{width:16px;height:16px}
 .ctl-lens select{flex:1;min-width:0;height:30px;border:0;border-radius:8px;background:var(--raise);color:var(--ink);font:600 13px var(--sans);padding:0 6px;cursor:pointer}
 .legend{display:flex;flex-direction:column;gap:1px;max-height:42vh;overflow:auto;border-top:1px solid var(--cardline);padding-top:4px}
 .ctl .lg{width:100%;height:28px;display:flex;align-items:center;gap:8px;padding:0 8px;font-size:13px;color:var(--ink)}
+.legend h4{margin:6px 8px 2px;font:600 12px var(--sans);color:var(--muted)}.legend p{margin:4px 8px 6px;font-size:12px;line-height:1.35;color:var(--muted);max-width:200px}
 .lg i{width:12px;height:12px;border-radius:4px;flex:none}
 .lg i.none{border:1.5px dashed var(--line)}
 .lg span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -880,6 +883,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
           <select id="lensSel" aria-label="Colour people by">
             <option value="default">Family</option><option value="century">Birth century</option><option value="country">Birthplace</option><option value="surname">Surname</option><option value="lifespan">Lifespan</option><option value="complete">Record completeness</option>
           </select></label>
+        <button class="tog" id="placesBtn" aria-pressed="false" title="Show where everyone belongs: who shares a place, and where a line moved on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Places</button>
         <div class="legend" id="legend" hidden></div>
       </div>
       <div class="hlpill" id="hlPill" hidden><span id="hlText"></span><button id="hlClose" title="Clear highlight (Esc)" aria-label="Clear highlight"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -24773,7 +24777,7 @@ stage.addEventListener('pointermove', e => {
   showTip(e, personTip(P(hit.pid), String(hit.n)[0] === 'd' ? descTip(hit.pid) : hit.n > 1 ? relation(hit.n) : ''));
 });
 stage.addEventListener('pointerleave', () => { stage.style.cursor = ''; hideTip(); if (hoverSlot){ hoverSlot = null; applyCam(); } });
-const personTip = (p, rel) => `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${rel ? `<span>${esc(rel)}</span>` : ''}${p.birth?.place ? `<span>${esc(p.birth.place)}</span>` : ''}`;
+const personTip = (p, rel) => `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${rel ? `<span>${esc(rel)}</span>` : ''}${(b => b ? `<span>${esc(b.how)}</span>` : '')(bestPlace(p))}`;
 function showTip(e, html){
   tip.innerHTML = html; tip.hidden = false;
   tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + 'px';
@@ -24830,10 +24834,10 @@ function reach(pid){
   if (!r){ const A = ancestorsDist(pid); let g = 0; for (const v of A.values()) g = Math.max(g, v.d); reachMemo.set(pid, r = {n: A.size - 1, g}); }
   return r;
 }
+const cardMeta = p => [lifespan(p), placesOn() ? townText(p) : shortPlace(p.birth?.place).split(',')[0]].filter(Boolean).join(' · ');
 function cardHTML(n, p){
   const sur = surnameOf(p), giv = p.given || (sur ? '' : p.name);
-  const pl = shortPlace(p.birth?.place).split(',')[0];
-  const meta = [lifespan(p), pl].filter(Boolean).join(' · ');
+  const meta = cardMeta(p);
   const gfs = fitFs(giv, 500, 14, 12, CARD_TXT), sfs = fitFs(sur, 700, 16, 12.5, CARD_TXT);
   const nm = esc(p.name), a = n.up ? reach(p.id) : null;
   const less = (kind, cls, what) => `<button class="more less ${cls}" data-less="${kind}" title="Hide ${what}" aria-label="Hide ${what} of ${nm}">${IC.less}</button>`;
@@ -24993,8 +24997,9 @@ function drawTree(){
   const {w, h} = paintFrame(), k = cam.k, [vx1, vy1, vx2, vy2] = worldView(20);
   ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(k, k);
   ctx.lineCap = ctx.lineJoin = 'round';
-  ctx.strokeStyle = rc('var(--line)'); ctx.globalAlpha = state.hl ? .3 : 1;
   const seen = treeLinks.filter(l => l.box[0] <= vx2 && l.box[2] >= vx1 && l.box[1] <= vy2 && l.box[3] >= vy1);
+  if (placesOn()) paintGround(cardsIn(...worldView(20)), seen);
+  ctx.strokeStyle = rc('var(--line)'); ctx.globalAlpha = state.hl ? .3 : 1;
   for (const [div, wd] of [[false, 2], [true, 2.5]]){
     ctx.lineWidth = Math.max(wd, .9 / k); ctx.setLineDash(div ? [2, 6] : []);
     ctx.beginPath(); for (const l of seen) if (!!l.div === div) traceLink(l, ctx); ctx.stroke();
@@ -25347,7 +25352,7 @@ function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
   const span = spanDeg * Math.PI / 180, a0 = -span / 2, dspan = share ? share.down * Math.PI / 180 : 0;
   const upper = fanSegs(focus, G, a0, span, fitted, deco), lower = share ? placeDesc(desc, dspan) : []; if (!deco) fanUpOf = new Map(lower.map(s => [s.n, s.up.n || '1']));
   const R = [62]; for (let g = 1; g <= Math.max(G, Gd); g++) R[g] = R[g - 1] + fanW(g);
-  let defs = '', out = ''; const spots = [], pids = new Set(focus ? [focus] : []), L = deco ? null : lens();
+  const towns = !deco && placesOn(); let defs = '', out = ''; const spots = [], pids = new Set(focus ? [focus] : []), L = deco ? null : lens();
   for (const s of [...upper, ...lower]){
     const {n, g, pid, t1, t2} = s, r1 = R[g - 1], r2 = R[g], rm = (r1 + r2) / 2, da = t2 - t1;
     if (da * r2 < 1.6) continue; // too thin to see or click
@@ -25359,11 +25364,11 @@ function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
     const p = P(pid), lc = L.color(p);
     const fill = lc ? `fill:color-mix(in oklab,${lc} ${Math.max(30, pct)}%,var(--fanbase))` : L.keyOf ? `fill:color-mix(in oklab,var(--u) 22%,var(--fanbase))` : `fill:color-mix(in oklab,var(--${branch ? 'b' + branch : 'line'}) ${pct}%,var(--fanbase))`;
     let label = ''; pids.add(pid);
-    const tm = (t1 + t2) / 2, yrs = lifespan(p), sur = surnameOf(p), giv = p.given || (sur ? '' : p.name);
+    const tm = (t1 + t2) / 2, yrs = lifespan(p), sur = surnameOf(p), giv = p.given || (sur ? '' : p.name), town = towns ? townText(p) : '';
     if (g <= 3 && da * rm > 74){
       const flip = Math.abs(((tm + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) > Math.PI / 2;
       const fs = [0, 14.5, 13.5, 12.5][g], big = da > Math.PI ? 1 : 0;
-      const lines = [[giv, 500, 1], [sur, 700, 1], [yrs, 500, .86]].filter(l => l[0]);
+      const lines = [[giv, 500, 1], [sur, 700, 1], [yrs, 500, .86], [town, 500, .86]].filter(l => l[0]);
       const ls = fs + 2.5, nl = lines.length;
       lines.forEach(([t, w, k], i) => {
         const off = ((nl - 1) / 2 - i) * ls, c = flip ? rm - off : rm + off;
@@ -25380,7 +25385,8 @@ function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
       const room = da * rm, len = fanW(g) - 14, deg = tm * 180 / Math.PI - 90, flip = Math.sin(tm) < 0;
       const rot = `rotate(${deg.toFixed(2)})` + (flip ? ` rotate(180 ${rm} 0)` : '');
       let lines = [], fs = 0;
-      if (room >= 40){ fs = Math.min(12.5, room / 3.5); lines = [[giv, 500, 1], [sur, 700, 1], [yrs, 500, .86]]; }
+      if (town && room >= 54){ fs = Math.min(12.5, room / 4.6); lines = [[giv, 500, 1], [sur, 700, 1], [yrs, 500, .86], [town, 500, .86]]; }
+      else if (room >= 40){ fs = Math.min(12.5, room / 3.5); lines = [[giv, 500, 1], [sur, 700, 1], [town || yrs, 500, .86]]; }
       else if (room >= 25){ fs = Math.min(12, room / 2.3); lines = [[sur, 700, 1], [giv, 500, .9]]; }
       else if (room >= 8){ fs = Math.min(11.5, room * .78); lines = [[sur || giv, 700, 1]]; }
       lines = lines.filter(l => l[0]);
@@ -25395,7 +25401,7 @@ function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
     }
     // a tick on the outer rim: this line goes further back than the chart shows
     const more = (s.down ? g === Gd && hasChildren(p) : g === G && hasParents(p)) ? `<path class="fmore" d="${ringPath(r2 + 3, r2 + 7, t1 + Math.min(da * .2, 3 / r2), t2 - Math.min(da * .2, 3 / r2))}"/>` : '';
-    out += `<g class="fseg${dark ? ' dk' : ''}" data-pid="${esc(pid)}" data-n="${n}"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="${fill}"/>${label}${more}</g>`;
+    out += `<g class="fseg${dark ? ' dk' : ''}" data-pid="${esc(pid)}" data-n="${n}"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="${fill}"/>${town ? `<path class="fpl${town[0] === '~' ? ' guess' : ''}" d="${ringPath(r2 - 8, r2 - 1, t1 + Math.min(da / 4, 1 / r2), t2 - Math.min(da / 4, 1 / r2))}" style="fill:${placeCol(p)}"/>` : ''}${label}${more}</g>`;
   }
   if (deco) out += `<g class="fcenter"><circle r="${R[0]}"/></g>`;
   else {
@@ -25560,10 +25566,10 @@ function timeline(p){
       `${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}</div></li>`;
   }).join('');
 }
-function bornHTML(p){ // always there: the birthplace, else where the christening was, else that it is missing
-  const e = ['BIRT', 'CHR', 'BAPM'].map(t => p.events.find(e => e.tag === t && placeKey(e.place))).find(Boolean); if (!e) return '<div class="born none">Birthplace not recorded</div>';
-  const k = placeKey(e.place), g = gmapsURL(k), t = `${e.tag === 'BIRT' ? 'Born' : e.tag === 'CHR' ? 'Christened' : 'Baptised'} in ${e.place}`;
-  return `<div class="born"><button class="plc" data-place="${esc(k)}" title="Everyone in ${esc(shortPlace(e.place))}">${esc(t)}</button>${g ? ` <a href="${esc(g)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(shortPlace(e.place))} in Google Maps">Google Maps</a>` : ''}</div>`;
+function bornHTML(p){ // always there: the birthplace, else the place that says most about it, and what that is
+  const b = bestPlace(p); if (!b) return '<div class="born none">Birthplace not recorded</div>';
+  const g = gmapsURL(b.key);
+  return `<div class="born">${b.sure ? '' : '<span class="none">Birthplace not recorded</span>'}<button class="plc" data-place="${esc(b.key)}" title="Everyone in ${esc(shortPlace(b.place))}">${esc(b.how)}</button>${g ? ` <a href="${esc(g)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(shortPlace(b.place))} in Google Maps">Google Maps</a>` : ''}</div>`;
 }
 function renderPanel(){
   const p = P(state.focus); if (!p) return;
@@ -26913,19 +26919,21 @@ let legendPids = [];
 function renderLegend(pids){
   legendPids = pids;
   const L = lens(), box = $('#legend');
-  if (!L.keyOf){ box.hidden = true; return; }
-  const counts = new Map();
-  for (const id of pids){ const k = L.keyOf(P(id)); counts.set(k, (counts.get(k) || 0) + 1); }
-  box.innerHTML = L.legend.filter(l => counts.get(l.key)).map(l =>
-    `<button class="lg${state.hl && state.hl.lk === l.key ? ' on' : ''}" data-lk="${esc(l.key)}" title="Highlight these people"><i${l.color ? ` style="background:${l.color}"` : ' class="none"'}></i><span>${esc(l.label)}</span><b>${counts.get(l.key)}</b></button>`).join('');
+  const pb = $('#placesBtn'), on = placesOn(); pb.hidden = prefs.view !== 'tree' && prefs.view !== 'fan'; pb.setAttribute('aria-pressed', on);
+  if (!L.keyOf && !on){ box.hidden = true; return; }
+  const list = (legend, keyOf) => { const counts = new Map();
+  for (const id of pids){ const k = keyOf(P(id)); counts.set(k, (counts.get(k) || 0) + 1); }
+  return legend.filter(l => counts.get(l.key)).map(l =>
+    `<button class="lg${state.hl && state.hl.lk === l.key ? ' on' : ''}" data-lk="${esc(l.key)}" title="${esc(l.title ? l.title + ': highlight these people' : 'Highlight these people')}"><i${l.color ? ` style="background:${l.color}"` : ' class="none"'}></i><span>${esc(l.label)}</span><b>${counts.get(l.key)}</b></button>`).join(''); };
+  box.innerHTML = (L.keyOf ? list(L.legend, L.keyOf) : '') + (on ? `<h4>Places</h4>${list(placeLegend(), placeGroup)}<p>Paler, with ~: no birthplace recorded, taken from another event or a relative</p>` : '');
   box.hidden = false;
 }
 $('#legend').addEventListener('click', e => {
   const b = e.target.closest('.lg'); if (!b) return;
   const lk = b.dataset.lk, L = lens();
   if (state.hl && state.hl.lk === lk){ clearHL(); return; }
-  const item = L.legend.find(l => l.key === lk);
-  state.hl = {pids: new Set(legendPids.filter(id => L.keyOf(P(id)) === lk)), pairs: null, lk, label: `${LENS_NAMES[L.id]}: ${item ? item.label : ''}`};
+  const pl = lk.startsWith('pl:'), item = (pl ? placeLegend() : L.legend).find(l => l.key === lk), keyOf = pl ? placeGroup : L.keyOf;
+  state.hl = {pids: new Set(legendPids.filter(id => keyOf(P(id)) === lk)), pairs: null, lk, label: `${pl ? 'Place' : LENS_NAMES[L.id]}: ${item ? item.label : ''}`};
   applyHL();
 });
 $('#lensSel').addEventListener('change', e => {
@@ -26933,6 +26941,58 @@ $('#lensSel').addEventListener('change', e => {
   if (state.hl && state.hl.lk) state.hl = null;
   render({instant: true});
 });
+
+/* =====================================================================
+   Places — where someone belongs, as a layer in the tree and the fan chart
+   ===================================================================== */
+// The birthplace or christening (sure), else the best hint: own events, the earliest first; then where brothers and sisters, children, parents or partners were born
+function bestPlace(p){
+  const m = memo('best', () => new Map()); if (m.has(p.id)) return m.get(p.id);
+  const at = e => !!e?.place && !!placeKey(e.place), birth = x => ['BIRT', 'CHR', 'BAPM'].map(t => x.events.find(e => e.tag === t && at(e))).find(Boolean), VERB = {BIRT: 'born', CHR: 'christened', BAPM: 'baptised'};
+  const made = (e, how, sure = false) => ({place: e.place, key: placeKey(e.place), how, sure}), y0 = byYear(p);
+  const kin = (l, a, b, c) => { const o = l.map(x => ({x, e: birth(x)})).filter(o => o.e); return o.length ? (({x, e}) => made(e, `${word(x, a, b, c)} ${firstName(x)} ${VERB[e.tag]} in ${e.place}`))(o[0]) : null; };
+  const own = () => { const late = e => ['DEAT', 'BURI', 'CREM', 'PROB', 'WILL', 'IMMI'].includes(e.tag) ? 1 : 0, l = [...p.events, ...p.fams.flatMap(id => F(id).events)].filter(at).sort((a, b) => late(a) - late(b) || (a.date?.sort ?? Infinity) - (b.date?.sort ?? Infinity) || 0), e = l[0]; return e ? made(e, `${e.label} in ${e.place}${e.date?.y ? ` (${e.date.short})` : ''}`) : null; };
+  const near = l => { const far = x => y0 && byYear(x) ? Math.abs(byYear(x) - y0) : 999; return l.slice().sort((a, b) => far(a) - far(b)); }, e = birth(p), pf = parentFamily(p), wed = pf?.events.find(e => e.tag === 'MARR' && at(e));
+  const b = e ? made(e, `${cap(VERB[e.tag])} in ${e.place}`, true) : own() || kin(near(siblingsOf(p)), 'Brother', 'Sister', 'Sibling') || kin(childrenOf(p), 'Son', 'Daughter', 'Child') || (wed ? made(wed, `Parents married in ${wed.place}`) : null) || kin([motherOf(p), fatherOf(p)].filter(Boolean), 'Father', 'Mother', 'Parent') || kin(p.fams.map(id => spouseIn(F(id), p.id)).filter(Boolean).map(P), 'Husband', 'Wife', 'Partner');
+  if (b){ const s = placeFix().fix.get(b.key); b.spot = s && s.how !== 'area' ? s.key : b.key; b.town = placeParts(b.spot)[0]; } // spellings of one place count as one
+  m.set(p.id, b); return b;
+}
+const townText = p => { const b = bestPlace(p); return b ? (b.sure ? '' : '~ ') + b.town : ''; };
+const placesOn = () => !!prefs.places && (prefs.view === 'tree' || prefs.view === 'fan');
+// ten places of the home person's direct line have a colour, the others share a neutral one. Every generation has the same say, or the many far ancestors would leave none for the family's own towns
+const placeTops = () => memo('tops:' + state.home, () => {
+  const m = new Map(), add = (id, d) => { const k = bestPlace(P(id))?.spot; if (k) m.set(k, (m.get(k) || 0) + 2 ** -d); };
+  for (const [id, v] of ancestorsDist(state.home)) add(id, v.d); for (const [id, d] of descDist(state.home)) if (d) add(id, d);
+  return new Map([...m].sort((x, y) => y[1] - x[1]).slice(0, HUES.length).map(([k], i) => [k, catColor(i)]));
+});
+const placeCol = p => { const b = bestPlace(p); return b ? placeTops().get(b.spot) || 'var(--u)' : null; };
+const placeGroup = p => { const b = bestPlace(p); return !b ? 'pl:none' : placeTops().has(b.spot) ? 'pl:' + b.spot : 'pl:other'; };
+const placeLegend = () => [...[...placeTops()].map(([k, color]) => ({key: 'pl:' + k, label: placeParts(k)[0], title: k, color})), {key: 'pl:other', label: 'Other places', color: 'var(--u)'}, {key: 'pl:none', label: 'No place known', color: null}];
+// Islands behind the tree: everyone on the ground of their place, joined along the lines while the family stays there. [colour, strong, cards, links]
+function placeGround(cards, links){
+  const m = new Map(), get = p => { const b = p && bestPlace(p); if (!b) return null; const k = b.spot + (b.sure ? '|' : '~'); return m.get(k) || m.set(k, {col: placeCol(p), sure: b.sure, cards: [], links: []}).get(k); };
+  for (const c of cards) get(P(c.pid))?.cards.push(c);
+  const who = k => { const c = k && cardEls.get(k); return c && P(c.pid); };
+  for (const l of links){
+    const all = [l.a, l.b, ...(l.kids || [])].filter(who), of = new Map(); for (const k of all){ const s = bestPlace(who(k))?.spot; if (s) (of.get(s) || of.set(s, []).get(s)).push(k); }
+    for (const ks of of.values()) if (ks.length > 1){ const on = k => ks.includes(k) ? k : null, part = {...l, a: on(l.a), b: on(l.b), kids: l.kids?.filter(on)}; if (l.kids && l.kind !== 'sibs' && (!part.a && !part.b || !part.kids.length)) continue; (ks.every(k => bestPlace(who(k)).sure) ? get(who(ks[0])) : get(who(ks.find(k => !bestPlace(who(k)).sure)))).links.push(part); }
+  }
+  return [...m.values()].sort((a, b) => a.sure - b.sure);
+}
+const GROUND = 10, groundCol = g => `color-mix(in oklab,${g.col} ${g.sure ? 38 : 17}%,var(--bg))`;
+function paintGround(cards, links){
+  const {W, H} = LAY, k = cam.k, pad = Math.max(GROUND, 3 / k), all = placeGround(cards, links);
+  ctx.globalAlpha = state.hl ? .35 : 1; ctx.setLineDash([]);
+  for (const g of all){ if (!g.links.length) continue; ctx.strokeStyle = rc(groundCol(g)); ctx.lineWidth = Math.max(18, 4 / k); ctx.beginPath(); for (const l of g.links) traceLink(l, ctx); ctx.stroke(); }
+  for (const g of all){ ctx.fillStyle = rc(groundCol(g)); ctx.beginPath(); for (const c of g.cards) ctx.roundRect(c.x - W / 2 - pad, c.y - H / 2 - pad, W + 2 * pad, H + 2 * pad, 22); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+function groundSVG(){
+  const {W, H} = LAY, all = placeGround(cardEls.values(), treeLinks);
+  return all.map(g => { const pen = svgPen(); for (const l of g.links) traceLink(l, pen); return pen.d ? `<path d="${pen.d}" style="fill:none;stroke:${groundCol(g)};stroke-width:18;stroke-linecap:round;stroke-linejoin:round"/>` : ''; }).join('') +
+    all.map(g => g.cards.map(c => `<rect x="${c.x - W / 2 - GROUND}" y="${c.y - H / 2 - GROUND}" width="${W + 2 * GROUND}" height="${H + 2 * GROUND}" rx="22" style="fill:${groundCol(g)}"/>`).join('')).join('');
+}
+$('#placesBtn').onclick = () => { prefs.places = !prefs.places; savePrefs(); if (state.hl?.lk?.startsWith('pl:')) state.hl = null; render({instant: true}); };
 
 /* =====================================================================
    Timeline view
@@ -27539,7 +27599,7 @@ function exportCards(){
     const fill = sel ? 'var(--brand)' : lc ? `color-mix(in oklab,${lc} 13%,var(--card))` : 'var(--card)';
     const strong = !sel && (p.id === state.root || (state.hl && state.hl.pids.has(p.id)));
     const sur = surnameOf(p), giv = p.given || (sur ? '' : p.name);
-    const meta = [lifespan(p), shortPlace(p.birth?.place).split(',')[0]].filter(Boolean).join(' · ');
+    const meta = cardMeta(p);
     const tc = sel ? '#fff' : 'var(--ink)', mc = sel ? 'rgb(255 255 255 / .8)' : 'var(--muted)';
     const gfs = fitFs(giv, 500, 14, 12, CARD_TXT), sfs = fitFs(sur, 700, 16, 12.5, CARD_TXT);
     const lines = [];
@@ -27565,7 +27625,7 @@ function exportSVG(){
   let body = '';
   if (prefs.view === 'tree'){
     const path = (cls, draw) => { const pen = svgPen(); draw(pen); return pen.d ? `<path class="${cls}" d="${pen.d}"/>` : ''; };
-    body = `<g${state.hl ? ' opacity=".3"' : ''}>${treeLinks.map(l => path(`ln ${l.kind}${l.div ? ' div' : ''}`, pen => traceLink(l, pen))).join('')}</g>` +
+    body = (placesOn() ? groundSVG() : '') + `<g${state.hl ? ' opacity=".3"' : ''}>${treeLinks.map(l => path(`ln ${l.kind}${l.div ? ' div' : ''}`, pen => traceLink(l, pen))).join('')}</g>` +
       (state.hl && state.hl.pairs ? path('hlln', pen => state.hl.pairs.forEach(x => tracePair(x, pen))) : '') + exportCards();
   } else if (prefs.view === 'ped'){
     body = pedSVG();

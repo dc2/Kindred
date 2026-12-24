@@ -96,6 +96,7 @@ Every person has a **profile** with a life story written from the records, a fam
 - **How are they related?** Pick two people to see the relationship and the path between them, including in-laws and step-family.
 - **Direct lines and ancestor list.** Follow the father's, mother's or longest line, and save numbered ancestors as CSV.
 - **Colour by** birth century, birthplace, surname, lifespan or completeness of the record.
+- **Places** in the tree and the fan chart: whoever belongs to the same place stands on the same ground, so you see where a line stayed and where it moved on. Without a recorded birthplace Kindred takes the best hint, from another event or a close relative, and marks it.
 - **Time travel.** Pick a year and see who was alive.
 - **Research checks.** Impossible dates, possible duplicates and the ends of lines still to research.
 - **High-resolution export.** Save any view as a PNG of up to 400 megapixels, ready for poster printing, or as an SVG that is sharp at any size.

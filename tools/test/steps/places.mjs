@@ -1,0 +1,26 @@
+// The best place known for everyone, and the Places layer in the tree and the fan chart.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`setPanel(false)`); await sleep(200);
+  const spots = () => ev(`JSON.stringify([...cardEls.values()].map(c => [c.x, c.y]).concat([[cam.x, cam.y, cam.k]]))`), rect = s => ev(`(r => [r.x, r.y, r.width, r.height].join())($('${s}').getBoundingClientRect())`);
+  const a = await spots(), l = await rect('#lensSel'), t = await rect('#placesBtn'), g = await rect('#genTree');
+  await ev(`$('#placesBtn').click()`); await sleep(400); await shot('1-tree');
+  await check('switching it moves nothing', `${JSON.stringify(a)} === ${JSON.stringify(await spots())} && ${JSON.stringify([l, t, g])}.join() === ${JSON.stringify([await rect('#lensSel'), await rect('#placesBtn'), await rect('#genTree')])}.join()`);
+  await check('the legend counts everyone in the chart once', `[...document.querySelectorAll('#legend .lg b')].reduce((s, b) => s + +b.textContent, 0) === legendPids.length`);
+  await ev(`$('#legend .lg').click()`); await sleep(300); await check('a place in the legend highlights its people', `state.hl.pids.size === +$('#legend .lg.on b').textContent && [...state.hl.pids].every(id => 'pl:' + bestPlace(P(id)).spot === state.hl.lk)`); await shot('2-highlight'); await ev(`clearHL()`);
+  await ev(`setDepth('all', 0); for (const b of document.querySelectorAll('#genTree [data-depth=all]')) b.click()`); await sleep(600); await ev(`fitView()`); await sleep(500); await shot('3-far');
+  await check('the image has the layer', `(x => x.text.includes('fill:color-mix(in oklab,oklch') || x.text.length)(exportSVG())`);
+  await ev(`resetTree(); setView('fan')`); await sleep(500); const b = await ev(`fanLayer.querySelectorAll('.fseg').length`); await shot('4-fan'); await check('the fan has a rim and the names', `fanLayer.querySelectorAll('.fpl').length > 50 && fanLayer.querySelector('.fseg[data-n="2"]').textContent.includes(bestPlace(P(fanLayer.querySelector('.fseg[data-n="2"]').dataset.pid)).town)`);
+  await ev(`$('#placesBtn').click()`); await sleep(200); await check('off again', `!fanLayer.querySelector('.fpl') && fanLayer.querySelectorAll('.fseg').length === ${b} && $('#legend').hidden`); await ev(`$('#placesBtn').click()`);
+  await ev(`$('#lensSel').value = 'century'; $('#lensSel').dispatchEvent(new Event('change'))`); await sleep(300); await check('together with a colour', `$('#legend').querySelectorAll('.lg').length > 5 && !!$('#legend h4')`); await shot('5-both-legends'); await ev(`$('#lensSel').value = 'default'; $('#lensSel').dispatchEvent(new Event('change'))`);
+  await ev(`setView('ped')`); await sleep(200); await check('only where it works', `$('#placesBtn').hidden && $('#legend').hidden`); await ev(`setView('tree'); document.documentElement.dataset.theme = 'dark'; render()`); await sleep(500); await shot('6-dark'); await ev(`document.documentElement.dataset.theme = 'light'`);
+  // where the hint comes from
+  const I = (id, name, sex, ...x) => [`0 @${id}@ INDI`, `1 NAME ${name}`, `1 SEX ${sex}`, ...x], B = (y, pl) => ['1 BIRT', `2 DATE ${y}`, ...pl ? [`2 PLAC ${pl}`] : []];
+  const ged = ['0 HEAD', ...I('A', 'Arne /A/', 'M', ...B(1700), '1 DEAT', '2 DATE 1770', '2 PLAC Kiel, Germany', '1 OCCU Smith', '2 DATE 1730', '2 PLAC Husum, Germany', '1 FAMS @F1@'), ...I('B', 'Berta /B/', 'F', '1 FAMS @F1@'), ...I('C', 'Carl /A/', 'M', ...B(1731, 'Bremen, Germany'), '1 FAMC @F1@'), ...I('E', 'Emil /A/', 'M', ...B(1735), '1 FAMC @F1@'), ...I('G', 'Gesa /A/', 'F', ...B(1736, 'Hamburg, Germany'), '1 FAMC @F1@'), ...I('H', 'Hans /H/', 'M', '1 CHR', '2 PLAC Altona, Germany'), ...I('Z', 'Zoe /Z/', 'F'),
+    '0 @F1@ FAM', '1 HUSB @A@', '1 WIFE @B@', '1 CHIL @C@', '1 CHIL @E@', '1 CHIL @G@', '0 TRLR'].join('\n');
+  await ev(`loadText(${JSON.stringify(ged)}, 'hints.ged', {save: false})`); await sleep(400);
+  for (const [id, how] of [['A', 'Occupation in Husum, Germany (1730)'], ['B', 'Son Carl born in Bremen, Germany'], ['C', 'Born in Bremen, Germany'], ['E', 'Sister Gesa born in Hamburg, Germany'], ['H', 'Christened in Altona, Germany'], ['Z', null]]) await check(`${id}: ${how}`, `(bestPlace(P('@${id}@'))?.how ?? null) === ${JSON.stringify(how)} || bestPlace(P('@${id}@'))`);
+  await ev(`setPanel(true); goTo('@E@')`); await sleep(300); await check('the panel says where it comes from', `$('.ph .born').textContent.startsWith('Birthplace not recorded') && $('.ph .born .plc').textContent === 'Sister Gesa born in Hamburg, Germany' && !!$('.ph .born a')`); await check('a hint is marked on the card', `[...cardEls.values()].find(c => c.pid === '@E@').el.querySelector('.yr').textContent.includes('~ Hamburg')`); await shot('7-hint');
+  await ev(`goTo('@Z@')`); await check('nothing known is said', `$('.ph .born').textContent === 'Birthplace not recorded'`);
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await ev(`act('sample')`); await sleep(700); await ev(`setPanel(false)`); await sleep(300); await shot('8-phone');
+};
