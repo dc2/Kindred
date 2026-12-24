@@ -733,6 +733,12 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
 .mapbox{flex:1;min-height:0;display:flex;flex-direction:column}.mapbar{left:14px;top:14px;max-width:calc(100% - 28px);flex-wrap:wrap}.mapfld:has(.mapcard:not([hidden])) .mapbar{max-width:calc(100% - 362px)}.mapbar>b{padding:0 8px}
 .mapbar select{height:36px;max-width:220px;border:0;border-radius:8px;background:none;color:inherit;font:600 13px var(--sans);padding:0 6px;cursor:pointer}.mapbar select:hover{background:var(--raise)}.mapbar i{width:1px;height:20px;background:var(--cardline)}
 .mapyr{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}.mapyr input{width:220px;accent-color:var(--brand-ink)}.mapyr output{min-width:84px;font-variant-numeric:tabular-nums}.mapbar .mapyr{padding:0 8px;font-size:13px}.mapbar .mapyr input{width:170px}
+.riveronly{display:none!important}[data-view=river] .riveronly{display:inline-flex!important}
+.diving>.ctl:not(.divecard),.diving .ctl-lens,.diving .ctl-gen,.diving .ctl-zoom,.diving .ctl-mm{display:none!important}
+.divecard{left:50%;bottom:26px;transform:translateX(-50%);width:min(520px,calc(100% - 28px));display:block;padding:18px 20px 14px}.divecard small{display:block;font-size:13px;color:var(--muted);min-height:1.4em}.divecard h3{margin:2px 0 6px;font:600 26px/1.2 var(--serif);color:var(--ink);text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.divecard p{margin:0;min-height:4.4em;font-size:15px;line-height:1.45;color:var(--ink)}
+.divecard .dvb{display:flex;align-items:center;gap:6px;margin-top:10px}.divecard .dvb .tog{min-width:74px;justify-content:center}.divecard .dvb i{flex:1;height:3px;border-radius:2px;margin:0 8px;background:linear-gradient(var(--brand-ink),var(--brand-ink)) 0/var(--p,0%) 100% no-repeat color-mix(in oklab,var(--ink) 16%,transparent)}
+@media (max-width:560px){.divecard{padding:14px 14px 10px}.divecard .dvb{gap:0;justify-content:space-between}.divecard .dvb .tog{min-width:0;padding:0 9px}.divecard .dvb [data-dv=play]{min-width:62px}.divecard .dvb i{display:none}}
+.divecard .dvt{animation:dvin .22s}@keyframes dvin{from{opacity:0}}
 .night{color-scheme:dark;color:var(--ink);background:#0a1119}.migsay{position:absolute;left:28px;bottom:84px;pointer-events:none;text-shadow:0 1px 8px #0a1119,0 0 2px #0a1119}.migsay b{display:block;font:600 72px/1 var(--serif);font-variant-numeric:tabular-nums;color:#f6e7c8}.migsay{max-width:calc(100% - 100px)}.migsay span{display:block;min-height:2.8em;margin-top:6px;max-width:34ch;font-size:15px;line-height:1.4;color:#cdd6d8}
 .migbar{left:14px;bottom:14px;width:min(560px,calc(100% - 100px));gap:12px}.migbar .tog{min-width:76px;justify-content:center}.migbar input{flex:1;min-width:0;accent-color:#f0c75e}@media (max-width:720px){.migsay{left:18px}.migsay b{font-size:52px}}
 .mapfld{position:relative;flex:1;min-height:0}#mapCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#mapCv:active{cursor:grabbing}
@@ -868,7 +874,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
             <button data-act="keys" role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
         </div>
         <div hidden><!-- one click away elsewhere, listed so that the search box finds them -->
-            <button data-act="map">Map of places</button><button data-act="migration">Migration film</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="sky">Night sky</button><button data-act="rings">Tree rings</button><button data-act="river">River</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
+            <button data-act="map">Map of places</button><button data-act="migration">Migration film</button><button data-act="dive">Dive into the past</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="sky">Night sky</button><button data-act="rings">Tree rings</button><button data-act="river">River</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
         </div>
       </div>
     </div>
@@ -951,6 +957,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <div class="step" id="fanDownBox"><label title="Generations of descendants shown"><span class="lf">Descendants</span><span class="ls" aria-hidden="true">↓</span></label><button data-step="fanDown:-1" aria-label="One generation fewer: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanDownOut"></output><button data-step="fanDown:1" aria-label="One generation more: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <button class="tog" data-tt aria-pressed="false" aria-label="Time travel" title="Time travel: who was alive in a given year (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lf">Time travel</span></button>
         <button class="tog fanonly" data-meets hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3C3 8 3 16 12 21M12 3c9 5 9 13 0 18"/></svg><span class="lf">Meeting lines</span> <i></i></button>
+        <button class="tog riveronly" data-act="dive" title="Fly up the river, from ancestor to ancestor: to the selected one, or as far as it goes">Dive</button>
         <button class="tog" id="fanGrid" title="Rings all the way round, with the number and years of each generation">Generations</button>
         <button class="tog fanonly" id="fanFit" title="Give well-researched lines more room, so far generations stay readable">Fit to known</button>
         <div class="seg fanonly" id="spanSeg"><button data-span="180">Half</button><button data-span="270">¾</button><button data-span="360">Full</button></div>
@@ -25707,7 +25714,7 @@ function step(fn, always){
         if (nav.i >= 200) nav.list[nav.i - 200] = null;
         try { history.pushState({kn: nav.id, i: nav.i}, '', hashFor()); } catch (e) {}
       }
-      saveSpot(); drawTrail();
+      saveSpot(); drawTrail(); if (dive.on && !diveFits()) endDive(true);
     }
   }
 }
@@ -26498,6 +26505,7 @@ function act(a){
   else if (a === 'pics' && D) allowPics();
   else if (a === 'stats' && D) showStats();
   else if (a === 'relate' && D) openRelate();
+  else if (a === 'dive' && D) openDive();
   else if (a === 'without' && D) showWithout(state.page?.k === 'person' ? state.page.id : state.focus);
   else if (a === 'crest' && D) openCrest(state.page?.k === 'person' ? state.page.id : state.focus);
   else if (a === 'chain' && D) openChain();
@@ -26536,11 +26544,11 @@ document.addEventListener('keydown', e => {
   const typing = e.target.closest && e.target.closest('input,textarea,select,[contenteditable]');
   if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)){ if (D){ e.preventDefault(); q.focus(); q.select(); } return; }
   if (typing || dlg.open || e.metaKey || e.ctrlKey) return;
-  if (e.key === 'Escape'){ closeMenu(); if (mapOn() && mapKey(e)) return; if (closePage()) return; if (clearHL()) return; if (state.tt){ setTT(false); return; } if (innerWidth <= 980 && prefs.panel) setPanel(false); return; }
+  if (e.key === 'Escape'){ closeMenu(); if (dive.on){ endDive(); return; } if (mapOn() && mapKey(e)) return; if (closePage()) return; if (clearHL()) return; if (state.tt){ setTT(false); return; } if (innerWidth <= 980 && prefs.panel) setPanel(false); return; }
   if (e.key === 'o' || e.key === 'O'){ $('#fileIn').click(); return; }
   if (e.key === '?'){ showKeys(); return; }
   if (!D || e.altKey) return;
-  if (mapOn() && mapKey(e)) return;
+  if (mapOn() && mapKey(e)) return; if (dive.on && diveKey(e)) return;
   // on a page the arrows scroll, and keys that only steer the chart do nothing
   if (state.page && (/^Arrow/.test(e.key) || e.key === 'Enter' || 'fFcCmMtTrRiIeE+=-_'.includes(e.key))) return;
   const p = P(state.focus);
@@ -28146,7 +28154,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', without: 'what if never born missing history', migration: 'map journey emigration animation moves play', crest: 'coat of arms shield heraldry seal avatar', film: 'animation lights', leaf: 'leaves roots branches', sky: 'stars constellations nightsky', rings: 'wood years', river: 'flow regions sources documented sourced', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', without: 'what if never born missing history', migration: 'map journey emigration animation moves play', dive: 'fly flight camera tour ancestors play', crest: 'coat of arms shield heraldry seal avatar', film: 'animation lights', leaf: 'leaves roots branches', sky: 'stars constellations nightsky', rings: 'wood years', river: 'flow regions sources documented sourced', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -29621,6 +29629,7 @@ function ctxPerson(pid, key){
   const p = P(pid), nm = firstName(p), charted = !state.page && !dlg.open, c = charted && prefs.view === 'tree' && (cardEls.get(key) || cardEls.get(pid)), n = c?.n, k = c && n.key, it = [];
   if (charted && shows(pid)) it.push(['Show details', () => { select(pid, {key}); setPanel(true); }]); else it.push([`Show in the ${cxView()}`, () => goTo(pid, {chart: true})]);
   it.push(['Open profile', () => openProfile(pid)]); if (lifeRange(p)) it.push(['A day in this life', () => openDay(pid)]); if (journeys().has(pid)) it.push(['Life on the map', () => openBrowse('map', 'p:' + pid)]); it.push(['DNA', () => openDNA(pid)], ['Family crest', () => openCrest(pid)], ['Write a note', () => openNote(pid)]);
+  if (pid !== state.home && ancestorsDist(state.home).has(pid)) it.push(['Dive to them', () => openDive(pid)]);
   if (hasChildren(p)) it.push(['Butterfly effect', () => showWithout(pid)]);
   if (pid !== state.home) it.push([`How related to ${firstName(P(state.home))}?`, () => openRelate(state.home, pid)]);
   if (n){ it.push('-'); if (n.up) it.push(['Open all ancestors', () => expand(pid, 'up', k, true)]); if (n.upOpen) it.push(['Hide ancestors', () => collapse(pid, 'up', k)]); if (n.down) it.push(['Open all descendants', () => expand(pid, 'down', k, true)]); if (n.downOpen) it.push(['Hide descendants', () => collapse(pid, 'down', k)]); if (n.sib) it.push(['Show brothers and sisters', () => expand(pid, 'sib', k)]); if (n.sibOpen) it.push(['Hide brothers and sisters', () => collapse(pid, 'sib', k)]); }
@@ -30139,8 +30148,9 @@ function drawLeaf(){
   const look = [state.hl?.at, pl.key, prefs.lens, !!prefs.fanGrid, state.tt?.year, rc('var(--bg)'), r, w, h].join(), same = leafPic && leafPic.pl === pl && leafPic.hl === state.hl && leafPic.look === look, [vx1, vy1, vx2, vy2] = worldView(0);
   const covers = o => vx1 >= o.x1 - .5 && vy1 >= o.y1 - .5 && vx2 <= o.x1 + o.w / o.z + .5 && vy2 <= o.y1 + o.h / o.z + .5, moving = !!camTo || !!pinch || performance.now() - leafRest < 110, zoomed = same && Math.abs(k / leafPic.z - 1) > 1e-6;
   if (zoomed && !camTo && leafPic.goal !== k){ leafPic.goal = k; leafRest = performance.now(); setTimeout(applyCam, 120); }
-  const wait = same && zoomed && (moving || performance.now() - leafRest < 110) && leafPic.z / k < 4 && k / leafPic.z < 6;
-  if (!same || (!wait && (zoomed || !covers(leafPic)))){
+  const ready = dive.play && dive.box, wait = dive.play && same || same && zoomed && (moving || performance.now() - leafRest < 110) && leafPic.z / k < 4 && k / leafPic.z < 6;
+  if (ready){ leafPic = Object.assign(leafShot(leafPic, pl, dive.k, r, ...ready), {pl, look, hl: state.hl}); dive.box = null; if (!same) leafAll = null; }
+  else if (!same || (!wait && (zoomed || !covers(leafPic)))){
     const m = clamp((Math.sqrt(26e6 / (w * h * r * r)) - 1) / 2, .05, .4); leafPic = Object.assign(leafShot(leafPic, pl, k, r, vx1 - w * m / k, vy1 - h * m / k, w * (1 + 2 * m), h * (1 + 2 * m)), {pl, look, hl: state.hl});
     if (!same) leafAll = null;
   }
@@ -30570,6 +30580,64 @@ document.addEventListener('click', async e => {
     if (b.dataset.crsave === 'svg') download(new Blob([ex.text], {type: 'image/svg+xml'}), name + '.svg'); else try { const r = await svgToPNG(ex, 2); await download(r.blob || r, name + '.png'); } catch (x) { toast('Could not make the image.'); }
   } else { prefs.crests = !prefs.crests; savePrefs(); b.setAttribute('aria-pressed', prefs.crests); quietly(() => { render({instant: true}); renderPanel(); if (state.page) refreshPage(); }); }
 });
+
+/* ---------- dive ---------- */
+/* A flight up the river, from the person at its foot to one ancestor, resting at everybody on the way. While the camera rests, the picture for the next stretch is
+   painted (dive.box, taken up by drawLeaf()), so that nothing has to be painted in flight. Moving by hand pauses it. */
+const dive = {on: false, play: false, stops: [], i: 0, fly: true, t: 0, k: 1, box: null, raf: 0, last: 0, at: null, from: null, key: ''};
+const diveFits = () => D && prefs.view === 'river' && !state.page && leafNow?.key === dive.key;
+function divePath(pl, pid){ let o = pl.items.find(x => !x.below && x.pid === pid); const l = []; while (o && !l.includes(o)){ l.push(o); o = o.kids?.[0]; } return l.reverse(); }
+function openDive(pid = state.focus){
+  let root = state.root, up = ancestorsDist(root); if (!up.has(pid) || pid === root) if (pid !== state.home && ancestorsDist(state.home).has(pid)){ root = state.home; up = ancestorsDist(root); }
+  if (up.size < 2){ root = state.home; up = ancestorsDist(root); } if (up.size < 2){ toast(`No parents of ${P(root).name} are in this file`); return; }
+  if (pid === root || !up.has(pid)) pid = [...up].filter(([id]) => id !== root).sort((a, b) => b[1].d - a[1].d || (byYear(P(a[0])) || 9999) - (byYear(P(b[0])) || 9999))[0][0]; // as far as it goes
+  if (dive.on) endDive(true);
+  step(() => {
+    state.page = null; state.hl = null; applyHL(); if (prefs.view !== 'river') setView('river'); state.root = root; if (fanDepth() < up.get(pid).d) prefs.fanGens = up.get(pid).d; state.focus = pid; render({refit: true}); renderPanel();
+  });
+  const stops = divePath(leafNow, pid); if (stops.length < 2) return; stopCam();
+  const fs = stops.slice(1).map(o => o.fs).sort((a, b) => a - b); Object.assign(dive, {on: true, stops, key: leafNow.key, k: clamp(15 / fs[fs.length >> 1], 1.25, 2.4)});
+  stage.classList.add('diving'); $('#diveCard')?.remove(); stage.insertAdjacentHTML('beforeend', '<div class="ctl divecard" id="diveCard" role="region" aria-label="Dive"></div>'); $('#diveCard').addEventListener('click', e => { const b = e.target.closest('[data-dv]')?.dataset.dv; if (b === 'x') endDive(); else if (b === 'play') divePlay(!dive.play); else if (b) diveTo(dive.i + +b); });
+  diveTo(0);
+}
+const divePoint = i => { const o = dive.stops[i], {h} = viewSize(); return [o.p[0], o.p[1] + h * .13 / dive.k]; }; // a little above the middle, clear of the card
+const diveBox = (...is) => { const {w, h} = viewSize(), k = dive.k, l = is.map(divePoint), m = 20 / k, x1 = Math.min(...l.map(p => p[0])) - w / 2 / k - m, x2 = Math.max(...l.map(p => p[0])) + w / 2 / k + m, y1 = Math.min(...l.map(p => p[1])) - h / 2 / k - m, y2 = Math.max(...l.map(p => p[1])) + h / 2 / k + m; return [x1, y1, (x2 - x1) * k, (y2 - y1) * k]; };
+function diveSpot(){ const {w, h} = viewSize(); return {x: (w / 2 - cam.x) / cam.k, y: (h / 2 - cam.y) / cam.k, k: cam.k}; }
+function diveTo(i){ dive.i = clamp(i, 0, dive.stops.length - 1); dive.fly = true; dive.t = 0; dive.from = diveSpot(); dive.box = diveBox(dive.i); diveSay(); divePlay(true); }
+function diveText(o, kid){
+  const p = P(o.pid), bd = birthOf(p), pl = shortPlace(p.birth?.place || p.birthAlt?.place), n = childrenOf(p).length, age = ageBetween(bd, deathOf(p)), job = p.events.find(e => e.tag === 'OCCU' && e.value)?.value.trim(), next = kid && P(kid.pid), to = next && shortPlace(next.birth?.place), out = [];
+  if (bd || pl) out.push(`Born${bd ? ' ' + when(bd) : ''}${pl ? ` in ${pl}` : ''}.`); if (job) out.push(`${cap(job)}.`); if (n > 1 || age) out.push(`${n > 1 ? `Had ${numw(n)} children${age ? ' and lived' : ''}` : 'Lived'}${age ? ` to ${age.approx ? 'about ' : ''}${age.y}` : ''}.`);
+  if (next && to && pl && to !== pl) out.push(`${firstName(next)}, the next in line, was born in ${to}.`); return out.join(' ') || 'The file knows little more than the name.';
+}
+function diveSay(){
+  const c = $('#diveCard'); if (!c) return; const i = dive.i, o = dive.stops[i], p = P(o.pid), n = dive.stops.length - 1, k = i ? kinship(p.id, dive.stops[0].pid) : null;
+  c.innerHTML = `<div class="dvt"><small>${esc([k ? cap(k.text) : 'Where the dive begins', lifespan(p)].filter(Boolean).join(' · '))}</small><h3>${esc(p.name)}</h3><p>${esc(diveText(o, dive.stops[i - 1]))}</p></div>
+    <div class="dvb"><button class="tog" data-dv="-1" ${i ? '' : 'disabled'}>Back</button><button class="tog" data-dv="play" title="Space"></button><button class="tog" data-dv="1" ${i < n ? '' : 'disabled'}>Next</button><i style="--p:${i / n * 100}%"></i><button class="tog" data-profile="${esc(p.id)}">Profile</button><button class="tog" data-dv="x" title="Esc">Close</button></div>`; diveBtn();
+}
+const diveEnd = () => !dive.fly && dive.i === dive.stops.length - 1;
+const diveBtn = () => { const b = $('#diveCard [data-dv=play]'); if (b) b.textContent = dive.play ? 'Pause' : diveEnd() ? 'Again' : 'Play'; };
+function divePlay(on){
+  cancelAnimationFrame(dive.raf); if (on && diveEnd()){ dive.play = false; diveTo(0); return; } if (on && !dive.play && dive.t){ dive.fly = true; dive.t = 0; dive.from = diveSpot(); dive.box = diveBox(dive.i); }
+  dive.play = on; diveBtn(); if (!on){ applyCam(); return; } dive.last = performance.now(); dive.at = {...cam};
+  const n = dive.stops.length, rest = clamp(46000 / n, 2300, 3800);
+  const run = t => {
+    if (!dive.play) return; if (!diveFits()){ endDive(true); return; } if (['x', 'y', 'k'].some(c => cam[c] !== dive.at[c])){ divePlay(false); return; }
+    const dt = clamp(t - dive.last, 0, 50), {w, h} = viewSize(), K = dive.k; dive.last = t; dive.t += dt;
+    if (dive.fly){
+      const a = dive.from, [bx, by] = divePoint(dive.i), far = Math.hypot(bx - a.x, by - a.y) * K, u = reduced ? 1 : clamp(dive.t / clamp(900 + far * .7, 1300, 2600), 0, 1), e = u * u * (3 - 2 * u); let x, y, k;
+      if (Math.abs(a.k / K - 1) > .01){ k = a.k * (K / a.k) ** e; const f = (1 / a.k - 1 / k) / (1 / a.k - 1 / K); x = a.x + (bx - a.x) * f; y = a.y + (by - a.y) * f; } // in or out: straight to the goal
+      else { const v = 1 - e, m = (a.y + by) / 2; x = a.x * (v * v * v + 3 * v * v * e) + bx * (3 * v * e * e + e * e * e); y = a.y * v * v * v + 3 * m * v * v * e + 3 * m * v * e * e + by * e * e * e; k = K * (1 - .4 * clamp(far / w - .5, 0, 1) * Math.sin(Math.PI * u)); } // along the line
+      if (u >= 1){ dive.fly = false; dive.t = 0; x = bx; y = by; k = K; const next = dive.i + 1 < n ? diveBox(dive.i, dive.i + 1) : null, r = devicePixelRatio || 1; dive.wide = next && next[2] * next[3] * r * r < 26e6 && Math.max(next[2], next[3]) * r < 8000; dive.box = dive.wide ? next : diveBox(dive.i); }
+      Object.assign(cam, {x: w / 2 - x * k, y: h / 2 - y * k, k}); flushCam(); if (diveEnd()){ divePlay(false); return; }
+    } else if (dive.t > rest){ dive.i++; dive.fly = true; dive.t = 0; dive.from = diveSpot(); if (!dive.wide) dive.box = diveBox(dive.i); diveSay(); }
+    dive.at = {...cam}; dive.raf = requestAnimationFrame(run);
+  };
+  dive.raf = requestAnimationFrame(run);
+}
+function endDive(quiet){ cancelAnimationFrame(dive.raf); dive.on = dive.play = false; dive.box = null; $('#diveCard')?.remove(); stage.classList.remove('diving'); if (!quiet) fitView(); else applyCam(); }
+function diveKey(e){
+  if (e.key === ' ' && document.activeElement?.tagName !== 'BUTTON') divePlay(!dive.play); else if (e.key === 'ArrowUp' || e.key === 'ArrowRight') diveTo(dive.i + 1); else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') diveTo(dive.i - 1); else return false; e.preventDefault(); return true;
+}
 
 /* ---------- start ---------- */
 {
