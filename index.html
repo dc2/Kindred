@@ -221,7 +221,7 @@ a.btn{color:inherit;text-decoration:none}
 .ph{padding:26px 58px 18px 22px;display:flex;gap:16px;align-items:center;background:linear-gradient(to bottom,color-mix(in oklab,var(--c) 9%,var(--card)),var(--card))}
 .ph h2{font:600 25px/1.12 var(--serif);margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
 .ph .sub{color:var(--muted);font-size:14px}
-.ph .born{font-size:14px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}.ph .born.none,.ph .born .none{color:var(--muted)}.ph .born .none{display:block}.ph .born a{color:var(--brand-ink);font-weight:600;font-size:13px;white-space:nowrap}
+.ph .born{font-size:14px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}.ph .born svg{width:15px;height:15px;margin-right:4px;vertical-align:-2px;color:var(--muted)}.ph .born a{color:var(--brand-ink);font-weight:600;font-size:13px;white-space:nowrap}
 .ph .aka{font-size:13px;color:var(--muted);font-style:italic}
 .pact{display:flex;gap:8px;padding:0 22px 6px;flex-wrap:wrap}
 .pact .btn{height:34px;padding:0 12px;font-size:13px;border-radius:8px}
@@ -25566,10 +25566,11 @@ function timeline(p){
       `${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}</div></li>`;
   }).join('');
 }
-function bornHTML(p){ // always there: the birthplace, else the place that says most about it, and what that is
-  const b = bestPlace(p); if (!b) return '<div class="born none">Birthplace not recorded</div>';
+const HINT_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 3.4" aria-hidden="true"><path d="M12 21.5C7 16 5 13 5 9.5a7 7 0 0 1 14 0c0 3.5-2 6.5-7 12z"/><circle cx="12" cy="9.5" r="1.6" fill="currentColor" stroke="none"/></svg>'; // a dashed pin: near, not certain
+function bornHTML(p){ // the birthplace, else the place that says most about it: marked by the icon, which says on pointing what it is
+  const b = bestPlace(p); if (!b) return '';
   const g = gmapsURL(b.key);
-  return `<div class="born">${b.sure ? '' : '<span class="none">Birthplace not recorded</span>'}<button class="plc" data-place="${esc(b.key)}" title="Everyone in ${esc(shortPlace(b.place))}">${esc(b.how)}</button>${g ? ` <a href="${esc(g)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(shortPlace(b.place))} in Google Maps">Google Maps</a>` : ''}</div>`;
+  return `<div class="born"><button class="plc" data-place="${esc(b.key)}" ${b.sure ? `title="Everyone in ${esc(shortPlace(b.place))}">${esc(b.how)}` : `title="${esc(b.how)}" aria-label="${esc(b.how)}">${HINT_IC}${esc(b.place)}`}</button>${g ? ` <a href="${esc(g)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(shortPlace(b.place))} in Google Maps">Google Maps</a>` : ''}</div>`;
 }
 function renderPanel(){
   const p = P(state.focus); if (!p) return;
