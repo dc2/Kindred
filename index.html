@@ -26286,7 +26286,7 @@ const statChains = b => stMemo('chains', b, () => {
 function chainsHTML(b){
   const l = statChains(b), step1 = !b && hub() === state.home && handSteps().at(-1), hand = step1 && kinScope().has(step1.id) ? step1 : null;
   const strip = ids => `<div class="pt-l"><div>${ids.map(id => { const p = P(id); return `<button class="s-${p.sex}" data-go="${esc(id)}"><b>${esc(firstName(p))} ${esc(p.surname)}</b><span>${esc(lifespan(p))}</span></button>`; }).join('')}</div></div>`;
-  return `${hand ? `<section class="chn"><h2>Chain of hands</h2><p class="hint">Close relatives whose lives overlapped, so that each could have met the next.</p><p class="big"><b>${plural(hand.d, 'handshake')}</b> from ${plink(P(state.home))} back to ${plink(P(hand.id))}, born about ${hand.y}. <button class="link" data-chain="${esc(hand.id)}">See the chain</button></p></section>` : ''}
+  return `${hand ? `<section class="chn"><h2>Chain of hands</h2><p class="hint">Close relatives whose lives overlapped, so that each could have met the next.</p><p class="big"><b>${plural(hand.d, 'handshake')}</b> from ${plink(P(chainStart()))} back to ${plink(P(hand.id))}, born about ${hand.y}. <button class="link" data-chain="${esc(hand.id)}">See the chain</button></p></section>` : ''}
     ${l.map((c, i) => `<section class="chn"><h2>${c.title}</h2><p class="hint">${c.note}</p>${c.runs.map((ids, k) => { const ys = yearsText(ids.map(id => byYear(P(id)))), head = `<b>${plural(ids.length, /name/.test(c.title) ? 'time' : 'generation')}</b>${c.tags ? `, ${esc(c.tags[k])}` : ''}${ys ? `, born ${ys}` : ''} <button class="link" data-stpath="${i}:${k}">Show in the tree</button>`; return k ? `<details><summary>${k + 1}. ${plural(ids.length, 'generation')}${c.tags ? `, ${esc(c.tags[k])}` : ''}: ${esc(P(ids[0]).name)} to ${esc(P(ids.at(-1)).name)}</summary><p>${head}</p>${strip(ids)}</details>` : `<p class="big">${head}</p>${strip(ids)}`; }).join('')}</section>`).join('')}${l.length || hand ? '' : '<p class="missing">No line of three generations or more.</p>'}`;
 }
 
@@ -28257,9 +28257,11 @@ function closeKin(p){
   return out;
 }
 const sureLife = p => { const r = lifeRange(p); return r && !r.estS && !r.estE ? r : null; };
-// fewest hands from the home person to everyone else; among equals the chain whose shortest acquaintance is longest
+// the chain starts with the home person, or without dates (often left out for the living) with the closest ancestor who has them
+const chainStart = () => memo('chain0:' + state.home, () => sureLife(P(state.home)) ? state.home : [...ancestorsDist(state.home)].filter(([id]) => sureLife(P(id))).sort((a, b) => a[1].d - b[1].d || sureLife(P(b[0])).s - sureLife(P(a[0])).s)[0]?.[0] || state.home);
+// fewest hands from there to everyone else; among equals the chain whose shortest acquaintance is longest
 const handsFromHome = () => memo('hands:' + state.home, () => {
-  const m = new Map([[state.home, {d: 0, prev: null, low: Infinity}]]); let gen = sureLife(P(state.home)) ? [state.home] : [];
+  const from = chainStart(), m = new Map([[from, {d: 0, prev: null, low: Infinity}]]); let gen = sureLife(P(from)) ? [from] : [];
   for (let d = 1; gen.length; d++){
     const next = new Set();
     for (const id of gen){
@@ -28280,11 +28282,12 @@ const handSteps = () => memo('steps:' + state.home, () => {
   const best = []; for (const [id, v] of handsFromHome()){ const y = sureLife(P(id))?.s; if (v.d && (!best[v.d] || y < best[v.d].y)) best[v.d] = {d: v.d, id, y}; }
   let low = Infinity; return best.filter(b => b && b.y < low && (low = b.y));
 });
-function openChain(pid){ if (D) step(() => { state.page = {k: 'chain', id: pid || handSteps().at(-1)?.id || state.home}; }); }
+function openChain(pid){ if (D) step(() => { state.page = {k: 'chain', id: pid || handSteps().at(-1)?.id || chainStart()}; }); }
+const CHAIN_WHAT = 'How few people stand between you and the distant past? Someone you knew had once met someone much older, who had met someone older still. This page finds the shortest such line in your family.';
 function chainHTML(id){
-  const m = handsFromHome(), hp = P(state.home), hn = esc(firstName(hp)), steps = handSteps(), t = P(id);
+  const m = handsFromHome(), hp = P(chainStart()), me = P(state.home), hn = esc(firstName(hp)), steps = handSteps(), t = P(id);
   const top = body => `<nav class="pnav top"><div class="wrap"><div class="chips"><b class="pt">Chain of hands</b></div>${closeBtn()}</div></nav><div class="wrap body">${body}</div>`;
-  if (!steps.length) return top(`<h1>No chain yet</h1><p class="lead">A chain needs birth and death years for ${plink(hp)} and close relatives. Choose another home person, or add the missing dates to the file.</p>`);
+  if (!steps.length) return top(`<h1>No chain yet</h1><p class="lead">${CHAIN_WHAT} For that the file must say when they lived: here the years are missing for ${plink(me)} and for close relatives. Choose another home person, or add the years to the file.</p>`);
   const path = []; for (let x = m.has(id) ? id : null; x; x = m.get(x).prev) path.unshift(x);
   const ladder = `<h3>How far back can hands reach?</h3><div class="steps">${steps.map(s => `<button data-chain="${esc(s.id)}" aria-current="${s.id === id}"><b>${s.y}</b><span>${plural(s.d, 'handshake')}</span><small>${esc(P(s.id).name)}</small></button>`).join('')}</div>`;
   if (path.length < 2) return top(`<h1>${id === hp.id ? `It starts with ${hn}` : `No chain to ${esc(t.name)}`}</h1><p class="lead">${id === hp.id ? 'Pick a year below.' : `The dates in the file do not link ${hn} to ${esc(firstName(t))} through relatives who lived at the same time.`}</p>${ladder}`);
@@ -28298,9 +28301,9 @@ function chainHTML(id){
       band = `<s style="left:${X(s)}%;width:${X(a + e - s)}%"></s>`;
       note = `<p class="ch-n"><b>${esc(cap(rel))}.</b> ${old[1].open && young[1].open ? `${plural(e - s, 'year')} of life in common so far.` : old[1].e <= young[1].e ? `${esc(firstName(young[0]))} was about ${old[1].e - young[1].s} when ${esc(firstName(old[0]))} died in ${old[1].e}.` : `${plural(e - s, 'year')} of life in common.`}</p>`;
     }
-    return `<li class="s-${p.sex}">${fcard(p, i ? '' : 'Home person', i ? '' : 'self')}<div class="ch-t">${band}<u style="left:${X(r.s)}%;width:${Math.max(.6, (r.e - r.s) / Math.max(1, b - a) * 100).toFixed(2)}%"></u></div>${note}</li>`;
+    return `<li class="s-${p.sex}">${fcard(p, i ? '' : hp === me ? 'Home person' : cap(kinship(hp.id, me.id).label), i ? '' : 'self')}<div class="ch-t">${band}<u style="left:${X(r.s)}%;width:${Math.max(.6, (r.e - r.s) / Math.max(1, b - a) * 100).toFixed(2)}%"></u></div>${note}</li>`;
   }).join('');
-  return top(`<h1>${plural(n, 'handshake')} to ${Math.min(rs[n].s, a)}</h1><p class="lead">From ${esc(hp.name)} to ${plink(t)}, ${esc(lifespan(t))}. Each pair are close relatives whose lives overlapped by at least ${numw(KNOWN_AGE)} years, so they could have met; the file cannot say whether they did.</p>
+  return top(`<h1>${plural(n, 'handshake')} to ${Math.min(rs[n].s, a)}</h1><p class="lead">${CHAIN_WHAT}</p><p class="lead">From ${plink(hp)} to ${plink(t)}, ${esc(lifespan(t))}. ${hp === me ? '' : `The chain starts with ${esc(kinship(hp.id, me.id).text)}, because the file has no dates for ${esc(firstName(me))}. `}Each pair are close relatives whose lives overlapped by at least ${numw(KNOWN_AGE)} years, so they could have met; the file cannot say whether they did.</p>
     <div class="prose"><p>${say}</p></div>
     <div class="ch-ax"><div class="ch-t">${ticks.map(y => `<i style="left:${X(y)}%">${y}</i>`).join('')}</div></div><ol class="ch">${rows}</ol>${ladder}<p class="hint">Any profile has a button to show the chain to that person.</p>`);
 }
