@@ -184,7 +184,8 @@ a.btn{color:inherit;text-decoration:none}
 .flab{pointer-events:none}.flab rect{fill:var(--card);stroke:var(--cardline);stroke-width:1}.flab text{font:600 13px var(--sans);fill:var(--ink)}.flab text.y{font-weight:400;font-size:11px;fill:var(--muted)}
 @container stage (max-width:1180px){#genFan .tog:not([data-shape]) .lf{display:none}}
 @container stage (max-width:1500px){.ctl-gen [data-shape] .lf{display:none}}
-:is([data-view=leaf],[data-view=sky],[data-view=rings]) .fanonly,[data-view=fan] .leafonly,[data-view=rings] #fanGrid{display:none!important}
+:is([data-view=leaf],[data-view=sky],[data-view=rings],[data-view=river]) .fanonly,[data-view=fan] .leafonly,[data-view=rings] #fanGrid{display:none!important}
+[data-view=river] .stage{color-scheme:dark;color:var(--ink);background:radial-gradient(110% 90% at 60% 35%,#10202a 0,#0b1218 60%,#080d12 100%)!important}
 [data-view=sky] .stage{color-scheme:dark;color:var(--ink);background:radial-gradient(110% 90% at 50% 45%,#14243f 0,#0e1a2f 55%,#0a1323 100%)!important}
 
 /* floating controls */
@@ -336,6 +337,7 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .ctl .lg{width:100%;height:28px;display:flex;align-items:center;gap:8px;padding:0 8px;font-size:13px;color:var(--ink)}
 .legend h4{margin:6px 8px 2px;font:600 12px var(--sans);color:var(--muted)}.legend p{margin:4px 8px 6px;font-size:12px;line-height:1.35;color:var(--muted);max-width:200px}
 .lg i{width:12px;height:12px;border-radius:4px;flex:none}
+.lg svg{width:26px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .lg i.none{border:1.5px dashed var(--line)}
 .lg span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lg b{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
@@ -857,7 +859,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
             <button data-act="keys" role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
         </div>
         <div hidden><!-- one click away elsewhere, listed so that the search box finds them -->
-            <button data-act="map">Map of places</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="sky">Night sky</button><button data-act="rings">Tree rings</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
+            <button data-act="map">Map of places</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="sky">Night sky</button><button data-act="rings">Tree rings</button><button data-act="river">River</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
         </div>
       </div>
     </div>
@@ -907,6 +909,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <button class="tog" data-shape="leaf" aria-pressed="false" aria-label="Botanical" title="Show the tree as on the poster: ancestors as leaves, descendants as roots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/></svg><span class="lf">Botanical</span></button>
         <button class="tog" data-shape="sky" aria-pressed="false" aria-label="Night sky" title="Show the family as constellations: everyone a star, the longer the life the larger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l5-7 5 3 4-9"/><circle cx="5" cy="18" r="1.6" fill="currentColor"/><circle cx="10" cy="11" r="1.6" fill="currentColor"/><circle cx="15" cy="14" r="1.6" fill="currentColor"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg><span class="lf">Night sky</span></button>
         <button class="tog" data-shape="rings" aria-pressed="false" aria-label="Tree rings" title="Show the family as the rings of a tree: every piece ends in the year someone was born"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span class="lf">Tree rings</span></button>
+        <button class="tog" data-shape="river" aria-pressed="false" aria-label="River" title="Show the family as a river: every line flows down through the years, coloured by region and broken where sources are missing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V3M4 3c0 9 8 7 8 15M20 3c0 9-8 7-8 15"/></svg><span class="lf">River</span></button>
         <button class="tog" data-both title="Put the selected person in the middle: ancestors above, descendants below (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 6V2.5M9.5 4.5 12 2l2.5 2.5M12 18v3.5M9.5 19.5 12 22l2.5-2.5"/></svg>Both ways</button>
         <button class="tog" id="resetBtn" title="Back to the depth Kindred chooses, with nothing opened or closed (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
         <div class="step"><label title="Generations of ancestors shown"><span class="lf">Ancestors</span><span class="ls" aria-hidden="true">↑</span></label><button data-depth="up:-1" aria-label="One generation fewer: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output data-depth-out="up"></output><button data-depth="up:1" aria-label="One generation more: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
@@ -933,6 +936,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
         <button class="tog leafonly" data-shape="leaf" aria-pressed="false" aria-label="Botanical" title="Show the tree as on the poster: ancestors as leaves, descendants as roots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/></svg><span class="lf">Botanical</span></button>
         <button class="tog leafonly" data-shape="sky" aria-pressed="false" aria-label="Night sky" title="Show the family as constellations: everyone a star, the longer the life the larger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l5-7 5 3 4-9"/><circle cx="5" cy="18" r="1.6" fill="currentColor"/><circle cx="10" cy="11" r="1.6" fill="currentColor"/><circle cx="15" cy="14" r="1.6" fill="currentColor"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg><span class="lf">Night sky</span></button>
         <button class="tog leafonly" data-shape="rings" aria-pressed="false" aria-label="Tree rings" title="Show the family as the rings of a tree: every piece ends in the year someone was born"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span class="lf">Tree rings</span></button>
+        <button class="tog leafonly" data-shape="river" aria-pressed="false" aria-label="River" title="Show the family as a river: every line flows down through the years, coloured by region and broken where sources are missing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V3M4 3c0 9 8 7 8 15M20 3c0 9-8 7-8 15"/></svg><span class="lf">River</span></button>
         <button class="tog" data-both title="Put the selected person in the middle: ancestors above, descendants below (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 6V2.5M9.5 4.5 12 2l2.5 2.5M12 18v3.5M9.5 19.5 12 22l2.5-2.5"/></svg>Both ways</button>
         <div class="step" id="fanUpBox"><label title="Generations of ancestors shown"><span class="lf">Ancestors</span><span class="ls" aria-hidden="true">↑</span></label><button data-step="fanGens:-1" aria-label="One generation fewer: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanOut"></output><button data-step="fanGens:1" aria-label="One generation more: ancestors"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
         <div class="step" id="fanDownBox"><label title="Generations of descendants shown"><span class="lf">Descendants</span><span class="ls" aria-hidden="true">↓</span></label><button data-step="fanDown:-1" aria-label="One generation fewer: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output id="fanDownOut"></output><button data-step="fanDown:1" aria-label="One generation more: descendants"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
@@ -4938,7 +4942,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1890
 2 PLAC Minneapolis, Hennepin, Minnesota, USA
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1890
 2 PLAC Minneapolis, Hennepin, Minnesota, USA
@@ -4955,6 +4958,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Stillwater, Washington, Minnesota, USA
 1 FAMC @F12@
 1 FAMS @F7@
+1 SOUR @S1@
 0 @I20@ INDI
 1 NAME Stina /Ekman/
 2 GIVN Stina
@@ -5371,7 +5375,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1842
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1842
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -5593,7 +5596,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1778
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1778
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -5605,6 +5607,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 15 AUG 1830
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMS @F17@
+1 SOUR @S1@
 0 @I57@ INDI
 1 NAME Greta /Lund/
 2 GIVN Greta
@@ -5649,7 +5652,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1770
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Blacksmith
 1 DEAT
 2 DATE 14 JUL 1834
@@ -5659,6 +5661,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F123@
 1 FAMS @F18@
+1 SOUR @S1@
 0 @I60@ INDI
 1 NAME Anna /Berg/
 2 GIVN Anna
@@ -5683,7 +5686,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE EST 1809
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Miller
 1 DEAT
 2 DATE 4 SEP 1882
@@ -5948,7 +5950,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1751
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Blacksmith
 1 DEAT
 2 DATE 4 MAR 1820
@@ -6064,7 +6065,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1783
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1783
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -6076,6 +6076,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 25 JAN 1853
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F23@
+1 SOUR @S1@
 0 @I81@ INDI
 1 NAME Hedvig /Holm/
 2 GIVN Hedvig
@@ -6104,7 +6105,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1789
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Miller
 1 DEAT
 2 DATE 7 SEP 1869
@@ -6113,6 +6113,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 13 SEP 1869
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMS @F24@
+1 SOUR @S1@
 0 @I83@ INDI
 1 NAME Stina /Berg/
 2 GIVN Stina
@@ -6229,7 +6230,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1780
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1780
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -6250,12 +6250,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1788
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE EST 1851
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F28@
 1 FAMS @F26@
+1 SOUR @S1@
 0 @I91@ INDI
 1 NAME Karin /Berg/
 2 GIVN Karin
@@ -6284,7 +6284,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1829
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1829
 2 PLAC Arboga, Västmanland, Sweden
@@ -6297,6 +6296,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 8 SEP 1921
 2 PLAC Stillwater, Washington, Minnesota, USA
 1 FAMC @F26@
+1 SOUR @S1@
 0 @I93@ INDI
 1 NAME Jonas /Berg/
 2 GIVN Jonas
@@ -6339,7 +6339,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1745
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Dairymaid
 1 DEAT
 2 DATE APR 1801
@@ -6349,6 +6348,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMC @F105@
 1 FAMS @F27@
+1 SOUR @S1@
 0 @I96@ INDI
 1 NAME Stina /Berg/
 2 GIVN Stina
@@ -6430,12 +6430,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1752
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE 26 DEC 1834
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMC @F138@
 1 FAMS @F28@
+1 SOUR @S1@
 0 @I101@ INDI
 1 NAME Margareta /Wikström/
 2 GIVN Margareta
@@ -6444,7 +6444,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1786
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1786
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -6463,7 +6462,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1798
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Farmhand
 1 DEAT
 2 DATE 2 AUG 1878
@@ -6473,6 +6471,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F30@
 1 FAMS @F29@
+1 SOUR @S1@
 0 @I103@ INDI
 1 NAME Karin /Sjöberg/
 2 GIVN Karin
@@ -6555,12 +6554,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1760
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Farmhand
 1 DEAT
 2 DATE 27 FEB 1824
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMS @F30@
+1 SOUR @S1@
 0 @I107@ INDI
 1 NAME Margareta /Forsberg/
 2 GIVN Margareta
@@ -6569,7 +6568,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1765
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE 28 NOV 1842
 2 PLAC Köping, Västmanland, Sweden
@@ -6577,6 +6575,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 2 DEC 1842
 2 PLAC Köping, Västmanland, Sweden
 1 FAMS @F30@
+1 SOUR @S1@
 0 @I108@ INDI
 1 NAME Greta /Ekman/
 2 GIVN Greta
@@ -6585,7 +6584,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1795
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Dairymaid
 1 DEAT
 2 DATE 2 JUL 1839
@@ -6594,6 +6592,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 6 JUL 1839
 2 PLAC Köping, Västmanland, Sweden
 1 FAMC @F30@
+1 SOUR @S1@
 0 @I109@ INDI
 1 NAME Ingrid /Ekman/
 2 GIVN Ingrid
@@ -6654,7 +6653,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1776
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1776
 2 PLAC Västerås, Västmanland, Sweden
@@ -6667,6 +6665,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMC @F132@
 1 FAMS @F31@
+1 SOUR @S1@
 0 @I113@ INDI
 1 NAME Hedvig /Nyström/
 2 GIVN Hedvig
@@ -6675,7 +6674,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1774
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE OCT 1840
 2 PLAC Köping, Västmanland, Sweden
@@ -7088,7 +7086,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1852
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1852
 2 PLAC Verden, Lower Saxony, Germany
@@ -7111,6 +7108,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 FAMC @F46@
 1 FAMS @F38@
 1 NOTE Left Oldenburg in 1869 and settled in Minneapolis. The family Bible records the date of departure on its inside cover.
+1 SOUR @S2@
 0 @I143@ INDI
 1 NAME August /Lührs/
 2 GIVN August
@@ -7119,7 +7117,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE EST 1887
 2 PLAC Watertown, Wisconsin, USA
-2 SOUR @S2@
 1 CHR
 2 DATE EST 1887
 2 PLAC Watertown, Wisconsin, USA
@@ -7135,6 +7132,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 15 JAN 1944
 2 PLAC Watertown, Wisconsin, USA
 1 FAMC @F38@
+1 SOUR @S2@
 0 @I144@ INDI
 1 NAME Hermann /Lührs/
 2 GIVN Hermann
@@ -7143,7 +7141,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1816
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1816
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -7153,6 +7150,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Minneapolis, Hennepin, Minnesota, USA
 1 FAMC @F40@
 1 FAMS @F39@
+1 SOUR @S2@
 0 @I145@ INDI
 1 NAME Gesche /Becker/
 2 GIVN Gesche
@@ -7201,7 +7199,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1789
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1789
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -7214,6 +7211,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F41@
 1 FAMS @F40@
+1 SOUR @S2@
 0 @I148@ INDI
 1 NAME Meta /Wolff/
 2 GIVN Meta
@@ -7222,7 +7220,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1787
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 DEAT
 2 DATE 21 AUG 1849
 2 PLAC Achim, Lower Saxony, Germany
@@ -7231,6 +7228,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F42@
 1 FAMS @F40@
+1 SOUR @S2@
 0 @I149@ INDI
 1 NAME Hermann /Lührs/
 2 GIVN Hermann
@@ -7381,7 +7379,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1752
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1752
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -7393,6 +7390,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 31 MAY 1803
 2 PLAC Bremen, Germany
 1 FAMS @F42@
+1 SOUR @S2@
 0 @I157@ INDI
 1 NAME Margarethe /Lührs/
 2 GIVN Margarethe
@@ -7401,7 +7399,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1755
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Seamstress
 1 DEAT
 2 DATE EST 1845
@@ -7416,7 +7413,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1790
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1790
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -7427,6 +7423,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE MAY 1796
 2 PLAC Bremen, Germany
 1 FAMC @F42@
+1 SOUR @S2@
 0 @I159@ INDI
 1 NAME August /Wolff/
 2 GIVN August
@@ -7435,7 +7432,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1792
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1792
 2 PLAC Achim, Lower Saxony, Germany
@@ -7444,6 +7440,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 7 MAY 1877
 2 PLAC Watertown, Wisconsin, USA
 1 FAMC @F42@
+1 SOUR @S2@
 0 @I160@ INDI
 1 NAME Karl /Wolff/
 2 GIVN Karl
@@ -7489,13 +7486,13 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1779
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Seamstress
 1 DEAT
 2 DATE 1 JUN 1833
 2 PLAC Bremen, Germany
 1 FAMC @F45@
 1 FAMS @F43@
+1 SOUR @S2@
 0 @I163@ INDI
 1 NAME Sophie /Becker/
 2 GIVN Sophie
@@ -7666,7 +7663,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1781
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1781
 2 PLAC Bremen, Germany
@@ -7675,6 +7671,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 23 MAY 1839
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F45@
+1 SOUR @S2@
 0 @I173@ INDI
 1 NAME Margarethe /Hoffmann/
 2 GIVN Margarethe
@@ -7897,7 +7894,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1782
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 OCCU Brewer
 1 DEAT
 2 DATE 23 JUN 1874
@@ -7906,6 +7902,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 26 JUN 1874
 2 PLAC Watertown, Wisconsin, USA
 1 FAMC @F48@
+1 SOUR @S2@
 0 @I184@ INDI
 1 NAME Anna /Lange/
 2 GIVN Anna
@@ -7914,7 +7911,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1785
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1785
 2 PLAC Achim, Lower Saxony, Germany
@@ -7922,6 +7918,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 5 JUN 1787
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F48@
+1 SOUR @S2@
 0 @I185@ INDI
 1 NAME Ludwig /Schröder/
 2 GIVN Ludwig
@@ -7948,7 +7945,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1755
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1755
 2 PLAC Achim, Lower Saxony, Germany
@@ -7961,6 +7957,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Bremen, Germany
 1 FAMC @F126@
 1 FAMS @F49@
+1 SOUR @S2@
 0 @I187@ INDI
 1 NAME Diedrich /Becker/
 2 GIVN Diedrich
@@ -7969,7 +7966,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1793
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1793
 2 PLAC Verden, Lower Saxony, Germany
@@ -7982,6 +7978,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F51@
 1 FAMS @F50@
+1 SOUR @S2@
 0 @I188@ INDI
 1 NAME Gesche /Lange/
 2 GIVN Gesche
@@ -7990,7 +7987,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1797
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1797
 2 PLAC Bremen, Germany
@@ -8002,6 +7998,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Milwaukee, Wisconsin, USA
 1 FAMC @F52@
 1 FAMS @F50@
+1 SOUR @S2@
 0 @I189@ INDI
 1 NAME Margarethe /Becker/
 2 GIVN Margarethe
@@ -8080,7 +8077,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1836
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1836
 2 PLAC Verden, Lower Saxony, Germany
@@ -8095,6 +8091,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Minneapolis, Hennepin, Minnesota, USA
 1 FAMC @F50@
 1 NOTE Left Verden in 1868 and settled in Milwaukee. Worked for several years to repay the cost of the passage.
+1 SOUR @S2@
 0 @I193@ INDI
 1 NAME Diedrich /Becker/
 2 GIVN Diedrich
@@ -8103,7 +8100,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1756
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 OCCU Cooper
 1 DEAT
 2 DATE EST 1828
@@ -8121,7 +8117,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1757
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1757
 2 PLAC Achim, Lower Saxony, Germany
@@ -8132,6 +8127,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 9 JAN 1808
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMS @F51@
+1 SOUR @S2@
 0 @I195@ INDI
 1 NAME Catharina /Becker/
 2 GIVN Catharina
@@ -8178,7 +8174,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1799
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1799
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -8198,7 +8193,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1799
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1799
 2 PLAC Achim, Lower Saxony, Germany
@@ -8206,6 +8200,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 4 JUN 1848
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F51@
+1 SOUR @S2@
 0 @I199@ INDI
 1 NAME Karl /Lange/
 2 GIVN Karl
@@ -8232,7 +8227,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1769
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1769
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -8245,6 +8239,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F106@
 1 FAMS @F52@
+1 SOUR @S2@
 0 @I201@ INDI
 1 NAME Diedrich /Lange/
 2 GIVN Diedrich
@@ -8269,7 +8264,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1796
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1796
 2 PLAC Achim, Lower Saxony, Germany
@@ -8281,6 +8275,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE MAY 1835
 2 PLAC Bremen, Germany
 1 FAMC @F52@
+1 SOUR @S2@
 0 @I203@ INDI
 1 NAME Otto /Brandt/
 2 GIVN Otto
@@ -8643,7 +8638,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1772
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1772
 2 PLAC Achim, Lower Saxony, Germany
@@ -8655,6 +8649,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 9 AUG 1827
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMS @F56@
+1 SOUR @S2@
 0 @I219@ INDI
 1 NAME Sophie /Becker/
 2 GIVN Sophie
@@ -8714,7 +8709,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1799
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1799
 2 PLAC Bremen, Germany
@@ -8722,6 +8716,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 9 MAR 1874
 2 PLAC Milwaukee, Wisconsin, USA
 1 FAMS @F57@
+1 SOUR @S2@
 0 @I223@ INDI
 1 NAME Wilhelm /Lührs/
 2 GIVN Wilhelm
@@ -8784,7 +8779,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1795
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1795
 2 PLAC Verden, Lower Saxony, Germany
@@ -8793,6 +8787,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 23 SEP 1885
 2 PLAC Minneapolis, Hennepin, Minnesota, USA
 1 FAMC @F58@
+1 SOUR @S2@
 0 @I227@ INDI
 1 NAME Diedrich /Vogel/
 2 GIVN Diedrich
@@ -8974,7 +8969,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1766
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1766
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -8983,6 +8977,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 1 APR 1845
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMS @F61@
+1 SOUR @S2@
 0 @I236@ INDI
 1 NAME Meta /Wolff/
 2 GIVN Meta
@@ -9043,7 +9038,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1781
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1781
 2 PLAC Verden, Lower Saxony, Germany
@@ -9052,6 +9046,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE OCT 1870
 2 PLAC Watertown, Wisconsin, USA
 1 FAMS @F62@
+1 SOUR @S2@
 0 @I240@ INDI
 1 NAME August /Becker/
 2 GIVN August
@@ -9260,7 +9255,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE EST 1896
 2 PLAC Trois-Rivières, Québec, Canada
-2 SOUR @S3@
 1 CHR
 2 DATE EST 1896
 2 PLAC Trois-Rivières, Québec, Canada
@@ -9273,6 +9267,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Sherbrooke, Québec, Canada
 1 FAMC @F72@
 1 FAMS @F67@
+1 SOUR @S3@
 0 @I257@ INDI
 1 NAME Marguerite /Fontaine/
 2 GIVN Marguerite
@@ -9783,7 +9778,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1769
 2 PLAC Bourgoin, Isère, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1769
 2 PLAC Bourgoin, Isère, France
@@ -9795,6 +9789,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 31 OCT 1861
 2 PLAC Vienne, Isère, France
 1 FAMS @F75@
+1 SOUR @S3@
 0 @I289@ INDI
 1 NAME Antoine /Fontaine/
 2 GIVN Antoine
@@ -9803,7 +9798,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1796
 2 PLAC Bourgoin, Isère, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1796
 2 PLAC Bourgoin, Isère, France
@@ -9821,7 +9815,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1796
 2 PLAC Vienne, Isère, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1796
 2 PLAC Vienne, Isère, France
@@ -9832,6 +9825,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 7 MAR 1863
 2 PLAC Lyon, Rhône, France
 1 FAMS @F76@
+1 SOUR @S3@
 0 @I291@ INDI
 1 NAME Joseph /Fontaine/
 2 GIVN Joseph
@@ -10052,7 +10046,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1798
 2 PLAC Bourgoin, Isère, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1798
 2 PLAC Bourgoin, Isère, France
@@ -10061,6 +10054,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 10 JAN 1881
 2 PLAC Vienne, Isère, France
 1 FAMS @F79@
+1 SOUR @S3@
 0 @I304@ INDI
 1 NAME François /Fontaine/
 2 GIVN François
@@ -10123,13 +10117,13 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1762
 2 PLAC Lyon, Rhône, France
-2 SOUR @S3@
 1 OCCU Stonemason
 1 DEAT
 2 DATE 21 MAY 1825
 2 PLAC Givors, Rhône, France
 1 FAMC @F120@
 1 FAMS @F80@
+1 SOUR @S3@
 0 @I308@ INDI
 1 NAME Anne /Vial/
 2 GIVN Anne
@@ -10498,7 +10492,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1788
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1788
 2 PLAC Savona, Liguria, Italy
@@ -10507,6 +10500,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F87@
 1 FAMS @F86@
+1 SOUR @S5@
 0 @I331@ INDI
 1 NAME Giacomo /Colombo/
 2 GIVN Giacomo
@@ -10515,7 +10509,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1755
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Fisherman
 1 DEAT
 2 DATE NOV 1814
@@ -10524,6 +10517,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE NOV 1814
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F87@
+1 SOUR @S5@
 0 @I332@ INDI
 1 NAME Benedetta /Repetto/
 2 GIVN Benedetta
@@ -10571,7 +10565,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1792
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Sailor
 1 DEAT
 2 DATE 24 OCT 1882
@@ -10581,6 +10574,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Savona, Liguria, Italy
 1 FAMC @F89@
 1 FAMS @F88@
+1 SOUR @S5@
 0 @I335@ INDI
 1 NAME Maria /Repetto/
 2 GIVN Maria
@@ -10589,7 +10583,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1790
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1790
 2 PLAC Rapallo, Liguria, Italy
@@ -10598,6 +10591,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F90@
 1 FAMS @F88@
+1 SOUR @S5@
 0 @I336@ INDI
 1 NAME Teresa /Galli/
 2 GIVN Teresa
@@ -10606,11 +10600,11 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1823
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE JUN 1824
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F88@
+1 SOUR @S5@
 0 @I337@ INDI
 1 NAME Giovanna /Galli/
 2 GIVN Giovanna
@@ -10700,7 +10694,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1796
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1796
 2 PLAC Chiavari, Liguria, Italy
@@ -10734,7 +10727,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1756
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1756
 2 PLAC Savona, Liguria, Italy
@@ -10743,6 +10735,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 5 OCT 1848
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F90@
+1 SOUR @S5@
 0 @I344@ INDI
 1 NAME Rosa /Costa/
 2 GIVN Rosa
@@ -10772,7 +10765,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1797
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1797
 2 PLAC Savona, Liguria, Italy
@@ -10792,7 +10784,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1793
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1793
 2 PLAC Savona, Liguria, Italy
@@ -10803,6 +10794,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 25 FEB 1799
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F90@
+1 SOUR @S5@
 0 @I347@ INDI
 1 NAME Elena /Repetto/
 2 GIVN Elena
@@ -10827,7 +10819,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1813
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Fisherman
 1 DEAT
 2 DATE 10 OCT 1872
@@ -10837,6 +10828,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F92@
 1 FAMS @F91@
+1 SOUR @S5@
 0 @I349@ INDI
 1 NAME Caterina /Bruno/
 2 GIVN Caterina
@@ -10948,7 +10940,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1785
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1785
 2 PLAC Chiavari, Liguria, Italy
@@ -10961,6 +10952,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F93@
 1 FAMS @F92@
+1 SOUR @S5@
 0 @I356@ INDI
 1 NAME Maria /Galli/
 2 GIVN Maria
@@ -10969,7 +10961,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1786
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE 16 JUL 1835
 2 PLAC Rapallo, Liguria, Italy
@@ -10977,6 +10968,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 19 JUL 1835
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F92@
+1 SOUR @S5@
 0 @I357@ INDI
 1 NAME Teresa /Colombo/
 2 GIVN Teresa
@@ -10985,7 +10977,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1821
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1821
 2 PLAC Genova, Liguria, Italy
@@ -11022,12 +11013,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1758
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Sailor
 1 DEAT
 2 DATE APR 1810
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F93@
+1 SOUR @S5@
 0 @I360@ INDI
 1 NAME Rosa /Colombo/
 2 GIVN Rosa
@@ -11052,7 +11043,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1774
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Mason
 1 DEAT
 2 DATE 6 FEB 1838
@@ -11121,7 +11111,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1817
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1817
 2 PLAC Genova, Liguria, Italy
@@ -11141,7 +11130,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1736
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Ropemaker
 1 DEAT
 2 DATE 16 MAY 1800
@@ -11151,6 +11139,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F122@
 1 FAMS @F95@
+1 SOUR @S5@
 0 @I367@ INDI
 1 NAME Angela /Colombo/
 2 GIVN Angela
@@ -11180,7 +11169,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1783
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE 15 JUN 1788
 2 PLAC Chiavari, Liguria, Italy
@@ -11188,6 +11176,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 18 JUN 1788
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F95@
+1 SOUR @S5@
 0 @I369@ INDI
 1 NAME Giovanni /Bruno/
 2 GIVN Giovanni
@@ -11282,7 +11271,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1785
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1785
 2 PLAC Savona, Liguria, Italy
@@ -11294,6 +11282,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 23 JUL 1876
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F96@
+1 SOUR @S5@
 0 @I375@ INDI
 1 NAME Giuseppe /Galli/
 2 GIVN Giuseppe
@@ -11548,7 +11537,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1773
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Fisherman
 1 DEAT
 2 DATE 12 FEB 1830
@@ -11558,6 +11546,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F119@
 1 FAMS @F100@
+1 SOUR @S5@
 0 @I388@ INDI
 1 NAME Rosa /Galli/
 2 GIVN Rosa
@@ -11621,7 +11610,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1811
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1811
 2 PLAC Rapallo, Liguria, Italy
@@ -11633,6 +11621,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 16 APR 1852
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F100@
+1 SOUR @S5@
 0 @I392@ INDI
 1 NAME Lorenzo /Bruno/
 2 GIVN Lorenzo
@@ -11661,7 +11650,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1774
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1774
 2 PLAC Genova, Liguria, Italy
@@ -11845,7 +11833,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1850
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1850
 2 PLAC Genova, Liguria, Italy
@@ -11857,6 +11844,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 6 MAR 1922
 2 PLAC Montréal, Québec, Canada
 1 FAMC @F103@
+1 SOUR @S5@
 0 @I404@ INDI
 1 NAME Benedetta /Repetto/
 2 GIVN Benedetta
@@ -11937,7 +11925,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1709
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1709
 2 PLAC Köping, Västmanland, Sweden
@@ -11946,6 +11933,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1767
 2 PLAC Sala, Västmanland, Sweden
 1 FAMS @F105@
+1 SOUR @S1@
 0 @I409@ INDI
 1 NAME Kristina /Wikström/
 2 GIVN Kristina
@@ -12011,7 +11999,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1739
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1739
 2 PLAC Achim, Lower Saxony, Germany
@@ -12021,6 +12008,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F146@
 1 FAMS @F106@
+1 SOUR @S2@
 0 @I413@ INDI
 1 NAME Louise /Vogel/
 2 GIVN Louise
@@ -12043,7 +12031,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1770
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1770
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -12052,6 +12039,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE OCT 1812
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F106@
+1 SOUR @S2@
 0 @I415@ INDI
 1 NAME Heinrich /Hoffmann/
 2 GIVN Heinrich
@@ -12060,7 +12048,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1772
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1772
 2 PLAC Verden, Lower Saxony, Germany
@@ -12072,6 +12059,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 15 SEP 1840
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F106@
+1 SOUR @S2@
 0 @I416@ INDI
 1 NAME Battista /Colombo/
 2 GIVN Battista
@@ -12101,7 +12089,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1708
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1708
 2 PLAC Savona, Liguria, Italy
@@ -12155,7 +12142,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1706
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1706
 2 PLAC Savona, Liguria, Italy
@@ -12163,6 +12149,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1791
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F108@
+1 SOUR @S5@
 0 @I421@ INDI
 1 NAME Luigia /Ferraro/
 2 GIVN Luigia
@@ -12240,7 +12227,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1782
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Soldier
 1 DEAT
 2 DATE 11 DEC 1850
@@ -12254,7 +12240,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1722
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Tailor
 1 DEAT
 2 DATE ABT 1783
@@ -12263,6 +12248,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1783
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMS @F110@
+1 SOUR @S2@
 0 @I427@ INDI
 1 NAME Sophie /Schröder/
 2 GIVN Sophie
@@ -12271,7 +12257,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1727
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 DEAT
 2 DATE 2 SEP 1795
 2 PLAC Bremen, Germany
@@ -12280,6 +12265,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Bremen, Germany
 1 FAMC @F142@
 1 FAMS @F110@
+1 SOUR @S2@
 0 @I428@ INDI
 1 NAME Margarethe /Lührs/
 2 GIVN Margarethe
@@ -12360,12 +12346,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1777
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Olive grower
 1 DEAT
 2 DATE 15 SEP 1857
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F111@
+1 SOUR @S5@
 0 @I433@ INDI
 1 NAME Heinrich /Vogel/
 2 GIVN Heinrich
@@ -12429,7 +12415,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1743
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE 13 JUN 1832
 2 PLAC Chiavari, Liguria, Italy
@@ -12437,6 +12422,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 17 JUN 1832
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F113@
+1 SOUR @S5@
 0 @I437@ INDI
 1 NAME Giuseppe /Costa/
 2 GIVN Giuseppe
@@ -12445,7 +12431,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1729
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1729
 2 PLAC Chiavari, Liguria, Italy
@@ -12599,7 +12584,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1745
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1745
 2 PLAC Arboga, Västmanland, Sweden
@@ -12651,7 +12635,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1724
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Cooper
 1 DEAT
 2 DATE EST 1810
@@ -12661,6 +12644,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F159@
 1 FAMS @F118@
+1 SOUR @S2@
 0 @I449@ INDI
 1 NAME Dorothea /Hoffmann/
 2 GIVN Dorothea
@@ -12708,7 +12692,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1743
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1743
 2 PLAC Savona, Liguria, Italy
@@ -12720,6 +12703,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F167@
 1 FAMS @F119@
+1 SOUR @S5@
 0 @I452@ INDI
 1 NAME Battista /Bruno/
 2 GIVN Battista
@@ -12748,7 +12732,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1728
 2 PLAC Villeurbanne, Rhône, France
-2 SOUR @S3@
 1 OCCU Cultivateur
 1 DEAT
 2 DATE MAR 1783
@@ -12787,7 +12770,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1764
 2 PLAC Lyon, Rhône, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1764
 2 PLAC Lyon, Rhône, France
@@ -12799,6 +12781,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 9 JUL 1839
 2 PLAC Vienne, Isère, France
 1 FAMC @F120@
+1 SOUR @S3@
 0 @I456@ INDI
 1 NAME Louise /Fontaine/
 2 GIVN Louise
@@ -12826,7 +12809,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1728
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1728
 2 PLAC Rapallo, Liguria, Italy
@@ -12863,7 +12845,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1766
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1766
 2 PLAC Genova, Liguria, Italy
@@ -12875,6 +12856,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 30 JAN 1824
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F121@
+1 SOUR @S5@
 0 @I460@ INDI
 1 NAME Francesco /Costa/
 2 GIVN Francesco
@@ -12924,7 +12906,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1708
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1708
 2 PLAC Genova, Liguria, Italy
@@ -12936,6 +12917,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1791
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F122@
+1 SOUR @S5@
 0 @I463@ INDI
 1 NAME Lars /Ekman/
 2 GIVN Lars
@@ -12958,7 +12940,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1736
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1736
 2 PLAC Sala, Västmanland, Sweden
@@ -12967,6 +12948,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 27 JUN 1810
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMS @F123@
+1 SOUR @S1@
 0 @I465@ INDI
 1 NAME Elsa /Ekman/
 2 GIVN Elsa
@@ -12994,7 +12976,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1771
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1771
 2 PLAC Köping, Västmanland, Sweden
@@ -13003,6 +12984,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 22 SEP 1817
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F123@
+1 SOUR @S1@
 0 @I467@ INDI
 1 NAME Lorenzo /Ricci/
 2 GIVN Lorenzo
@@ -13011,7 +12993,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1764
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Ropemaker
 1 DEAT
 2 DATE 5 MAR 1852
@@ -13020,6 +13001,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 10 MAR 1852
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F124@
+1 SOUR @S5@
 0 @I468@ INDI
 1 NAME Rosa /Podestà/
 2 GIVN Rosa
@@ -13028,7 +13010,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1764
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1764
 2 PLAC Genova, Liguria, Italy
@@ -13037,6 +13018,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 16 DEC 1856
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F124@
+1 SOUR @S5@
 0 @I469@ INDI
 1 NAME Teresa /Ricci/
 2 GIVN Teresa
@@ -13064,7 +13046,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1751
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1751
 2 PLAC Västerås, Västmanland, Sweden
@@ -13074,6 +13055,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F153@
 1 FAMS @F125@
+1 SOUR @S1@
 0 @I471@ INDI
 1 NAME Elsa /Berg/
 2 GIVN Elsa
@@ -13082,7 +13064,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1754
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1754
 2 PLAC Arboga, Västmanland, Sweden
@@ -13090,6 +13071,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE EST 1816
 2 PLAC Köping, Västmanland, Sweden
 1 FAMS @F125@
+1 SOUR @S1@
 0 @I472@ INDI
 1 NAME Sven /Dahl/
 2 GIVN Sven
@@ -13098,7 +13080,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1777
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1777
 2 PLAC Västerås, Västmanland, Sweden
@@ -13110,6 +13091,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 9 DEC 1850
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMC @F125@
+1 SOUR @S1@
 0 @I473@ INDI
 1 NAME Otto /Lange/
 2 GIVN Otto
@@ -13146,7 +13128,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1758
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1758
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -13158,6 +13139,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 12 DEC 1840
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F126@
+1 SOUR @S2@
 0 @I476@ INDI
 1 NAME Wilhelmine /Lange/
 2 GIVN Wilhelmine
@@ -13185,7 +13167,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1739
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1739
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -13202,11 +13183,11 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1739
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 DEAT
 2 DATE 13 JUL 1826
 2 PLAC Bremen, Germany
 1 FAMS @F127@
+1 SOUR @S2@
 0 @I479@ INDI
 1 NAME Diedrich /Lange/
 2 GIVN Diedrich
@@ -13215,7 +13196,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1770
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1770
 2 PLAC Bremen, Germany
@@ -13224,6 +13204,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 11 MAY 1829
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F127@
+1 SOUR @S2@
 0 @I480@ INDI
 1 NAME Ludwig /Lange/
 2 GIVN Ludwig
@@ -13232,7 +13213,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1768
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1768
 2 PLAC Verden, Lower Saxony, Germany
@@ -13241,6 +13221,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 19 AUG 1816
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F127@
+1 SOUR @S2@
 0 @I481@ INDI
 1 NAME Ludwig /Hoffmann/
 2 GIVN Ludwig
@@ -13284,7 +13265,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1751
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Shoemaker
 1 DEAT
 2 DATE JUL 1812
@@ -13293,6 +13273,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE JUL 1812
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F128@
+1 SOUR @S2@
 0 @I484@ INDI
 1 NAME Diedrich /Hoffmann/
 2 GIVN Diedrich
@@ -13301,7 +13282,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1751
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1751
 2 PLAC Achim, Lower Saxony, Germany
@@ -13313,6 +13293,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 15 SEP 1823
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F128@
+1 SOUR @S2@
 0 @I485@ INDI
 1 NAME Nils /Holm/
 2 GIVN Nils
@@ -13321,7 +13302,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1727
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1727
 2 PLAC Sala, Västmanland, Sweden
@@ -13341,7 +13321,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1731
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1731
 2 PLAC Arboga, Västmanland, Sweden
@@ -13350,6 +13329,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 22 SEP 1800
 2 PLAC Köping, Västmanland, Sweden
 1 FAMS @F129@
+1 SOUR @S1@
 0 @I487@ INDI
 1 NAME Stina /Holm/
 2 GIVN Stina
@@ -13477,7 +13457,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1760
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE AUG 1836
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -13485,6 +13464,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE AUG 1836
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMC @F131@
+1 SOUR @S1@
 0 @I495@ INDI
 1 NAME Elsa /Dahl/
 2 GIVN Elsa
@@ -13493,7 +13473,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1757
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1757
 2 PLAC Köping, Västmanland, Sweden
@@ -13504,6 +13483,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE MAY 1758
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMC @F131@
+1 SOUR @S1@
 0 @I496@ INDI
 1 NAME Per /Sjöberg/
 2 GIVN Per
@@ -13530,7 +13510,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1748
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1748
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -13592,7 +13571,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1743
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1743
 2 PLAC Achim, Lower Saxony, Germany
@@ -13601,6 +13579,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE OCT 1788
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F133@
+1 SOUR @S2@
 0 @I501@ INDI
 1 NAME Wilhelmine /Becker/
 2 GIVN Wilhelmine
@@ -13626,7 +13605,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1737
 2 PLAC Vienne, Isère, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1737
 2 PLAC Vienne, Isère, France
@@ -13639,6 +13617,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Vienne, Isère, France
 1 FAMC @F150@
 1 FAMS @F134@
+1 SOUR @S3@
 0 @I503@ INDI
 1 NAME Maria /Colombo/
 2 GIVN Maria
@@ -13679,7 +13658,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1743
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1743
 2 PLAC Västerås, Västmanland, Sweden
@@ -13731,7 +13709,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1738
 2 PLAC Villeurbanne, Rhône, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1738
 2 PLAC Villeurbanne, Rhône, France
@@ -13739,6 +13716,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 10 JUN 1827
 2 PLAC Vienne, Isère, France
 1 FAMS @F136@
+1 SOUR @S3@
 0 @I509@ INDI
 1 NAME Anne /Vial/
 2 GIVN Anne
@@ -13747,7 +13725,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1775
 2 PLAC Bourgoin, Isère, France
-2 SOUR @S3@
 1 DEAT
 2 DATE NOV 1857
 2 PLAC Lyon, Rhône, France
@@ -13780,7 +13757,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1727
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1727
 2 PLAC Verden, Lower Saxony, Germany
@@ -13791,6 +13767,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 29 JAN 1811
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMS @F137@
+1 SOUR @S2@
 0 @I512@ INDI
 1 NAME Heinrich /Lührs/
 2 GIVN Heinrich
@@ -13799,7 +13776,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1761
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1761
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -13811,6 +13787,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 19 JAN 1852
 2 PLAC Bremen, Germany
 1 FAMC @F137@
+1 SOUR @S2@
 0 @I513@ INDI
 1 NAME Axel /Ekman/
 2 GIVN Axel
@@ -13819,7 +13796,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1722
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1722
 2 PLAC Köping, Västmanland, Sweden
@@ -13839,7 +13815,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1721
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Maid
 1 DEAT
 2 DATE 14 NOV 1813
@@ -13849,6 +13824,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMC @F168@
 1 FAMS @F138@
+1 SOUR @S1@
 0 @I515@ INDI
 1 NAME Anna /Ekman/
 2 GIVN Anna
@@ -13857,7 +13833,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1753
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1753
 2 PLAC Sala, Västmanland, Sweden
@@ -13866,6 +13841,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE JAN 1797
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMC @F138@
+1 SOUR @S1@
 0 @I516@ INDI
 1 NAME Olof /Ekman/
 2 GIVN Olof
@@ -13874,7 +13850,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1753
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE ABT 1753
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -13882,6 +13857,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1753
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMC @F138@
+1 SOUR @S1@
 0 @I517@ INDI
 1 NAME Heinrich /Hoffmann/
 2 GIVN Heinrich
@@ -13890,7 +13866,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1700
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Tailor
 1 DEAT
 2 DATE OCT 1765
@@ -13907,7 +13882,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1691
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1691
 2 PLAC Bremen, Germany
@@ -13918,6 +13892,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE SEP 1753
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMS @F139@
+1 SOUR @S2@
 0 @I519@ INDI
 1 NAME Wilhelmine /Hoffmann/
 2 GIVN Wilhelmine
@@ -13926,7 +13901,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1731
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1731
 2 PLAC Bremen, Germany
@@ -13938,6 +13912,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 18 AUG 1809
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F139@
+1 SOUR @S2@
 0 @I520@ INDI
 1 NAME Wilhelm /Hoffmann/
 2 GIVN Wilhelm
@@ -13946,7 +13921,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1731
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1731
 2 PLAC Achim, Lower Saxony, Germany
@@ -13958,6 +13932,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 1 SEP 1800
 2 PLAC Bremen, Germany
 1 FAMC @F139@
+1 SOUR @S2@
 0 @I521@ INDI
 1 NAME Antonio /Colombo/
 2 GIVN Antonio
@@ -13986,7 +13961,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1680
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1680
 2 PLAC Savona, Liguria, Italy
@@ -13997,6 +13971,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1758
 2 PLAC Genova, Liguria, Italy
 1 FAMS @F140@
+1 SOUR @S5@
 0 @I523@ INDI
 1 NAME Angela /Colombo/
 2 GIVN Angela
@@ -14021,7 +13996,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1715
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1715
 2 PLAC Sala, Västmanland, Sweden
@@ -14030,6 +14004,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1777
 2 PLAC Sala, Västmanland, Sweden
 1 FAMS @F141@
+1 SOUR @S1@
 0 @I525@ INDI
 1 NAME Brita /Berg/
 2 GIVN Brita
@@ -14055,7 +14030,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1753
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Crofter
 1 DEAT
 2 DATE FEB 1827
@@ -14064,6 +14038,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE FEB 1827
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F141@
+1 SOUR @S1@
 0 @I527@ INDI
 1 NAME Margareta /Sjöberg/
 2 GIVN Margareta
@@ -14112,7 +14087,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1699
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 DEAT
 2 DATE ABT 1756
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -14128,7 +14102,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1729
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1729
 2 PLAC Verden, Lower Saxony, Germany
@@ -14139,6 +14112,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE MAR 1733
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F142@
+1 SOUR @S2@
 0 @I531@ INDI
 1 NAME Dorothea /Schröder/
 2 GIVN Dorothea
@@ -14166,7 +14140,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1713
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1713
 2 PLAC Savona, Liguria, Italy
@@ -14179,6 +14152,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F190@
 1 FAMS @F143@
+1 SOUR @S5@
 0 @I533@ INDI
 1 NAME Elena /Podestà/
 2 GIVN Elena
@@ -14187,7 +14161,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1713
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1713
 2 PLAC Rapallo, Liguria, Italy
@@ -14206,7 +14179,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1752
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1752
 2 PLAC Savona, Liguria, Italy
@@ -14218,6 +14190,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 9 SEP 1825
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F143@
+1 SOUR @S5@
 0 @I535@ INDI
 1 NAME Per /Forsberg/
 2 GIVN Per
@@ -14293,7 +14266,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1746
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1746
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -14302,6 +14274,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1828
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMC @F145@
+1 SOUR @S1@
 0 @I540@ INDI
 1 NAME Lars /Ekman/
 2 GIVN Lars
@@ -14310,7 +14283,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1747
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1747
 2 PLAC Arboga, Västmanland, Sweden
@@ -14319,6 +14291,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1798
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F145@
+1 SOUR @S1@
 0 @I541@ INDI
 1 NAME Ludwig /Hoffmann/
 2 GIVN Ludwig
@@ -14327,7 +14300,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1708
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1708
 2 PLAC Bremen, Germany
@@ -14440,7 +14412,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1673
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1673
 2 PLAC Köping, Västmanland, Sweden
@@ -14452,6 +14423,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1727
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMS @F148@
+1 SOUR @S1@
 0 @I548@ INDI
 1 NAME Sigrid /Lund/
 2 GIVN Sigrid
@@ -14460,7 +14432,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1714
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1714
 2 PLAC Västerås, Västmanland, Sweden
@@ -14471,6 +14442,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1714
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F148@
+1 SOUR @S1@
 0 @I549@ INDI
 1 NAME Lars /Nyström/
 2 GIVN Lars
@@ -14479,7 +14451,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1717
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Miller
 1 DEAT
 2 DATE 1 OCT 1792
@@ -14494,13 +14465,13 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1714
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Dairymaid
 1 DEAT
 2 DATE JAN 1772
 2 PLAC Köping, Västmanland, Sweden
 1 FAMC @F195@
 1 FAMS @F149@
+1 SOUR @S1@
 0 @I551@ INDI
 1 NAME Pierre /Fontaine/
 2 GIVN Pierre
@@ -14526,7 +14497,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1713
 2 PLAC Lyon, Rhône, France
-2 SOUR @S3@
 1 OCCU Silk winder
 1 DEAT
 2 DATE FEB 1805
@@ -14536,6 +14506,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Villeurbanne, Rhône, France
 1 FAMC @F180@
 1 FAMS @F150@
+1 SOUR @S3@
 0 @I553@ INDI
 1 NAME Benoît /Fontaine/
 2 GIVN Benoît
@@ -14601,7 +14572,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1727
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1727
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -14610,6 +14580,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 19 OCT 1765
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F151@
+1 SOUR @S2@
 0 @I557@ INDI
 1 NAME Otto /Krüger/
 2 GIVN Otto
@@ -14618,7 +14589,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1724
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1724
 2 PLAC Verden, Lower Saxony, Germany
@@ -14652,7 +14622,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1692
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1692
 2 PLAC Bremen, Germany
@@ -14664,6 +14633,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Bremen, Germany
 1 FAMC @F179@
 1 FAMS @F152@
+1 SOUR @S2@
 0 @I560@ INDI
 1 NAME Elise /Lührs/
 2 GIVN Elise
@@ -14672,11 +14642,11 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1719
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 DEAT
 2 DATE 17 AUG 1812
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F152@
+1 SOUR @S2@
 0 @I561@ INDI
 1 NAME Meta /Lührs/
 2 GIVN Meta
@@ -14705,13 +14675,13 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1714
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Farmhand
 1 DEAT
 2 DATE ABT 1781
 2 PLAC Köping, Västmanland, Sweden
 1 FAMC @F183@
 1 FAMS @F153@
+1 SOUR @S1@
 0 @I563@ INDI
 1 NAME Brita /Wikström/
 2 GIVN Brita
@@ -14720,7 +14690,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1718
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1718
 2 PLAC Västerås, Västmanland, Sweden
@@ -14733,6 +14702,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMC @F182@
 1 FAMS @F153@
+1 SOUR @S1@
 0 @I564@ INDI
 1 NAME Margareta /Dahl/
 2 GIVN Margareta
@@ -14741,7 +14711,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1754
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1754
 2 PLAC Sala, Västmanland, Sweden
@@ -14749,6 +14718,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 25 SEP 1822
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F153@
+1 SOUR @S1@
 0 @I565@ INDI
 1 NAME Gustaf /Dahl/
 2 GIVN Gustaf
@@ -14817,7 +14787,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1709
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1709
 2 PLAC Achim, Lower Saxony, Germany
@@ -14826,6 +14795,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 15 SEP 1797
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F154@
+1 SOUR @S2@
 0 @I569@ INDI
 1 NAME Gesche /Becker/
 2 GIVN Gesche
@@ -14834,7 +14804,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1709
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 DEAT
 2 DATE FEB 1710
 2 PLAC Bremen, Germany
@@ -14847,7 +14816,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1708
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Sailor
 1 DEAT
 2 DATE APR 1766
@@ -14857,6 +14825,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F187@
 1 FAMS @F155@
+1 SOUR @S5@
 0 @I571@ INDI
 1 NAME Giovanna /Ferraro/
 2 GIVN Giovanna
@@ -14900,7 +14869,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1672
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1672
 2 PLAC Genova, Liguria, Italy
@@ -14920,13 +14888,13 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1680
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Spinner
 1 DEAT
 2 DATE ABT 1754
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F176@
 1 FAMS @F156@
+1 SOUR @S5@
 0 @I575@ INDI
 1 NAME Pierre /Fontaine/
 2 GIVN Pierre
@@ -14952,7 +14920,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1698
 2 PLAC Villeurbanne, Rhône, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1698
 2 PLAC Villeurbanne, Rhône, France
@@ -14964,6 +14931,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1777
 2 PLAC Lyon, Rhône, France
 1 FAMS @F157@
+1 SOUR @S3@
 0 @I577@ INDI
 1 NAME Louise /Fontaine/
 2 GIVN Louise
@@ -15002,12 +14970,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1690
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Baker
 1 DEAT
 2 DATE 16 JUL 1755
 2 PLAC Bremen, Germany
 1 FAMS @F158@
+1 SOUR @S2@
 0 @I580@ INDI
 1 NAME Elise /Lührs/
 2 GIVN Elise
@@ -15032,7 +15000,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1724
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1724
 2 PLAC Verden, Lower Saxony, Germany
@@ -15049,7 +15016,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1690
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1690
 2 PLAC Verden, Lower Saxony, Germany
@@ -15058,6 +15024,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 12 MAR 1739
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMS @F159@
+1 SOUR @S2@
 0 @I583@ INDI
 1 NAME Meta /Becker/
 2 GIVN Meta
@@ -15066,7 +15033,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1691
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1691
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -15075,6 +15041,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F179@
 1 FAMS @F159@
+1 SOUR @S2@
 0 @I584@ INDI
 1 NAME Sophie /Schröder/
 2 GIVN Sophie
@@ -15177,7 +15144,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1674
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1674
 2 PLAC Västerås, Västmanland, Sweden
@@ -15197,12 +15163,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1679
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE 28 MAR 1733
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMC @F173@
 1 FAMS @F161@
+1 SOUR @S1@
 0 @I591@ INDI
 1 NAME Anna /Wikström/
 2 GIVN Anna
@@ -15228,7 +15194,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1705
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1705
 2 PLAC Rapallo, Liguria, Italy
@@ -15241,6 +15206,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Savona, Liguria, Italy
 1 FAMC @F181@
 1 FAMS @F162@
+1 SOUR @S5@
 0 @I593@ INDI
 1 NAME Rosa /Ricci/
 2 GIVN Rosa
@@ -15284,12 +15250,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1669
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 DEAT
 2 DATE 26 DEC 1726
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F170@
 1 FAMS @F163@
+1 SOUR @S2@
 0 @I596@ INDI
 1 NAME Heinrich /Krüger/
 2 GIVN Heinrich
@@ -15298,7 +15264,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1709
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1709
 2 PLAC Verden, Lower Saxony, Germany
@@ -15309,6 +15274,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1710
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F163@
+1 SOUR @S2@
 0 @I597@ INDI
 1 NAME Heinrich /Krüger/
 2 GIVN Heinrich
@@ -15317,7 +15283,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1708
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1708
 2 PLAC Verden, Lower Saxony, Germany
@@ -15337,7 +15302,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1691
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1691
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -15349,6 +15313,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 15 JUL 1739
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMS @F164@
+1 SOUR @S2@
 0 @I599@ INDI
 1 NAME Elise /Becker/
 2 GIVN Elise
@@ -15357,7 +15322,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1690
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1690
 2 PLAC Achim, Lower Saxony, Germany
@@ -15369,6 +15333,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Bremen, Germany
 1 FAMC @F191@
 1 FAMS @F164@
+1 SOUR @S2@
 0 @I600@ INDI
 1 NAME Étienne /Lefèvre/
 2 GIVN Étienne
@@ -15428,7 +15393,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1669
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1669
 2 PLAC Arboga, Västmanland, Sweden
@@ -15441,6 +15405,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMC @F193@
 1 FAMS @F166@
+1 SOUR @S1@
 0 @I604@ INDI
 1 NAME Greta /Holm/
 2 GIVN Greta
@@ -15449,12 +15414,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1673
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE ABT 1762
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMC @F184@
 1 FAMS @F166@
+1 SOUR @S1@
 0 @I605@ INDI
 1 NAME Per /Berg/
 2 GIVN Per
@@ -15500,7 +15465,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1716
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1716
 2 PLAC Genova, Liguria, Italy
@@ -15510,6 +15474,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F171@
 1 FAMS @F167@
+1 SOUR @S5@
 0 @I608@ INDI
 1 NAME Maria /Galli/
 2 GIVN Maria
@@ -15518,7 +15483,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1711
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1711
 2 PLAC Genova, Liguria, Italy
@@ -15526,6 +15490,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1766
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F167@
+1 SOUR @S5@
 0 @I609@ INDI
 1 NAME Benedetta /Colombo/
 2 GIVN Benedetta
@@ -15570,7 +15535,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1696
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1696
 2 PLAC Västerås, Västmanland, Sweden
@@ -15583,6 +15547,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMC @F174@
 1 FAMS @F168@
+1 SOUR @S1@
 0 @I612@ INDI
 1 NAME Margareta /Ekman/
 2 GIVN Margareta
@@ -15591,7 +15556,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1694
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1694
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -15603,6 +15567,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 10 SEP 1779
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMS @F168@
+1 SOUR @S1@
 0 @I613@ INDI
 1 NAME Otto /Meyer/
 2 GIVN Otto
@@ -15611,7 +15576,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1675
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Brewer
 1 DEAT
 2 DATE ABT 1750
@@ -15629,7 +15593,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1677
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1677
 2 PLAC Verden, Lower Saxony, Germany
@@ -15642,6 +15605,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F198@
 1 FAMS @F169@
+1 SOUR @S2@
 0 @I615@ INDI
 1 NAME Hermann /Meyer/
 2 GIVN Hermann
@@ -15715,7 +15679,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1674
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1674
 2 PLAC Verden, Lower Saxony, Germany
@@ -15727,6 +15690,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 19 JAN 1730
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F170@
+1 SOUR @S2@
 0 @I620@ INDI
 1 NAME Giuseppe /Colombo/
 2 GIVN Giuseppe
@@ -15735,7 +15699,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1678
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Mason
 1 DEAT
 2 DATE ABT 1760
@@ -15745,6 +15708,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F205@
 1 FAMS @F171@
+1 SOUR @S5@
 0 @I621@ INDI
 1 NAME Gesche /Hoffmann/
 2 GIVN Gesche
@@ -15813,7 +15777,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1680
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1680
 2 PLAC Köping, Västmanland, Sweden
@@ -15824,6 +15787,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1763
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMC @F173@
+1 SOUR @S1@
 0 @I625@ INDI
 1 NAME Magnus /Forsberg/
 2 GIVN Magnus
@@ -15918,7 +15882,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1677
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1677
 2 PLAC Rapallo, Liguria, Italy
@@ -15930,6 +15893,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Savona, Liguria, Italy
 1 FAMC @F204@
 1 FAMS @F175@
+1 SOUR @S5@
 0 @I631@ INDI
 1 NAME Luigi /Podestà/
 2 GIVN Luigi
@@ -15938,7 +15902,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1642
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1642
 2 PLAC Rapallo, Liguria, Italy
@@ -15948,6 +15911,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F199@
 1 FAMS @F176@
+1 SOUR @S7@
 0 @I632@ INDI
 1 NAME Maria /Ferraro/
 2 GIVN Maria
@@ -15995,7 +15959,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1663
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1663
 2 PLAC Bremen, Germany
@@ -16005,6 +15968,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F215@
 1 FAMS @F178@
+1 SOUR @S2@
 0 @I635@ INDI
 1 NAME Otto /Becker/
 2 GIVN Otto
@@ -16033,7 +15997,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1672
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1672
 2 PLAC Verden, Lower Saxony, Germany
@@ -16042,6 +16005,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F210@
 1 FAMS @F179@
+1 SOUR @S2@
 0 @I637@ INDI
 1 NAME Diedrich /Becker/
 2 GIVN Diedrich
@@ -16100,7 +16064,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1674
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1674
 2 PLAC Savona, Liguria, Italy
@@ -16113,6 +16076,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F200@
 1 FAMS @F181@
+1 SOUR @S5@
 0 @I641@ INDI
 1 NAME Rosa /Bruno/
 2 GIVN Rosa
@@ -16121,7 +16085,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1707
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE ABT 1708
 2 PLAC Chiavari, Liguria, Italy
@@ -16148,7 +16111,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1693
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1693
 2 PLAC Västerås, Västmanland, Sweden
@@ -16160,6 +16122,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 26 DEC 1744
 2 PLAC Sala, Västmanland, Sweden
 1 FAMS @F182@
+1 SOUR @S1@
 0 @I644@ INDI
 1 NAME Sigrid /Lund/
 2 GIVN Sigrid
@@ -16168,12 +16131,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1697
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE ABT 1753
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMC @F213@
 1 FAMS @F182@
+1 SOUR @S1@
 0 @I645@ INDI
 1 NAME Erik /Wikström/
 2 GIVN Erik
@@ -16182,7 +16145,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1724
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1724
 2 PLAC Arboga, Västmanland, Sweden
@@ -16219,7 +16181,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1685
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1685
 2 PLAC Västerås, Västmanland, Sweden
@@ -16230,6 +16191,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 8 JUN 1746
 2 PLAC Sala, Västmanland, Sweden
 1 FAMS @F183@
+1 SOUR @S1@
 0 @I648@ INDI
 1 NAME Anders /Dahl/
 2 GIVN Anders
@@ -16291,7 +16253,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1642
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S7@
 1 OCCU Weaver
 1 DEAT
 2 DATE ABT 1696
@@ -16300,6 +16261,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1696
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMS @F184@
+1 SOUR @S7@
 0 @I652@ INDI
 1 NAME Axel /Holm/
 2 GIVN Axel
@@ -16328,7 +16290,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1684
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1684
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -16348,7 +16309,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1717
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1717
 2 PLAC Västerås, Västmanland, Sweden
@@ -16360,6 +16320,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 9 MAY 1802
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F185@
+1 SOUR @S1@
 0 @I655@ INDI
 1 NAME Sigrid /Holm/
 2 GIVN Sigrid
@@ -16368,7 +16329,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1719
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1719
 2 PLAC Köping, Västmanland, Sweden
@@ -16379,6 +16339,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE SEP 1721
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMC @F185@
+1 SOUR @S1@
 0 @I656@ INDI
 1 NAME Antonio /Ricci/
 2 GIVN Antonio
@@ -16404,7 +16365,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1675
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1675
 2 PLAC Savona, Liguria, Italy
@@ -16443,7 +16403,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1686
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1686
 2 PLAC Rapallo, Liguria, Italy
@@ -16454,6 +16413,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1756
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F187@
+1 SOUR @S5@
 0 @I660@ INDI
 1 NAME Elena /Bruno/
 2 GIVN Elena
@@ -16501,12 +16461,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1642
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S7@
 1 OCCU Dairymaid
 1 DEAT
 2 DATE 23 OCT 1690
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMS @F188@
+1 SOUR @S7@
 0 @I663@ INDI
 1 NAME Magnus /Nyström/
 2 GIVN Magnus
@@ -16515,12 +16475,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1686
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Miller
 1 DEAT
 2 DATE 25 SEP 1778
 2 PLAC Köping, Västmanland, Sweden
 1 FAMS @F189@
+1 SOUR @S1@
 0 @I664@ INDI
 1 NAME Sigrid /Dahl/
 2 GIVN Sigrid
@@ -16529,7 +16489,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1688
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE ABT 1741
 2 PLAC Sala, Västmanland, Sweden
@@ -16538,6 +16497,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F216@
 1 FAMS @F189@
+1 SOUR @S1@
 0 @I665@ INDI
 1 NAME Magnus /Nyström/
 2 GIVN Magnus
@@ -16546,7 +16506,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1719
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Miller
 1 DEAT
 2 DATE ABT 1781
@@ -16581,7 +16540,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1679
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Spinner
 1 DEAT
 2 DATE OCT 1760
@@ -16590,6 +16548,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE OCT 1760
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F190@
+1 SOUR @S5@
 0 @I668@ INDI
 1 NAME Heinrich /Becker/
 2 GIVN Heinrich
@@ -16649,7 +16608,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1691
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Domestic servant
 1 DEAT
 2 DATE 16 AUG 1745
@@ -16658,6 +16616,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 22 AUG 1745
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F191@
+1 SOUR @S2@
 0 @I672@ INDI
 1 NAME August /Krüger/
 2 GIVN August
@@ -16666,7 +16625,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1630
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S7@
 1 OCCU Baker
 1 DEAT
 2 DATE 16 JUN 1689
@@ -16676,6 +16634,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F212@
 1 FAMS @F192@
+1 SOUR @S7@
 0 @I673@ INDI
 1 NAME Catharina /Becker/
 2 GIVN Catharina
@@ -16723,7 +16682,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1638
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S7@
 1 OCCU Dairymaid
 1 DEAT
 2 DATE ABT 1712
@@ -16732,6 +16690,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1712
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMS @F193@
+1 SOUR @S7@
 0 @I676@ INDI
 1 NAME Axel /Berg/
 2 GIVN Axel
@@ -16757,7 +16716,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1672
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1672
 2 PLAC Rapallo, Liguria, Italy
@@ -16828,7 +16786,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1717
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1717
 2 PLAC Köping, Västmanland, Sweden
@@ -16848,7 +16805,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1645
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1645
 2 PLAC Rapallo, Liguria, Italy
@@ -16860,6 +16816,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE FEB 1718
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F196@
+1 SOUR @S7@
 0 @I683@ INDI
 1 NAME Elena /Galli/
 2 GIVN Elena
@@ -16884,7 +16841,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1644
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1644
 2 PLAC Genova, Liguria, Italy
@@ -16897,6 +16853,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F230@
 1 FAMS @F197@
+1 SOUR @S7@
 0 @I685@ INDI
 1 NAME Agnese /Ricci/
 2 GIVN Agnese
@@ -16905,7 +16862,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1640
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1640
 2 PLAC Genova, Liguria, Italy
@@ -16941,7 +16897,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1651
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1651
 2 PLAC Verden, Lower Saxony, Germany
@@ -16953,6 +16908,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1735
 2 PLAC Bremen, Germany
 1 FAMS @F198@
+1 SOUR @S2@
 0 @I688@ INDI
 1 NAME Catharina /Lührs/
 2 GIVN Catharina
@@ -16961,7 +16917,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1645
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1645
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -16969,6 +16924,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE SEP 1734
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMS @F198@
+1 SOUR @S7@
 0 @I689@ INDI
 1 NAME Heinrich /Krüger/
 2 GIVN Heinrich
@@ -16977,7 +16933,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1679
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1679
 2 PLAC Bremen, Germany
@@ -16994,7 +16949,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1606
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1606
 2 PLAC Savona, Liguria, Italy
@@ -17006,6 +16960,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE MAR 1658
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F199@
+1 SOUR @S7@
 0 @I691@ INDI
 1 NAME Benedetta /Galli/
 2 GIVN Benedetta
@@ -17014,12 +16969,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1604
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Lace maker
 1 DEAT
 2 DATE ABT 1659
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F199@
+1 SOUR @S7@
 0 @I692@ INDI
 1 NAME Giovanni /Ferraro/
 2 GIVN Giovanni
@@ -17065,7 +17020,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1675
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1675
 2 PLAC Genova, Liguria, Italy
@@ -17077,6 +17031,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1756
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F200@
+1 SOUR @S5@
 0 @I695@ INDI
 1 NAME Nils /Holm/
 2 GIVN Nils
@@ -17085,7 +17040,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1642
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1642
 2 PLAC Sala, Västmanland, Sweden
@@ -17097,6 +17051,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 19 APR 1721
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMS @F201@
+1 SOUR @S7@
 0 @I696@ INDI
 1 NAME Hedvig /Berg/
 2 GIVN Hedvig
@@ -17105,7 +17060,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1650
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Maid
 1 DEAT
 2 DATE ABT 1718
@@ -17115,6 +17069,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMC @F229@
 1 FAMS @F201@
+1 SOUR @S1@
 0 @I697@ INDI
 1 NAME Lars /Holm/
 2 GIVN Lars
@@ -17123,7 +17078,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1673
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1673
 2 PLAC Köping, Västmanland, Sweden
@@ -17181,7 +17135,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1678
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1678
 2 PLAC Chiavari, Liguria, Italy
@@ -17189,6 +17142,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 4 DEC 1681
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F202@
+1 SOUR @S5@
 0 @I701@ INDI
 1 NAME Hermann /Becker/
 2 GIVN Hermann
@@ -17275,7 +17229,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1643
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1643
 2 PLAC Chiavari, Liguria, Italy
@@ -17283,6 +17236,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1694
 2 PLAC Genova, Liguria, Italy
 1 FAMS @F204@
+1 SOUR @S7@
 0 @I707@ INDI
 1 NAME Lorenzo /Galli/
 2 GIVN Lorenzo
@@ -17291,7 +17245,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1683
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1683
 2 PLAC Chiavari, Liguria, Italy
@@ -17303,6 +17256,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 9 AUG 1744
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F204@
+1 SOUR @S5@
 0 @I708@ INDI
 1 NAME Rosa /Galli/
 2 GIVN Rosa
@@ -17439,7 +17393,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1655
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Farmer
 1 DEAT
 2 DATE ABT 1746
@@ -17448,6 +17401,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1746
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMS @F207@
+1 SOUR @S1@
 0 @I716@ INDI
 1 NAME Greta /Berg/
 2 GIVN Greta
@@ -17476,7 +17430,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1686
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1686
 2 PLAC Sala, Västmanland, Sweden
@@ -17493,7 +17446,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1683
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1683
 2 PLAC Sala, Västmanland, Sweden
@@ -17502,6 +17454,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 27 OCT 1775
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMC @F207@
+1 SOUR @S1@
 0 @I719@ INDI
 1 NAME Antonio /Bruno/
 2 GIVN Antonio
@@ -17530,7 +17483,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1640
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1640
 2 PLAC Chiavari, Liguria, Italy
@@ -17542,6 +17494,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F241@
 1 FAMS @F208@
+1 SOUR @S7@
 0 @I721@ INDI
 1 NAME Gustaf /Åkesson/
 2 GIVN Gustaf
@@ -17581,7 +17534,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1650
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1650
 2 PLAC Sala, Västmanland, Sweden
@@ -17590,6 +17542,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1740
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F209@
+1 SOUR @S1@
 0 @I724@ INDI
 1 NAME Karin /Åkesson/
 2 GIVN Karin
@@ -17598,7 +17551,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1650
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE ABT 1719
 2 PLAC Sala, Västmanland, Sweden
@@ -17606,6 +17558,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1719
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F209@
+1 SOUR @S1@
 0 @I725@ INDI
 1 NAME Otto /Wolff/
 2 GIVN Otto
@@ -17614,7 +17567,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1639
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S7@
 1 OCCU Baker
 1 DEAT
 2 DATE ABT 1693
@@ -17684,7 +17636,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1602
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S7@
 1 OCCU Farmer
 1 DEAT
 2 DATE 1 JAN 1676
@@ -17698,7 +17649,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1602
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S7@
 1 DEAT
 2 DATE 13 MAR 1685
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -17706,6 +17656,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 17 MAR 1685
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMS @F211@
+1 SOUR @S7@
 0 @I731@ INDI
 1 NAME Johan /Berg/
 2 GIVN Johan
@@ -17769,7 +17720,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1634
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1634
 2 PLAC Bremen, Germany
@@ -17781,6 +17731,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1711
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F212@
+1 SOUR @S2@
 0 @I735@ INDI
 1 NAME Olof /Lund/
 2 GIVN Olof
@@ -17853,13 +17804,13 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1627
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S7@
 1 OCCU Brewer
 1 DEAT
 2 DATE JUL 1709
 2 PLAC Bremen, Germany
 1 FAMC @F221@
 1 FAMS @F215@
+1 SOUR @S7@
 0 @I740@ INDI
 1 NAME Margarethe /Vogel/
 2 GIVN Margarethe
@@ -17868,7 +17819,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1631
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1631
 2 PLAC Verden, Lower Saxony, Germany
@@ -17878,6 +17828,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F238@
 1 FAMS @F215@
+1 SOUR @S7@
 0 @I741@ INDI
 1 NAME Jonas /Dahl/
 2 GIVN Jonas
@@ -17886,7 +17837,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1650
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1650
 2 PLAC Sala, Västmanland, Sweden
@@ -17940,7 +17890,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1613
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1613
 2 PLAC Chiavari, Liguria, Italy
@@ -17953,6 +17902,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F233@
 1 FAMS @F217@
+1 SOUR @S7@
 0 @I745@ INDI
 1 NAME Giovanna /Galli/
 2 GIVN Giovanna
@@ -17961,7 +17911,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1615
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1615
 2 PLAC Savona, Liguria, Italy
@@ -17981,7 +17930,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1648
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1648
 2 PLAC Bremen, Germany
@@ -17994,6 +17942,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F239@
 1 FAMS @F218@
+1 SOUR @S7@
 0 @I747@ INDI
 1 NAME Louise /Lange/
 2 GIVN Louise
@@ -18036,7 +17985,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1676
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1676
 2 PLAC Bremen, Germany
@@ -18111,7 +18059,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1635
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1635
 2 PLAC Genova, Liguria, Italy
@@ -18152,7 +18099,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1597
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 OCCU Cooper
 1 DEAT
 2 DATE ABT 1672
@@ -18161,6 +18107,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1672
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMS @F221@
+1 SOUR @S7@
 0 @I756@ INDI
 1 NAME Louise /Lange/
 2 GIVN Louise
@@ -18266,7 +18213,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1622
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Spinner
 1 DEAT
 2 DATE 3 FEB 1676
@@ -18318,7 +18264,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1646
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1646
 2 PLAC Rapallo, Liguria, Italy
@@ -18329,6 +18274,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE JAN 1730
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F224@
+1 SOUR @S5@
 0 @I765@ INDI
 1 NAME Giovanna /Marchetti/
 2 GIVN Giovanna
@@ -18357,7 +18303,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1615
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1615
 2 PLAC Chiavari, Liguria, Italy
@@ -18370,6 +18315,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F251@
 1 FAMS @F225@
+1 SOUR @S7@
 0 @I767@ INDI
 1 NAME Angela /Podestà/
 2 GIVN Angela
@@ -18378,7 +18324,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1616
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1616
 2 PLAC Rapallo, Liguria, Italy
@@ -18390,6 +18335,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 16 JUN 1685
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F225@
+1 SOUR @S7@
 0 @I768@ INDI
 1 NAME Caterina /Repetto/
 2 GIVN Caterina
@@ -18398,7 +18344,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1651
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1651
 2 PLAC Rapallo, Liguria, Italy
@@ -18406,6 +18351,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 16 JAN 1729
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F225@
+1 SOUR @S5@
 0 @I769@ INDI
 1 NAME Caterina /Repetto/
 2 GIVN Caterina
@@ -18446,7 +18392,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1626
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1626
 2 PLAC Rapallo, Liguria, Italy
@@ -18455,6 +18400,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 8 APR 1674
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F226@
+1 SOUR @S7@
 0 @I772@ INDI
 1 NAME Lorenzo /Colombo/
 2 GIVN Lorenzo
@@ -18481,7 +18427,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1609
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1609
 2 PLAC Savona, Liguria, Italy
@@ -18591,7 +18536,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1602
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1602
 2 PLAC Achim, Lower Saxony, Germany
@@ -18604,6 +18548,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMC @F253@
 1 FAMS @F231@
+1 SOUR @S7@
 0 @I780@ INDI
 1 NAME Dorothea /Schröder/
 2 GIVN Dorothea
@@ -18629,7 +18574,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1617
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1617
 2 PLAC Genova, Liguria, Italy
@@ -18669,7 +18613,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1655
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1655
 2 PLAC Chiavari, Liguria, Italy
@@ -18681,6 +18624,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1731
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F232@
+1 SOUR @S5@
 0 @I784@ INDI
 1 NAME Giacomo /Ricci/
 2 GIVN Giacomo
@@ -18689,7 +18633,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1652
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1652
 2 PLAC Genova, Liguria, Italy
@@ -18698,6 +18641,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 22 MAR 1721
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F232@
+1 SOUR @S5@
 0 @I785@ INDI
 1 NAME Emilio /Ferraro/
 2 GIVN Emilio
@@ -18745,7 +18689,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1585
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S7@
 1 OCCU Maid
 1 DEAT
 2 DATE 28 APR 1643
@@ -18754,6 +18697,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 1 MAY 1643
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMS @F234@
+1 SOUR @S7@
 0 @I788@ INDI
 1 NAME Karin /Åkesson/
 2 GIVN Karin
@@ -18762,11 +18706,11 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1622
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S1@
 1 DEAT
 2 DATE JUN 1628
 2 PLAC Köping, Västmanland, Sweden
 1 FAMC @F234@
+1 SOUR @S1@
 0 @I789@ INDI
 1 NAME Sigrid /Åkesson/
 2 GIVN Sigrid
@@ -18791,7 +18735,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1619
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1619
 2 PLAC Arboga, Västmanland, Sweden
@@ -18800,6 +18743,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1668
 2 PLAC Köping, Västmanland, Sweden
 1 FAMS @F235@
+1 SOUR @S7@
 0 @I791@ INDI
 1 NAME Sigrid /Berg/
 2 GIVN Sigrid
@@ -18808,7 +18752,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1620
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1620
 2 PLAC Sala, Västmanland, Sweden
@@ -18816,6 +18759,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 15 FEB 1680
 2 PLAC Arboga, Västmanland, Sweden
 1 FAMS @F235@
+1 SOUR @S7@
 0 @I792@ INDI
 1 NAME Olof /Dahl/
 2 GIVN Olof
@@ -18824,7 +18768,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1652
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1652
 2 PLAC Sala, Västmanland, Sweden
@@ -18836,6 +18779,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1702
 2 PLAC Västerås, Västmanland, Sweden
 1 FAMC @F235@
+1 SOUR @S1@
 0 @I793@ INDI
 1 NAME Karin /Dahl/
 2 GIVN Karin
@@ -18857,7 +18801,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1615
 2 PLAC Vienne, Isère, France
-2 SOUR @S7@
 1 OCCU Stonemason
 1 DEAT
 2 DATE JAN 1691
@@ -18866,6 +18809,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE JAN 1691
 2 PLAC Villeurbanne, Rhône, France
 1 FAMS @F236@
+1 SOUR @S7@
 0 @I795@ INDI
 1 NAME Louise /Lefèvre/
 2 GIVN Louise
@@ -18999,7 +18943,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1616
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1616
 2 PLAC Bremen, Germany
@@ -19009,6 +18952,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F259@
 1 FAMS @F239@
+1 SOUR @S7@
 0 @I803@ INDI
 1 NAME Dorothea /Wolff/
 2 GIVN Dorothea
@@ -19017,7 +18961,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1619
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1619
 2 PLAC Bremen, Germany
@@ -19029,6 +18972,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Bremen, Germany
 1 FAMC @F250@
 1 FAMS @F239@
+1 SOUR @S7@
 0 @I804@ INDI
 1 NAME Johann /Meyer/
 2 GIVN Johann
@@ -19037,7 +18981,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1649
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1649
 2 PLAC Bremen, Germany
@@ -19049,6 +18992,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1738
 2 PLAC Bremen, Germany
 1 FAMC @F239@
+1 SOUR @S2@
 0 @I805@ INDI
 1 NAME Battista /Galli/
 2 GIVN Battista
@@ -19057,7 +19001,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1587
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1587
 2 PLAC Savona, Liguria, Italy
@@ -19077,7 +19020,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1586
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1586
 2 PLAC Chiavari, Liguria, Italy
@@ -19087,6 +19029,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Savona, Liguria, Italy
 1 FAMC @F260@
 1 FAMS @F240@
+1 SOUR @S7@
 0 @I807@ INDI
 1 NAME Emilio /Galli/
 2 GIVN Emilio
@@ -19115,12 +19058,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1608
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Olive grower
 1 DEAT
 2 DATE AUG 1662
 2 PLAC Genova, Liguria, Italy
 1 FAMS @F241@
+1 SOUR @S7@
 0 @I809@ INDI
 1 NAME Caterina /Ferraro/
 2 GIVN Caterina
@@ -19243,7 +19186,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1553
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1553
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -19255,6 +19197,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1644
 2 PLAC Sala, Västmanland, Sweden
 1 FAMS @F244@
+1 SOUR @S7@
 0 @I816@ INDI
 1 NAME Lars /Åkesson/
 2 GIVN Lars
@@ -19263,7 +19206,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1590
 2 PLAC Sala, Västmanland, Sweden
-2 SOUR @S1@
 1 OCCU Blacksmith
 1 DEAT
 2 DATE ABT 1650
@@ -19272,6 +19214,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1650
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMC @F244@
+1 SOUR @S1@
 0 @I817@ INDI
 1 NAME Emilio /Costa/
 2 GIVN Emilio
@@ -19301,7 +19244,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1593
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1593
 2 PLAC Savona, Liguria, Italy
@@ -19313,6 +19255,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F261@
 1 FAMS @F245@
+1 SOUR @S7@
 0 @I819@ INDI
 1 NAME Emilio /Costa/
 2 GIVN Emilio
@@ -19370,7 +19313,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1575
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1575
 2 PLAC Savona, Liguria, Italy
@@ -19381,6 +19323,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 16 JUL 1632
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F246@
+1 SOUR @S7@
 0 @I823@ INDI
 1 NAME Elena /Galli/
 2 GIVN Elena
@@ -19389,7 +19332,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1615
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1615
 2 PLAC Chiavari, Liguria, Italy
@@ -19397,6 +19339,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 26 OCT 1619
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F246@
+1 SOUR @S5@
 0 @I824@ INDI
 1 NAME Pietro /Ferraro/
 2 GIVN Pietro
@@ -19422,7 +19365,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1581
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1581
 2 PLAC Chiavari, Liguria, Italy
@@ -19438,12 +19380,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1614
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Spinner
 1 DEAT
 2 DATE ABT 1652
 2 PLAC Savona, Liguria, Italy
 1 FAMC @F247@
+1 SOUR @S5@
 0 @I827@ INDI
 1 NAME Benedetta /Ferraro/
 2 GIVN Benedetta
@@ -19542,7 +19484,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1584
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1584
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -19555,6 +19496,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Bremen, Germany
 1 FAMC @F263@
 1 FAMS @F250@
+1 SOUR @S7@
 0 @I833@ INDI
 1 NAME Gesche /Vogel/
 2 GIVN Gesche
@@ -19582,7 +19524,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1621
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 CHR
 2 DATE ABT 1621
 2 PLAC Bremen, Germany
@@ -19590,6 +19531,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1623
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F250@
+1 SOUR @S2@
 0 @I835@ INDI
 1 NAME Giovanni /Repetto/
 2 GIVN Giovanni
@@ -19598,7 +19540,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1589
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1589
 2 PLAC Savona, Liguria, Italy
@@ -19608,6 +19549,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F271@
 1 FAMS @F251@
+1 SOUR @S7@
 0 @I836@ INDI
 1 NAME Angela /Ricci/
 2 GIVN Angela
@@ -19635,7 +19577,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1619
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1619
 2 PLAC Genova, Liguria, Italy
@@ -19652,7 +19593,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1617
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1617
 2 PLAC Rapallo, Liguria, Italy
@@ -19663,6 +19603,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 23 SEP 1656
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F251@
+1 SOUR @S5@
 0 @I839@ INDI
 1 NAME Battista /Rinaldi/
 2 GIVN Battista
@@ -19671,7 +19612,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1593
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Ropemaker
 1 DEAT
 2 DATE ABT 1686
@@ -19680,6 +19620,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1686
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F252@
+1 SOUR @S7@
 0 @I840@ INDI
 1 NAME Agnese /Ferraro/
 2 GIVN Agnese
@@ -19688,7 +19629,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1592
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1592
 2 PLAC Chiavari, Liguria, Italy
@@ -19701,6 +19641,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F268@
 1 FAMS @F252@
+1 SOUR @S7@
 0 @I841@ INDI
 1 NAME Elena /Rinaldi/
 2 GIVN Elena
@@ -19766,7 +19707,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1572
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1572
 2 PLAC Bremen, Germany
@@ -19777,6 +19717,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1638
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMS @F253@
+1 SOUR @S7@
 0 @I845@ INDI
 1 NAME Ludwig /Wolff/
 2 GIVN Ludwig
@@ -19843,7 +19784,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1588
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1588
 2 PLAC Genova, Liguria, Italy
@@ -19855,6 +19795,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1649
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F255@
+1 SOUR @S7@
 0 @I849@ INDI
 1 NAME Luigi /Costa/
 2 GIVN Luigi
@@ -19928,7 +19869,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1617
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1617
 2 PLAC Genova, Liguria, Italy
@@ -19944,7 +19884,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1576
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1576
 2 PLAC Chiavari, Liguria, Italy
@@ -19955,6 +19894,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 24 FEB 1630
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F258@
+1 SOUR @S7@
 0 @I855@ INDI
 1 NAME Gesche /Lange/
 2 GIVN Gesche
@@ -19963,7 +19903,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1583
 2 PLAC Achim, Lower Saxony, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1583
 2 PLAC Achim, Lower Saxony, Germany
@@ -19973,6 +19912,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F262@
 1 FAMS @F259@
+1 SOUR @S7@
 0 @I856@ INDI
 1 NAME Battista /Marchetti/
 2 GIVN Battista
@@ -19981,7 +19921,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1559
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1559
 2 PLAC Savona, Liguria, Italy
@@ -19994,6 +19933,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Savona, Liguria, Italy
 1 FAMC @F274@
 1 FAMS @F260@
+1 SOUR @S7@
 0 @I857@ INDI
 1 NAME Benedetta /Repetto/
 2 GIVN Benedetta
@@ -20035,7 +19975,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1567
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1567
 2 PLAC Genova, Liguria, Italy
@@ -20048,6 +19987,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F284@
 1 FAMS @F261@
+1 SOUR @S7@
 0 @I860@ INDI
 1 NAME Caterina /Costa/
 2 GIVN Caterina
@@ -20075,7 +20015,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1599
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 OCCU Mason
 1 DEAT
 2 DATE ABT 1651
@@ -20123,7 +20062,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1546
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1546
 2 PLAC Verden, Lower Saxony, Germany
@@ -20133,6 +20071,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Bremen, Germany
 1 FAMC @F283@
 1 FAMS @F263@
+1 SOUR @S7@
 0 @I865@ INDI
 1 NAME Anna /Becker/
 2 GIVN Anna
@@ -20141,7 +20080,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1552
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1552
 2 PLAC Bremen, Germany
@@ -20176,7 +20114,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1546
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Olive grower
 1 DEAT
 2 DATE DEC 1614
@@ -20186,6 +20123,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F279@
 1 FAMS @F264@
+1 SOUR @S7@
 0 @I868@ INDI
 1 NAME Elena /Colombo/
 2 GIVN Elena
@@ -20194,7 +20132,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1551
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1551
 2 PLAC Genova, Liguria, Italy
@@ -20205,6 +20142,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE SEP 1628
 2 PLAC Genova, Liguria, Italy
 1 FAMS @F264@
+1 SOUR @S7@
 0 @I869@ INDI
 1 NAME Giovanna /Galli/
 2 GIVN Giovanna
@@ -20213,7 +20151,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1581
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE ABT 1638
 2 PLAC Genova, Liguria, Italy
@@ -20226,11 +20163,11 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1579
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE ABT 1672
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F264@
+1 SOUR @S5@
 0 @I871@ INDI
 1 NAME Giacomo /Costa/
 2 GIVN Giacomo
@@ -20239,7 +20176,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1558
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1558
 2 PLAC Savona, Liguria, Italy
@@ -20252,6 +20188,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Genova, Liguria, Italy
 1 FAMC @F276@
 1 FAMS @F265@
+1 SOUR @S7@
 0 @I872@ INDI
 1 NAME Agnese /Marchetti/
 2 GIVN Agnese
@@ -20277,7 +20214,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1525
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1525
 2 PLAC Genova, Liguria, Italy
@@ -20333,11 +20269,11 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1564
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE ABT 1614
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F266@
+1 SOUR @S5@
 0 @I877@ INDI
 1 NAME Emilio /Costa/
 2 GIVN Emilio
@@ -20363,7 +20299,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1563
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1563
 2 PLAC Rapallo, Liguria, Italy
@@ -20375,6 +20310,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F280@
 1 FAMS @F267@
+1 SOUR @S7@
 0 @I879@ INDI
 1 NAME Giacomo /Ferraro/
 2 GIVN Giacomo
@@ -20400,7 +20336,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1559
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1559
 2 PLAC Genova, Liguria, Italy
@@ -20409,6 +20344,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 6 MAR 1622
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F268@
+1 SOUR @S7@
 0 @I881@ INDI
 1 NAME Maria /Ferraro/
 2 GIVN Maria
@@ -20453,7 +20389,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1556
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 DEAT
 2 DATE ABT 1642
 2 PLAC Chiavari, Liguria, Italy
@@ -20461,6 +20396,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1642
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F269@
+1 SOUR @S7@
 0 @I884@ INDI
 1 NAME Pietro /Costa/
 2 GIVN Pietro
@@ -20540,7 +20476,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1594
 2 PLAC Villeurbanne, Rhône, France
-2 SOUR @S3@
 1 CHR
 2 DATE ABT 1594
 2 PLAC Villeurbanne, Rhône, France
@@ -20552,6 +20487,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1645
 2 PLAC Bourgoin, Isère, France
 1 FAMC @F270@
+1 SOUR @S3@
 0 @I889@ INDI
 1 NAME Antoine /Girard/
 2 GIVN Antoine
@@ -20577,7 +20513,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1564
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1564
 2 PLAC Savona, Liguria, Italy
@@ -20590,6 +20525,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F277@
 1 FAMS @F271@
+1 SOUR @S7@
 0 @I891@ INDI
 1 NAME Angela /Marchetti/
 2 GIVN Angela
@@ -20634,7 +20570,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1527
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S7@
 1 OCCU Dairymaid
 1 DEAT
 2 DATE ABT 1603
@@ -20649,7 +20584,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1564
 2 PLAC Arboga, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1564
 2 PLAC Arboga, Västmanland, Sweden
@@ -20660,6 +20594,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE MAR 1564
 2 PLAC Sala, Västmanland, Sweden
 1 FAMC @F272@
+1 SOUR @S1@
 0 @I895@ INDI
 1 NAME Karl /Wolff/
 2 GIVN Karl
@@ -20686,7 +20621,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1542
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1542
 2 PLAC Bremen, Germany
@@ -20698,6 +20632,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE NOV 1599
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMS @F273@
+1 SOUR @S7@
 0 @I897@ INDI
 1 NAME Friedrich /Wolff/
 2 GIVN Friedrich
@@ -20706,7 +20641,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1577
 2 PLAC Bremen, Germany
-2 SOUR @S2@
 1 OCCU Shoemaker
 1 DEAT
 2 DATE 3 OCT 1644
@@ -20723,12 +20657,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1577
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S2@
 1 OCCU Brewer
 1 DEAT
 2 DATE 8 JUL 1632
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F273@
+1 SOUR @S2@
 0 @I899@ INDI
 1 NAME Francesco /Marchetti/
 2 GIVN Francesco
@@ -20737,7 +20671,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1529
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1529
 2 PLAC Rapallo, Liguria, Italy
@@ -20749,6 +20682,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 13 JAN 1614
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F274@
+1 SOUR @S7@
 0 @I900@ INDI
 1 NAME Agnese /Podestà/
 2 GIVN Agnese
@@ -20777,7 +20711,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1497
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1497
 2 PLAC Chiavari, Liguria, Italy
@@ -20794,7 +20727,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1496
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 DEAT
 2 DATE ABT 1584
 2 PLAC Savona, Liguria, Italy
@@ -20802,6 +20734,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1584
 2 PLAC Savona, Liguria, Italy
 1 FAMS @F275@
+1 SOUR @S7@
 0 @I903@ INDI
 1 NAME Giovanna /Galli/
 2 GIVN Giovanna
@@ -20847,7 +20780,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1534
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1534
 2 PLAC Rapallo, Liguria, Italy
@@ -20929,7 +20861,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1567
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE 11 FEB 1657
 2 PLAC Chiavari, Liguria, Italy
@@ -20937,6 +20868,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 18 FEB 1657
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F277@
+1 SOUR @S5@
 0 @I911@ INDI
 1 NAME Giovanni /Repetto/
 2 GIVN Giovanni
@@ -21019,7 +20951,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1510
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1510
 2 PLAC Rapallo, Liguria, Italy
@@ -21031,6 +20962,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE FEB 1573
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F279@
+1 SOUR @S7@
 0 @I916@ INDI
 1 NAME Angela /Podestà/
 2 GIVN Angela
@@ -21039,7 +20971,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1509
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1509
 2 PLAC Chiavari, Liguria, Italy
@@ -21050,6 +20981,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 22 SEP 1600
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F279@
+1 SOUR @S7@
 0 @I917@ INDI
 1 NAME Luigi /Colombo/
 2 GIVN Luigi
@@ -21076,12 +21008,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1524
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Lace maker
 1 DEAT
 2 DATE 27 APR 1612
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F280@
+1 SOUR @S7@
 0 @I919@ INDI
 1 NAME Per /Holm/
 2 GIVN Per
@@ -21090,7 +21022,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1490
 2 PLAC Fläckebo, Västmanland, Sweden
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1490
 2 PLAC Fläckebo, Västmanland, Sweden
@@ -21100,6 +21031,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMC @F287@
 1 FAMS @F281@
+1 SOUR @S7@
 0 @I920@ INDI
 1 NAME Brita /Berg/
 2 GIVN Brita
@@ -21127,7 +21059,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1531
 2 PLAC Västerås, Västmanland, Sweden
-2 SOUR @S1@
 1 CHR
 2 DATE ABT 1531
 2 PLAC Västerås, Västmanland, Sweden
@@ -21144,7 +21075,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1494
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Mason
 1 DEAT
 2 DATE ABT 1563
@@ -21154,6 +21084,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Chiavari, Liguria, Italy
 1 FAMC @F291@
 1 FAMS @F282@
+1 SOUR @S7@
 0 @I923@ INDI
 1 NAME Agnese /Bruno/
 2 GIVN Agnese
@@ -21198,7 +21129,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1527
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S5@
 1 DEAT
 2 DATE 27 JUL 1531
 2 PLAC Genova, Liguria, Italy
@@ -21211,7 +21141,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1509
 2 PLAC Oldenburg, Lower Saxony, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1509
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -21224,6 +21153,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 PLAC Bremen, Germany
 1 FAMC @F290@
 1 FAMS @F283@
+1 SOUR @S7@
 0 @I927@ INDI
 1 NAME Gesche /Vogel/
 2 GIVN Gesche
@@ -21232,12 +21162,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1511
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 DEAT
 2 DATE AUG 1602
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMC @F288@
 1 FAMS @F283@
+1 SOUR @S7@
 0 @I928@ INDI
 1 NAME Luigi /Bruno/
 2 GIVN Luigi
@@ -21246,7 +21176,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1540
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1540
 2 PLAC Chiavari, Liguria, Italy
@@ -21255,6 +21184,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 25 APR 1600
 2 PLAC Rapallo, Liguria, Italy
 1 FAMS @F284@
+1 SOUR @S7@
 0 @I929@ INDI
 1 NAME Elena /Galli/
 2 GIVN Elena
@@ -21283,7 +21213,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1495
 2 PLAC Chiavari, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Ropemaker
 1 DEAT
 2 DATE ABT 1567
@@ -21292,6 +21221,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1567
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F285@
+1 SOUR @S7@
 0 @I931@ INDI
 1 NAME Caterina /Colombo/
 2 GIVN Caterina
@@ -21320,7 +21250,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1532
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1532
 2 PLAC Genova, Liguria, Italy
@@ -21329,6 +21258,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 2 MAR 1625
 2 PLAC Rapallo, Liguria, Italy
 1 FAMC @F285@
+1 SOUR @S5@
 0 @I933@ INDI
 1 NAME Emilio /Podestà/
 2 GIVN Emilio
@@ -21337,7 +21267,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1532
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S5@
 1 CHR
 2 DATE ABT 1532
 2 PLAC Genova, Liguria, Italy
@@ -21374,7 +21303,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1456
 2 PLAC Köping, Västmanland, Sweden
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1456
 2 PLAC Köping, Västmanland, Sweden
@@ -21386,6 +21314,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE FEB 1549
 2 PLAC Fläckebo, Västmanland, Sweden
 1 FAMS @F287@
+1 SOUR @S7@
 0 @I936@ INDI
 1 NAME Otto /Vogel/
 2 GIVN Otto
@@ -21394,7 +21323,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1484
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1484
 2 PLAC Bremen, Germany
@@ -21406,6 +21334,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 23 DEC 1564
 2 PLAC Achim, Lower Saxony, Germany
 1 FAMS @F288@
+1 SOUR @S7@
 0 @I937@ INDI
 1 NAME Catharina /Lührs/
 2 GIVN Catharina
@@ -21414,7 +21343,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1477
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 OCCU Seamstress
 1 DEAT
 2 DATE ABT 1568
@@ -21500,7 +21428,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1478
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1478
 2 PLAC Bremen, Germany
@@ -21509,6 +21436,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE ABT 1548
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMS @F290@
+1 SOUR @S7@
 0 @I943@ INDI
 1 NAME Dorothea /Wolff/
 2 GIVN Dorothea
@@ -21517,7 +21445,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1512
 2 PLAC Verden, Lower Saxony, Germany
-2 SOUR @S2@
 1 DEAT
 2 DATE JUN 1597
 2 PLAC Oldenburg, Lower Saxony, Germany
@@ -21525,6 +21452,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE JUN 1597
 2 PLAC Oldenburg, Lower Saxony, Germany
 1 FAMC @F290@
+1 SOUR @S2@
 0 @I944@ INDI
 1 NAME Lorenzo /Ferraro/
 2 GIVN Lorenzo
@@ -21533,7 +21461,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1466
 2 PLAC Savona, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1466
 2 PLAC Savona, Liguria, Italy
@@ -21542,6 +21469,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 1 JUN 1539
 2 PLAC Genova, Liguria, Italy
 1 FAMS @F291@
+1 SOUR @S7@
 0 @I945@ INDI
 1 NAME Elena /Costa/
 2 GIVN Elena
@@ -21587,7 +21515,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1476
 2 PLAC Bremen, Germany
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1476
 2 PLAC Bremen, Germany
@@ -21598,6 +21525,7 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 2 DATE 22 DEC 1556
 2 PLAC Verden, Lower Saxony, Germany
 1 FAMS @F292@
+1 SOUR @S7@
 0 @I948@ INDI
 1 NAME Battista /Galli/
 2 GIVN Battista
@@ -21606,12 +21534,12 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1502
 2 PLAC Rapallo, Liguria, Italy
-2 SOUR @S7@
 1 OCCU Mason
 1 DEAT
 2 DATE SEP 1592
 2 PLAC Chiavari, Liguria, Italy
 1 FAMS @F293@
+1 SOUR @S7@
 0 @I949@ INDI
 1 NAME Benedetta /Podestà/
 2 GIVN Benedetta
@@ -21620,7 +21548,6 @@ yyMkbFF[PY`@Qp@?La@z@O^Ff@Q\B
 1 BIRT
 2 DATE ABT 1501
 2 PLAC Genova, Liguria, Italy
-2 SOUR @S7@
 1 CHR
 2 DATE ABT 1501
 2 PLAC Genova, Liguria, Italy
@@ -24249,6 +24176,7 @@ function parseEvent(k, ctx){
     value: val === 'Y' ? '' : (isPtr(val) ? '' : val) || ((k.tag !== 'EVEN' && k.tag !== 'FACT') ? type : ''),
     date: parseDate(sub(k, 'DATE')), place, cause: sub(k, 'CAUS'), note: notes.join('\n'),
     sources: citations(k, ctx, docs), docs,
+    weak: (l => l.length > 0 && l.every(c => /^[01]$/.test(sub(c, 'QUAY').trim())))((k.kids || []).filter(c => c.tag === 'SOUR')), // every source is marked as unreliable or questionable
   };
 }
 function buildPerson(r, ctx){
@@ -24279,12 +24207,13 @@ function buildPerson(r, ctx){
   return p;
 }
 function buildFamily(r, ctx){
-  const f = {id: r.xref, husb: null, wife: null, children: [], events: [], notes: [], divorced: false};
+  const f = {id: r.xref, husb: null, wife: null, children: [], events: [], notes: [], sources: [], divorced: false};
   for (const k of r.kids || []){
     if (k.tag === 'HUSB' && isPtr(k.value)) f.husb = k.value.trim();
     else if (k.tag === 'WIFE' && isPtr(k.value)) f.wife = k.value.trim();
     else if (k.tag === 'CHIL' && isPtr(k.value)){ const c = k.value.trim(); if (!f.children.includes(c)) f.children.push(c); }
     else if (k.tag === 'NOTE' || k.tag === 'SNOTE'){ const t = noteText(k, ctx); if (t) f.notes.push(t); }
+    else if (k.tag === 'SOUR') f.sources.push(...citations({kids: [k]}, ctx));
     else if (EV[k.tag]) f.events.push(parseEvent(k, ctx));
   }
   f.marriage = f.events.find(e => e.tag === 'MARR') || null;
@@ -24633,7 +24562,7 @@ const cam = {x: 0, y: 0, k: 1, ax: 1}; // ax: how much wider than high the Light
 let camRaf = 0, camDirty = 0, camTo = null;
 const MOVE = 240; // no camera move takes longer than this
 // the pedigree keeps its columns readable while the rows shrink, so x and y scale differently there
-const shaped = (v = prefs.view) => v === 'leaf' || v === 'sky' || v === 'rings'; // the tree in another shape, see SHAPES
+const shaped = (v = prefs.view) => v === 'leaf' || v === 'sky' || v === 'rings' || v === 'river'; // the tree in another shape, see SHAPES
 const onFan = (v = prefs.view) => v === 'fan' || shaped(v); // all draw on fanLayer, with the same steppers
 const kxOf = k => prefs.view === 'ped' ? clamp(k, .5, 1.3) : prefs.view === 'film' ? k * cam.ax : k;
 const kMin = () => prefs.view === 'ped' && lastBounds ? Math.min(.03, 500 / lastBounds.y2) : prefs.view === 'tree' && lastBounds ? Math.min(.03, 500 / (lastBounds.x2 - lastBounds.x1)) : .03;
@@ -24687,6 +24616,10 @@ function fitBounds(b, maxK = 1.1){
     return {x: full < w - 40 ? (w - full) / 2 : 20, y: PED.head + 8 + Math.max(0, (h - PED.head - 80 - bh * k) / 2), k};
   }
   if (prefs.view === 'film') return fitFilm();
+  if (prefs.view === 'river'){ // its legend is always there: the chart lies beside it, on a narrow screen between it and the bar
+    const box = $('#legend').parentElement, side = w > 720, l = side ? box.offsetLeft + box.offsetWidth : 0, t = side ? 0 : box.offsetTop + box.offsetHeight, end = side ? h - 100 : $('#genFan').offsetTop, k = clamp(Math.min((w - l - 30) / bw, (end - t - 20) / bh, maxK), kMin(), 2.5), c = camFor((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, k);
+    return {...c, x: c.x + l / 2, y: c.y + (t + end - h) / 2};
+  }
   const k = clamp(Math.min((w - 70) / bw, (h - 140) / bh, maxK), kMin(), 2.5);
   return camFor((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2 + 20 / k, k);
 }
@@ -24782,7 +24715,7 @@ stage.addEventListener('pointermove', e => {
   stage.style.cursor = hit ? 'pointer' : '';
   if ((prefs.view === 'ped' || shaped()) && hoverSlot !== hit){ hoverSlot = hit; applyCam(); }
   if (!hit){ if (!e.target.closest('.rail,.genhead')) hideTip(); return; }
-  showTip(e, personTip(P(hit.pid), String(hit.n)[0] === 'd' ? descTip(hit.pid) : hit.n > 1 ? relation(hit.n) : ''));
+  showTip(e, personTip(P(hit.pid), String(hit.n)[0] === 'd' ? descTip(hit.pid) : hit.n > 1 ? relation(hit.n) : '') + (prefs.view === 'river' && hasParents(P(hit.pid)) ? `<span>Parents: ${LINK_NAMES[linkGrade(P(hit.pid))].toLowerCase()}</span>` : ''));
 });
 stage.addEventListener('pointerleave', () => { stage.style.cursor = ''; hideTip(); if (hoverSlot){ hoverSlot = null; applyCam(); } });
 const personTip = (p, rel) => `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${rel ? `<span>${esc(rel)}</span>` : ''}${(b => b ? `<span>${esc(b.how)}</span>` : '')(bestPlace(p))}`;
@@ -25706,7 +25639,7 @@ function linkNow(){
 function readLink(h){ // the other way round; null if it means nothing in this file
   const id = t => state.untok.get(t), page = (k, more) => ({page: {k, ...more}}); let m;
   if (id(h)) return {focus: id(h)}; // links from before there were views in them
-  if ((m = /^(tree|leaf|sky|rings|fan|time|ped|film)-(.+?)(?:-from-(.+?))?(?:-y(\d{1,4}))?$/.exec(h)) && id(m[2])) return {view: m[1], focus: id(m[2]), root: id(m[3]) || id(m[2]), year: m[4] ? +m[4] : null};
+  if ((m = /^(tree|leaf|sky|rings|river|fan|time|ped|film)-(.+?)(?:-from-(.+?))?(?:-y(\d{1,4}))?$/.exec(h)) && id(m[2])) return {view: m[1], focus: id(m[2]), root: id(m[3]) || id(m[2]), year: m[4] ? +m[4] : null};
   if ((m = /^(person|chain|book|poster)-(.+)$/.exec(h)) && id(m[2])) return {...page(m[1], {id: id(m[2])}), ...m[1] === 'person' ? {focus: id(m[2])} : {}};
   if ((m = /^dna-(all|y|mt|x)-(.+)$/.exec(h)) && id(m[2])) return page('dna', {id: id(m[2]), tab: m[1]});
   if ((m = /^day-(\d{5,8})-(.+)$/.exec(h)) && id(m[2]) && lifeRange(P(id(m[2])))) return page('day', {id: id(m[2]), key: +m[1]});
@@ -25864,7 +25797,7 @@ $('#crumbs').addEventListener('click', e => { const b = e.target.closest('[data-
 $('#crumbs').addEventListener('wheel', e => { e.preventDefault(); $('#crumbs').scrollLeft += e.deltaY || e.deltaX; }, {passive: false});
 
 /* ---------- navigation ---------- */
-const VIEW_NAMES = {tree: 'tree', leaf: 'botanical tree', sky: 'night sky', rings: 'tree rings', fan: 'fan chart', time: 'timeline', ped: 'pedigree', film: 'lights'};
+const VIEW_NAMES = {tree: 'tree', leaf: 'botanical tree', sky: 'night sky', rings: 'tree rings', river: 'river', fan: 'fan chart', time: 'timeline', ped: 'pedigree', film: 'lights'};
 function buildTokens(){
   state.tok.clear(); state.untok.clear();
   for (const id of D.people.keys()){
@@ -26931,20 +26864,20 @@ function renderLegend(pids){
   legendPids = pids;
   const L = lens(), box = $('#legend');
   const pb = $('#placesBtn'), on = placesOn(); pb.hidden = prefs.view !== 'tree' && prefs.view !== 'fan'; pb.setAttribute('aria-pressed', on);
-  if (!L.keyOf && !on){ box.hidden = true; return; }
+  const river = prefs.view === 'river'; if (!L.keyOf && !on && !river){ box.hidden = true; return; }
   const list = (legend, keyOf) => { const counts = new Map();
   for (const id of pids){ const k = keyOf(P(id)); counts.set(k, (counts.get(k) || 0) + 1); }
   return legend.filter(l => counts.get(l.key)).map(l =>
-    `<button class="lg${state.hl && state.hl.lk === l.key ? ' on' : ''}" data-lk="${esc(l.key)}" title="${esc(l.title ? l.title + ': highlight these people' : 'Highlight these people')}"><i${l.color ? ` style="background:${l.color}"` : ' class="none"'}></i><span>${esc(l.label)}</span><b>${counts.get(l.key)}</b></button>`).join(''); };
-  box.innerHTML = (L.keyOf ? list(L.legend, L.keyOf) : '') + (on ? `<h4>Places</h4>${list(placeLegend(), placeGroup)}<p>Paler, with ~: no birthplace recorded, taken from another event or a relative</p>` : '');
+    `<button class="lg${state.hl && state.hl.lk === l.key ? ' on' : ''}" data-lk="${esc(l.key)}" title="${esc(l.title ? l.title + ': highlight these people' : 'Highlight these people')}">${l.dash != null ? `<svg viewBox="0 0 26 12" aria-hidden="true"><path d="M2 6h22" stroke-dasharray="${l.dash}"/></svg>` : `<i${l.color ? ` style="background:${l.color}"` : ' class="none"'}></i>`}<span>${esc(l.label)}</span><b>${counts.get(l.key)}</b></button>`).join(''); };
+  box.innerHTML = (L.keyOf ? list(L.legend, L.keyOf) : '') + (river ? `${L.keyOf ? '' : `<h4>Where they come from</h4>${list(riverLegend(), riverKey)}`}<h4>Sources for the parents</h4>${list(linkLegend(), linkKey)}` : '') + (on ? `<h4>Places</h4>${list(placeLegend(), placeGroup)}<p>Paler, with ~: no birthplace recorded, taken from another event or a relative</p>` : '');
   box.hidden = false;
 }
 $('#legend').addEventListener('click', e => {
   const b = e.target.closest('.lg'); if (!b) return;
   const lk = b.dataset.lk, L = lens();
   if (state.hl && state.hl.lk === lk){ clearHL(); return; }
-  const pl = lk.startsWith('pl:'), item = (pl ? placeLegend() : L.legend).find(l => l.key === lk), keyOf = pl ? placeGroup : L.keyOf;
-  state.hl = {pids: new Set(legendPids.filter(id => keyOf(P(id)) === lk)), pairs: null, lk, label: `${pl ? 'Place' : LENS_NAMES[L.id]}: ${item ? item.label : ''}`};
+  const [name, legend, keyOf] = lk.startsWith('pl:') ? ['Place', placeLegend(), placeGroup] : lk.startsWith('rv:') ? ['Region', riverLegend(), riverKey] : lk.startsWith('ln:') ? ['Parents', linkLegend(), linkKey] : [LENS_NAMES[L.id], L.legend, L.keyOf], item = legend.find(l => l.key === lk);
+  state.hl = {pids: new Set(legendPids.filter(id => keyOf(P(id)) === lk)), pairs: null, lk, label: `${name}: ${item ? item.label : ''}`};
   applyHL();
 });
 $('#lensSel').addEventListener('change', e => {
@@ -27651,7 +27584,7 @@ function exportSVG(){
   const root = P(state.root), L = lens();
   const title = onFan() && fanDownDepth() ? `${root.name}’s ${fanDepth() && hasParents(root) ? 'ancestors and ' : ''}descendants` : onFan() || prefs.view === 'ped' ? `${root.name}’s ancestors` : prefs.view === 'time' ? `Lives in ${root.name}’s family` : `${root.name}’s family tree`;
   const sub = [`${state.fileName}`, L.keyOf ? `coloured by ${LENS_NAMES[L.id].toLowerCase()}` : '', state.tt && prefs.view !== 'time' && prefs.view !== 'film' ? `as of ${state.tt.year}` : '', state.hl ? state.hl.label : '', `made with Kindred, ${new Date().toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'})}`].filter(Boolean).join(' · ');
-  const vars = EXPORT_VARS.map(v => `${v}:${lights && FILM_VARS[v] || prefs.view === 'sky' && SKY_VARS[v] || rc(`var(${v})`)}`).join(';');
+  const vars = EXPORT_VARS.map(v => `${v}:${lights && FILM_VARS[v] || prefs.view === 'sky' && SKY_VARS[v] || prefs.view === 'river' && RIVER_VARS[v] || rc(`var(${v})`)}`).join(';');
   const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n') + `\n:root{${vars}}`;
   const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${w} ${h}" width="${w}" height="${h}">` +
     `<style><![CDATA[${css.replace(/]]>/g, ']] >')}]]></style>` +
@@ -28189,7 +28122,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', leaf: 'leaves roots branches', sky: 'stars constellations nightsky', rings: 'wood years', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', leaf: 'leaves roots branches', sky: 'stars constellations nightsky', rings: 'wood years', river: 'flow regions sources documented sourced', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -30143,8 +30076,8 @@ function hitLeaf(px, py){
 function renderLeaf(opts){
   const G = fanDepth(), Gd = fanDownDepth(); leafNow = shapePlan(prefs.view, state.root, G, Gd); fanPids = leafNow.pids; fanSpots = []; marksAt = null; hoverSlot = null; $('#spanSeg').hidden = false;
   let marks = ''; if (prefs.fanGrid && leafNow.pu){ for (let g = 1; g <= leafNow.depth; g++) marks += genMark(...leafNow.pu(leafNow.tag, g), g); for (let g = 1; g <= leafNow.dd; g++) marks += genMark(...leafNow.pd(leafNow.tagD ?? leafNow.tag, g), -g); } fanLayer.innerHTML = marks;
-  lastBounds = leafNow.bounds; if (opts.initial || opts.refit || opts.reroot || opts.fit) animateCam(fitBounds(lastBounds, 1.2), opts.initial ? 0 : MOVE);
-  renderLegend([...fanPids]); markLeaf(); applyHL(); applyTT();
+  lastBounds = leafNow.bounds; renderLegend([...fanPids]); if (opts.initial || opts.refit || opts.reroot || opts.fit) animateCam(fitBounds(lastBounds, 1.2), opts.initial ? 0 : MOVE);
+  markLeaf(); applyHL(); applyTT();
 }
 function markLeaf(n){ const pl = leafNow; if (!pl) return; const first = id => pl.items.find(i => i.pid === id); leafSel = n && pl.of.get(String(n)) || (state.focus === state.root ? state.home !== state.root && first(state.home) : first(state.focus)) || null; applyCam(); }
 // the same as SVG, for exports
@@ -30255,8 +30188,116 @@ function stemSVG(){
     `<g fill="none" style="stroke:${RING.bark}"><g stroke-width=".5" opacity=".32">${pl.grain.map(([r, a, b]) => `<path d="${ringArc(a, b, r)}"/>`).join('')}</g><g stroke-width=".8" opacity=".6" stroke-dasharray="4 4">${pl.years.map(([, r, , a, b]) => `<path d="${ringArc(a, b, r)}"/>`).join('')}</g></g>${names.join('')}` +
     pl.years.map(([y, r, at]) => `<g transform="translate(${onRing(at, r).map(f1).join(' ')})"><rect x="-18" y="-8" width="36" height="16" rx="8" style="fill:${RING.heart};stroke:${RING.bark};stroke-width:.7"/><text text-anchor="middle" y="4" style="font:600 11px var(--sans);fill:${RING.ink}">${y}</text></g>`).join('') + disc(pl.r0, RING.heart, `;stroke:${RING.bark};stroke-width:1.2`) + `<g text-anchor="middle" style="fill:${RING.ink}"><text y="2" style="font:600 ${f1(pl.fs)}px var(--serif)">${esc(pl.nm)}</text><text y="19" style="font:400 12px var(--sans)">${esc(pl.life)}</text></g>`;
 }
+/* River: everyone once, a row for every generation at the years it was born, the past above. Lines that share ancestors run together there.
+   Colours are the regions people come from, the father's line is the bright thread, and a line is broken where sources for that parent are missing (linkGrade). Dark in both themes, like the sky. */
+const RIVER = {bg: '#0b1218', ink: '#f1ead9', soft: '#a6b3bd', line: '#5f6b66', other: '#97a3b3', pat: '#fff4d2', sel: '#7dffc4', tones: ['#efcb72', '#e5805a', '#74b6e6', '#9ac78c', '#c39ae4', '#ea9dbb']}, RIVER_VARS = {'--bg': RIVER.bg, '--ink': RIVER.ink, '--muted': RIVER.soft, '--card': '#16212a', '--cardline': '#33434f', '--line': RIVER.line};
+/* How well the step from a person to the parents is sourced. 2: a source or a scan for the birth or christening; 1: only for something else about the person or the parents' family, or a birth source the file itself calls doubtful; 0: nothing.
+   This says what the file cites, not what is true. */
+const LINK_NAMES = ['No source yet', 'Partly sourced', 'Well sourced'], LINK_DASH = [[1, 5], [8, 6], []];
+function linkGrade(p){
+  const m = memo('linkGrade', () => new Map()); if (m.has(p.id)) return m.get(p.id); const cited = e => e.sources.length || e.docs.length, f = parentFamily(p);
+  const g = p.events.some(e => ['BIRT', 'CHR', 'BAPM'].includes(e.tag) && cited(e) && !e.weak) ? 2 : p.sources.length || p.docs.length || p.events.some(cited) || f && (f.sources.length || f.events.some(e => e.sources.length)) ? 1 : 0; m.set(p.id, g); return g;
+}
+const linkKey = p => hasParents(p) ? 'ln:' + linkGrade(p) : '', linkLegend = () => [2, 1, 0].map(g => ({key: 'ln:' + g, label: LINK_NAMES[g], title: ['No source for this person or the parents’ marriage', 'A source for something else, but none, or a doubtful one, for the birth or christening', 'A source or a scan for the birth or christening'][g], dash: LINK_DASH[g].join(' ')}));
+/* At most six regions for everyone around one person, whatever is shown at the moment, so that colours stay. Countries first; where one holds nearly the whole family, its own regions or towns instead */
+const riverRegions = root => memo('regions:' + root, () => {
+  const ids = [...new Set([root, ...ancestorsDist(root).keys(), ...descDist(root).keys()])], at = new Map(ids.map(id => { const b = bestPlace(P(id)); return [id, b ? placeParts(b.key).reverse() : []]; })), known = ids.filter(id => at.get(id).length), least = Math.max(2, known.length * .06);
+  const by = (l, d) => { const m = new Map(); for (const id of l){ const k = at.get(id)[d] || ''; (m.get(k) || m.set(k, []).get(k)).push(id); } return m; };
+  let gs = [...by(known, 0)].map(([name, l]) => ({name, l, d: 1}));
+  const split = g => { const rest = []; let l = g.l; for (let d = g.d; d < 6; d++){ const m = by(l, d), big = [...m].filter(([k, x]) => k && x.length >= least); if (!big.length) return null; for (const [k, x] of m) if (!k || x.length < least) rest.push(...x); if (big.length > 1) return [...big.map(([name, x]) => ({name, l: x, d: d + 1})), ...rest.length ? [{name: g.name, l: rest, d: 9}] : []]; l = big[0][1]; } return null; };
+  for (;;){ const size = l => l.filter(g => g.l.length >= least).length, g = gs.filter(g => g.d < 6 && !g.whole && g.l.length > known.length * .7).sort((a, b) => b.l.length - a.l.length)[0]; if (!g) break; const parts = split(g), next = parts && [...gs.filter(x => x !== g), ...parts]; if (next && size(next) <= RIVER.tones.length) gs = next; else g.whole = true; }
+  gs.sort((a, b) => b.l.length - a.l.length); const of = new Map(), list = gs.slice(0, RIVER.tones.length).filter(g => g.l.length > 1).map((g, i) => ({key: 'rv:' + i, label: g.name, color: RIVER.tones[i], ids: g.l})); for (const r of list) for (const id of r.ids) of.set(id, r);
+  const pat = new Set(); for (let p = P(root); p && !pat.has(p.id); p = fatherOf(p)) pat.add(p.id); if (pat.size < 2) pat.clear();
+  return {list, of, pat};
+});
+const riverKey = p => { const r = riverRegions(state.root); return r.pat.has(p.id) ? 'rv:pat' : r.of.get(p.id)?.key || 'rv:other'; };
+const riverLegend = () => [{key: 'rv:pat', label: 'Father’s line', color: RIVER.pat}, ...riverRegions(state.root).list, {key: 'rv:other', label: 'Elsewhere or unknown', color: RIVER.other}];
+// places in a row, each as near as possible to where it wants to be, never closer than gap
+function spread(want, gap){ const b = []; want.forEach((w, i) => { let c = {s: w - i * gap, n: 1}; while (b.length && b.at(-1).s / b.at(-1).n > c.s / c.n){ const p = b.pop(); c = {s: c.s + p.s, n: c.n + p.n}; } b.push(c); }); const out = []; for (const c of b) for (let i = 0; i < c.n; i++) out.push(c.s / c.n + out.length * gap); return out; }
+function riverPlan(root, G, Gd){
+  const h = bothHalves(root, G, Gd), me = P(root), reg = riverRegions(root), top = {pid: root, p: [0, 0], x: 0, r: 8}, items = [], of = new Map(), avg = l => l.reduce((a, b) => a + b, 0) / l.length, now = new Date().getFullYear();
+  const half = (slots, below) => {
+    const by = new Map(), rows = [];
+    for (const s of slots){ if (s.pid === root) continue; const k = below ? s.up : s.kid; let o = by.get(s.pid); if (!o){ by.set(s.pid, o = {pid: s.pid, n: s.n, g: s.g, at: s.at, s, below, up: k.g ? k.n : 1, kids: [], next: [], x: 0}); items.push(o); } of.set(String(s.n), o); o.g = Math.max(o.g, s.g); const c = k.pid === root ? top : by.get(k.pid); if (c && c !== o && !o.kids.includes(c)){ o.kids.push(c); if (c !== top) c.next.push(o); } }
+    // always a row beyond everyone they lead to, also where the chart ends in the middle of lines that meet; the limit is for files in which somebody is their own ancestor
+    const most = (below ? Gd : G) + 8; for (let i = 0, on = true; on && i < 40; i++){ on = false; for (const o of by.values()) for (const k of o.kids) if (k !== top && k.g >= o.g && k.g < most){ o.g = k.g + 1; on = true; } }
+    for (const o of by.values()) (rows[o.g] ??= []).push(o);
+    for (let g = 1; g < rows.length; g++){ const r = rows[g] ??= []; r.sort((a, b) => a.at - b.at || a.n - b.n); r.gap = clamp(1500 / Math.max(1, r.length), 36, 112); r.set = f => { const at = spread(r.map(f), r.gap); r.forEach((o, i) => { o.x = at[i]; o.room = r.gap; }); }; }
+    const first = o => o.kids[0]?.x ?? 0, side = o => below ? 0 : (P(o.pid).sex === 'F' ? 1 : -1) * o.room / 2;
+    for (let i = 0; i < 9; i++){ for (let g = 1; g < rows.length; g++) rows[g].set(o => i && o.next.length ? (first(o) + avg(o.next.map(x => x.x))) / 2 : first(o) + (o.room ? side(o) : 0)); for (let g = rows.length - 2; g > 0; g--) rows[g].set(o => o.next.length ? (avg(o.next.map(x => x.x)) * 2 + first(o)) / 3 : first(o)); }
+    if (rows[1]?.length){ const c = avg(rows[1].map(o => o.x)); for (const o of by.values()) o.x -= c; } return rows;
+  };
+  const up = half(h.up, false), down = half(h.down, true), depth = Math.max(0, up.length - 1), dd = Math.max(0, down.length - 1), xs = [0, ...items.map(o => o.x)], X1 = Math.min(...xs) - 60, X2 = Math.max(...xs) + 60, W = X2 - X1;
+  // a row lies at the middle year of its people; the distance between rows follows the years between them
+  const mid = r => { const l = r.map(o => byYear(P(o.pid))).filter(Boolean).sort((a, b) => a - b); return l[l.length >> 1]; }, y0 = byYear(me) || (up[1] && mid(up[1]) ? mid(up[1]) + 30 : now - 40), step = clamp(W * .5 / Math.max(3, depth + dd), 125, 400), line = [[0, y0]];
+  const heights = (rows, dir) => { const ys = [0]; let y = 0, yr = y0; for (let g = 1; g < rows.length; g++){ let m = mid(rows[g]); if (!m || (m - yr) * dir < 8) m = yr + 28 * dir; y += dir * step * clamp(Math.abs(m - yr) / 30, .8, 1.5); yr = m; ys.push(y); line.push([y, yr]); for (const o of rows[g]) o.y = y; } return ys; };
+  const yu = heights(up, -1), yd = heights(down, 1); line.sort((a, b) => a[0] - b[0]);
+  const Y = yr => { for (let i = 1; i < line.length; i++) if (yr <= line[i][1]){ const [a, ya] = line[i - 1], [b, yb] = line[i]; return a + (b - a) * (yr - ya) / (yb - ya || 1); } }, a = line[0][1], z = line.at(-1)[1], by = z - a > 260 ? 100 : z - a > 60 ? 50 : 10, years = []; for (let yr = Math.ceil(a / by) * by; yr <= z && line.length > 1; yr += by) years.push([yr, Y(yr)]);
+  for (const o of items){
+    const p = P(o.pid), end = !o.next.length, dir = end === !o.below ? -1 : 1, nm = [firstName(p), surnameOf(p)].filter(Boolean), yr = lifespan(p); o.p = [o.x, o.y]; o.r = clamp(6 - o.g * .22, 3.4, 6); o.wd = clamp(3 - o.g * .13, 1.3, 2.9); o.pat = !o.below && reg.pat.has(o.pid); if (o.pat) o.wd *= 1.7;
+    const l = nm.length ? nm : [p.name], wide = Math.max(1, ...l.map(t => textW(t, '600 10px Figtree') / 10), textW(yr, '400 10px Figtree') * .082); o.fs = clamp((o.room - 3) / wide, 4.5, 12); o.t = [...l.map(t => [fitText(t, `600 ${o.fs}px ${FF}`, o.room), o.fs, 600]), ...yr ? [[yr, o.fs * .82, 400]] : []];
+    o.ty = dir < 0 ? -o.r - 5 - (o.t.length - 1) * o.fs * 1.12 : o.r + 3 + o.fs; o.tb = [o.ty - o.fs, o.ty + (o.t.length - 1) * o.fs * 1.12 + 2];
+    o.more = end && (o.below ? hasChildren(p) : hasParents(p)); o.tone = o.pat ? RIVER.pat : reg.of.get(o.pid)?.color || RIVER.other;
+  }
+  for (const o of items){
+    o.w = o.kids.map(k => { const [x1, y1] = k.p, [x2, y2] = o.p, m = (y1 + y2) / 2, mid = Array.from({length: 13}, (_, i) => { const t = i / 12, u = 1 - t; return [u * u * u * x1 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x2, u * u * u * y1 + 3 * u * u * t * m + 3 * u * t * t * m + t * t * t * y2]; }); return {k, d: `M${f1(x1)} ${f1(y1)}C${f1(x1)} ${f1(m)} ${f1(x2)} ${f1(m)} ${f1(x2)} ${f1(y2)}`, mid, grade: linkGrade(P(o.below ? o.pid : k.pid)), pat: o.pat && reg.pat.has(k.pid)}; });
+    const ax = [o.x - o.room / 2, o.x + o.room / 2, ...o.kids.map(k => k.p[0])], ay = [o.y + Math.min(-14, o.tb[0]), o.y + Math.max(14, o.tb[1]), ...o.kids.map(k => k.p[1])]; o.x1 = Math.min(...ax) - 6; o.x2 = Math.max(...ax) + 6; o.y1 = Math.min(...ay) - 6; o.y2 = Math.max(...ay) + 6;
+  }
+  const Y1 = Math.min(-60, yu.at(-1) - 70), Y2 = Math.max(70, yd.at(-1) + 70), big = clamp(W / 62, 17, 84), names = riverNames(reg.list, items, [X1, Y1, X2, Y2], big);
+  const find = (x, y) => { const pad = 5 / cam.k; let best = null, bd = Infinity; for (const o of items){ if (x < o.x1 - pad || x > o.x2 + pad || y < o.y1 - pad || y > o.y2 + pad) continue; const dx = x - o.x, dy = y - o.y, r = Math.hypot(dx, dy); let d = r < o.r + pad ? r : Math.abs(dx) < o.room / 2 && dy > o.tb[0] && dy < o.tb[1] ? 100 + r : Infinity; if (d === Infinity) for (const {mid} of o.w) for (let i = 1; i < mid.length; i++){ const [ax, ay] = mid[i - 1], lx = mid[i][0] - ax, ly = mid[i][1] - ay, f = clamp(((x - ax) * lx + (y - ay) * ly) / (lx * lx + ly * ly || 1), 0, 1), q = Math.hypot(x - ax - lx * f, y - ay - ly * f); if (q < pad) d = Math.min(d, 1000 + q); } if (d < bd){ bd = d; best = o; } } return best; };
+  const blobs = reg.list.map(r => { const l = items.filter(o => reg.of.get(o.pid) === r); if (l.length < 3) return null; const x = avg(l.map(o => o.x)), y = avg(l.map(o => o.y)), sd = (f, m) => Math.sqrt(avg(l.map(o => (f(o) - m) ** 2))); return [x, y, sd(o => o.x, x) * 2.2 + 160, sd(o => o.y, y) * 2.2 + 160, r.color]; }).filter(Boolean);
+  const nm = fitText(me.name, '600 17px Fraunces, Georgia', 300), life = lifespan(me);
+  return {items, of, find, depth, dd, years, rows: [...yu.slice(1), ...yd.slice(1)], names, big, blobs, X1, X2, nm, life, tone: reg.pat.size ? RIVER.pat : reg.of.get(root)?.color || RIVER.other, pu: (t, g) => [X1 - 45, yu[g]], pd: (t, g) => [X1 - 45, yd[g]], tag: 0, onRoot: (x, y) => Math.hypot(x, y) < 16 || (Math.abs(x) < 70 && y > 0 && y < 46), pids: new Set([root, ...items.map(o => o.pid)]), bounds: {x1: X1 - 95, x2: X2 + 95, y1: Y1, y2: Y2}};
+}
+// the names of the regions stand in free water: the nearest place to their people that no line or name crosses. Without one the legend has to do
+function riverNames(list, items, [X1, Y1, X2, Y2], fs){
+  const c = Math.max(10, (X2 - X1) / 260), nx = Math.ceil((X2 - X1) / c), ny = Math.ceil((Y2 - Y1) / c), full = new Uint8Array(nx * ny), out = [], fill = (x1, y1, x2, y2) => { for (let j = Math.max(0, Math.floor((y1 - Y1) / c)); j <= Math.min(ny - 1, Math.floor((y2 - Y1) / c)); j++) for (let i = Math.max(0, Math.floor((x1 - X1) / c)); i <= Math.min(nx - 1, Math.floor((x2 - X1) / c)); i++) full[j * nx + i] = 1; };
+  fill(-90, -20, 90, 55); for (const o of items){ fill(o.x - o.room / 2, o.y + Math.min(-8, o.tb[0]), o.x + o.room / 2, o.y + Math.max(8, o.tb[1])); for (const {mid} of o.w) for (let i = 1; i < mid.length; i++){ const [ax, ay] = mid[i - 1], [bx, by] = mid[i], n = Math.ceil(Math.hypot(bx - ax, by - ay) / c * 1.5) + 1; for (let t = 0; t <= n; t++){ const x = ax + (bx - ax) * t / n, y = ay + (by - ay) * t / n; fill(x, y, x, y); } } }
+  const reg = riverRegions(state.root), here = new Map(list.map(r => [r, []])); for (const o of items) here.get(reg.of.get(o.pid))?.push(o);
+  const thin = l => { const s = Math.ceil(l.length / 50); return l.filter((_, i) => i % s === 0); }, near = (l, x, y, w, h) => { let d = Infinity; for (const o of l) d = Math.min(d, Math.hypot(Math.max(0, Math.abs(o.x - x) - w / 2), Math.max(0, Math.abs(o.y - y) - h / 2))); return d; }, need = Math.max(3, items.length * .02);
+  for (const r of list){
+    const mine = here.get(r); if (mine.length < need) continue; const own = thin(mine), others = thin(items.filter(o => reg.of.get(o.pid) !== r)), w = textW(r.label, `600 ${fs}px Fraunces`) + fs, hh = fs * 1.5, sum = new Uint32Array((nx + 1) * (ny + 1)); let best = null, bs = fs * 9; const cx = mine.reduce((a, o) => a + o.x, 0) / mine.length, cy = mine.reduce((a, o) => a + o.y, 0) / mine.length;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) sum[(j + 1) * (nx + 1) + i + 1] = full[j * nx + i] + sum[j * (nx + 1) + i + 1] + sum[(j + 1) * (nx + 1) + i] - sum[j * (nx + 1) + i];
+    const cw = Math.ceil(w / c), ch = Math.ceil(hh / c), S = (i, j) => sum[j * (nx + 1) + i];
+    for (let j = 0; j + ch <= ny; j += 2) for (let i = 0; i + cw <= nx; i += 3){ if (S(i + cw, j + ch) - S(i, j + ch) - S(i + cw, j) + S(i, j)) continue; const x = X1 + (i + cw / 2) * c, y = Y1 + (j + ch / 2) * c, d = near(own, x, y, w, hh), s = d + Math.hypot(x - cx, y - cy) * .12; if (s >= bs || near(others, x, y, w, hh) < d) continue; bs = s; best = [x, y]; }
+    if (best){ out.push({t: r.label, x: best[0], y: best[1], color: r.color, r}); fill(best[0] - w / 2, best[1] - hh / 2, best[0] + w / 2, best[1] + hh / 2); }
+  }
+  return out;
+}
+const riverFill = it => { const L = lens(); return L.keyOf ? L.color(P(it.pid)) || '#7b879e' : it.tone; };
+// everybody on the way down to the person in the middle: every way there, not only the shortest
+const riverWays = it => { const all = new Set(it ? [it] : []); for (const o of all) for (const k of o.kids || []) if (k.kids) all.add(k); return all; };
+const riverText = (c, o, a, ink, z) => { if (o.fs * z < 4) return; c.textAlign = 'center'; c.lineJoin = 'round'; c.globalAlpha = a; o.t.forEach(([t, fs, w], i) => { const y = o.y + o.ty + i * o.fs * 1.12; c.font = `${w} ${fs}px ${FF}`; c.strokeStyle = RIVER.bg; c.lineWidth = fs * .35; c.strokeText(t, o.x, y); c.fillStyle = w === 600 ? ink : RIVER.soft; c.fillText(t, o.x, y); }); };
+const riverMe = (c, pl) => { c.textAlign = 'center'; c.lineJoin = 'round'; c.strokeStyle = RIVER.bg; c.lineWidth = 5; for (const [t, y, f, col] of [[pl.nm, 30, '600 17px Fraunces, Georgia, serif', RIVER.ink], [pl.life, 45, `500 12px ${FF}`, RIVER.soft]]) if (t){ c.font = f; c.strokeText(t, 0, y); c.fillStyle = col; c.fillText(t, 0, y); } };
+function riverPaint(c, pl, z, box){
+  const seen = pl.items.filter(o => o.x2 > box[0] && o.x1 < box[2] && o.y2 > box[1] && o.y1 < box[3]), plain = !lens().keyOf, quiet = state.hl ? .4 : 1, dash = Math.max(1, .6 / z), across = y => { c.beginPath(); c.moveTo(pl.X1, y); c.lineTo(pl.X2, y); c.stroke(); };
+  if (plain) for (const [x, y, rx, ry, col] of pl.blobs){ c.globalAlpha = .1 * quiet; c.drawImage(leafGlow(col), x - rx, y - ry, 2 * rx, 2 * ry); }
+  c.strokeStyle = RIVER.line; c.lineWidth = 1 / z; c.globalAlpha = .5; for (const [, y] of pl.years) across(y); if (prefs.fanGrid){ c.strokeStyle = RIVER.soft; c.globalAlpha = .22; c.lineWidth = Math.max(16, 1 / z); for (const y of pl.rows) across(y); }
+  c.lineCap = 'round'; for (const o of seen) for (const w of o.w){ c.globalAlpha = nodeAlpha(o.pid) * (w.pat ? 1 : .72); c.strokeStyle = rc(riverFill(o)); c.lineWidth = Math.max(w.pat ? o.wd : o.pat ? o.wd / 1.7 : o.wd, (w.pat ? 1.6 : .8) / z); c.setLineDash(LINK_DASH[w.grade].map(v => v * dash)); c.stroke(w.path ??= new Path2D(w.d)); } c.setLineDash([]);
+  for (const o of seen){ const a = nodeAlpha(o.pid), col = rc(riverFill(o)), r = Math.max(o.r, 1.4 / z); if (o.r * z > 1.2){ c.globalAlpha = a * .45; c.drawImage(leafGlow(col), o.x - r * 3, o.y - r * 3, r * 6, r * 6); } c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.arc(o.x, o.y, r, 0, 7); c.fill(); if (o.more){ c.globalAlpha = a * .8; c.strokeStyle = RIVER.soft; c.lineWidth = .9; c.beginPath(); c.arc(o.x, o.y, r + 3, 0, 7); c.stroke(); } }
+  c.textBaseline = 'alphabetic'; for (const o of seen) riverText(c, o, nodeAlpha(o.pid), RIVER.ink, z);
+  if (plain){ c.textAlign = 'center'; c.font = `600 ${pl.big}px Fraunces, Georgia, serif`; for (const n of pl.names){ c.globalAlpha = .95 * quiet; c.fillStyle = n.color; c.fillText(n.t, n.x, n.y + pl.big * .33); } }
+  const a = state.hl && !state.hl.pids.has(pl.root) ? .4 : 1, tone = plain ? pl.tone : rc(riverFill({pid: pl.root})); c.globalAlpha = a * .7; c.drawImage(leafGlow(tone), -34, -34, 68, 68); c.globalAlpha = a; c.fillStyle = tone; c.beginPath(); c.arc(0, 0, Math.max(8, 2.5 / z), 0, 7); c.fill(); riverMe(c, pl); c.globalAlpha = 1;
+}
+function riverOver(pl, k){
+  const way = (all, a) => { ctx.globalAlpha = a; ctx.strokeStyle = RIVER.sel; for (const o of all) for (const w of o.w){ ctx.lineWidth = Math.max(o.wd * 1.3, 2.2 / k); ctx.setLineDash(LINK_DASH[w.grade].map(v => v * Math.max(1.4, .8 / k))); ctx.stroke(w.path ??= new Path2D(w.d)); } ctx.setLineDash([]); };
+  if (hoverSlot?.it && hoverSlot.it !== leafSel) way(riverWays(hoverSlot.it), .5); if (leafSel) way(riverWays(leafSel), .95);
+  for (const it of new Set([hoverSlot?.it, leafSel])) for (const o of riverWays(it)) riverText(ctx, o, nodeAlpha(o.pid), RIVER.ink, k); ctx.globalAlpha = 1; riverMe(ctx, pl);
+  for (const o of new Set([hoverSlot?.it, leafSel])) if (o){ ctx.globalAlpha = 1; ctx.fillStyle = o === leafSel ? RIVER.sel : rc(riverFill(o)); ctx.strokeStyle = RIVER.bg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(o.x, o.y, Math.max(o.r * 1.35, 4.5 / k), 0, 7); ctx.stroke(); ctx.fill(); riverText(ctx, o, 1, o === leafSel ? RIVER.sel : '#fff', k); }
+  // the years stay at the right edge, also when that is out of sight
+  const x = Math.min(pl.X2 + 88, (stage.clientWidth - 14 - cam.x) / k); let last = -Infinity; ctx.globalAlpha = 1; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.font = `500 ${13 / k}px ${FF}`; for (const [yr, y] of pl.years){ if ((y - last) * k < 20) continue; last = y; ctx.strokeStyle = RIVER.bg; ctx.lineWidth = 5 / k; ctx.strokeText(`c. ${yr}`, x, y); ctx.fillStyle = '#cdbf9c'; ctx.fillText(`c. ${yr}`, x, y); }
+}
+function streamSVG(){
+  const pl = leafNow, on = riverWays(leafSel), plain = !lens().keyOf, dot = (x, y, r, f, o = 1) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" style="fill:${f}"${o < 1 ? ` opacity="${o}"` : ''}/>`, halo = `paint-order:stroke;stroke:${RIVER.bg};stroke-linejoin:round`, fy = clamp(pl.big * .5, 13, 34), across = ys => ys.map(y => `M${f1(pl.X1)} ${f1(y)}H${f1(pl.X2)}`).join('');
+  const path = (o, w) => `<path d="${w.d}" fill="none" style="stroke:${on.has(o) ? RIVER.sel : riverFill(o)};stroke-width:${f1(on.has(o) ? o.wd * 1.3 : w.pat || !o.pat ? o.wd : o.wd / 1.7)}" stroke-linecap="round"${w.grade < 2 ? ` stroke-dasharray="${LINK_DASH[w.grade].join(' ')}"` : ''} opacity="${(nodeAlpha(o.pid) * (w.pat || on.has(o) ? 1 : .72)).toFixed(2)}"/>`;
+  return (plain ? `<defs>${pl.blobs.map(([,,,, col], i) => `<radialGradient id="rv${i}"><stop offset="0" stop-color="${col}" stop-opacity=".1"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`).join('')}</defs>${pl.blobs.map(([x, y, rx, ry], i) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="url(#rv${i})"/>`).join('')}` : '') +
+    `<path d="${across(pl.years.map(y => y[1]))}" fill="none" style="stroke:${RIVER.line}" opacity=".5"/>${prefs.fanGrid ? `<path d="${across(pl.rows)}" fill="none" style="stroke:${RIVER.soft};stroke-width:16" opacity=".22"/>` : ''}` +
+    pl.items.map(o => o.w.map(w => path(o, w)).join('')).join('') + pl.items.map(o => { const f = o === leafSel ? RIVER.sel : riverFill(o); return `<g opacity="${nodeAlpha(o.pid)}">${dot(o.x, o.y, o.r * 2, f, .2)}${dot(o.x, o.y, o.r, f)}<g text-anchor="middle" style="${halo};stroke-width:${f1(o.fs * .35)}px">${o.t.map(([t, fs, w], i) => `<text x="${f1(o.x)}" y="${f1(o.y + o.ty + i * o.fs * 1.12)}" style="font:${w} 10px var(--sans);font-size:${f1(fs)}px;fill:${w === 600 ? o === leafSel ? RIVER.sel : RIVER.ink : RIVER.soft}">${esc(t)}</text>`).join('')}</g></g>`; }).join('') +
+    (plain ? pl.names.map(n => `<text x="${f1(n.x)}" y="${f1(n.y + pl.big * .33)}" text-anchor="middle" style="font:600 10px var(--serif);font-size:${f1(pl.big)}px;fill:${n.color}">${esc(n.t)}</text>`).join('') : '') + pl.years.map(([yr, y]) => `<text x="${f1(pl.X2 + 88)}" y="${f1(y + fy * .35)}" text-anchor="end" style="font:500 10px var(--sans);font-size:${f1(fy)}px;fill:#cdbf9c;${halo};stroke-width:5px">c. ${yr}</text>`).join('') +
+    dot(0, 0, 18, plain ? pl.tone : riverFill({pid: pl.root}), .25) + dot(0, 0, 8, plain ? pl.tone : riverFill({pid: pl.root})) + `<g text-anchor="middle" style="${halo};stroke-width:5px"><text y="30" style="font:600 17px var(--serif);fill:${RIVER.ink}">${esc(pl.nm)}</text><text y="45" style="font:500 12px var(--sans);fill:${RIVER.soft}">${esc(pl.life)}</text></g>`;
+}
 // plan: where everything is; paint: all of it but selection and pointer; over: those; svg: the same for exports
-const SHAPES = {leaf: {plan: leafPlan, paint: leafPaint, over: leafOver, svg: leafSVG}, sky: {plan: skyPlan, paint: skyPaint, over: skyOver, svg: skySVG}, rings: {plan: ringsPlan, paint: ringsPaint, over: ringsOver, svg: stemSVG}};
+const SHAPES = {leaf: {plan: leafPlan, paint: leafPaint, over: leafOver, svg: leafSVG}, sky: {plan: skyPlan, paint: skyPaint, over: skyOver, svg: skySVG}, rings: {plan: ringsPlan, paint: ringsPaint, over: ringsOver, svg: stemSVG}, river: {plan: riverPlan, paint: riverPaint, over: riverOver, svg: streamSVG}};
 
 /* =====================================================================
    Documents — scans of the records behind an event, opened one at a time

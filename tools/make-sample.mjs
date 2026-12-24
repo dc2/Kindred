@@ -453,7 +453,8 @@ for (const p of alive) {
   line(2, 'GIVN', p.given);
   line(2, 'SURN', p.surname);
   line(1, 'SEX', p.sex.toUpperCase());
-  evt(1, 'BIRT', p.birth);
+  // a year that is only roughly known has no birth record: most of them are cited for the person as a whole, some have no source yet
+  const rough = p.birth.src && p.birth.date?.q, i = alive.indexOf(p); evt(1, 'BIRT', rough ? { ...p.birth, src: null } : p.birth);
   const ev = p.events.slice();
   for (const e of ev.filter((e) => e.tag === 'CHR')) evt(1, e.tag, e);
   for (const e of ev.filter((e) => !['CHR', 'BURI'].includes(e.tag))) evt(1, e.tag, e);
@@ -463,6 +464,7 @@ for (const p of alive) {
   for (const f of p.fams) line(1, 'FAMS', f.id);
   for (const n of p.notes) longText(1, 'NOTE', n);
   if (p === maja || p === gm) line(1, 'SOUR', '@S6@');
+  if (rough && i % 4) line(1, 'SOUR', p.birth.src);
 }
 for (const f of fams) {
   line(0, `${f.id} FAM`);

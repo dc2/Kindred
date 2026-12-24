@@ -20,7 +20,7 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 
 | View | What it is good for |
 | --- | --- |
-| **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. Three switches turn it into the pictures of the posters, to explore like any other view: **Botanical** (ancestors as leaves, descendants as roots), **Night sky** (everyone a star, the longer the life the larger) and **Tree rings** (every piece ends in the year someone was born). |
+| **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. Four switches turn it into pictures to explore like any other view: **Botanical** (ancestors as leaves, descendants as roots), **Night sky** (everyone a star, the longer the life the larger), **Tree rings** (every piece ends in the year someone was born) and **River** (every line flows down through the years, coloured by region; dashed or dotted where the file cites no source for a birth). |
 | **Fan chart** | Up to 20 generations in rings: ancestors above, coloured by grandparent line, and descendants below. **Generations** puts numbered bands with their birth years behind it. |
 | **Timeline** | Everyone's life as a bar, so you can see who lived at the same time. |
 | **Pedigree** | One column per generation, for following long lines far back. |
@@ -33,6 +33,8 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 ![Night sky](docs/sky.png)
 
 ![Tree rings](docs/rings.png)
+
+![River](docs/river.png)
 
 **Look both ways.** Select anyone and press **Both ways** (`V`): they move to the middle, with all their ancestors on one side and all their descendants on the other, in the tree and in the fan chart. Start from your earliest ancestor to see everyone who came from them; the way down to you is outlined in the fan.
 
