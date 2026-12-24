@@ -52,7 +52,7 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Nothing stays hidden.** Every profile ends with “In the file”: each line recorded about the person, including those Kindred has no other use for. “The file” shows which program made it, what it contains and how complete it is.
 
-**A map of places.** See where everyone lived and how the family moved, for all years or one time, for everyone, your ancestors or a single life. It uses the coordinates in your file and knows countries and larger towns by name, so older files work too. Every place and every circle tells which branches of your tree its people belong to, and lights them up in the tree with a click; Point at a branch to see it alone: where it lived, and the way it came down to you from one birthplace to the next. **Branches** colours the whole map that way; click a name in its legend to keep that branch. Different spellings of a place with the same coordinates share one spot. The map is part of the page: your places are not sent to a map service, unless you click **Open in Google Maps** at a place, which opens that one place in a new tab.
+**A map of places.** See where everyone lived and how the family moved, for all years or one time, for everyone, your ancestors or a single life. It uses the coordinates in your file and knows countries and larger towns by name, so older files work too. Every place and every circle tells which branches of your tree its people belong to, and lights them up in the tree with a click; Point at a branch to see it alone: where it lived, and the way it came down to you from one birthplace to the next. **Branches** colours the whole map that way; click a name in its legend to keep that branch. Different spellings of a place with the same coordinates share one spot. The map is part of the page: your places are not sent to a map service, unless you click **Google Maps** at a place or beside the birthplace in the details panel, which opens that one place in a new tab.
 
 ![Map of places](docs/map.png)
 
@@ -127,7 +127,7 @@ Right-click anything (a person, a place, the chart, the map, a photo) for what y
 
 Your GEDCOM file is read inside the browser and is never uploaded. The last file you opened, your stars, notes and settings are kept in the browser's own storage, so Kindred can pick up where you left off. **Close file** in the menu removes the stored file. Of a linked picture folder only its location is remembered, never the pictures; they are only read, and nothing outside that folder can be opened.
 
-Kindred needs no connection: everything, including its fonts, is in the one file. The only exception is photos. If your GEDCOM file refers to photos by web address, the browser loads them from there. **Open in Google Maps** is an ordinary link: Google sees the coordinates or name of that place, and only when you click it.
+Kindred needs no connection: everything, including its fonts, is in the one file. The only exception is photos. If your GEDCOM file refers to photos by web address, the browser loads them from there. **Google Maps** is an ordinary link: Google sees the coordinates or name of that place, and only when you click it.
 
 ## Good to know
 

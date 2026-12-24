@@ -220,6 +220,7 @@ a.btn{color:inherit;text-decoration:none}
 .ph{padding:26px 58px 18px 22px;display:flex;gap:16px;align-items:center;background:linear-gradient(to bottom,color-mix(in oklab,var(--c) 9%,var(--card)),var(--card))}
 .ph h2{font:600 25px/1.12 var(--serif);margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
 .ph .sub{color:var(--muted);font-size:14px}
+.ph .born{font-size:14px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}.ph .born.none{color:var(--muted)}.ph .born a{color:var(--brand-ink);font-weight:600;font-size:13px;white-space:nowrap}
 .ph .aka{font-size:13px;color:var(--muted);font-style:italic}
 .pact{display:flex;gap:8px;padding:0 22px 6px;flex-wrap:wrap}
 .pact .btn{height:34px;padding:0 12px;font-size:13px;border-radius:8px}
@@ -25559,6 +25560,11 @@ function timeline(p){
       `${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}</div></li>`;
   }).join('');
 }
+function bornHTML(p){ // always there: the birthplace, else where the christening was, else that it is missing
+  const e = ['BIRT', 'CHR', 'BAPM'].map(t => p.events.find(e => e.tag === t && placeKey(e.place))).find(Boolean); if (!e) return '<div class="born none">Birthplace not recorded</div>';
+  const k = placeKey(e.place), g = gmapsURL(k), t = `${e.tag === 'BIRT' ? 'Born' : e.tag === 'CHR' ? 'Christened' : 'Baptised'} in ${e.place}`;
+  return `<div class="born"><button class="plc" data-place="${esc(k)}" title="Everyone in ${esc(shortPlace(e.place))}">${esc(t)}</button>${g ? ` <a href="${esc(g)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(shortPlace(e.place))} in Google Maps">Google Maps</a>` : ''}</div>`;
+}
 function renderPanel(){
   const p = P(state.focus); if (!p) return;
   const bd = p.birth?.date || p.birthAlt?.date, dd = p.death?.date || p.deathAlt?.date;
@@ -25566,7 +25572,7 @@ function renderPanel(){
   const sub = [lifespan(p), age ? `${age.approx ? 'about ' : ''}${age.y} years` : ''].filter(Boolean).join(' · ');
   const aka = p.names.slice(1).map(n => n.full + (n.type ? ` (${n.type.toLowerCase()})` : '')).concat(p.nick ? [`“${p.nick}”`] : []);
   const starred = quick.isStar(p.id);
-  let h = `<button class="btn icon star" data-star aria-pressed="${starred}" title="${starred ? 'Unstar' : 'Star'} (S)" aria-label="${starred ? 'Unstar' : 'Star'} ${esc(p.name)}">${STAR_IC}</button><div class="ph s-${p.sex}">${avatar(p, 'xl')}<div><h2>${esc(p.name)}</h2><div class="sub">${esc(sub)}</div>${aka.length ? `<div class="aka">also ${esc(aka.join(', '))}</div>` : ''}</div></div>`;
+  let h = `<button class="btn icon star" data-star aria-pressed="${starred}" title="${starred ? 'Unstar' : 'Star'} (S)" aria-label="${starred ? 'Unstar' : 'Star'} ${esc(p.name)}">${STAR_IC}</button><div class="ph s-${p.sex}">${avatar(p, 'xl')}<div><h2>${esc(p.name)}</h2><div class="sub">${esc(sub)}</div>${bornHTML(p)}${aka.length ? `<div class="aka">also ${esc(aka.join(', '))}</div>` : ''}</div></div>`;
   if (state.root && state.focus !== state.root){
     const k = kinship(state.focus, state.root);
     if (k) h += `<div class="kin"><b>${esc(k.text[0].toUpperCase() + k.text.slice(1))}${k.side ? ` <span class="side">${esc(k.side)}</span>` : ''}</b>` +
