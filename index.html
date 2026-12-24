@@ -29726,7 +29726,7 @@ function loadNotes(){
     let best = null; try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k.startsWith(NOTE_AT + state.fileName + ':') && /^\d+$/.test(k.slice((NOTE_AT + state.fileName + ':').length))){ const v = ls.get(k, []), at = Math.max(0, ...v.map(n => n.at)); if (v.length && (!best || at > best.at)) best = {v, at}; } } } catch (e) {}
     if (best){
       const by = new Map(); for (const p of D.people.values()){ const k = p.name + '|' + lifespan(p); by.set(k, by.has(k) ? null : p); }
-      l = best.v.map(n => { const same = n.id && P(n.id)?.name === n.name ? P(n.id) : by.get(n.name + '|' + n.life); return {...n, id: same ? same.id : null}; }).filter(n => !(n.id && P(n.id).notes.some(t => t.trim() === n.t))); // those already written into the file are done with
+      l = best.v.map(n => { const at = n.id && P(n.id)?.name === n.name ? P(n.id) : null, same = at && lifespan(at) === n.life ? at : by.get(n.name + '|' + n.life) || at; /* numbers may have moved on to a namesake */ return {...n, id: same ? same.id : null}; }).filter(n => !(n.id && P(n.id).notes.some(t => t.trim() === n.t))); // those already written into the file are done with
       book2.list = l; if (l.length) saveNotes();
     }
   }
