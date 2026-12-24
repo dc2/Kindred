@@ -1,0 +1,19 @@
+// Family crest: the same every time, one of a kind, blank where the file knows nothing.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`globalThis.bare = p => crestSVG(p).replace(/cr\\d+/g, '').replace(/aria-label="[^"]*"/, ''); openCrest(state.home)`); await sleep(200); await shot('1-dialog');
+  await check('no two people share a crest', `(l => new Set(l).size === l.length || [...D.people.values()].filter(p => l.filter(x => x === bare(p)).length > 1).slice(0, 6).map(p => [p.name, lifespan(p)]))([...D.people.values()].map(bare))`);
+  await check('the same crest every time', `bare(P(state.home)) === bare(P(state.home))`);
+  await check('siblings share the shield, not the seal', `(a => { const b = siblingsOf(a)[0], sh = p => crestParts(p).map(q => armsSVG(crName(q.p), q.x, q.y, q.w, q.h)).join(); return sh(a) === sh(b) && sealSVG(a, 0, 0, 15) !== sealSVG(b, 0, 0, 15); })(P(state.home))`);
+  await check('four grandparents make four quarters', `crestParts(P(state.home)).map(q => q.p.id).join() === [fatherOf, motherOf].flatMap(a => [fatherOf, motherOf].map(b => b(a(P(state.home))).id)).join()`);
+  await check('no grandparents, no parents, no name', `(l => l.every(p => !/NaN|undefined|null/.test(crestSVG(p) + crestMini(p))))([...D.people.values()].filter(p => !hasParents(p) || !crName(p)).slice(0, 200)) && !/NaN|undefined/.test(crestSVG({...P(state.home), surname: '', famc: []}))`);
+  await check('valid as a file', `!new DOMParser().parseFromString(crestSVG(P(state.home), 1000), 'image/svg+xml').querySelector('parsererror') && !crestSVG(P(state.home)).includes('var(')`);
+  await check('PNG', `(async () => { const r = await svgToPNG({text: crestSVG(P(state.home), 1000), w: 1000, h: 1180}, 2); return r.w === 2000 && r.blob.size > 20000 || [r.w, r.blob?.size]; })()`);
+  await check('the link leads back', `linkNow().startsWith('crest-') && readLink(linkNow()).dlg === 'crest\\n' + state.home`);
+  await ev(`document.querySelector('.crkin [data-crest]').click()`); await sleep(150); await check('on to the father', `state.dlg === 'crest\\n' + fatherOf(P(state.home)).id && dlg.open`);
+  await ev(`goBack()`); await sleep(300); await check('and back', `dlg.open && state.dlg === 'crest\\n' + state.home`);
+  await ev(`$('[data-crav]').click()`); await check('switches the avatars', `prefs.crests && !!document.querySelector('.card .av svg.cr')`); await ev(`dlg.close()`); await sleep(300); await shot('2-cards'); await check('inside the circle of the card', `[...document.querySelectorAll('.card .av')].every(a => { const o = a.getBoundingClientRect(), i = a.querySelector('svg.cr').getBoundingClientRect(); return i.left >= o.left - 1 && i.right <= o.right + 1 && i.top >= o.top - 1 && i.bottom <= o.bottom + 1; }) || document.querySelector('.card .av').outerHTML.slice(0, 200)`); await check('exports show them too', `(t => t.includes('crRound') && !new DOMParser().parseFromString(t, 'image/svg+xml').querySelector('parsererror'))(exportSVG().text)`);
+  await ev(`openProfile(state.home)`); await sleep(300); await shot('3-profile'); await ev(`goBack(); prefs.crests = false; savePrefs(); render({instant: true})`); await sleep(200); await check('and off again', `!document.querySelector('.card .av svg.cr')`);
+  await ev(`globalThis.end = [...D.people.values()].find(p => hasParents(p) && !crest16(p).some(Boolean)); openCrest(end.id)`); await sleep(150); await shot('4-few-known');
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await ev(`openCrest(state.home)`); await sleep(200); await shot('5-phone'); await check('fits a phone', `$('#dlgBody').scrollWidth <= $('#dlgBody').clientWidth + 1`);
+};

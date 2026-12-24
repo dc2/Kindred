@@ -78,6 +78,8 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Notebook.** Write your own notes on anyone and tick them off when done. They stay in your browser and follow you to a newer copy of the file. You can save them back into a GEDCOM copy.
 
+**Family crest.** Every surname gets a coat of arms of its own. Someone's shield joins those of their four grandparents, the border stands for the 16 great-great-grandparents, and the seal in the middle is theirs alone. Crests can also replace the initials all over Kindred.
+
 **Butterfly effect.** What if one ancestor had never lived? Right-click someone and watch the river go dark from them downwards, generation by generation, while the count of people never born goes up.
 
 **Posters.** Your ancestors as a botanical tree, a night sky or the rings of a tree, for A4 to A1 at 300 dpi or as SVG. Names and dates of living people are left out.

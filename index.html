@@ -328,6 +328,10 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .hlpill button{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgb(255 255 255/.18);color:#fff;display:grid;place-items:center;cursor:pointer}
 .hlpill button:hover{background:rgb(255 255 255/.32)}
 .hlpill svg{width:14px;height:14px}
+.av svg.cr{position:static;width:100%;height:100%;display:block;overflow:hidden}.av svg.cr svg{position:static;overflow:hidden}.crest~.acts2{gap:8px;flex-wrap:wrap}
+.crest{display:grid;grid-template-columns:250px minmax(0,1fr);gap:8px 30px;align-items:start}.crest .big svg{width:100%;height:auto;display:block}.crest ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:2px}.crest li button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:6px 8px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.crest li button:hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}.crest li svg{width:44px;height:44px;border-radius:8px;display:block}.crest li b{display:block;font-weight:600}.crest li small{color:var(--muted);font-size:13px}.crest h3{margin:0 0 6px}
+.crkin{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}.crkin button{width:84px;padding:8px 6px;border:0;border-radius:10px;background:none;color:inherit;font:500 12.5px/1.25 var(--sans);cursor:pointer}.crkin button:hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}.crkin svg{width:44px;height:52px;display:block;margin:0 auto 5px}.crkin small{display:block;color:var(--muted);font-weight:400}
+@media (max-width:640px){.crest{grid-template-columns:minmax(0,1fr)}.crest .big{max-width:200px;margin:0 auto}}
 .hlpill.without{left:calc(50% + 115px);max-width:calc(100% - 290px);border-radius:16px;padding:7px 9px 7px 18px}.hlpill #hlText .cnt{display:inline-block;overflow:visible;vertical-align:baseline;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.hlpill small{display:block;font-size:12px;font-weight:400;opacity:.8;overflow:hidden;text-overflow:ellipsis}.hlpill #hlAgain:not([hidden]){width:auto;border-radius:14px;padding:0 12px;font:600 12.5px var(--sans)}.hlpill #hlAgain[hidden]{display:none}
 .ctl-lens{left:14px;top:14px;flex-direction:column;align-items:stretch;gap:4px;padding:5px;max-width:230px}
 .ctl-lens label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);padding-left:7px;white-space:nowrap}
@@ -825,6 +829,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
             <button data-act="day" role="menuitem" data-need="file">A day in their life</button>
             <button data-act="relate" role="menuitem" data-need="file">How are they related?</button>
             <button data-act="without" role="menuitem" data-need="file" title="Who would be missing without this person?">Butterfly effect</button>
+            <button data-act="crest" role="menuitem" data-need="file">Family crest</button>
             <button data-act="dna" role="menuitem" data-need="file">DNA</button>
           </div>
           <div class="mg" role="group" aria-labelledby="mgFind"><h4 id="mgFind">Research</h4>
@@ -24765,7 +24770,7 @@ function photoOf(p){
 }
 const avatar = (p, cls = '') => {
   const u = photoOf(p);
-  return `<span class="av ${cls}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" draggable="false">` : esc(initials(p).toUpperCase())}</span>`;
+  return `<span class="av ${cls}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" draggable="false">` : prefs.crests ? crestMini(p) : esc(initials(p).toUpperCase())}</span>`;
 };
 
 /* ---------- tree view ---------- */
@@ -25636,6 +25641,7 @@ const LISTS = {places: () => placeIndex().keys(), surnames: () => surnameIndex()
 function linkNow(){
   const t = id => state.tok.get(id), g = state.page, [d, a, b] = dlg.open && state.dlg ? state.dlg.split('\n') : [];
   if (d === 'doc') return `doc-${t(a)}-${b}`;
+  if (d === 'crest') return `crest-${t(a)}`;
   if (d) return d === 'related' ? `related-${t(a)}-and-${t(b)}` : d === 'lines' || d === 'list' ? `${d}-${t(state.root)}` : d;
   if (!g){ const y = prefs.view === 'film' ? (film.D === D ? film.year : null) : prefs.view === 'time' ? null : state.tt?.year; return `${prefs.view}-${t(state.focus)}${state.root === state.focus ? '' : `-from-${t(state.root)}`}${y > 0 ? `-y${Math.round(y)}` : ''}`; }
   if (g.k === 'day') return `day-${g.key}-${t(g.id)}`; if (g.k === 'dna') return `dna-${g.tab}-${t(g.id)}`; if (g.k === 'cal') return `cal-${g.key}`; if (g.k === 'clues') return `clues-${g.tab}`;
@@ -25665,10 +25671,11 @@ function readLink(h){ // the other way round; null if it means nothing in this f
   if (['checks', 'keys', 'share', 'export'].includes(h)) return {dlg: h};
   if ((m = /^(lines|list)-(.+)$/.exec(h)) && id(m[2])) return {dlg: m[1], root: id(m[2])};
   if ((m = /^doc-(.+)-([a-z0-9]+)$/.exec(h)) && id(m[1]) && docsOf(P(id(m[1]))).some(x => code(x.file) === m[2])) return {dlg: `doc\n${id(m[1])}\n${m[2]}`};
+  if ((m = /^crest-(.+)$/.exec(h)) && id(m[1])) return {dlg: `crest\n${id(m[1])}`};
   if ((m = /^related-(.+)-and-(.+)$/.exec(h)) && id(m[1]) && id(m[2])) return {dlg: `related\n${id(m[1])}\n${id(m[2])}`};
   return null;
 }
-const DIALOGS = {checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b), doc: (a, b) => openDoc(a, b)};
+const DIALOGS = {checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b), doc: (a, b) => openDoc(a, b), crest: a => openCrest(a)};
 const reopen = d => { const [k, a, b] = d.split('\n'); DIALOGS[k](a, b); };
 const quietly = fn => { nav.deep++; try { return fn(); } finally { nav.deep--; } }; // moves around without leaving a step
 function followLink(l, start){ // start: this is where the history begins
@@ -25776,7 +25783,7 @@ function overview(){
     render({fit: true}); renderPanel();
   });
 }
-const DLG_NAMES = {checks: 'research checks', keys: 'shortcuts', share: 'safe sharing', export: 'image', lines: 'direct lines', list: 'ancestor list', related: 'how related', doc: 'document'};
+const DLG_NAMES = {checks: 'research checks', keys: 'shortcuts', share: 'safe sharing', export: 'image', lines: 'direct lines', list: 'ancestor list', related: 'how related', doc: 'document', crest: 'crest'};
 function drawTrail(){
   const bar = $('#trail'); bar.hidden = !D; if (!D) return;
   const prev = nav.i > 0 && nav.list[nav.i - 1], b = $('#backBtn'), hp = P(state.home);
@@ -26488,6 +26495,7 @@ function act(a){
   else if (a === 'stats' && D) showStats();
   else if (a === 'relate' && D) openRelate();
   else if (a === 'without' && D) showWithout(state.page?.k === 'person' ? state.page.id : state.focus);
+  else if (a === 'crest' && D) openCrest(state.page?.k === 'person' ? state.page.id : state.focus);
   else if (a === 'chain' && D) openChain();
   else if (a === 'meet' && D) openMeets();
   else if (a === 'file' && D) openBrowse('file');
@@ -27566,9 +27574,10 @@ function exportCards(){
       `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="14" style="fill:${fill};stroke:${sel ? 'none' : strong ? 'var(--brand-ink)' : 'var(--cardline)'};stroke-width:${strong ? 2 : 1}${c.n.dup ? ';stroke-dasharray:4 3' : ''}"/>` +
       (lc && !sel ? `<rect x="${x - .5}" y="${y + 12}" width="5" height="${H - 24}" rx="2" style="fill:${lc}"/>` : '') +
       `<circle cx="${x + 30}" cy="${y + H / 2}" r="20" style="fill:${sel ? 'rgb(255 255 255 / .15)' : 'color-mix(in oklab,var(--c) 16%,var(--card))'};stroke:${sel ? 'rgb(255 255 255 / .5)' : 'color-mix(in oklab,var(--c) 45%,transparent)'};stroke-width:1.5"/>` +
-      `<text x="${x + 30}" y="${y + H / 2 + 5}" text-anchor="middle" style="font:600 15px var(--serif);fill:${sel ? '#fff' : 'var(--c)'}">${esc(initials(p).toUpperCase())}</text>` +
+      (prefs.crests ? `<g clip-path="url(#crRound)">${crestMini(p).replace('<svg class="cr"', `<svg x="${x + 10}" y="${y + H / 2 - 20}" width="40" height="40"`)}</g>` : `<text x="${x + 30}" y="${y + H / 2 + 5}" text-anchor="middle" style="font:600 15px var(--serif);fill:${sel ? '#fff' : 'var(--c)'}">${esc(initials(p).toUpperCase())}</text>`) +
       texts + '</g>');
   }
+  if (prefs.crests) out.unshift('<defs><clipPath id="crRound" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs>');
   return out.join('');
 }
 function exportSVG(){
@@ -27989,7 +27998,7 @@ function profileHTML(p){
       <div class="who"><h1>${esc(p.name)}</h1>${aka.length ? `<p class="aka">also ${esc(aka.join(', '))}</p>` : ''}
         <p class="rel">${p.id === state.home ? 'Home person' : k ? esc(cap(k.text)) + (k.side ? ` <span class="side">${esc(k.side)}</span>` : '') : ''}${p.id !== state.home ? `<small>${esc(placeLine(p.id))}</small>` : ''}</p>
         <dl>${vital.map(([l, a, b]) => `<div><dt>${l}</dt><dd>${esc(a || '')}${b ? `${a ? ' <span class="hint">·</span> ' : ''}${placeBtn(b)}` : ''}</dd></div>`).join('')}</dl>
-        <div class="pa"><button class="btn sm primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn sm" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn sm" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn sm" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${lifeRange(p) ? `<button class="btn sm" data-day="0" data-who="${esc(p.id)}">A day in this life</button>` : ''}<button class="btn sm" data-dnaof="${esc(p.id)}">DNA</button>${p.id !== state.home ? '<button class="btn sm" data-sethome>Set as home person</button>' : ''}</div></div>
+        <div class="pa"><button class="btn sm primary" data-show>Show in ${VIEW_NAMES[prefs.view]}</button><button class="btn sm" data-pstar aria-pressed="${star}">${star ? 'Starred' : 'Star'}</button>${k && k.path ? '<button class="btn sm" data-conn>Show the connection</button>' : ''}${handsFromHome().get(p.id)?.d ? `<button class="btn sm" data-chain="${esc(p.id)}">Chain of hands</button>` : ''}${lifeRange(p) ? `<button class="btn sm" data-day="0" data-who="${esc(p.id)}">A day in this life</button>` : ''}<button class="btn sm" data-dnaof="${esc(p.id)}">DNA</button><button class="btn sm" data-crest="${esc(p.id)}">Family crest</button>${p.id !== state.home ? '<button class="btn sm" data-sethome>Set as home person</button>' : ''}</div></div>
       ${ringsSVG(p.id)}
     </div></header>
     <nav class="pnav"><div class="wrap"><div class="chips">${secs.map(x => `<button data-sec="${x.id}">${x.title}</button>`).join('')}</div>${closeBtn()}</div></nav>
@@ -28132,7 +28141,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', without: 'what if never born missing history', film: 'animation lights', leaf: 'leaves roots branches', sky: 'stars constellations nightsky', rings: 'wood years', river: 'flow regions sources documented sourced', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', without: 'what if never born missing history', crest: 'coat of arms shield heraldry seal avatar', film: 'animation lights', leaf: 'leaves roots branches', sky: 'stars constellations nightsky', rings: 'wood years', river: 'flow regions sources documented sourced', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -29534,7 +29543,7 @@ const cxView = () => VIEW_NAMES[prefs.view];
 function ctxPerson(pid, key){
   const p = P(pid), nm = firstName(p), charted = !state.page && !dlg.open, c = charted && prefs.view === 'tree' && (cardEls.get(key) || cardEls.get(pid)), n = c?.n, k = c && n.key, it = [];
   if (charted && shows(pid)) it.push(['Show details', () => { select(pid, {key}); setPanel(true); }]); else it.push([`Show in the ${cxView()}`, () => goTo(pid, {chart: true})]);
-  it.push(['Open profile', () => openProfile(pid)]); if (lifeRange(p)) it.push(['A day in this life', () => openDay(pid)]); if (journeys().has(pid)) it.push(['Life on the map', () => openBrowse('map', 'p:' + pid)]); it.push(['DNA', () => openDNA(pid)], ['Write a note', () => openNote(pid)]);
+  it.push(['Open profile', () => openProfile(pid)]); if (lifeRange(p)) it.push(['A day in this life', () => openDay(pid)]); if (journeys().has(pid)) it.push(['Life on the map', () => openBrowse('map', 'p:' + pid)]); it.push(['DNA', () => openDNA(pid)], ['Family crest', () => openCrest(pid)], ['Write a note', () => openNote(pid)]);
   if (hasChildren(p)) it.push(['Butterfly effect', () => showWithout(pid)]);
   if (pid !== state.home) it.push([`How related to ${firstName(P(state.home))}?`, () => openRelate(state.home, pid)]);
   if (n){ it.push('-'); if (n.up) it.push(['Open all ancestors', () => expand(pid, 'up', k, true)]); if (n.upOpen) it.push(['Hide ancestors', () => collapse(pid, 'up', k)]); if (n.down) it.push(['Open all descendants', () => expand(pid, 'down', k, true)]); if (n.downOpen) it.push(['Hide descendants', () => collapse(pid, 'down', k)]); if (n.sib) it.push(['Show brothers and sisters', () => expand(pid, 'sib', k)]); if (n.sibOpen) it.push(['Hide brothers and sisters', () => collapse(pid, 'sib', k)]); }
@@ -30424,6 +30433,66 @@ function showWithout(pid){
   goneWave(h);
 }
 $('#hlAgain').onclick = () => { if (state.hl?.gone) goneWave(state.hl); };
+
+/* ---------- family crest ---------- */
+/* Every surname has arms of its own, always the same (from the letters of the name). A shield is divided among the grandparents, father's side left; its border
+   has one piece for each of the 16 great-great-grandparents, father's side left; the seal in the middle comes from the person's own name and birth.
+   What the file does not know stays blank. All colours are literal, so a crest is a picture that stands alone. */
+const CR_DARK = [['red', '#a23b3c'], ['blue', '#2c5a8a'], ['green', '#3c7050'], ['purple', '#6b4a80'], ['black', '#343a40'], ['teal', '#22747a'], ['copper', '#a25b2a'], ['wine', '#7c2b4c']], CR_LIGHT = [['gold', '#e5b95c'], ['cream', '#f5ecd6']], CR_NONE = '#d8d2c4';
+const crStar = (n, r, q) => 'M' + Array.from({length: 2 * n}, (_, i) => { const a = i * Math.PI / n - Math.PI / 2, d = i % 2 ? q : r; return `${f1(d * Math.cos(a))} ${f1(d * Math.sin(a))}`; }).join('L') + 'Z';
+const CR_CHARGE = [['a star', crStar(5, 16, 6.5)], ['a sun', crStar(12, 16, 9.5)], ['a cross', 'M-4-15H4V-4H15V4H4V15H-4V4H-15V-4H-4Z'], ['a diamond', 'M0-16L12 0 0 16-12 0Z'], ['a crescent', 'M7-14A15 15 0 1 0 7 14A12 12 0 1 1 7-14Z'],
+  ['a tower', 'M-12 15V-14H-6V-9H-3V-14H3V-9H6V-14H12V15H4V7A4 4 0 0 0-4 7V15Z'], ['a tree', 'M-2.5 16V6A10.5 10.5 0 1 1 2.5 6V16Z'], ['a leaf', 'M0-16C13-7 11 8 1 13V16H-1V13C-11 8-13-7 0-16Z'], ['a heart', 'M0 15C-19 2-14-13-6-13-2-13 0-10 0-8 0-10 2-13 6-13 14-13 19 2 0 15Z'],
+  ['a fish', 'M-16 0C-8-10 5-9 10-2L16-8V8L10 2C5 9-8 10-16 0Z'], ['a bell', 'M0-15C9-15 9-4 10 3L14 9H-14L-10 3C-9-4-9-15 0-15ZM-4 11H4A4 4 0 0 1-4 11Z'], ['an arrow', 'M0-16L10-4H3V16H-3V-4H-10Z'], ['a mountain', 'M-17 12L-5-11 1 0 5-6 17 12Z']];
+const CR_FIELD = [['', () => ''], [' with stripes', (w, h) => Array.from({length: Math.ceil(w / 20)}, (_, i) => `M${i * 20 + 5} 0h10v${h}h-10Z`).join('')], [' with bars', (w, h) => Array.from({length: Math.ceil(h / 20)}, (_, i) => `M0 ${i * 20 + 5}h${w}v10H0Z`).join('')],
+  [' with slanting stripes', (w, h) => Array.from({length: Math.ceil((w + h) / 24)}, (_, i) => `M${i * 24 - h} 0h12l${h} ${h}h-12Z`).join('')], [' with checks', (w, h) => { let d = ''; for (let y = 0; y * 12.5 < h; y++) for (let x = y % 2; x * 12.5 < w; x += 2) d += `M${x * 12.5} ${y * 12.5}h12.5v12.5h-12.5Z`; return d; }],
+  [' with chevrons', (w, h) => Array.from({length: Math.ceil((h + w / 2) / 22)}, (_, i) => `M0 ${i * 22 + 6}L${w / 2} ${i * 22 + 6 - w / 2} ${w} ${i * 22 + 6}v10L${w / 2} ${i * 22 + 16 - w / 2} 0 ${i * 22 + 16}Z`).join('')]];
+const crBits = t => { let i = 0; return n => { let h = parseInt(code(t + '\n' + i++), 36); h = Math.imul(h ^ h >>> 16, 0x85ebca6b); h = Math.imul(h ^ h >>> 13, 0xc2b2ae35); return ((h ^ h >>> 16) >>> 0) % n; }; }; // the same choices for the same text, every time
+const crName = p => (p?.surname || '').trim();
+function armsOf(name){ // null for an unknown name
+  if (!norm(name)) return null; return (armsOf.all ??= new Map()).get(norm(name)) || (() => { const r = crBits(norm(name)), dark = CR_DARK[r(8)], light = CR_LIGHT[r(2)], onDark = r(3) > 0, a = {f: onDark ? dark : light, c: onDark ? light : dark, charge: CR_CHARGE[r(CR_CHARGE.length)], field: CR_FIELD[r(CR_FIELD.length)]}; armsOf.all.set(norm(name), a); return a; })();
+}
+const armsText = a => a ? cap(`${a.charge[0]} in ${a.c[0]} on ${a.f[0]}${a.field[0]}`) : 'Left blank, no surname in the file';
+function armsSVG(name, x, y, w, h, cx = w / 2, cy = h / 2, s = 1){ // the inner <svg> cuts off what reaches over the edge
+  const a = armsOf(name); return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden"><rect width="${w}" height="${h}" fill="${a ? a.f[1] : CR_NONE}"/>${a ? `<path d="${a.field[1](w, h)}" fill="${a.c[1]}" opacity=".16"/><path d="${a.charge[1]}" transform="translate(${cx} ${cy}) scale(${s})" fill="${a.c[1]}"/>` : ''}</svg>`;
+}
+// who stands for which part of the shield: grandparents where known, else the parent, else the person
+function crestParts(p){
+  const f = fatherOf(p), m = motherOf(p); if (!f && !m) return [{p, x: 0, y: 0, w: 100, h: 118, cx: 50, cy: 27, s: 1.05}];
+  const half = (q, x) => { const a = q && fatherOf(q), b = q && motherOf(q), cx = x ? 23 : 27; return a || b ? [{p: a, of: q, x, y: 0, w: 50, h: 56, cx, cy: 29, s: .85}, {p: b, of: q, x, y: 56, w: 50, h: 62, cx: x ? 19 : 31, cy: 21, s: .7}] : [{p: q, x, y: 0, w: 50, h: 118, cx, cy: 32, s: .95}]; };
+  return [...half(f, 0), ...half(m, 50)];
+}
+function sealSVG(p, x, y, r){
+  const b = crBits([norm(p.name), birthOf(p)?.text || '', deathOf(p)?.text || ''].join('|')), c = CR_DARK[b(8)][1], n = 5 + b(6), len = 8 + b(3) * 1.5, shape = [`M0-3C4-6 3-${len} 0-${len} -3-${len}-4-6 0-3Z`, `M0-3L2.6-7 0-${len}-2.6-7Z`, `M-1-3H1V-${len}H-1Z`, `M0-${len}a2 2 0 1 0 .01 0Z`][b(4)], mid = [2.6, 1.6, 3.4, 0][b(4)], dots = b(3), turn = b(2) * 180 / n;
+  const ring = (d, k) => Array.from({length: n}, (_, i) => `<path d="${d}" transform="rotate(${f1(i * 360 / n + k)})"/>`).join('');
+  return `<g transform="translate(${x} ${y}) scale(${r / 15})"><circle r="15" fill="#fbf5e6" stroke="${c}" stroke-width="1.6"/><g fill="${c}">${ring(shape, turn)}${mid ? `<circle r="${mid}"/>` : ''}${dots ? ring(dots === 1 ? 'M0-12.6a1 1 0 1 0 .01 0Z' : 'M-1.4-12.4H1.4L0-10Z', turn + 180 / n) : ''}</g></g>`;
+}
+const CR_SHIELD = 'M50 116C22 104 3 84 3 52V3H97V52C97 84 78 104 50 116Z'; // from the tip up the father's side, round to the mother's
+function crest16(p){ let g = [p]; for (let i = 0; i < 4; i++) g = g.flatMap(x => x ? [fatherOf(x), motherOf(x)] : [null, null]); return g; }
+let crestIds = 0;
+function crestSVG(p, size = 0){
+  const id = `cr${crestIds++}`, old = crest16(p);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 118"${size ? ` width="${size}" height="${size * 1.18}"` : ''} role="img" aria-label="Crest of ${esc(p.name)}"><defs><clipPath id="${id}"><path d="${CR_SHIELD}"/></clipPath></defs><g clip-path="url(#${id})">${crestParts(p).map(q => armsSVG(crName(q.p), q.x, q.y, q.w, q.h, q.cx, q.cy, q.s)).join('')}
+    ${old.map((q, i) => `<path d="${CR_SHIELD}" pathLength="16" fill="none" stroke="${armsOf(crName(q))?.f[1] || CR_NONE}" stroke-width="11" stroke-dasharray="1 15" stroke-dashoffset="${-i}"/>`).join('')}<path d="${CR_SHIELD}" pathLength="16" fill="none" stroke="#2b2a26" stroke-width="11" stroke-dasharray=".04 .96" opacity=".5"/></g><path d="${CR_SHIELD}" fill="none" stroke="#2b2a26" stroke-width="1.8" stroke-linejoin="round"/>${sealSVG(p, 50, 56, 15)}</svg>`;
+}
+const crestMini = p => { const all = memo('crests', () => new Map()); let s = all.get(p.id); if (!s) all.set(p.id, s = `<svg class="cr" viewBox="0 0 100 100" aria-hidden="true">${crestParts(p).map(q => armsSVG(crName(q.p), q.x, q.y ? 50 : 0, q.w, q.h > 100 ? 100 : 50, q.w > 50 ? 50 : q.x ? 21 : 29, q.h > 100 ? q.w > 50 ? 22 : 50 : q.y ? 21 : 29, q.w > 50 ? .9 : .8)).join('')}${sealSVG(p, 50, 50, 19)}</svg>`); return s; };
+function openCrest(pid){
+  const p = P(pid); if (!p) return; const parts = crestParts(p), known = crest16(p).filter(q => armsOf(crName(q))).length, f = fatherOf(p), m = motherOf(p), kin = [[f, 'Father'], [m, 'Mother'], ...siblingsOf(p).map(x => [x, x.sex === 'M' ? 'Brother' : x.sex === 'F' ? 'Sister' : 'Sibling'])].filter(x => x[0]);
+  const role = q => q.p === p ? 'Own name' : q.of ? `${q.of === f ? 'Father’s' : 'Mother’s'} ${q.y ? 'mother' : 'father'}` : q.x ? 'Mother' : 'Father';
+  openDialog(`<h2>Crest of ${esc(p.name)}</h2><div class="crest"><div class="big">${crestSVG(p)}</div><div>
+    <h3>The shield</h3><ul>${parts.map(q => `<li><button ${q.p ? `data-crest="${esc(q.p.id)}"` : 'disabled'}><svg viewBox="0 0 50 50" aria-hidden="true">${armsSVG(crName(q.p), 0, 0, 50, 50)}</svg><span><b>${esc(crName(q.p) || 'Unknown')}</b><small>${esc(role(q))} · ${esc(armsText(armsOf(crName(q.p))))}</small></span></button></li>`).join('')}</ul>
+    <p class="hint"><b>Border:</b> one piece for each of the 16 great-great-grandparents, in the colour of their name. ${known ? `${known} of 16 are known.` : 'None are known yet.'}</p><p class="hint"><b>Seal:</b> from ${esc(firstName(p))}’s own name and dates. Brothers and sisters share the shield, not the seal.</p></div></div>
+    ${kin.length ? `<h3>Close family</h3><div class="crkin">${kin.map(([x, r]) => `<button data-crest="${esc(x.id)}">${crestSVG(x)}${esc(firstName(x))}<small>${r}</small></button>`).join('')}</div>` : ''}
+    <div class="acts2"><button class="btn primary" data-crsave="png" data-who="${esc(pid)}">Download PNG</button><button class="btn" data-crsave="svg" data-who="${esc(pid)}">Download SVG</button><button class="btn" data-crav aria-pressed="${!!prefs.crests}" title="Show crests instead of initials for people without a picture">Crests instead of initials</button></div>
+    <p class="hint">Made up by Kindred from your file. These are not historical arms.</p>`, 'wide', `crest\n${pid}`);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-crest],[data-crsave],[data-crav]'); if (!b || !D) return;
+  if (b.dataset.crest) openCrest(b.dataset.crest);
+  else if (b.dataset.crsave){
+    const p = P(b.dataset.who), ex = {text: crestSVG(p, 1000), w: 1000, h: 1180}, name = `crest-${norm(p.name).replace(/[^\p{L}\p{N}]+/gu, '-')}`;
+    if (b.dataset.crsave === 'svg') download(new Blob([ex.text], {type: 'image/svg+xml'}), name + '.svg'); else try { const r = await svgToPNG(ex, 2); await download(r.blob || r, name + '.png'); } catch (x) { toast('Could not make the image.'); }
+  } else { prefs.crests = !prefs.crests; savePrefs(); b.setAttribute('aria-pressed', prefs.crests); quietly(() => { render({instant: true}); renderPanel(); if (state.page) refreshPage(); }); }
+});
 
 /* ---------- start ---------- */
 {
