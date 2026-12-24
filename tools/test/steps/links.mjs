@@ -12,8 +12,8 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   const seen = [];
   for (const [n, x] of Object.entries(views)){ const i = await ev(`nav.i`); await ev(x); await sleep(180); await check(`${n}: a step with a link`, `nav.i === ${i} + 1 && location.hash === '#' + linkNow() && /^#[A-Za-z0-9-]+$/.test(location.hash) || [nav.i, ${i}, location.hash, linkNow()]`); seen.push([n, await ev(`location.hash`), await ev(`spotNow()`)]); }
   await check('no names in the links', `!/lindqvist|lyon/i.test(${JSON.stringify(seen.map(s => s[1]).join())})`);
-  // all the way back, one by one
-  for (let i = seen.length - 2; i >= 0; i--){ await ev0(`history.back()`); await sleep(150); await check(`Back to ${seen[i][0]}`, `spotNow() === ${JSON.stringify(seen[i][2])} && location.hash === '${seen[i][1]}' || [spotNow(), location.hash]`); }
+  // all the way back, one by one; Chromium keeps 50 entries, further back is another page
+  for (let i = seen.length - 2; i >= Math.max(0, seen.length - 49); i--){ await ev0(`history.back()`); await sleep(150); await check(`Back to ${seen[i][0]}`, `spotNow() === ${JSON.stringify(seen[i][2])} && location.hash === '${seen[i][1]}' || [spotNow(), location.hash]`); }
   // the links, pasted
   for (const [n, h, was] of seen){ if (!was) console.log('FAIL nothing noted for', n, JSON.stringify([h, was])); await ev(`dlg.open && dlg.close(); overview()`); await sleep(60); await ev(`location.hash = '${h}'`); await sleep(180); const film = n === 'lights'; await check(`link to ${n}`, `linkNow() === '${h.slice(1)}' ${film ? '' : `&& (JSON.parse(spotNow())[0]?.k ?? null) === ${JSON.stringify(JSON.parse(was || '[]')[0]?.k ?? null)}`} || linkNow()`); }
   // dialogs
