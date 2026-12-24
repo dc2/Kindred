@@ -528,6 +528,15 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
   .bar{gap:6px;padding:8px}.bar .seg button{padding:0 6px;font-size:12.5px}.bar>.btn,.bar .menu-wrap .btn{width:36px}
 }
 
+/* ---------- documents ---------- */
+.cite.dc{display:inline-flex;align-items:center;gap:3px}.cite.dc svg{width:12px;height:12px}
+.docs{display:grid;gap:2px;max-width:760px}.docs button{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;padding:7px 8px;margin:0 -8px;border:0;border-radius:10px;background:none;text-align:left;cursor:pointer}.docs button:hover{background:var(--raise)}.docs svg{width:18px;height:18px;margin-top:1px;color:var(--muted)}.docs b{display:block;font-weight:500;overflow-wrap:anywhere}.docs small{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+dialog.docv{width:96vw;max-width:1500px;height:92vh;max-height:92vh}dialog.docv .db{display:grid;grid-template-columns:minmax(0,1fr) 320px;padding:0;overflow:hidden}
+.dv-pic{display:flex;overflow:auto;background:var(--raise);min-width:0;min-height:0}.dv-pic>*{margin:auto}.dv-pic .missing{padding:24px;text-align:center}.dv-pic img{max-width:100%;max-height:100%;cursor:zoom-in}.dv-pic.full img{max-width:none;max-height:none;flex:none;cursor:zoom-out}
+.dv-side{overflow-y:auto;padding:22px 22px 26px;min-height:0}.dv-side h2{font-size:22px;line-height:1.2;margin-bottom:6px;padding-right:0}.dv-nav{display:flex;align-items:center;gap:10px;margin:-8px 48px 16px -8px;font-variant-numeric:tabular-nums}.dv-nav .btn:disabled{opacity:.35;cursor:default}
+.dv-use{margin:0 0 12px}.dv-use b{font-weight:600}.dv-use small{color:var(--muted);font-size:13px}.dv-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:16px 0}.dv-file{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:720px){dialog.docv .db{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,3fr) minmax(0,2fr)}}
+
 /* ---------- pages: profile and browse ---------- */
 .page{position:absolute;inset:0;z-index:12;overflow:auto;scrollbar-gutter:stable;background:var(--bg);outline:none;overscroll-behavior:contain}
 .paged #panelBtn{display:none}
@@ -832,7 +841,7 @@ mark{background:color-mix(in oklab,var(--accent) 26%,transparent);color:inherit;
           <div class="mg" role="group" aria-labelledby="mgFile"><h4 id="mgFile">File</h4>
             <button data-act="open" role="menuitem">Open GEDCOM file… <kbd>O</kbd></button>
             <button data-act="compare" role="menuitem" data-need="file">Compare with another file…</button>
-            <button data-act="photos" role="menuitem" data-need="file">Link photo folder…</button>
+            <button data-act="photos" role="menuitem" data-need="file">Link picture folder…</button>
             <button data-act="close" role="menuitem" data-need="file">Close file</button>
           </div>
         </div>
@@ -24193,12 +24202,17 @@ function noteText(n, ctx){
 }
 function mediaOf(n, ctx){
   if (isPtr(n.value)) return ctx.objects.get(n.value.trim()) || [];
-  const out = [], title = sub(n, 'TITL');
-  for (const k of n.kids || []) if (k.tag === 'FILE' && k.value.trim())
-    out.push({file: k.value.trim(), title: sub(k, 'TITL') || title, prim: sub(n, '_PRIM') === 'Y'});
+  const out = [], title = sub(n, 'TITL'), note = (n.kids || []).filter(k => k.tag === 'NOTE' || k.tag === 'SNOTE').map(k => noteText(k, ctx)).filter(Boolean).join('\n');
+  for (const k of n.kids || []) if (k.tag === 'FILE' && k.value.trim()){
+    const form = subNode(k, 'FORM') || subNode(n, 'FORM') || {kids: null};
+    out.push({file: k.value.trim(), title: sub(k, 'TITL') || title, prim: sub(n, '_PRIM') === 'Y', kind: (sub(form, 'TYPE') || sub(form, 'MEDI')).toLowerCase(), note});
+  }
   return out;
 }
-function citations(n, ctx){
+// A picture of a person, or of a page about them? The file may say so; else what hangs on an event or a source, or lies in a folder of records, is a document.
+const DOC_DIR = /(beleg|quelle|urkund|dokument|document|record|source|register|certificate)[^\\/]*[\\/]/i;
+const isPhoto = (m, onPerson) => m.prim || (m.kind ? m.kind === 'photo' : onPerson && !DOC_DIR.test(m.file));
+function citations(n, ctx, docs){ // docs: takes the pictures that come with the citations
   const out = [];
   for (const k of n.kids || []){
     if (k.tag !== 'SOUR') continue;
@@ -24206,6 +24220,7 @@ function citations(n, ctx){
     const s = ptr ? (ctx.sources.get(ptr) || {title: k.value.replace(/@/g, '')}).title : k.value.trim();
     const page = sub(k, 'PAGE'), text = page ? `${s}, ${page}` : s;
     if (s){ out.push(text); ctx.cites.set(text, {id: ptr || s, title: s, page}); }
+    if (docs) for (const c of k.kids || []) if (c.tag === 'OBJE') for (const m of mediaOf(c, ctx)) docs.push({...m, src: s ? text : '', quay: sub(k, 'QUAY')});
   }
   return out;
 }
@@ -24214,18 +24229,18 @@ function parseEvent(k, ctx){
   if (!place){ const a = subNode(k, 'ADDR'); if (a) place = [a.value.trim(), sub(a, 'CITY'), sub(a, 'STAE'), sub(a, 'CTRY')].filter(Boolean).join(', '); }
   const type = sub(k, 'TYPE');
   const val = k.value.trim();
-  const notes = [];
+  const notes = [], docs = (k.kids || []).filter(c => c.tag === 'OBJE').flatMap(c => mediaOf(c, ctx));
   for (const c of k.kids || []) if (c.tag === 'NOTE') { const t = noteText(c, ctx); if (t) notes.push(t); }
   return {
     tag: k.tag,
     label: (k.tag === 'EVEN' || k.tag === 'FACT') ? (type || EV[k.tag]) : (EV[k.tag] || k.tag),
     value: val === 'Y' ? '' : (isPtr(val) ? '' : val) || ((k.tag !== 'EVEN' && k.tag !== 'FACT') ? type : ''),
     date: parseDate(sub(k, 'DATE')), place, cause: sub(k, 'CAUS'), note: notes.join('\n'),
-    sources: citations(k, ctx), media: (k.kids || []).filter(c => c.tag === 'OBJE').flatMap(c => mediaOf(c, ctx)),
+    sources: citations(k, ctx, docs), docs,
   };
 }
 function buildPerson(r, ctx){
-  const p = {id: r.xref, sex: 'U', names: [], events: [], famc: [], fams: [], notes: [], media: [], sources: [], uid: ''};
+  const p = {id: r.xref, sex: 'U', names: [], events: [], famc: [], fams: [], notes: [], media: [], docs: [], sources: [], uid: ''};
   for (const k of r.kids || []){
     switch (k.tag){
       case 'NAME': p.names.push(parseName(k)); break;
@@ -24233,13 +24248,13 @@ function buildPerson(r, ctx){
       case 'FAMC': if (isPtr(k.value)) p.famc.push({id: k.value.trim(), pedi: (sub(k, 'PEDI') || '').toLowerCase()}); break;
       case 'FAMS': if (isPtr(k.value)) p.fams.push(k.value.trim()); break;
       case 'NOTE': case 'SNOTE': { const t = noteText(k, ctx); if (t) p.notes.push(t); break; }
-      case 'OBJE': p.media.push(...mediaOf(k, ctx)); break;
-      case 'SOUR': p.sources.push(...citations({kids: [k]}, ctx)); break;
+      case 'OBJE': for (const m of mediaOf(k, ctx)) (isPhoto(m, true) ? p.media : p.docs).push(m); break;
+      case 'SOUR': p.sources.push(...citations({kids: [k]}, ctx, p.docs)); break;
       case '_UID': case 'UID': p.uid = k.value.trim(); break;
       default: if (EV[k.tag]) p.events.push(parseEvent(k, ctx));
     }
   }
-  for (const e of p.events) p.media.push(...e.media);
+  for (const e of p.events){ p.media.push(...e.docs.filter(m => isPhoto(m))); e.docs = e.docs.filter(m => !isPhoto(m)); }
   const n = p.names.find(x => !x.type || /birth/i.test(x.type)) || p.names[0] || {given: '', surname: '', full: ''};
   p.given = n.given; p.surname = n.surname; p.suffix = n.suffix || ''; p.nick = n.nick || '';
   p.name = n.full || 'Unknown';
@@ -24283,6 +24298,9 @@ function buildData(recs){
     if (r.tag === 'INDI'){ const p = buildPerson(r, ctx); people.set(p.id, p); if (!firstId) firstId = p.id; }
     else if (r.tag === 'FAM'){ const f = buildFamily(r, ctx); families.set(f.id, f); }
   }
+  // what is a document in one place is one everywhere
+  const papers = new Set([...people.values(), ...families.values()].flatMap(x => [...x.docs || [], ...x.events.flatMap(e => e.docs)]).filter(m => !isPhoto(m)).map(m => m.file)), paper = m => !m.prim && !m.kind && papers.has(m.file);
+  for (const p of people.values()) if (p.media.some(paper)){ p.docs.push(...p.media.filter(paper)); p.media = p.media.filter(m => !paper(m)); }
   // reconcile links that only one side declares
   for (const f of families.values()){
     for (const pid of [f.husb, f.wife]){ const p = pid && people.get(pid); if (p && !p.fams.includes(f.id)) p.fams.push(f.id); }
@@ -24596,7 +24614,7 @@ const tip = $('#tip'), dlg = $('#dlg');
 
 const prefs = Object.assign({view: 'tree', fanGens: 6, fanSpan: 270, panel: innerWidth > 980, lens: 'default', tlGroup: true}, ls.get('kindred.prefs', {}));
 const savePrefs = () => ls.set('kindred.prefs', prefs);
-const state = {page: null, tt: null, home: null, focus: null, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', media: new Map(), urls: new Map(), tok: new Map(), untok: new Map()};
+const state = {page: null, tt: null, home: null, focus: null, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', tok: new Map(), untok: new Map()};
 
 /* ---------- camera ---------- */
 const cam = {x: 0, y: 0, k: 1, ax: 1}; // ax: how much wider than high the Lights view is drawn
@@ -24762,18 +24780,30 @@ function showTip(e, html){
 }
 
 /* ---------- photos ---------- */
+// The pictures of the linked folder. A file is only ever looked up in this list, so nothing outside the folder can be reached, whatever a GEDCOM file says.
+const pics = {by: new Map(), hit: new Map(), n: 0, name: '', wait: null}; // by: file name -> [{path, f, url}]; wait: a remembered folder the browser wants to ask about first
+const picPath = t => t.normalize('NFC').toLowerCase().split(/[\\/]+/).filter(x => x && x !== '.' && x !== '..');
+const unpercent = t => { try { return decodeURIComponent(t); } catch (e) { return t; } };
+function clearPics(){ for (const l of pics.by.values()) for (const x of l) if (x.url) URL.revokeObjectURL(x.url); pics.by = new Map(); pics.hit = new Map(); pics.n = 0; pics.name = ''; pics.wait = null; }
+function addPic(path, f){ const p = picPath(path), k = p.at(-1); (pics.by.get(k) || pics.by.set(k, []).get(k)).push({path: p, f}); pics.n++; }
+function findPic(file){ // the one whose path agrees furthest from the end; two that agree equally well are no answer
+  if (pics.hit.has(file)) return pics.hit.get(file);
+  let best = null, top = 0;
+  for (const t of new Set([file, unpercent(file)])){
+    const p = picPath(t);
+    for (const x of pics.by.get(p.at(-1)) || []){ let n = 1; while (n < p.length && n < x.path.length && p.at(-1 - n) === x.path.at(-1 - n)) n++; if (n > top){ top = n; best = x; } else if (n === top && x !== best) best = null; }
+    if (best) break;
+  }
+  pics.hit.set(file, best); return best;
+}
 function mediaURL(file){
   if (/^(https?:|data:|blob:)/i.test(file)) return file;
-  const base = file.split(/[\\/]/).pop().toLowerCase();
-  if (state.urls.has(base)) return state.urls.get(base);
-  const f = state.media.get(base);
-  if (!f) return null;
-  const u = URL.createObjectURL(f);
-  state.urls.set(base, u);
-  return u;
+  const x = findPic(file); return x ? x.url ||= URL.createObjectURL(x.f) : null;
 }
+const isImage = m => IMG_EXT.test(m.file) || /^data:image/.test(m.file);
+const picHint = n => `<p class="missing">${plural(n, 'file')} not ${pics.n ? `found in “${esc(pics.name)}”` : 'linked'}. <button class="link" data-act="pics">${pics.wait ? `Allow access to “${esc(pics.wait.name)}”` : pics.n ? 'Link another folder' : 'Link picture folder'}</button></p>`;
 function photoOf(p){
-  const imgs = p.media.filter(m => IMG_EXT.test(m.file) || /^data:image/.test(m.file));
+  const imgs = p.media.filter(isImage);
   imgs.sort((a, b) => (b.prim ? 1 : 0) - (a.prim ? 1 : 0));
   for (const m of imgs){ const u = mediaURL(m.file); if (u) return u; }
   return null;
@@ -25524,7 +25554,7 @@ function timeline(p){
     return `<li class="ev${e.minor ? ' minor' : ''}"><div class="when">${e.date ? esc(e.date.text) : ''}</div><div class="what">` +
       `<b>${esc(e.label)}</b>${e.value ? `<span class="val">: ${esc(e.value)}</span>` : ''}${whoTxt}` +
       `${age && age.y >= 0 ? `<span class="age">${age.approx ? 'c. ' : ''}age ${age.y}</span>` : ''}` +
-      `${(e.sources || []).map(t => srcBtn(t, String(srcs.indexOf(t) + 1))).join('')}` +
+      `${(e.sources || []).map(t => srcBtn(t, String(srcs.indexOf(t) + 1))).join('')}${e.docs?.length ? docBtn(p, e.docs) : ''}` +
       `${e.place ? `<div class="where">${placeBtn(e.place)}</div>` : ''}${e.cause ? `<div class="where">Cause: ${esc(e.cause)}</div>` : ''}` +
       `${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}</div></li>`;
   }).join('');
@@ -25588,12 +25618,12 @@ function renderPanel(){
   const srcs = srcsOf(p);
   if (srcs.length) h += `<section class="psec"><h3>Sources <span>${srcs.length}</span></h3><ol class="srcs">${srcs.map(s => `<li>${srcBtn(s)}</li>`).join('')}</ol></section>`;
   if (p.media.length){
-    const shown = [], miss = [];
-    for (const m of p.media){ const u = IMG_EXT.test(m.file) || /^data:image/.test(m.file) ? mediaURL(m.file) : null; if (u) shown.push({u, t: m.title}); else miss.push(m); }
-    h += `<section class="psec"><h3>Media <span>${p.media.length}</span></h3>` +
-      (shown.length ? `<div class="gal">${shown.map(s => `<img src="${esc(s.u)}" alt="${esc(s.t || '')}" title="${esc(s.t || '')}" loading="lazy">`).join('')}</div>` : '') +
-      (miss.length ? `<p class="missing">${miss.length} file${miss.length > 1 ? 's' : ''} not linked${state.media.size ? '' : ' — use <button class="link" data-act="photos">Link photo folder</button> to show photos'}.</p>` : '') + '</section>';
+    const shown = p.media.map(m => ({u: isImage(m) ? mediaURL(m.file) : null, t: m.title})).filter(m => m.u), miss = p.media.length - shown.length;
+    h += `<section class="psec"><h3>Photos <span>${p.media.length}</span></h3>` +
+      (shown.length ? `<div class="gal">${shown.map(s => `<img src="${esc(s.u)}" alt="${esc(s.t || '')}" title="${esc(s.t || '')}" loading="lazy">`).join('')}</div>` : '') + (miss ? picHint(miss) : '') + '</section>';
   }
+  const docs = docsOf(p);
+  if (docs.length) h += `<section class="psec"><h3>Documents <span>${docs.length}</span></h3>${docsHTML(p, docs)}</section>`;
   h += `<div class="pfoot">${esc(p.id.replace(/@/g, ''))}${p.uid ? ' · ' + esc(p.uid) : ''}</div>`;
   panelBody.innerHTML = h;
   panel.scrollTop = 0;
@@ -25642,6 +25672,7 @@ const uncode = (keys, c) => { for (const k of keys) if (code(k) === c) return k;
 const LISTS = {places: () => placeIndex().keys(), surnames: () => surnameIndex().keys(), sources: () => sourceIndex().keys()};
 function linkNow(){
   const t = id => state.tok.get(id), g = state.page, [d, a, b] = dlg.open && state.dlg ? state.dlg.split('\n') : [];
+  if (d === 'doc') return `doc-${t(a)}-${b}`;
   if (d) return d === 'related' ? `related-${t(a)}-and-${t(b)}` : d === 'lines' || d === 'list' ? `${d}-${t(state.root)}` : d;
   if (!g){ const y = prefs.view === 'film' ? (film.D === D ? film.year : null) : prefs.view === 'time' ? null : state.tt?.year; return `${prefs.view}-${t(state.focus)}${state.root === state.focus ? '' : `-from-${t(state.root)}`}${y > 0 ? `-y${Math.round(y)}` : ''}`; }
   if (g.k === 'day') return `day-${g.key}-${t(g.id)}`; if (g.k === 'dna') return `dna-${g.tab}-${t(g.id)}`; if (g.k === 'cal') return `cal-${g.key}`; if (g.k === 'clues') return `clues-${g.tab}`;
@@ -25670,10 +25701,11 @@ function readLink(h){ // the other way round; null if it means nothing in this f
   if (m = new RegExp(`^stats(?:-([1-4]|all))?(?:-(${Object.keys(ST_SECS).join('|')}))?(-wide)?(?:-from-(.+))?$`).exec(h)) return page('stats', {tab: m[1] === 'all' ? 'all' : +m[1] || 0, key: m[2] || 'overview', id: id(m[4]) || state.home, wide: !!m[3]});
   if (['checks', 'keys', 'share', 'export'].includes(h)) return {dlg: h};
   if ((m = /^(lines|list)-(.+)$/.exec(h)) && id(m[2])) return {dlg: m[1], root: id(m[2])};
+  if ((m = /^doc-(.+)-([a-z0-9]+)$/.exec(h)) && id(m[1]) && docsOf(P(id(m[1]))).some(x => code(x.file) === m[2])) return {dlg: `doc\n${id(m[1])}\n${m[2]}`};
   if ((m = /^related-(.+)-and-(.+)$/.exec(h)) && id(m[1]) && id(m[2])) return {dlg: `related\n${id(m[1])}\n${id(m[2])}`};
   return null;
 }
-const DIALOGS = {checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b)};
+const DIALOGS = {checks: () => showChecks(), keys: () => showKeys(), share: () => openShare(), export: () => openExport(), lines: () => showLines(), list: () => showAncestors(), related: (a, b) => openRelate(a, b), doc: (a, b) => openDoc(a, b)};
 const reopen = d => { const [k, a, b] = d.split('\n'); DIALOGS[k](a, b); };
 const quietly = fn => { nav.deep++; try { return fn(); } finally { nav.deep--; } }; // moves around without leaving a step
 function followLink(l, start){ // start: this is where the history begins
@@ -25781,7 +25813,7 @@ function overview(){
     render({fit: true}); renderPanel();
   });
 }
-const DLG_NAMES = {checks: 'research checks', keys: 'shortcuts', share: 'safe sharing', export: 'image', lines: 'direct lines', list: 'ancestor list', related: 'how related'};
+const DLG_NAMES = {checks: 'research checks', keys: 'shortcuts', share: 'safe sharing', export: 'image', lines: 'direct lines', list: 'ancestor list', related: 'how related', doc: 'document'};
 function drawTrail(){
   const bar = $('#trail'); bar.hidden = !D; if (!D) return;
   const prev = nav.i > 0 && nav.list[nav.i - 1], b = $('#backBtn'), hp = P(state.home);
@@ -26357,6 +26389,8 @@ const idb = {
   put(v){ return this.run('readwrite', s => s.put(v, 'last')); },
   get(){ return this.run('readonly', s => s.get('last')); },
   del(){ return this.run('readwrite', s => s.delete('last')); },
+  putDir(name, dir){ return this.run('readwrite', s => s.put(dir, 'pics:' + name)); },
+  getDir(name){ return this.run('readonly', s => s.get('pics:' + name)); },
 };
 let busyTimer = 0;
 function busy(text){ clearTimeout(busyTimer); if (text == null){ $('#busy').hidden = true; return; } $('#busyText').textContent = text; busyTimer = setTimeout(() => { $('#busy').hidden = false; }, 120); }
@@ -26373,6 +26407,7 @@ async function loadText(text, name, opts = {}){
   catch (e){ busy(null); toast('Could not read this file: ' + e.message); return false; }
   if (!data.people.size){ busy(null); toast('No people found — is this a GEDCOM file?'); return false; }
   const link = D ? null : location.hash.slice(1); rememberView(); D = data; cmp = null; state.page = null;
+  if (state.fileName !== name) clearPics();
   state.text = text; state.fileName = name; state.fileKey = name + ':' + text.length;
   buildTokens();
   if (opts.save !== false && text.length < 80e6) idb.put({name, text});
@@ -26399,6 +26434,7 @@ async function loadText(text, name, opts = {}){
   try { render({initial: true}); if (!shows(state.focus)) goTo(state.focus); restoreCam(); renderPanel(); } finally { nav.deep = 0; }
   if (l) followLink(l, true); else resetNav();
   busy(null);
+  recallPics();
   return true;
 }
 async function loadFile(file){
@@ -26421,15 +26457,43 @@ function closeFile(){
 }
 function loadSample(){ loadText($('#sample-ged').textContent.trim(), 'Lindqvist sample family.ged'); }
 $('#fileIn').addEventListener('change', e => { loadFile(e.target.files[0]); e.target.value = ''; });
+/* The folder with the pictures. Where the browser can remember a folder (Chromium), it is kept per file name and only what the file mentions is opened;
+   elsewhere it is chosen again each time. Either way only read. */
 $('#dirIn').addEventListener('change', e => {
-  let n = 0;
-  for (const f of e.target.files) if (IMG_EXT.test(f.name)){ state.media.set(f.name.toLowerCase(), f); n++; }
-  e.target.value = '';
-  if (!D) return;
-  const used = [...D.people.values()].filter(p => photoOf(p)).length;
-  toast(`Linked ${n} image${n === 1 ? '' : 's'} · ${used} ${used === 1 ? 'person has' : 'people have'} a photo`);
-  render({instant: true}); renderPanel(); refreshPage();
+  const fs = [...e.target.files].filter(f => IMG_EXT.test(f.name)); e.target.value = '';
+  if (!D || !fs.length) { if (D) toast('No pictures in this folder'); return; }
+  clearPics(); pics.name = fs[0].webkitRelativePath.split('/')[0]; for (const f of fs) addPic(f.webkitRelativePath || f.name, f);
+  showPics();
 });
+const allMedia = () => [...[...D.people.values()].flatMap(p => [...p.media, ...p.docs, ...p.events.flatMap(e => e.docs)]), ...[...D.families.values()].flatMap(f => f.events.flatMap(e => e.docs))];
+function showPics(quiet){
+  if (!quiet){ const fs = new Set(allMedia().filter(m => isImage(m) && !/^(https?|data|blob):/i.test(m.file)).map(m => m.file)), n = [...fs].filter(findPic).length; toast(fs.size ? `${n.toLocaleString()} of ${plural(fs.size, 'picture')} found in “${pics.name}”` : 'This file does not mention any pictures'); }
+  render({instant: true}); renderPanel(); refreshPage(); if (dlg.open && state.dlg?.startsWith('doc\n')) drawDoc();
+}
+async function choosePics(){
+  if (!window.showDirectoryPicker){ $('#dirIn').click(); return; }
+  let dir; try { dir = await showDirectoryPicker({id: 'kindred-pics', mode: 'read'}); } catch (e) { if (e.name !== 'AbortError') $('#dirIn').click(); return; } // not allowed inside a frame
+  if (!D) return; idb.putDir(state.fileName, dir); await usePics(dir);
+}
+async function usePics(dir, quiet){
+  const d = D, want = new Set(allMedia().filter(isImage).flatMap(m => [m.file, unpercent(m.file)]).map(t => picPath(t).at(-1))), found = [];
+  const walk = async (h, path, deep) => { for await (const [name, x] of h.entries()){ if (name[0] === '.') continue; if (x.kind === 'directory'){ if (deep < 12) await walk(x, `${path}/${name}`, deep + 1); } else if (want.has(picPath(name)[0])) found.push([`${path}/${name}`, await x.getFile()]); } };
+  if (!quiet) busy(`Looking for pictures in ${dir.name}…`);
+  try { await walk(dir, dir.name, 0); } catch (e) { if (D === d && !quiet) toast('Could not read this folder: ' + e.message); return; } finally { if (!quiet) busy(null); }
+  if (D !== d) return; // another file was opened meanwhile
+  clearPics(); pics.name = dir.name; for (const [path, f] of found) addPic(path, f);
+  showPics(quiet);
+}
+async function recallPics(){ // the folder linked last time, if the browser still allows it; else a button asks
+  const d = D, dir = await idb.getDir(state.fileName); if (!dir || D !== d) return;
+  let ok = ''; try { ok = await dir.queryPermission({mode: 'read'}); } catch (e) { return; }
+  if (D !== d) return; if (ok === 'granted') await usePics(dir, true); else if (ok === 'prompt' && !pics.n){ pics.wait = dir; showPics(true); }
+}
+async function allowPics(){
+  const dir = pics.wait; if (!dir){ choosePics(); return; }
+  let ok = ''; try { ok = await dir.requestPermission({mode: 'read'}); } catch (e) {}
+  if (ok === 'granted') await usePics(dir); else toast('The pictures stay hidden until you allow access');
+}
 let dragDepth = 0;
 addEventListener('dragenter', e => { if ([...e.dataTransfer.types].includes('Files')){ dragDepth++; $('#drop').hidden = false; } });
 addEventListener('dragleave', () => { if (--dragDepth <= 0){ dragDepth = 0; $('#drop').hidden = true; } });
@@ -26456,7 +26520,8 @@ menuBtn.addEventListener('keydown', e => { if (e.key !== 'ArrowDown') return; e.
 function act(a){
   closeMenu();
   if (a === 'open') $('#fileIn').click();
-  else if (a === 'photos') $('#dirIn').click();
+  else if (a === 'photos' && D) choosePics();
+  else if (a === 'pics' && D) allowPics();
   else if (a === 'stats' && D) showStats();
   else if (a === 'relate' && D) openRelate();
   else if (a === 'chain' && D) openChain();
@@ -27891,8 +27956,9 @@ function profileHTML(p){
   add('life', 'Life', tl ? `<ol class="tl big">${tl}</ol>` : '');
   add('lifetimes', 'Lives around ' + esc(firstName(p)), lifetimesHTML(p), '<span class="hint">The shaded band is this life</span>');
   add('places', 'Journey', journeyHTML(p), journeys().has(p.id) ? `<button class="btn sm" data-map="p:${esc(p.id)}">Show on the map</button>` : '');
-  if (p.media.length){ const im = p.media.map(m => ({u: IMG_EXT.test(m.file) || /^data:image/.test(m.file) ? mediaURL(m.file) : null, t: m.title})).filter(m => m.u);
-    add('photos', 'Photos', im.length ? `<div class="gal wide">${im.map(m => `<img src="${esc(m.u)}" alt="${esc(m.t || '')}" title="${esc(m.t || '')}" loading="lazy">`).join('')}</div>` : `<p class="missing">${plural(p.media.length, 'file')} not linked. Use <button class="link" data-act="photos">Link photo folder</button> to show photos.</p>`); }
+  if (p.media.length){ const im = p.media.map(m => ({u: isImage(m) ? mediaURL(m.file) : null, t: m.title})).filter(m => m.u);
+    add('photos', 'Photos', im.length ? `<div class="gal wide">${im.map(m => `<img src="${esc(m.u)}" alt="${esc(m.t || '')}" title="${esc(m.t || '')}" loading="lazy">`).join('')}</div>` : picHint(p.media.length)); }
+  const docs = docsOf(p); add('docs', 'Documents', docs.length ? docsHTML(p, docs) : '');
   add('notes', 'Notes', notes.length ? `<div class="prose nt">${notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : '');
   add('sources', 'Sources', srcs.length ? `<ol class="srcs">${srcs.map(t => `<li>${srcBtn(t)}</li>`).join('')}</ol>` : '');
   add('mine', 'My notes', mineHTML(p), '<span class="hint">Only in this browser</span>');
@@ -28046,7 +28112,7 @@ function recordsOf(){
 }
 // places and surnames offered under the search box
 const GO_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const ACT_WORDS = {meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', leaf: 'leaves roots branches', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
+const ACT_WORDS = {photos: 'photos images documents scans media', meet: 'pedigree collapse ahnenschwund implex cousins shared common ancestors branches interconnected', map: 'world', cal: 'family birthdays anniversaries dates', dna: 'genetics test chromosome', notes: 'todo tasks my notes', clues: 'missing', checks: 'errors duplicates mistakes', export: 'png svg save picture', share: 'privacy living', book: 'print pdf report', poster: 'print', lines: 'paternal maternal', list: 'ahnentafel csv', keys: 'help', relate: 'relationship cousin', film: 'animation lights', leaf: 'leaves roots branches', stats: 'numbers branches compare grandparents records oldest longest chain table sort filter', compare: 'merge difference', photos: 'pictures images'};
 function searchLists(toks){
   const all = x => { const n = norm(x); return toks.every(t => n.includes(t)); }, out = [];
   if (!toks.length || toks.join('').length < 2) return out;
@@ -28608,7 +28674,7 @@ pageEl.addEventListener('toggle', e => { const d = e.target; if (d.dataset?.rec 
 const textIndex = () => memo('text', () => {
   const out = [], add = (pid, what, text) => { if (text && text.trim() && P(pid)) out.push({pid, what, text: text.trim(), key: norm(text)}); };
   const events = (pid, es) => { for (const e of es){ add(pid, e.label, e.value); add(pid, `${e.label}, note`, e.note); add(pid, `${e.label}, cause`, e.cause); } };
-  for (const p of D.people.values()){ events(p.id, p.events); p.notes.forEach(n => add(p.id, 'Note', n)); p.media.forEach(m => add(p.id, 'Photo', m.title)); add(p.id, 'Record', p.id.replace(/@/g, '')); }
+  for (const p of D.people.values()){ events(p.id, p.events); p.notes.forEach(n => add(p.id, 'Note', n)); p.media.forEach(m => add(p.id, 'Photo', m.title)); docsOf(p).forEach(m => { add(p.id, 'Document', m.title); add(p.id, 'Document, note', m.note); }); add(p.id, 'Record', p.id.replace(/@/g, '')); }
   for (const f of D.families.values()){ const pid = f.husb || f.wife || f.children[0]; if (pid){ events(pid, f.events); f.notes.forEach(n => add(pid, 'Family note', n)); } }
   for (const [id, r] of rawIndex().by){ const kind = D.people.has(id) ? 'INDI' : D.families.has(id) ? 'FAM' : null; if (!kind) continue; const pid = kind === 'INDI' ? id : F(id).husb || F(id).wife; if (!pid) continue;
     const walk = (k, l) => { if (!isPtr(k.value) && k.tag !== 'DATE' && k.tag !== 'TIME') add(pid, l, k.value); (k.kids || []).forEach(c => walk(c, l)); };
@@ -28710,7 +28776,7 @@ const flat = t => norm(String(t || '')).replace(/[\s,.;]+/g, ' ').trim();
 function sumOf(p){ // everything the matching and the comparison need to know, read once
   const b = birthOf(p), d = deathOf(p), id = x => x && x.id, notes = p.notes.map(n => n.trim());
   return {id: p.id, p, name: p.name, life: lifespan(p), sex: p.sex, uid: p.uid, first: [...new Set(p.names.map(n => flat(n.given).split(' ')[0]).filter(Boolean))], given: flat(p.given), last: [...new Set(p.names.map(n => flat(n.surname)).filter(Boolean))], by: b?.y || null, dy: d?.y || null, bd: b && !b.qual && b.d ? b.sort : null, town: flat((p.birth?.place || '').split(',')[0]),
-    fa: id(fatherOf(p)), mo: id(motherOf(p)), kids: childrenOf(p).map(id), mates: p.fams.map(f => ({id: spouseIn(F(f), p.id), evs: F(f).events})).filter(m => m.id || m.evs.length), notes, srcs: srcsOf(p), media: p.media.map(m => m.title || m.file.split(/[\\/]/).pop())};
+    fa: id(fatherOf(p)), mo: id(motherOf(p)), kids: childrenOf(p).map(id), mates: p.fams.map(f => ({id: spouseIn(F(f), p.id), evs: F(f).events})).filter(m => m.id || m.evs.length), notes, srcs: srcsOf(p), media: p.media.map(m => m.title || m.file.split(/[\\/]/).pop()), docs: docsOf(p).map(docName)};
 }
 const sameFirst = (a, b) => a.first.some(x => b.first.some(y => x === y || (Math.min(x.length, y.length) < 3 && x[0] === y[0]) || (Math.min(x.length, y.length) > 3 && (x.startsWith(y) || y.startsWith(x)))));
 const yearsClash = (a, b) => (a.by && b.by && Math.abs(a.by - b.by) > 5) || (a.dy && b.dy && Math.abs(a.dy - b.dy) > 5) || (a.dy && b.by && a.dy < b.by - 1) || (b.dy && a.by && b.dy < a.by - 1);
@@ -28762,7 +28828,7 @@ function diffOf(a, b, m, A, B){
   const people = (l, xs, ys) => { const ys2 = new Set(ys), xs2 = new Set(xs.map(who.a)); for (const x of xs) if (!ys2.has(who.a(x))) out.push({f: l, a: nameA(x), b: ''}); for (const y of ys) if (!xs2.has(y)) out.push({f: l, a: '', b: nameB(y)}); };
   people('Partner', a.mates.map(x => x.id).filter(Boolean), b.mates.map(x => x.id).filter(Boolean)); people('Child', a.kids, b.kids);
   for (const x of a.mates){ const y = b.mates.find(y => (x.id || y.id) ? y.id && y.id === m.pair.get(x.id) : true); if (!y) continue; const fa = group(x.evs), fb = group(y.evs); for (const l of new Set([...fa.keys(), ...fb.keys()])) lists(`${l}${x.id ? ' with ' + nameA(x.id) : ''}`, fa.get(l) || [], fb.get(l) || []); }
-  lists('Note', a.notes, b.notes); lists('Source', a.srcs, b.srcs); lists('Photo', a.media, b.media);
+  lists('Note', a.notes, b.notes); lists('Source', a.srcs, b.srcs); lists('Photo', a.media, b.media); lists('Document', a.docs, b.docs);
   return out;
 }
 // people found in only one file, as the branches they form, each with the person both files share
@@ -28815,7 +28881,7 @@ function compareHTML(tab){
   else { found = diffs.map(x => P(x.id)); note = 'The same people, recorded differently.'; body = diffs.length ? rowsHTML(diffs, x => `<details class="cx s-${A.get(x.id).sex}"><summary><b>${esc(A.get(x.id).name)}</b><span>${esc(A.get(x.id).life)}</span><em>${esc([...new Set(x.d.map(d => d.f))].slice(0, 4).join(', '))}</em></summary><table><thead><tr><th></th><th>This file</th><th>Other file</th></tr></thead><tbody>${x.d.map(d => `<tr><th>${esc(d.f)}</th><td>${esc(d.a) || '<span class="missing">–</span>'}</td><td>${esc(d.b) || '<span class="missing">–</span>'}</td></tr>`).join('')}</tbody></table><button class="btn sm" data-profile="${esc(x.id)}">Open profile</button></details>`) : '<p class="missing">Everyone in both files is recorded the same way.</p>'; }
   return `<nav class="pnav top"><div class="wrap"><div class="chips tabs">${all ? '<b class="pt">Compare</b>' : Object.entries(tabs).map(([t, [l, c]]) => `<button data-cmp="${t}" aria-current="${t === tab}">${l} <i>${c.toLocaleString()}</i></button>`).join('')}</div>${closeBtn()}</div></nav><div class="wrap body">
     <h1>${all ? 'No differences' : 'Two files compared'}</h1><p class="lead">This file is ${esc(state.fileName)}, the other is ${esc(name)}. ${cmp.pair.size ? `${plural(cmp.pair.size, 'person', 'people')} ${cmp.pair.size === 1 ? 'is' : 'are'} in both${all ? ', recorded the same way' : `, ${same.toLocaleString()} of them recorded the same way`}.` : 'They have nobody in common.'}</p>
-    <p class="hint">${cmp.copies ? 'These look like two copies of one file, so people are matched by record number, then by name, dates and relatives.' : 'People are matched by name, dates, places and relatives. Uncertain matches are left apart, so someone may appear in both lists.'} Compared are names, sex, events, family, notes, sources and photos. Neither file is changed.</p>
+    <p class="hint">${cmp.copies ? 'These look like two copies of one file, so people are matched by record number, then by name, dates and relatives.' : 'People are matched by name, dates, places and relatives. Uncertain matches are left apart, so someone may appear in both lists.'} Compared are names, sex, events, family, notes, sources, photos and documents. Neither file is changed.</p>
     <div class="pa cx-a">${!all && tab !== 'b' && (tab === 'a' ? n.a : diffs.length) ? '<button class="btn sm" data-found="show">Highlight in chart</button>' : ''}${all ? '' : '<button class="btn sm" data-cmpdo="csv">Save all differences as CSV</button>'}<button class="btn sm" data-cmpdo="swap">Open the other file</button><button class="btn sm" data-cmpdo="new">Compare with another file…</button></div>
     ${all ? '' : `<p class="hint">${note}</p><div class="rows">${body}</div>`}</div>`;
 }
@@ -29468,6 +29534,8 @@ function ctxFor(e, t){
   if (near('input:not([type=range],[type=checkbox],[type=radio],[type=file]),textarea')) return ctxField(near('input,textarea'));
   const lb = near('.lightbox'); if (lb) return {it: [['Close', () => lb.remove()], ['Save photo', () => savePhoto(lb.querySelector('img'))]]};
   if (!D) return {it: [['Open GEDCOM file…', () => act('open'), {k: 'O'}], ['Load sample family', () => act('sample')], '-', ['Keyboard shortcuts', showKeys, {k: '?'}]]};
+  const dp = near('.dv-pic img'); if (dp) return {title: dp.title, it: [[dp.parentNode.classList.contains('full') ? 'Fit to the window' : 'Enlarge', () => zoomDoc()], ['Save picture', () => savePhoto(dp)], '-', ['Close', () => dlg.close(), {k: 'Esc'}]]};
+  const db = near('[data-doc]'); if (db) return {title: 'Document', sub: db.title, it: [['Open', () => db.click()]]};
   const ph = near('.gal img'); if (ph) return {title: ph.title || 'Photo', it: [['View larger', () => zoomImage({target: ph})], ['Save photo', () => savePhoto(ph)]]};
   if (d){ const id = d.go || d.profile || d.chain; if (id && D.people.has(id)) return ctxPerson(id); if (d.place != null || d.mapsel != null) return ctxPlace(d.place ?? d.mapsel); if (d.sur != null) return ctxSurname(d.sur); if (d.src != null) return ctxSource(d.src); }
   const bb = near('[data-lit],[data-branch],[data-stats]'), bi = bb && +(bb.dataset.lit || bb.dataset.branch || bb.dataset.stats); if (bi) return ctxBranch(bi);
@@ -29977,6 +30045,61 @@ function leafSVG(){
   const heads = pl.items.map(i => { const fill = i === leafSel ? brand : leafFill(i), u = i.bulb, deg = f1(i.a * 180 / Math.PI), x = i.flip ? f1(-i.len - 5) : f1(i.len + 5), tx = (t, y, fs, st) => `<text x="${x}" y="${f1(y)}" style="font:${st};font-size:${f1(fs)}px;stroke-width:${f1(fs * .3)}px">${esc(t)}</text>`; return `<g opacity="${nodeAlpha(i.pid)}">${u ? `<ellipse transform="translate(${f1(u.x)} ${f1(u.y)}) rotate(${deg})" rx="${f1(u.rx)}" ry="${f1(u.ry)}" style="fill:${fill}"/>` : i.leaves.map(l => leafletSVG(l, fill)).join('')}${i.t ? `<g transform="translate(${f1(i.lx)} ${f1(i.ly)}) rotate(${i.flip ? f1(+deg + 180) : deg})" text-anchor="${i.flip ? 'end' : 'start'}" style="paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;fill:${i === leafSel ? brand : 'var(--ink)'}">${tx(i.t, i.yr ? 0 : i.fs * .35, i.fs, '600 10px var(--sans)')}${i.yr ? `<g style="fill:var(--muted)">${tx(i.yr, i.fs * .95, i.fs * .78, '400 10px var(--sans)')}</g>` : ''}</g>` : ''}</g>`; }).join('');
   const t = pl.plate, s = pl.soil; return `<defs>${glow('lfCan', 'var(--canopy)')}${glow('lfSoil', 'var(--soil)')}<clipPath id="lfClip"><rect x="${f1(-s.rx)}" y="${pl.ground}" width="${f1(2 * s.rx)}" height="${f1(s.ry)}"/></clipPath></defs>${pl.blobs.map(([x, y, r]) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r)}" ry="${f1(r * .9)}" fill="url(#lfCan)" opacity=".2"/>`).join('')}<ellipse cx="0" cy="${pl.ground}" rx="${f1(s.rx)}" ry="${f1(s.ry)}" fill="url(#lfSoil)" opacity=".5" clip-path="url(#lfClip)"/>${rings}${woods(true)}<path d="${pl.grass}" style="fill:var(--grass)" opacity=".9"/>${pl.bole.map(w => woodSVG(w)).join('')}${woods(false)}<path d="${pl.blades}" fill="none" style="stroke:var(--grass)" stroke-width="1.5" stroke-linecap="round"/>${heads}<g transform="translate(0 ${f1(34 - (t.h - 14) * t.sc)}) scale(${f1(t.sc)})"><rect x="${f1(-t.w / 2)}" y="-14" width="${f1(t.w)}" height="${t.h}" rx="12" style="fill:var(--brand);stroke:var(--bg);stroke-width:3"/><text x="0" y="8" text-anchor="middle" style="font:600 17px var(--serif);fill:#fff">${esc(t.nm)}</text><text x="0" y="25" text-anchor="middle" style="font:500 12px var(--sans);fill:#fff" opacity=".85">${esc(t.life)}</text></g>`;
 }
+
+/* =====================================================================
+   Documents — scans of the records behind an event, opened one at a time
+   ===================================================================== */
+const DOC_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>';
+const QUAY = ['unproven', 'uncertain', 'likely, or proven with reservations', 'proven'];
+const fileBase = f => unpercent(f).split(/[\\/]/).pop();
+// everything documented about someone, each picture once, with all it is evidence for
+function docsOf(p){
+  const m = new Map(), add = (x, e) => { let d = m.get(x.file); if (!d) m.set(x.file, d = {file: x.file, title: x.title, note: x.note, uses: []}); const what = e ? e.label : ''; if (!d.uses.some(u => u.what === what && u.src === (x.src || '') && u.date === e?.date)) d.uses.push({what, date: e?.date, src: x.src || '', quay: x.quay || ''}); };
+  for (const e of lifeItems(p)) for (const x of e.minor ? [] : e.docs || []) add(x, e);
+  for (const x of p.docs) add(x);
+  return [...m.values()];
+}
+const useText = u => [u.what, u.date?.text].filter(Boolean).join(', ');
+function docName(d){ // many programs put the file name in the title; what it is about says more
+  const f = fileBase(d.file), stem = f.replace(/\.\w+$/, ''), u = d.uses?.find(u => u.what);
+  return d.title && d.title !== f && d.title !== stem ? d.title : u ? useText(u) : stem.replace(/[-_]+/g, ' ');
+}
+const docBtn = (p, docs) => { const n = new Set(docs.map(d => d.file)).size; return `<button class="cite dc" data-doc="${code(docs[0].file)}" data-who="${esc(p.id)}" title="${plural(n, 'document')}" aria-label="Open ${plural(n, 'document')}">${DOC_IC}${n > 1 ? n : ''}</button>`; };
+function docsHTML(p, docs){
+  const miss = docs.filter(d => isImage(d) && !mediaURL(d.file)).length;
+  return `<div class="docs">${docs.map(d => { const t = docName(d), sub = [...new Set(d.uses.flatMap(u => [useText(u), u.src]))].filter(x => x && x !== t).join(' · '); return `<button data-doc="${code(d.file)}" data-who="${esc(p.id)}" title="${esc(t)}">${DOC_IC}<span><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`; }).join('')}</div>${miss ? picHint(miss) : ''}`;
+}
+const docNow = () => { const [, id, c] = state.dlg.split('\n'), p = P(id), all = docsOf(p); return {p, all, i: Math.max(0, all.findIndex(d => code(d.file) === c))}; };
+function openDoc(id, c){ openDialog('', 'docv', `doc\n${id}\n${c}`); drawDoc(); }
+function drawDoc(){
+  const {p, all, i} = docNow(), d = all[i]; if (!d) return;
+  const u = isImage(d) ? mediaURL(d.file) : null, t = docName(d), arrow = (by, l, path) => `<button class="btn icon" data-docby="${by}" title="${l} (${by < 0 ? '←' : '→'})" aria-label="${l}"${all[i + by] ? '' : ' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg></button>`;
+  $('#dlgBody').innerHTML = `<div class="dv-pic">${u ? `<img src="${esc(u)}" alt="${esc(t)}" title="${esc(t)}" draggable="false">` : isImage(d) ? picHint(1) : '<p class="missing">This kind of file cannot be shown here.</p>'}</div>
+    <div class="dv-side"><div class="dv-nav">${arrow(-1, 'Previous document', 'M15 5l-7 7 7 7')}<span>${i + 1} of ${all.length}</span>${arrow(1, 'Next document', 'M9 5l7 7-7 7')}</div><h2>${esc(t)}</h2><p class="missing">${esc(p.name)}</p>
+      ${d.uses.filter(x => x.what || x.src).map(x => `<div class="dv-use">${x.what ? `<b>${esc(useText(x))}</b>` : ''}${x.src ? `<div>${srcBtn(x.src)}</div>` : ''}${QUAY[x.quay] ? `<small>Evidence: ${QUAY[x.quay]}</small>` : ''}</div>`).join('')}
+      ${d.note ? `<div class="dv-note">${esc(d.note)}</div>` : ''}<p class="dv-file">${esc(/^data:/.test(d.file) ? 'Kept in the GEDCOM file' : unpercent(d.file))}</p></div>`;
+  const img = $('.dv-pic img'); if (img) img.onerror = () => { img.parentNode.innerHTML = '<p class="missing">This picture could not be read. It may have been moved or changed. <button class="link" data-act="photos">Link the folder again</button></p>'; };
+}
+function docBy(n){ // another one of the same person: the same step
+  const {p, all, i} = docNow(), d = all[i + n]; if (!d) return;
+  state.dlg = `doc\n${p.id}\n${code(d.file)}`; const s = nav.list[nav.i]; if (s?.dlg) s.dlg = state.dlg; relink();
+  drawDoc(); $(`[data-docby="${n}"]:not(:disabled)`)?.focus();
+}
+function zoomDoc(e){ // between the whole page and its real size, keeping what was clicked under the pointer
+  const box = $('.dv-pic'), img = box?.querySelector('img'); if (!img || !img.naturalWidth) return;
+  const a = img.getBoundingClientRect(), b = box.getBoundingClientRect(), fx = e ? (e.clientX - a.left) / a.width : .5, fy = e ? (e.clientY - a.top) / a.height : .5, x = e ? e.clientX - b.left : b.width / 2, y = e ? e.clientY - b.top : b.height / 2;
+  if (box.classList.toggle('full')){ img.style.width = Math.max(img.naturalWidth, a.width * 2) + 'px'; box.scrollLeft = img.offsetLeft + fx * img.offsetWidth - x; box.scrollTop = img.offsetTop + fy * img.offsetHeight - y; } else img.style.width = '';
+}
+let docDrag = null;
+dlg.addEventListener('pointerdown', e => { const box = e.target.closest('.dv-pic.full'); docDrag = box && e.button === 0 && e.pointerType === 'mouse' ? {box, x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop, far: false} : null; });
+addEventListener('pointermove', e => { const g = docDrag; if (!g || !e.buttons) return; if (Math.hypot(e.clientX - g.x, e.clientY - g.y) > 4) g.far = true; g.box.scrollLeft = g.l + g.x - e.clientX; g.box.scrollTop = g.t + g.y - e.clientY; });
+dlg.addEventListener('click', e => {
+  const b = e.target.closest('[data-docby]'); if (b) docBy(+b.dataset.docby);
+  else if (e.target.closest('.dv-pic img')){ if (!docDrag?.far) zoomDoc(e); docDrag = null; }
+  else if (e.target.closest('.dv-side [data-src]')) dlg.close();
+});
+dlg.addEventListener('keydown', e => { if (!state.dlg?.startsWith('doc\n') || e.altKey || e.ctrlKey || e.metaKey) return; const n = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (n && !$('.dv-pic.full')){ e.preventDefault(); docBy(n); } });
+document.addEventListener('click', e => { const b = D && e.target.closest('[data-doc]'); if (b){ hideTip(); openDoc(b.dataset.who, b.dataset.doc); } });
 
 /* ---------- start ---------- */
 {

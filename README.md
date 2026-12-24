@@ -99,7 +99,7 @@ Every person has a **profile** with a life story written from the records, a fam
 - **Time travel.** Pick a year and see who was alive.
 - **Research checks.** Impossible dates, possible duplicates and the ends of lines still to research.
 - **High-resolution export.** Save any view as a PNG of up to 400 megapixels, ready for poster printing, or as an SVG that is sharp at any size.
-- **Photos.** Link a folder of pictures and they appear with the people they belong to.
+- **Photos and documents.** Link the folder with your pictures and portraits appear with the people they belong to. Scans of church books and certificates open from the event they prove, with their source and notes, and enlarge with a click. In Chromium browsers Kindred remembers the folder. Without it you still see what each document is.
 - Light and dark appearance, and a layout for phones.
 
 ![Pedigree view](docs/pedigree.png)
@@ -125,7 +125,7 @@ Right-click anything (a person, a place, the chart, the map, a photo) for what y
 
 ## Privacy
 
-Your GEDCOM file is read inside the browser and is never uploaded. The last file you opened, your stars, notes and settings are kept in the browser's own storage, so Kindred can pick up where you left off. **Close file** in the menu removes the stored file.
+Your GEDCOM file is read inside the browser and is never uploaded. The last file you opened, your stars, notes and settings are kept in the browser's own storage, so Kindred can pick up where you left off. **Close file** in the menu removes the stored file. Of a linked picture folder only its location is remembered, never the pictures; they are only read, and nothing outside that folder can be opened.
 
 Kindred needs no connection: everything, including its fonts, is in the one file. The only exception is photos. If your GEDCOM file refers to photos by web address, the browser loads them from there. **Open in Google Maps** is an ordinary link: Google sees the coordinates or name of that place, and only when you click it.
 
