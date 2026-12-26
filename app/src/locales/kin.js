@@ -21,6 +21,7 @@ const en = {
   ancestors: g => g === 1 ? 'Parents' : g === 2 ? 'Grandparents' : g === 3 ? 'Great-grandparents' : `${g - 2}× great-grandparents`,
   partner: (sex, former) => (former ? 'former ' : '') + by(sex, 'husband', 'wife', 'partner'),
   child: sex => by(sex, 'son', 'daughter', 'child'),
+  parent: (sex, pedi) => (pedi ? pedi + ' ' : '') + en.blood(1, 0, sex), // pedi: adopted, foster… as the file says
   parentInLaw: sex => by(sex, 'father', 'mother', 'parent') + '-in-law',
   siblingInLaw: sex => by(sex, 'brother', 'sister', 'sibling') + '-in-law',
   childInLaw: sex => by(sex, 'son', 'daughter', 'child') + '-in-law',
@@ -51,6 +52,7 @@ const de = {
   ancestors: g => g === 1 ? 'Eltern' : ur(g - 2, 'Großeltern'),
   partner: (sex, former) => (former ? by(sex, 'früherer ', 'frühere ', 'früherer ') : '') + by(sex, 'Ehemann', 'Ehefrau', 'Partner'),
   child: sex => by(sex, 'Sohn', 'Tochter', 'Kind'),
+  parent: (sex, pedi) => { const w = de.blood(1, 0, sex), pre = {adopted: 'Adoptiv', foster: 'Pflege'}[pedi]; return pre ? pre + w.toLowerCase() : pedi ? `${w} (${pedi})` : w; },
   parentInLaw: sex => by(sex, 'Schwiegervater', 'Schwiegermutter', 'Schwiegerelternteil'),
   siblingInLaw: sex => by(sex, 'Schwager', 'Schwägerin', 'Schwager oder Schwägerin'),
   childInLaw: sex => by(sex, 'Schwiegersohn', 'Schwiegertochter', 'Schwiegerkind'),

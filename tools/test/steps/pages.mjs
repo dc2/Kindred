@@ -5,7 +5,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await ev(`globalThis.em = [...D.people.values()].find(p => p.events.some(e => e.tag === 'EMIG') && p.fams.length && childrenOf(p).length > 2 && fatherOf(p) && motherOf(p)); 0`);
   await ev(`openProfile(em.id)`); await sleep(400); await shot('1-profile');
   await check('profile of the right person, chart follows', `pageEl.querySelector('h1').textContent === em.name && state.focus === em.id && !pageEl.hidden`);
-  console.log('sections:', await ev(`[...pageEl.querySelectorAll('[data-sec]')].map(b => b.textContent).join(', ')`)); console.log('facts:', await ev(`factsOf(em).map(x => x.replace(/<[^>]+>/g, '')).join(' | ')`));
+  console.log('sections:', await ev(`[...pageEl.querySelectorAll('[data-sec]')].map(b => b.textContent).join(', ')`)); console.log('facts:', await ev(`[...pageEl.querySelectorAll('.facts li')].map(x => x.textContent).join(' | ')`));
   for (const [i, s] of ['family', 'life', 'lifetimes', 'places'].entries()){ await ev(`$('#sec-${s}').scrollIntoView()`); await sleep(150); await shot(`2-${i}-${s}`); }
   await check('story in order', `storyOf(em).indexOf('married') < storyOf(em).indexOf('emigrated')`);
   const y = await ev(`pageEl.scrollTop`);
@@ -31,7 +31,8 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await ev(`q.value = 'arboga'; showResults()`); await check('search finds places', `hits.some(h => h.open && h.name === 'Arboga')`); await shot('10-search'); await ev(`choose(hits.findIndex(h => h.open))`); await sleep(200); await check('and opens them', `state.page?.tab === 'places'`);
   await ev(`setView('tree')`); await sleep(300); await check('a view tab leaves the page', `pageEl.hidden`);
   // every profile must render, whatever is missing
-  console.log('all profiles:', await ev(`(()=>{ const t = performance.now(); let bad = 0; for (const p of D.people.values()){ const h = profileHTML(p); if (/undefined|NaN|\\[object/.test(h)) bad++; } return bad + ' bad of ' + D.people.size + ', ' + ((performance.now() - t) / D.people.size).toFixed(1) + ' ms each'; })()`));
+  for (const l of ['en', 'de']) await check(`every profile and panel, ${l}`, `(()=>{ i18n.global.locale.value = '${l}'; openProfile(em.id); const t = performance.now(), bad = []; for (const id of D.people.keys()) for (const c of [pageApp._component, panelApp._component]){ const x = document.createElement('div'), a = createApp(c, {pid: id}).use(i18n); a.mount(x); if (/undefined|NaN|\\[object/.test(x.innerHTML)) bad.push(id); a.unmount(); } console.log(((performance.now() - t) / D.people.size).toFixed(1)); return !bad.length || bad.slice(0, 5); })()`);
+  await ev(`i18n.global.locale.value = 'en'`);
   await ev(`document.documentElement.dataset.theme = 'dark'; openProfile(em.id)`); await sleep(300); await shot('11-dark');
   await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await ev(`document.documentElement.dataset.theme = 'light'`); await sleep(300); await shot('12-phone');
   await ev(`$('#sec-family').scrollIntoView()`); await sleep(100); await shot('13-phone-family'); await ev(`$('#sec-lifetimes').scrollIntoView()`); await sleep(100); await shot('14-phone-lifetimes');

@@ -1,6 +1,6 @@
 import AncestorsDialog from '../components/AncestorsDialog.vue';
 import LinesDialog from '../components/LinesDialog.vue';
-import { t } from '../i18n.js';
+import { num, t } from '../i18n.js';
 import { bloodLabel } from '../locales/kin.js';
 import { ageBetween } from '../data/gedcom.js';
 import { P, childrenOf, surnameOf } from '../data/relations.js';
@@ -33,8 +33,8 @@ export const homeSlots = (id = hub()) => memo('slots:' + id, () => {
 });
 export const pct = v => v >= .01 ? `${+(v * 100).toFixed(1)}%` : `${+(v * 100).toPrecision(1)}%`;
 export function placeLine(pid){ // "Generation 9 · ancestor no. 312 · about 0.4% of Maja's ancestry"
-  const g = genOf(pid), o = homeSlots(state.home).by.get(pid), hp = P(state.home), bits = [g >= 1 ? `Generation ${g}` : `${1 - g} generation${g < 0 ? 's' : ''} after ${hp.given || hp.name}`];
-  if (o && pid !== state.home){ bits.push(`ancestor no. ${o.slots[0].n.toLocaleString()}`, `about ${pct(o.share)} of ${hp.given || hp.name}’s ancestry`); if (o.slots.length > 1) bits.push(`appears ${o.slots.length} times`); }
+  const g = genOf(pid), o = homeSlots(state.home).by.get(pid), hp = P(state.home), name = hp.given || hp.name, bits = [g >= 1 ? t('place.generation', {n: g}) : t('place.after', {n: 1 - g, name}, 1 - g)];
+  if (o && pid !== state.home){ bits.push(t('place.no', {n: num(o.slots[0].n)}), t('place.share', {share: pct(o.share), name})); if (o.slots.length > 1) bits.push(t('place.times', {n: o.slots.length})); }
   return bits.join(' · ');
 }
 export function directLines(root){

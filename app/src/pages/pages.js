@@ -1,3 +1,6 @@
+import { createApp } from 'vue';
+import ProfilePage from '../components/ProfilePage.vue';
+import { i18n } from '../i18n.js';
 import { D, F, P, childrenOf, spouseIn } from '../data/relations.js';
 import { $, app, pageEl, prefs, savePrefs, state } from '../ui/dom.js';
 import { branchOf, slotTree } from '../charts/slots.js';
@@ -6,7 +9,6 @@ import { goBack, step } from '../ui/steps.js';
 import { goTo, markViews } from '../ui/navigation.js';
 import { statsHTML } from '../ui/dialogs.js';
 import { ancestorsDist } from '../data/kinship.js';
-import { profileHTML } from './profile.js';
 import { browseHTML, drawPeople } from './browse.js';
 import { chainHTML } from './chain.js';
 import { bookHTML } from './book.js';
@@ -45,7 +47,7 @@ export function syncPage(scroll = 0){
   $('#statsBtn').setAttribute('aria-pressed', g?.k === 'stats');
   app.classList.toggle('who', g?.k === 'person'); markViews();
   shownPage = g; shownData = D;
-  if (!g){ if (changed) pageEl.innerHTML = ''; return; }
+  if (!g){ if (changed) clearPage(); return; }
   if (changed){ hideTip(); drawPage(); pageEl.focus({preventScroll: true}); }
   // a long list first has to grow back to where it was
   while (scroll > pageEl.scrollHeight - pageEl.clientHeight && pageEl.querySelector('[data-more]')) moreRows();
@@ -53,7 +55,10 @@ export function syncPage(scroll = 0){
 }
 export function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
 export const BACK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-function drawPage(){ const g = state.page; pageEl.innerHTML = g.k === 'person' ? profileHTML(P(g.id)) : g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : g.k === 'meet' ? meetHTML() : g.k === 'stats' ? statsHTML(g.tab, g.key) : browseHTML(g); if (g.k !== 'person') pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
+const PAGES = {person: g => [ProfilePage, {pid: g.id}]}; // the pages that are Vue components; the others still are HTML
+let pageApp = null;
+function clearPage(){ pageApp?.unmount(); pageApp = null; pageEl.innerHTML = ''; }
+function drawPage(){ const g = state.page; clearPage(); if (PAGES[g.k]){ pageApp = createApp(...PAGES[g.k](g)).use(i18n); pageApp.mount(pageEl); return; } pageEl.innerHTML = g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? bookHTML(g.id) : g.k === 'compare' ? compareHTML(g.tab) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'poster' ? posterHTML(g.id) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : g.k === 'meet' ? meetHTML() : g.k === 'stats' ? statsHTML(g.tab, g.key) : browseHTML(g); pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (g.k === 'browse' && g.tab === 'people') drawPeople(); if (g.k === 'browse' && g.tab === 'map') mountMap(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
 export function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 export function openBrowse(tab = 'start', key = null, from = countFrom()){ if (D) step(() => { state.page = {k: 'browse', tab, key, ...tab === 'map' && !mapPerson(key) ? from : {}}; }); }
 
@@ -130,7 +135,7 @@ export function ringsSVG(pid){
   let out = '';
   for (let g = 1; g <= G; g++) for (let i = 0; i < (g < 5 ? 2 ** g : 0); i++) out += g < 4 ? `<path class="e" d="${ringPath(R(g), R(g + 1) - 2, -span / 2 + span * i / 2 ** g, -span / 2 + span * (i + 1) / 2 ** g)}"/>` : '';
   for (const s of gens.slice(1).flat()){ const w = span / 2 ** s.g, t = -span / 2 + (s.n - 2 ** s.g) * w; out += `<path d="${ringPath(R(s.g), R(s.g + 1) - 2, t, t + w)}" style="fill:color-mix(in oklab,var(--b${branchOf(s)}) ${100 - s.g * 9}%,var(--card))"/>`; }
-  return `<button class="rings" data-fan title="Open the fan chart" aria-label="Open the fan chart"><svg viewBox="-184 -184 368 316" aria-hidden="true">${out}<circle r="25" style="fill:var(--brand)"/></svg></button>`;
+  return `<svg viewBox="-184 -184 368 316" aria-hidden="true">${out}<circle r="25" style="fill:var(--brand)"/></svg>`;
 }
 
 // other modules change these through here: imports are read-only

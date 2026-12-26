@@ -9,7 +9,13 @@
     "downloadSvg": "Download SVG",
     "imageFailed": "Could not make the image.",
     "nameIs": "{name} is {kin}",
-    "files": "{n} file | {n} files"
+    "files": "{n} file | {n} files",
+    "and": "{a} and {b}",
+    "years": "{n} year | {n} years",
+    "aboutYears": "about {n} year | about {n} years",
+    "also": "also {names}",
+    "homePerson": "Home person",
+    "everyoneIn": "Everyone in {place}"
   },
   "keys": {
     "title": "Keyboard shortcuts",
@@ -209,7 +215,9 @@
     "notFound": "{files} not found in “{folder}”.",
     "allow": "Allow access to “{folder}”",
     "linkOther": "Link another folder",
-    "link": "Link picture folder"
+    "link": "Link picture folder",
+    "open": "Open {n} document | Open {n} documents",
+    "count": "{n} document | {n} documents"
   },
   "crest": {
     "title": "Crest of {name}",
@@ -270,5 +278,162 @@
       "checks": "{colour} with checks",
       "chevrons": "{colour} with chevrons"
     }
+  },
+  "pageBar": {
+    "close": "Close this page",
+    "back": "Back"
+  },
+  "view": {
+    "back": {
+      "tree": "Back to the tree (Esc)",
+      "leaf": "Back to the botanical tree (Esc)",
+      "sky": "Back to the night sky (Esc)",
+      "rings": "Back to the tree rings (Esc)",
+      "river": "Back to the river (Esc)",
+      "fan": "Back to the fan chart (Esc)",
+      "time": "Back to the timeline (Esc)",
+      "ped": "Back to the pedigree (Esc)",
+      "film": "Back to the lights (Esc)"
+    },
+    "show": {
+      "tree": "Show in tree",
+      "leaf": "Show in botanical tree",
+      "sky": "Show in night sky",
+      "rings": "Show in tree rings",
+      "river": "Show in river",
+      "fan": "Show in fan chart",
+      "time": "Show in timeline",
+      "ped": "Show in pedigree",
+      "film": "Show in lights"
+    }
+  },
+  "place": {
+    "generation": "Generation {n}",
+    "after": "{n} generation after {name} | {n} generations after {name}",
+    "no": "ancestor no. {n}",
+    "share": "about {share} of {name}’s ancestry",
+    "times": "appears {n} times"
+  },
+  "origin": {
+    "BIRT": "Born in {place}",
+    "CHR": "Christened in {place}",
+    "BAPM": "Baptised in {place}",
+    "kin": {
+      "BIRT": "{who} born in {place}",
+      "CHR": "{who} christened in {place}",
+      "BAPM": "{who} baptised in {place}"
+    },
+    "event": "{what} in {place}",
+    "eventYear": "{what} in {place} ({year})",
+    "parents": "Parents married in {place}",
+    "maps": "Open {place} in Google Maps"
+  },
+  "life": {
+    "born": {
+      "M": "Birth of son",
+      "F": "Birth of daughter",
+      "U": "Birth of child"
+    },
+    "died": {
+      "M": "Death of father",
+      "F": "Death of mother"
+    },
+    "with": "with",
+    "age": "age {n}",
+    "aboutAge": "c. age {n}",
+    "cause": "Cause: {what}"
+  },
+  "family": {
+    "married": "Married",
+    "marriedOn": "Married {date}",
+    "marriedIn": "Married in {place}",
+    "marriedOnIn": "Married {date} in {place}",
+    "divorced": "divorced",
+    "unknownPartner": "Unknown partner",
+    "missing": "{who} not recorded",
+    "siblings": "{n} sibling | {n} siblings"
+  },
+  "panel": {
+    "star": "Star {name}",
+    "unstar": "Unstar {name}",
+    "starKey": "Star (S)",
+    "unstarKey": "Unstar (S)",
+    "connection": "Show the connection",
+    "compare": "Compare with someone…",
+    "meet": "Where these lines meet",
+    "open": "Open profile",
+    "openKey": "Open the full profile (P)",
+    "root": "Start from here",
+    "home": "Set as home person",
+    "parents": "Parents",
+    "siblings": "Siblings",
+    "partner": "Partner & children",
+    "partners": "Partners & children"
+  },
+  "profile": {
+    "sec": {
+      "story": "Story",
+      "family": "Family",
+      "god": "Godparents",
+      "life": "Life",
+      "lifetimes": "Lives around {name}",
+      "places": "Journey",
+      "photos": "Photos",
+      "docs": "Documents",
+      "notes": "Notes",
+      "sources": "Sources",
+      "mine": "My notes",
+      "open": "Still to find",
+      "record": "In the file"
+    },
+    "born": "Born",
+    "died": "Died",
+    "occupation": "Occupation",
+    "diedAt": "{date}, {n} years old",
+    "diedAbout": "{date}, about {n} years old",
+    "noDate": "date not recorded",
+    "star": "Star",
+    "starred": "Starred",
+    "hands": "Chain of hands",
+    "day": "A day in this life",
+    "dna": "DNA",
+    "crest": "Family crest",
+    "copy": "Copy text",
+    "noStory": "Too little is recorded to tell a story yet.",
+    "facts": "Worth knowing",
+    "godHint": "Often relatives, but not always",
+    "bandHint": "The shaded band is this life",
+    "mineHint": "Only in this browser",
+    "onMap": "Show on the map",
+    "fan": "Open the fan chart",
+    "shared": "{n} shared year | {n} shared years",
+    "noShared": "no shared years"
+  },
+  "god": {
+    "M": "Godfather",
+    "F": "Godmother",
+    "U": "Godparent",
+    "noName": "Name not recorded",
+    "bare": "not linked to anyone in the file",
+    "as": "recorded as “{word}”",
+    "to": "Godparent to",
+    "born": "born {date}",
+    "childOf": "child of"
+  },
+  "facts": {
+    "ages": "Father {fa} was {af} and mother {mo} was {am} when {name} was born.",
+    "ageFather": "Father {fa} was {af} when {name} was born.",
+    "ageMother": "Mother {mo} was {am} when {name} was born.",
+    "grandAll": "All {all} grandparents with known dates were alive when {name} was born.",
+    "grandNone": "None of the {all} grandparents with known dates was alive when {name} was born.",
+    "grandSome": "{n} of the {all} grandparents with known dates was alive when {name} was born. | {n} of the {all} grandparents with known dates were alive when {name} was born.",
+    "longest": "Lived the longest of {n} brothers and sisters with known dates.",
+    "outlived": "Outlived {who} by {n} years.",
+    "descendants": "Has {n} descendants over {g} generations in this file.",
+    "ancestors": "{n} ancestors known, going back {g} generations.",
+    "namesake": "Shares a first name with {who}, {kin}.",
+    "birthday": "Shares a birthday, {day}, with {who}.",
+    "birthdayMore": "Shares a birthday, {day}, with {who} and {n} more.",
+    "grandBoth": "Both grandparents with known dates were alive when {name} was born."
   }
 }

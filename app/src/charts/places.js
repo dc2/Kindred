@@ -1,4 +1,6 @@
-import { F, P, childrenOf, fatherOf, motherOf, parentFamily, siblingsOf, spouseIn, word } from '../data/relations.js';
+import { t } from '../i18n.js';
+import { bloodLabel, kin } from '../locales/kin.js';
+import { F, P, childrenOf, fatherOf, motherOf, parentFamily, siblingsOf, spouseIn } from '../data/relations.js';
 import { LAY } from './layout.js';
 import { $, prefs, savePrefs, state } from '../ui/dom.js';
 import { cam } from './camera.js';
@@ -19,12 +21,12 @@ import { placeFix } from '../pages/map.js';
 // The birthplace or christening (sure), else the best hint: own events, the earliest first; then where brothers and sisters, children, parents or partners were born
 export function bestPlace(p){
   const m = memo('best', () => new Map()); if (m.has(p.id)) return m.get(p.id);
-  const at = e => !!e?.place && !!placeKey(e.place), birth = x => ['BIRT', 'CHR', 'BAPM'].map(t => x.events.find(e => e.tag === t && at(e))).find(Boolean), VERB = {BIRT: 'born', CHR: 'christened', BAPM: 'baptised'};
+  const at = e => !!e?.place && !!placeKey(e.place), birth = x => ['BIRT', 'CHR', 'BAPM'].map(t => x.events.find(e => e.tag === t && at(e))).find(Boolean);
   const made = (e, how, sure = false) => ({place: e.place, key: placeKey(e.place), how, sure}), y0 = byYear(p);
-  const kin = (l, a, b, c) => { const o = l.map(x => ({x, e: birth(x)})).filter(o => o.e); return o.length ? (({x, e}) => made(e, `${word(x, a, b, c)} ${firstName(x)} ${VERB[e.tag]} in ${e.place}`))(o[0]) : null; };
-  const own = () => { const late = e => ['DEAT', 'BURI', 'CREM', 'PROB', 'WILL', 'IMMI'].includes(e.tag) ? 1 : 0, l = [...p.events, ...p.fams.flatMap(id => F(id).events)].filter(at).sort((a, b) => late(a) - late(b) || (a.date?.sort ?? Infinity) - (b.date?.sort ?? Infinity) || 0), e = l[0]; return e ? made(e, `${e.label} in ${e.place}${e.date?.y ? ` (${e.date.short})` : ''}`) : null; };
+  const ofKin = (l, rel) => { const o = l.map(x => ({x, e: birth(x)})).filter(o => o.e); return o.length ? (({x, e}) => made(e, t(`origin.kin.${e.tag}`, {who: `${cap(rel(x.sex))} ${firstName(x)}`, place: e.place})))(o[0]) : null; };
+  const own = () => { const late = e => ['DEAT', 'BURI', 'CREM', 'PROB', 'WILL', 'IMMI'].includes(e.tag) ? 1 : 0, l = [...p.events, ...p.fams.flatMap(id => F(id).events)].filter(at).sort((a, b) => late(a) - late(b) || (a.date?.sort ?? Infinity) - (b.date?.sort ?? Infinity) || 0), e = l[0]; return e ? made(e, t(e.date?.y ? 'origin.eventYear' : 'origin.event', {what: e.label, place: e.place, year: e.date?.short})) : null; };
   const near = l => { const far = x => y0 && byYear(x) ? Math.abs(byYear(x) - y0) : 999; return l.slice().sort((a, b) => far(a) - far(b)); }, e = birth(p), pf = parentFamily(p), wed = pf?.events.find(e => e.tag === 'MARR' && at(e));
-  const b = e ? made(e, `${cap(VERB[e.tag])} in ${e.place}`, true) : own() || kin(near(siblingsOf(p)), 'Brother', 'Sister', 'Sibling') || kin(childrenOf(p), 'Son', 'Daughter', 'Child') || (wed ? made(wed, `Parents married in ${wed.place}`) : null) || kin([motherOf(p), fatherOf(p)].filter(Boolean), 'Father', 'Mother', 'Parent') || kin(p.fams.map(id => spouseIn(F(id), p.id)).filter(Boolean).map(P), 'Husband', 'Wife', 'Partner');
+  const b = e ? made(e, t(`origin.${e.tag}`, {place: e.place}), true) : own() || ofKin(near(siblingsOf(p)), sx => bloodLabel(1, 1, sx)) || ofKin(childrenOf(p), kin().child) || (wed ? made(wed, t('origin.parents', {place: wed.place})) : null) || ofKin([motherOf(p), fatherOf(p)].filter(Boolean), kin().parent) || ofKin(p.fams.map(id => spouseIn(F(id), p.id)).filter(Boolean).map(P), sx => kin().partner(sx));
   if (b){ const s = placeFix().fix.get(b.key); b.spot = s && s.how !== 'area' ? s.key : b.key; b.town = placeParts(b.spot)[0]; } // spellings of one place count as one
   m.set(p.id, b); return b;
 }

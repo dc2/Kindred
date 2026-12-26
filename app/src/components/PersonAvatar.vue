@@ -1,7 +1,7 @@
 <script setup>
 import { avatarInner } from '../ui/photos.js';
 
-defineProps({ p: Object });
+defineProps({ p: Object, size: { type: String, default: 'sm' } });
 </script>
 
-<template><span class="av sm" v-html="avatarInner(p)"></span></template>
+<template><span class="av" :class="size" v-html="avatarInner(p)"></span></template>

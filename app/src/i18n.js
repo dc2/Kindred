@@ -11,3 +11,4 @@ export const i18n = createI18n({
 });
 // for plain functions; components take both from useI18n()
 export const { t, n: num } = i18n.global;
+export const dayMonth = (d, m) => new Intl.DateTimeFormat({ en: 'en-GB' }[i18n.global.locale.value] || i18n.global.locale.value, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.UTC(2000, m - 1, d));

@@ -9,7 +9,13 @@
     "downloadSvg": "SVG herunterladen",
     "imageFailed": "Das Bild konnte nicht erstellt werden.",
     "nameIs": "{name}: {kin}",
-    "files": "{n} Datei | {n} Dateien"
+    "files": "{n} Datei | {n} Dateien",
+    "and": "{a} und {b}",
+    "years": "{n} Jahr | {n} Jahre",
+    "aboutYears": "etwa {n} Jahr | etwa {n} Jahre",
+    "also": "auch {names}",
+    "homePerson": "Hauptperson",
+    "everyoneIn": "Alle in {place}"
   },
   "keys": {
     "title": "Tastenkürzel",
@@ -209,7 +215,9 @@
     "notFound": "{files} nicht in „{folder}“ gefunden.",
     "allow": "Zugriff auf „{folder}“ erlauben",
     "linkOther": "Anderen Ordner verbinden",
-    "link": "Bilderordner verbinden"
+    "link": "Bilderordner verbinden",
+    "open": "{n} Dokument öffnen | {n} Dokumente öffnen",
+    "count": "{n} Dokument | {n} Dokumente"
   },
   "crest": {
     "title": "Wappen von {name}",
@@ -270,5 +278,162 @@
       "checks": "{colour} mit Schachmuster",
       "chevrons": "{colour} mit Sparren"
     }
+  },
+  "pageBar": {
+    "close": "Seite schließen",
+    "back": "Zurück"
+  },
+  "view": {
+    "back": {
+      "tree": "Zurück zum Baum (Esc)",
+      "leaf": "Zurück zum botanischen Baum (Esc)",
+      "sky": "Zurück zum Nachthimmel (Esc)",
+      "rings": "Zurück zu den Jahresringen (Esc)",
+      "river": "Zurück zum Fluss (Esc)",
+      "fan": "Zurück zum Fächer (Esc)",
+      "time": "Zurück zur Zeitleiste (Esc)",
+      "ped": "Zurück zur Ahnentafel (Esc)",
+      "film": "Zurück zu den Lichtern (Esc)"
+    },
+    "show": {
+      "tree": "Im Baum zeigen",
+      "leaf": "Im botanischen Baum zeigen",
+      "sky": "Am Nachthimmel zeigen",
+      "rings": "In den Jahresringen zeigen",
+      "river": "Im Fluss zeigen",
+      "fan": "Im Fächer zeigen",
+      "time": "In der Zeitleiste zeigen",
+      "ped": "In der Ahnentafel zeigen",
+      "film": "In den Lichtern zeigen"
+    }
+  },
+  "place": {
+    "generation": "Generation {n}",
+    "after": "{n} Generation nach {name} | {n} Generationen nach {name}",
+    "no": "Ahnennummer {n}",
+    "share": "etwa {share} der Vorfahren von {name}",
+    "times": "kommt {n}-mal vor"
+  },
+  "origin": {
+    "BIRT": "Geboren in {place}",
+    "CHR": "Getauft in {place}",
+    "BAPM": "Getauft in {place}",
+    "kin": {
+      "BIRT": "{who}: geboren in {place}",
+      "CHR": "{who}: getauft in {place}",
+      "BAPM": "{who}: getauft in {place}"
+    },
+    "event": "{what} in {place}",
+    "eventYear": "{what} in {place} ({year})",
+    "parents": "Eltern heirateten in {place}",
+    "maps": "{place} in Google Maps öffnen"
+  },
+  "life": {
+    "born": {
+      "M": "Geburt des Sohnes",
+      "F": "Geburt der Tochter",
+      "U": "Geburt des Kindes"
+    },
+    "died": {
+      "M": "Tod des Vaters",
+      "F": "Tod der Mutter"
+    },
+    "with": "mit",
+    "age": "{n} Jahre",
+    "aboutAge": "ca. {n} Jahre",
+    "cause": "Ursache: {what}"
+  },
+  "family": {
+    "married": "Verheiratet",
+    "marriedOn": "Heirat {date}",
+    "marriedIn": "Heirat in {place}",
+    "marriedOnIn": "Heirat {date} in {place}",
+    "divorced": "geschieden",
+    "unknownPartner": "Unbekannter Partner",
+    "missing": "{who} nicht erfasst",
+    "siblings": "{n} Geschwister | {n} Geschwister"
+  },
+  "panel": {
+    "star": "{name} merken",
+    "unstar": "{name} nicht mehr merken",
+    "starKey": "Merken (S)",
+    "unstarKey": "Nicht mehr merken (S)",
+    "connection": "Verbindung zeigen",
+    "compare": "Mit jemandem vergleichen…",
+    "meet": "Wo diese Linien sich treffen",
+    "open": "Profil öffnen",
+    "openKey": "Ganzes Profil öffnen (P)",
+    "root": "Von hier aus zeigen",
+    "home": "Als Hauptperson setzen",
+    "parents": "Eltern",
+    "siblings": "Geschwister",
+    "partner": "Partner und Kinder",
+    "partners": "Partner und Kinder"
+  },
+  "profile": {
+    "sec": {
+      "story": "Geschichte",
+      "family": "Familie",
+      "god": "Paten",
+      "life": "Leben",
+      "lifetimes": "Leben um {name}",
+      "places": "Lebensweg",
+      "photos": "Fotos",
+      "docs": "Dokumente",
+      "notes": "Notizen",
+      "sources": "Quellen",
+      "mine": "Meine Notizen",
+      "open": "Noch zu finden",
+      "record": "In der Datei"
+    },
+    "born": "Geboren",
+    "died": "Gestorben",
+    "occupation": "Beruf",
+    "diedAt": "{date}, {n} Jahre alt",
+    "diedAbout": "{date}, etwa {n} Jahre alt",
+    "noDate": "Datum nicht erfasst",
+    "star": "Merken",
+    "starred": "Gemerkt",
+    "hands": "Kette der Hände",
+    "day": "Ein Tag in diesem Leben",
+    "dna": "DNA",
+    "crest": "Familienwappen",
+    "copy": "Text kopieren",
+    "noStory": "Für eine Geschichte ist noch zu wenig erfasst.",
+    "facts": "Wissenswertes",
+    "godHint": "Oft Verwandte, aber nicht immer",
+    "bandHint": "Das getönte Band ist dieses Leben",
+    "mineHint": "Nur in diesem Browser",
+    "onMap": "Auf der Karte zeigen",
+    "fan": "Fächer öffnen",
+    "shared": "{n} gemeinsames Jahr | {n} gemeinsame Jahre",
+    "noShared": "keine gemeinsamen Jahre"
+  },
+  "god": {
+    "M": "Pate",
+    "F": "Patin",
+    "U": "Pate oder Patin",
+    "noName": "Name nicht erfasst",
+    "bare": "mit niemandem in der Datei verknüpft",
+    "as": "im Eintrag „{word}“",
+    "to": "Pate bei",
+    "born": "geboren {date}",
+    "childOf": "Kind von"
+  },
+  "facts": {
+    "ages": "Bei der Geburt von {name} war der Vater {fa} {af} und die Mutter {mo} {am} Jahre alt.",
+    "ageFather": "Bei der Geburt von {name} war der Vater {fa} {af} Jahre alt.",
+    "ageMother": "Bei der Geburt von {name} war die Mutter {mo} {am} Jahre alt.",
+    "grandAll": "Alle {all} Großeltern mit bekannten Daten lebten bei der Geburt von {name}.",
+    "grandNone": "Keiner der {all} Großeltern mit bekannten Daten lebte bei der Geburt von {name}.",
+    "grandSome": "{n} der {all} Großeltern mit bekannten Daten lebte bei der Geburt von {name}. | {n} der {all} Großeltern mit bekannten Daten lebten bei der Geburt von {name}.",
+    "longest": "Lebte am längsten von {n} Geschwistern mit bekannten Daten.",
+    "outlived": "Überlebte {who} um {n} Jahre.",
+    "descendants": "Hat in dieser Datei {n} Nachkommen in {g} Generationen.",
+    "ancestors": "{n} Vorfahren bekannt, {g} Generationen zurück.",
+    "namesake": "Teilt den Vornamen mit {who}, {kin}.",
+    "birthday": "Teilt den Geburtstag, {day}, mit {who}.",
+    "birthdayMore": "Teilt den Geburtstag, {day}, mit {who} und {n} weiteren.",
+    "grandBoth": "Beide Großeltern mit bekannten Daten lebten bei der Geburt von {name}."
   }
 }
