@@ -1,7 +1,7 @@
 import { num, t } from '../i18n.js';
 import { shaky } from '../data/weak.js';
 import { P, lifespan } from '../data/relations.js';
-import { $, esc, prefs, state } from '../ui/dom.js';
+import { $, esc, prefs, state, picked } from '../ui/dom.js';
 import { animateCam, cam, fitBounds, flushCam, kxOf, viewSize } from './camera.js';
 import { ctx, hoverSlot, nodeAlpha, paintFrame, setHoverSlot } from './surface.js';
 import { genHead, genOf, genTag, genText, lastBounds, setLastBounds, yearSpan } from './tree.js';
@@ -57,7 +57,7 @@ export function drawPed(){
   const k = cam.k, kx = kxOf(k), cw = PED.col * kx, rh = PED.row * k, X = g => cam.x + g * cw, Y = r => cam.y + r * rh;
   const ink = rc('var(--ink)'), muted = rc('var(--muted)'), line = new Set();
   const outline = [], steps = [];
-  if (pedState.selFor !== state.focus){ pedState.selFor = state.focus; pedState.sel = slotOf(state.focus); }
+  if (pedState.selFor !== picked()){ pedState.selFor = picked(); pedState.sel = state.none ? null : slotOf(state.focus); }
   for (let s = pedState.sel; s; s = s.kid) line.add(s);
   const hov = new Set(); for (let s = hoverSlot && hoverSlot.slot; s; s = s.kid) hov.add(s);
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -76,7 +76,7 @@ export function drawPed(){
       if (ux < w && uy < h && uy + rh > 0){ ctx.globalAlpha = state.hl ? .3 : .75; ctx.fillStyle = muted; ctx.font = `italic 400 12px ${FF}`; ctx.fillText(t(s.fa ? 'chart.motherUnknown' : 'chart.fatherUnknown'), ux + 10, uy + rh / 2); }
     }
     if (x1 + cw < 0) continue;
-    const p = P(s.pid), sel = s.pid === state.focus, gap = bh > 5 ? 1 : 0;
+    const p = P(s.pid), sel = s.pid === picked(), gap = bh > 5 ? 1 : 0;
     ctx.globalAlpha = sel ? 1 : nodeAlpha(s.pid);
     ctx.fillStyle = rc(sel ? 'var(--brand)' : fill);
     ctx.beginPath(); ctx.roundRect(x1 + 1, y1 + gap, cw - 2, Math.max(.8, bh - 2 * gap), Math.min(6, bh / 4)); ctx.fill();
@@ -126,7 +126,7 @@ export function pedSVG(){
     const x = g * PED.col;
     out += `<text x="${x + 10}" y="-10" style="font:600 13px var(--sans);fill:var(--ink)">${genTag(base + g)} <tspan style="font-weight:400;fill:var(--muted)">${t('chart.of', {n: num(gen.length), max: num(2 ** g)})}</tspan></text>`;
     for (const s of gen){
-      const p = P(s.pid), y = s.y * PED.row, bh = s.rows * PED.row, sel = s.pid === state.focus;
+      const p = P(s.pid), y = s.y * PED.row, bh = s.rows * PED.row, sel = s.pid === picked();
       out += `<g opacity="${nodeAlpha(s.pid)}"><rect x="${x + 1}" y="${y + 1}" width="${PED.col - 2}" height="${bh - 2}" rx="5" style="fill:${sel ? 'var(--brand)' : pedFill(s)}"${shaky(s.pid) || bare(s.pid) ? ' stroke="#888" stroke-dasharray="5 4"' : ''}/><text x="${x + 10}" y="${y + bh / 2 + 4}" style="font:600 12px var(--sans);fill:${sel ? '#fff' : 'var(--ink)'}">${times.get(s.pid) > 1 ? '↺ ' : ''}${esc(fitName(p, `600 12px ${FF}`, PED.col - 62))}${byYear(p) ? ` <tspan style="font-weight:400;fill:${sel ? '#fff' : 'var(--muted)'}">${byYear(p)}</tspan>` : ''}</text></g>`;
     }
   });

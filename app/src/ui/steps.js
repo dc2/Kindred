@@ -1,7 +1,7 @@
 import { t } from '../i18n.js';
 import { D, P, lifespan } from '../data/relations.js';
 import { autoExpansion } from '../charts/layout.js';
-import { $, dlg, esc, ls, pageEl, prefs, savePrefs, state } from './dom.js';
+import { $, dlg, esc, ls, pageEl, prefs, savePrefs, state, picked } from './dom.js';
 import { MOVE, animateCam, cam, camFor, camGoal, camTo, clampK, flushCam, kxOf, onFan, stopCam, viewSize } from '../charts/camera.js';
 import { genTag } from '../charts/tree.js';
 import { hideTip } from '../charts/fan.js';
@@ -31,9 +31,9 @@ import { dive, diveFits, endDive } from '../charts/dive.js';
 // Every step (someone selected, a branch opened, another view…) leaves a snapshot to return to.
 // Expansion sets are never changed in place, so a snapshot can simply keep a reference to them.
 export const nav = {id: '', list: [], i: -1, deep: 0};
-export const sameStep = (a, b) => a && a.view === b.view && a.root === b.root && a.focus === b.focus && a.exp === b.exp && a.hl === b.hl && samePage(a.page, b.page) && a.dlg === b.dlg && (a.tt == null) === (b.tt == null) && sameMap(a.map, b.map);
+export const sameStep = (a, b) => a && a.view === b.view && a.root === b.root && a.focus === b.focus && a.none === b.none && a.exp === b.exp && a.hl === b.hl && samePage(a.page, b.page) && a.dlg === b.dlg && (a.tt == null) === (b.tt == null) && sameMap(a.map, b.map);
 const sameMap = (a, b) => a === b || !!(a && b && a.sel === b.sel && a.yr === b.yr);
-const snapNow = () => ({view: prefs.view, root: state.root, focus: state.focus, exp: state.exp, hl: state.hl, page: state.page, cam: camGoal(), dlg: dlg.open ? state.dlg || null : null, tt: state.tt?.year ?? null, map: mapOn() ? mapSpot() : null});
+const snapNow = () => ({view: prefs.view, root: state.root, focus: state.focus, none: state.none, exp: state.exp, hl: state.hl, page: state.page, cam: camGoal(), dlg: dlg.open ? state.dlg || null : null, tt: state.tt?.year ?? null, map: mapOn() ? mapSpot() : null});
 const keepSpot = () => { const s = nav.list[nav.i]; if (s){ s.cam = camGoal(); s.scroll = pageEl.scrollTop; if (s.tt != null && state.tt) s.tt = state.tt.year; if (s.map && mapOn()) s.map.cam = {...mp.cam}; } };
 export function resetNav(){
   syncPage();
@@ -98,7 +98,7 @@ export function followLink(l, start){ // start: this is where the history begins
   quietly(() => {
     if (dlg.open) dlg.close(); state.page = null;
     if (l.view && l.view !== prefs.view) setView(l.view);
-    if (l.root && l.root !== state.root) reroot(l.root); if (l.focus && l.focus !== state.focus) goTo(l.focus, {chart: true});
+    if (l.root && l.root !== state.root) reroot(l.root); if (l.focus && l.focus !== picked()) goTo(l.focus, {chart: true});
     if (l.view && l.view !== 'time'){ if (l.view === 'film'){ if (l.year) filmYear(l.year); } else if (l.year){ state.tt = {year: l.year}; setTT(true); } else if (state.tt) setTT(false); }
     state.page = l.page || null; syncPage(); if (l.map) mapRestore({...l.map}); if (l.dlg) reopen(l.dlg);
   });
@@ -160,7 +160,7 @@ function restoreStep(i){
   const same = s.view === prefs.view && s.root === state.root && s.exp === state.exp, onPage = samePage(s.page, state.page);
   nav.i = i; 
   if (s.view !== prefs.view){ prefs.view = s.view; savePrefs(); hideTip(); clearLayers(); }
-  state.root = s.root; state.focus = s.focus; state.exp = s.exp; state.hl = s.hl; state.page = s.page;
+  state.root = s.root; state.focus = s.focus; state.none = s.none; state.exp = s.exp; state.hl = s.hl; state.page = s.page;
   if (counting(s.page) && !!prefs.kinWide !== !!s.page.wide){ prefs.kinWide = !!s.page.wide; savePrefs(); }
   render({instant: true});
   animateCam(s.cam, same ? MOVE : 0);

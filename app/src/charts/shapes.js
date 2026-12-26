@@ -216,7 +216,7 @@ export function renderLeaf(opts){
   setLastBounds(leafNow.bounds); renderLegend([...fanPids]); if (opts.initial || opts.refit || opts.reroot || opts.fit) animateCam(fitBounds(lastBounds, 1.2), opts.initial ? 0 : MOVE);
   markLeaf(); applyHL(); applyTT();
 }
-export function markLeaf(n){ const pl = leafNow; if (!pl) return; const first = id => pl.items.find(i => i.pid === id); leafSel = n && pl.of.get(String(n)) || (state.focus === state.root ? state.home !== state.root && first(state.home) : first(state.focus)) || null; applyCam(); }
+export function markLeaf(n){ const pl = leafNow; if (!pl) return; const first = id => pl.items.find(i => i.pid === id); leafSel = state.none ? null : n && pl.of.get(String(n)) || (state.focus === state.root ? state.home !== state.root && first(state.home) : first(state.focus)) || null; applyCam(); }
 // the same as SVG, for exports
 export const woodSVG = (w, a = 1, c = ['var(--bark)', 'var(--bark-d)', 'var(--bark-l)']) => `<g${a < 1 ? ` opacity="${a}"` : ''}><path d="${w.body}" style="fill:${c[0]}"/>${w.shade ? `<path d="${w.shade}" style="fill:${c[1]}" fill-opacity=".5"/><path d="${w.lit}" style="fill:${c[2]}" fill-opacity=".55"/>` : ''}${w.grain ? `<path d="${w.grain}" fill="none" style="stroke:${c[1]}" stroke-opacity=".55" stroke-width=".7" stroke-linecap="round"/>` : ''}</g>`;
 export const leafletSVG = (l, fill, small) => `<path d="${l.body}" style="fill:${fill}"/><path d="${l.half}" fill="#0c2410" fill-opacity=".2"/>${small ? '' : `<path d="${l.veins}" fill="none" stroke="#f2f7dc" stroke-opacity=".5" stroke-width=".7" stroke-linecap="round"/>`}`;

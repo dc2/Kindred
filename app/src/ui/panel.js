@@ -1,4 +1,5 @@
 import { createApp } from 'vue';
+import NobodyPanel from '../components/NobodyPanel.vue';
 import PersonPanel from '../components/PersonPanel.vue';
 import { i18n, t } from '../i18n.js';
 import { ageBetween } from '../data/gedcom.js';
@@ -51,7 +52,7 @@ export function ageText(p){ const a = ageBetween(p.birth?.date || p.birthAlt?.da
 let panelApp = null;
 export function renderPanel(){
   if (!P(state.focus)) return;
-  panelApp?.unmount(); panelApp = createApp(PersonPanel, {pid: state.focus}).use(i18n); panelApp.mount(panelBody);
+  panelApp?.unmount(); panelApp = (state.none ? createApp(NobodyPanel) : createApp(PersonPanel, {pid: state.focus})).use(i18n); panelApp.mount(panelBody);
   panel.scrollTop = 0;
 }
 export function clearPanel(){ panelApp?.unmount(); panelApp = null; } // without a file there is no one to show, in no language

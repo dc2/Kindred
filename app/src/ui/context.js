@@ -101,7 +101,7 @@ function ctxFor(e, el){
   if (el.id === 'mapCv') return ctxMap(e);
   const who = near('[data-pid]'); if (who && D.people.has(who.dataset.pid)) return ctxPerson(who.dataset.pid, who.dataset.key);
   if (near('#page,.page')) return ctxPage();
-  if (near('#panel')) return ctxPerson(state.focus);
+  if (near('#panel') && !state.none) return ctxPerson(state.focus);
   if (near('#stage') && !near('.ctl,.rail,.genhead,.hlpill')){ const h = hitAt(e); return h ? ctxPerson(h.pid, h.key) : ctxChart(e); }
   if (near('#stage')) return ctxChart(e);
   return {title: state.fileName, it: [...ctxNav(), [t('ctx.search'), () => q.focus(), {k: '/'}], '-', [t('ctx.another'), () => act('open'), {k: 'O'}], [t('menu.about'), () => openBrowse('file')], [t('menu.keys'), showKeys, {k: '?'}]]};

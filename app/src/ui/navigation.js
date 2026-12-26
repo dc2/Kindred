@@ -1,7 +1,7 @@
 import { num, t } from '../i18n.js';
 import { D, F, P, childrenOf, parentFamily, spouseIn } from '../data/relations.js';
 import { LAY, TREE_MAX, autoExpansion, expansionTo } from '../charts/layout.js';
-import { $, app, clamp, fanLayer, prefs, savePrefs, stage, state } from './dom.js';
+import { $, app, clamp, fanLayer, prefs, savePrefs, stage, state, picked } from './dom.js';
 import { animateCam, applyCam, cam, camFor, fitBounds, onFan, shaped, zoomBy } from '../charts/camera.js';
 import { setHoverSlot } from '../charts/surface.js';
 import {
@@ -22,6 +22,7 @@ import { closePage } from '../pages/pages.js';
 import { filmData, filmVisible, playFilm, renderFilm } from '../charts/lights.js';
 import { mapOn } from '../pages/map.js';
 import { showMeetBtn } from '../pages/meet.js';
+import { dive } from '../charts/dive.js';
 import { leafSel, setLeafAll, setLeafNow, setLeafPic, setLeafSel } from '../charts/shapes.js';
 
 /* ---------- navigation ---------- */
@@ -37,7 +38,7 @@ export function buildTokens(){
 export function select(pid, opts = {}){
   if (!D || !D.people.has(pid)) return;
   step(() => {
-    const changed = pid !== state.focus;
+    const changed = pid !== picked();
     state.focus = pid;
     if (changed) quick.visit(pid);
     if (prefs.view === 'tree'){
@@ -53,6 +54,15 @@ export function select(pid, opts = {}){
     if (changed) renderPanel();
   });
   if (innerWidth <= 720 && prefs.panel && !opts.keepPanel) setPanel(false);
+}
+// a click on empty ground
+export function selectNone(){
+  if (!D || state.none || dive.on) return;
+  step(() => {
+    state.focus = state.root; state.none = true;
+    if (prefs.view === 'tree') decorateAll(); else if (prefs.view === 'time') showBar(null); else if (onFan()) markFan();
+    applyCam(); scheduleMinimap(); renderPanel();
+  });
 }
 // open a branch a few generations at a time, or all of it
 const EXPAND_GENS = 4;
@@ -90,7 +100,7 @@ export function collapse(pid, kind, key){
 export function reroot(pid, opts = {}){
   if (!D || !D.people.has(pid)) return;
   step(() => {
-    const changed = pid !== state.focus;
+    const changed = pid !== picked();
     state.page = null; state.root = state.focus = pid;
     state.exp = autoExpansion(pid);
     if (changed) quick.visit(pid);

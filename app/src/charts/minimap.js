@@ -1,7 +1,7 @@
 import { t } from '../i18n.js';
 import { D, P } from '../data/relations.js';
 import { LAY } from './layout.js';
-import { $, clamp, prefs, savePrefs, state } from '../ui/dom.js';
+import { $, clamp, prefs, savePrefs, state, picked } from '../ui/dom.js';
 import { applyCam, cam, camFor, kxOf, stopCam, viewSize } from './camera.js';
 import { sexVar } from './surface.js';
 import { cardEls, lastBounds } from './tree.js';
@@ -31,14 +31,14 @@ const recolour = () => { colCache.clear(); if (mapOn()) mapSoon(); scheduleMinim
 export function scheduleMinimap(){ mmDirty = true; if (!mmRaf) mmRaf = requestAnimationFrame(drawMinimap); }
 function mmItems(){
   const L = lens();
-  const col = p => p.id === state.focus ? 'var(--brand)' : L.keyOf ? (L.color(p) || 'var(--u)') : sexVar(p);
+  const col = p => p.id === picked() ? 'var(--brand)' : L.keyOf ? (L.color(p) || 'var(--u)') : sexVar(p);
   const dim = pid => (state.hl && !state.hl.pids.has(pid)) ? .22 : 1;
   if (prefs.view === 'tree'){
     const {W, H} = LAY;
     return [...cardEls.values()].map(c => { const p = P(c.pid); return {x: c.x - W / 2, y: c.y - H / 2, w: W, h: H, c: col(p), a: dim(p.id)}; });
   }
   if (prefs.view === 'ped' && pedState)
-    return pedState.gens.flat().map(s => ({x: s.g * PED.col, y: s.y * PED.row, w: PED.col, h: s.rows * PED.row, c: s.pid === state.focus ? 'var(--brand)' : L.keyOf ? L.color(P(s.pid)) || 'var(--u)' : s.g ? `var(--b${branchOf(s)})` : 'var(--brand)', a: dim(s.pid) * Math.max(.35, 1 - s.g * .05)}));
+    return pedState.gens.flat().map(s => ({x: s.g * PED.col, y: s.y * PED.row, w: PED.col, h: s.rows * PED.row, c: s.pid === picked() ? 'var(--brand)' : L.keyOf ? L.color(P(s.pid)) || 'var(--u)' : s.g ? `var(--b${branchOf(s)})` : 'var(--brand)', a: dim(s.pid) * Math.max(.35, 1 - s.g * .05)}));
   if (prefs.view === 'film'){ const F0 = filmData(); return F0.ps.map(o => ({x: o.x * F0.W, y: (o.s - F0.y0) * FILM_Y, w: 1, h: 1, c: filmCol(o), a: dim(o.pid)})); }
   if (prefs.view === 'time' && tlState)
     return tlState.items.map(it => { const x = tlState.X(it.s); return {x, y: it.y, w: Math.max(8, tlState.X(it.e) - x), h: 20, c: col(it.p), a: dim(it.p.id)}; });

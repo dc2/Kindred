@@ -2,7 +2,7 @@ import { t } from '../i18n.js';
 import { bloodLabel } from '../locales/kin.js';
 import { shaky } from '../data/weak.js';
 import { D, F, P, childrenOf, hasChildren, hasParents, lifespan, siblingsOf, spouseIn, surnameOf } from '../data/relations.js';
-import { $, clamp, esc, f1, fanLayer, prefs, state, tip } from '../ui/dom.js';
+import { $, clamp, esc, f1, fanLayer, prefs, state, tip, picked } from '../ui/dom.js';
 import { MOVE, animateCam, cam, drag, dragDist, fitBounds, shaped } from './camera.js';
 import { personTip, showTip } from './surface.js';
 import { genOf, genTag, reach, setLastBounds, worldView, yearSpan } from './tree.js';
@@ -280,7 +280,7 @@ export function markFan(n){
   if (shaped()) return markLeaf(n);
   const segs = new Map([...fanLayer.querySelectorAll('.fseg[data-pid]')].map(g => [g.dataset.n, g])), of = id => { for (const [k, g] of segs) if (g.dataset.pid === id) return k; }, next = k => k[0] === 'd' ? fanUpOf.get(k) : k[0] === 's' ? k.slice(1).split('_')[0] : k === '1' ? null : String(k >> 1);
   for (const g of segs.values()) g.classList.remove('sel', 'lin');
-  n = n ? String(n) : of(state.focus); let first = true;
+  n = n ? String(n) : of(picked()); let first = true;
   if (n === '1' && state.home !== state.root){ n = of(state.home); first = false; } // from an ancestor in the middle: the way down to the home person
   for (; n && n !== '1'; n = next(n), first = false) segs.get(n)?.classList.add(first ? 'sel' : 'lin');
 }
@@ -299,9 +299,10 @@ export function init() {
     if (dragDist > 5) return;
     const g = e.target.closest('.fseg[data-pid]'); if (!g) return;
     hideTip();
-    if (g.dataset.pid === state.focus){ setPanel(true); return; }
+    if (g.dataset.pid === picked()){ setPanel(true); return; }
     select(g.dataset.pid, {slot: g.dataset.n});
   });
+  fanLayer.addEventListener('pointerleave', () => hideTip());
   fanLayer.addEventListener('pointermove', e => {
     if (drag && dragDist > 4) return;
     const g = e.target.closest('.fseg[data-pid]'), mt = e.target.closest('.mt'); if (mt){ const l = meetsOf(state.root).loops[mt.dataset.meetgo - 1]; showTip(e, `<b>${esc(meetTops(l))}</b><span>${esc(t(l.tops.length > 1 ? 'chart.meetCouple' : 'chart.meetPerson', {name: P(l.m.pid).name}))}</span>`); return; }

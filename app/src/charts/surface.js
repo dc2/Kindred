@@ -1,13 +1,13 @@
 import { t } from '../i18n.js';
 import { shaky } from '../data/weak.js';
 import { D, P, hasParents, lifespan } from '../data/relations.js';
-import { $, esc, prefs, stage, state, tip } from '../ui/dom.js';
+import { $, esc, prefs, stage, state, tip, picked } from '../ui/dom.js';
 import { animateCam, applyCam, cam, drag, dragDist, shaped, viewSize, zoomedAt } from './camera.js';
 import { FAR, hitFar, hitTreeLine } from './tree.js';
 import { hitPed, pedState } from './pedigree.js';
 import { descTip, hideTip, relation } from './fan.js';
 import { setPanel } from '../ui/panel.js';
-import { select } from '../ui/navigation.js';
+import { select, selectNone } from '../ui/navigation.js';
 import { bestPlace } from './places.js';
 import { lifeRange } from './timeline.js';
 import { hitFilm, hitFilmLine } from './lights.js';
@@ -67,10 +67,10 @@ export function lineAt(e){
 export function init() {
   stage.addEventListener('click', e => {
     if (dragDist > 5) return;
-    const hit = hitAt(e); if (!hit){ const id = lineAt(e); if (id) select(id); return; }
+    const hit = hitAt(e); if (!hit){ const id = lineAt(e); if (id) select(id); else if (!e.target.closest('.card,.fseg,.tlbar,.mt,.ctl,.welcome,.rail,.genhead,.hlpill,button,a')) selectNone(); return; }
     hideTip();
-    if (prefs.view === 'ped'){ if (hit.pid === state.focus) setPanel(true); pedState.selFor = hit.pid; pedState.sel = hit.slot; applyCam(); }
-    if (shaped() && hit.pid === state.focus){ markLeaf(hit.n); setPanel(true); return; }
+    if (prefs.view === 'ped'){ if (hit.pid === picked()) setPanel(true); pedState.selFor = hit.pid; pedState.sel = hit.slot; applyCam(); }
+    if (shaped() && hit.pid === picked()){ markLeaf(hit.n); setPanel(true); return; }
     select(hit.pid, {key: hit.key, slot: shaped() ? hit.n : undefined});
   });
   stage.addEventListener('dblclick', e => {

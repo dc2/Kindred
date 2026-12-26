@@ -3,7 +3,7 @@ import { isWeak, shaky } from '../data/weak.js';
 import { kin } from '../locales/kin.js';
 import { D, P, lifespan, shortPlace, surnameOf } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
-import { $, IC, cardsEl, clamp, esc, prefs, state } from '../ui/dom.js';
+import { $, IC, cardsEl, clamp, esc, prefs, state, picked } from '../ui/dom.js';
 import { animateCam, cam, camFor, dragDist, fitBounds, flushCam, kxOf, stopCam, viewSize } from './camera.js';
 import { ctx, nodeAlpha, onLine, paintFrame, sexVar, ttState } from './surface.js';
 import { avatar } from '../ui/photos.js';
@@ -58,7 +58,7 @@ export function cardHTML(n, p){
 function decorate(c){
   const p = P(c.pid), LZ = lens(), lc = LZ.keyOf ? LZ.color(p) : null, el = c.el;
   let cls = `card s-${p.sex}`;
-  if (c.pid === state.focus) cls += ' sel';
+  if (c.pid === picked()) cls += ' sel';
   if (c.pid === state.root) cls += ' root';
   if (c.n.dup) cls += ' dup';
   if (shaky(c.pid)) cls += ' weak'; else if (bare(c.pid)) cls += ' bare';
@@ -247,7 +247,7 @@ function drawFar(w, h){
   ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
   for (const c of cardsIn(...worldView(10))){
     const x = cam.x + c.x * k - bw / 2, y = cam.y + c.y * k - bh / 2;
-    if (c.pid === state.focus || c.pid === state.root){ if (tags.length < 4) tags.push([c, x, y]); if (c.pid === state.focus) continue; }
+    if (c.pid === picked() || c.pid === state.root){ if (tags.length < 4) tags.push([c, x, y]); if (c.pid === picked()) continue; }
     if (y === lastY && x - lastX < 1) continue; // thinner than a pixel: already covered
     lastX = x; lastY = y;
     const p = P(c.pid), a = nodeAlpha(c.pid), col = rc((LZ.keyOf ? LZ.color(p) || 'var(--u)' : sexVar(p)));
@@ -262,8 +262,8 @@ function drawFar(w, h){
   }
   // the selected person and the starting person always keep a readable name tag
   ctx.globalAlpha = 1; ctx.font = `600 12.5px ${FF}`;
-  for (const [c, x, y] of tags.sort((a, b) => (a[0].pid === state.focus) - (b[0].pid === state.focus))){
-    const sel = c.pid === state.focus, t = P(c.pid).name, tw = ctx.measureText(t).width + 18, cx = clamp(x + bw / 2, tw / 2 + 4, w - tw / 2 - 4), cy = y + bh / 2;
+  for (const [c, x, y] of tags.sort((a, b) => (a[0].pid === picked()) - (b[0].pid === picked()))){
+    const sel = c.pid === picked(), t = P(c.pid).name, tw = ctx.measureText(t).width + 18, cx = clamp(x + bw / 2, tw / 2 + 4, w - tw / 2 - 4), cy = y + bh / 2;
     ctx.fillStyle = rc(sel ? 'var(--brand)' : 'var(--card)'); ctx.strokeStyle = rc('var(--brand-ink)'); ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect(cx - tw / 2, cy - 12, tw, 24, 12); ctx.fill(); ctx.stroke();
     ctx.fillStyle = sel ? '#fff' : ink; ctx.fillText(t, cx, cy + .5);
@@ -325,7 +325,7 @@ export function init() {
     const b = e.target.closest('[data-exp]'), l = e.target.closest('[data-less]');
     if (b){ expand(el.dataset.pid, b.dataset.exp, el.dataset.key, e.shiftKey); return; }
     if (l){ collapse(el.dataset.pid, l.dataset.less, el.dataset.key); return; }
-    if (el.dataset.pid === state.focus){ setPanel(true); return; }
+    if (el.dataset.pid === picked()){ setPanel(true); return; }
     select(el.dataset.pid, {key: el.dataset.key});
   });
   rail.addEventListener('click', e => {

@@ -2,7 +2,7 @@ import ExportDialog from '../components/ExportDialog.vue';
 import { dayMonth, t } from '../i18n.js';
 import { D, P, hasParents, initials, surnameOf } from '../data/relations.js';
 import { LAY } from './layout.js';
-import { clamp, esc, fanLayer, prefs, stage, state } from '../ui/dom.js';
+import { clamp, esc, fanLayer, prefs, stage, state, picked } from '../ui/dom.js';
 import { applyCam, onFan, shaped } from './camera.js';
 import { nodeAlpha } from './surface.js';
 import { CARD_TXT, cardEls, cardMeta, lastBounds, svgPen, traceLink, tracePair, treeLinks } from './tree.js';
@@ -28,7 +28,7 @@ const xml = new XMLSerializer();
 function exportCards(){
   const {W, H} = LAY, out = [], LZ = lens();
   for (const c of cardEls.values()){
-    const p = P(c.pid), x = c.x - W / 2, y = c.y - H / 2, sel = p.id === state.focus;
+    const p = P(c.pid), x = c.x - W / 2, y = c.y - H / 2, sel = p.id === picked();
     const op = nodeAlpha(c.pid), lc = LZ.keyOf ? LZ.color(p) : null;
     const fill = sel ? 'var(--brand)' : lc ? `color-mix(in oklab,${lc} 13%,var(--card))` : 'var(--card)';
     const strong = !sel && (p.id === state.root || (state.hl && state.hl.pids.has(p.id)));

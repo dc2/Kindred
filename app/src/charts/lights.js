@@ -2,7 +2,7 @@ import { num, t } from '../i18n.js';
 import { shaky } from '../data/weak.js';
 import { D, F, P, childrenOf, fatherOf, lifespan, motherOf, siblingsOf, spouseIn } from '../data/relations.js';
 import { TREE_MAX, expansionTo, layoutTree } from './layout.js';
-import { $, clamp, esc, prefs, reduced, savePrefs, state } from '../ui/dom.js';
+import { $, clamp, esc, prefs, reduced, savePrefs, state, picked } from '../ui/dom.js';
 import { animateCam, applyCam, cam, camFor, flushCam, kxOf, stopCam, viewSize } from './camera.js';
 import { ctx, onLine, paintFrame } from './surface.js';
 import { setLastBounds } from './tree.js';
@@ -127,7 +127,7 @@ function glowOf(col){ // one soft light per colour, drawn once
 let trailMemo = {};
 function filmTrail(){ // from the selected person back to the home person, or the highlighted path
   if (state.hl) return state.hl.pairs || [];
-  if (trailMemo.f !== state.focus || trailMemo.h !== state.home || trailMemo.D !== D){ const t = trailPath(); trailMemo = {f: state.focus, h: state.home, D, pairs: t.slice(1).map((v, i) => [t[i], v])}; }
+  if (trailMemo.f !== picked() || trailMemo.h !== state.home || trailMemo.D !== D){ const t = state.none ? [] : trailPath(); trailMemo = {f: picked(), h: state.home, D, pairs: t.slice(1).map((v, i) => [t[i], v])}; }
   return trailMemo.pairs;
 }
 export function drawFilm(){
@@ -165,7 +165,7 @@ export function drawFilm(){
     if (rr < 1.6) g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); else { g.beginPath(); g.arc(x, y, rr * (.6 + .4 * out), 0, 7); g.fill(); }
   }
   // names: the selected person always, everybody once there is room
-  const F = F0.by.get(state.focus), named = film.on ? [] : vis.length < 160 ? [...vis].sort((a, b) => b.anc - a.anc || a.s - b.s) : [], taken = [];
+  const F = F0.by.get(picked()), named = film.on ? [] : vis.length < 160 ? [...vis].sort((a, b) => b.anc - a.anc || a.s - b.s) : [], taken = [];
   g.textAlign = 'center';
   if (F && F.s <= yr){ named.unshift(F); g.globalAlpha = 1; g.lineWidth = 2; g.strokeStyle = '#fff3cf'; g.beginPath(); g.arc(X(F), Y(F.s), R(F) + 5, 0, 7); g.stroke(); }
   for (const o of named){

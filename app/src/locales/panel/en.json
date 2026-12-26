@@ -1,4 +1,5 @@
 {
+  "nobody": "Nobody selected",
   "star": "Star {name}",
   "unstar": "Unstar {name}",
   "starKey": "Star (S)",

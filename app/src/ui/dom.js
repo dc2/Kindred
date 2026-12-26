@@ -27,4 +27,7 @@ export const tip = $('#tip'), dlg = $('#dlg');
 export const f1 = n => +n.toFixed(1), seeded = s => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
 export const prefs = Object.assign({view: 'tree', fanGens: 6, fanSpan: 270, panel: innerWidth > 980, lens: 'default', tlGroup: true}, ls.get('kindred.prefs', {}));
 export const savePrefs = () => ls.set('kindred.prefs', prefs);
-export const state = {page: null, tt: null, home: null, focus: null, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', tok: new Map(), untok: new Map()};
+let focusId = null;
+export const state = {page: null, tt: null, home: null, get focus(){ return focusId; }, set focus(id){ focusId = id; state.none = false; }, none: false, root: null, exp: {up: new Set(), down: new Set(), sib: new Set()}, fileName: '', fileKey: '', tok: new Map(), untok: new Map()};
+// who is selected. With nobody selected state.none is set and state.focus is where the chart starts, so whatever needs a person has one
+export const picked = () => state.none ? null : state.focus;

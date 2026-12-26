@@ -142,7 +142,7 @@ export function init() {
       case 'c': case 'C': $('[data-zoom=focus]').click(); break;
       case 'm': case 'M': toggleMinimap(); break;
       case 'i': case 'I': setPanel(!prefs.panel); break;
-      case 's': case 'S': quick.toggle(state.focus); break;
+      case 's': case 'S': if (!state.none) quick.toggle(state.focus); break;
       case 'e': case 'E': openExport(); break;
       case '1': openTree(); break;
       case 'Enter': if (state.focus !== state.root && !e.target.closest('button,a')) reroot(state.focus); break;
