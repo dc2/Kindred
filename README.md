@@ -155,10 +155,11 @@ Kindred needs no connection: everything, including its fonts, is in the one file
 
 ## For developers
 
-Everything is in `index.html`: plain HTML, CSS and JavaScript with no build step and no dependencies.
+What you open is `index.html`, one file that works offline. It is built from the sources in `app/` with Vite and Vue: `npm install` once, then `npm run dev` while working and `npm run build` to write `index.html`.
 
 ```
-index.html              the app, including the embedded sample
+index.html              the built app, including the embedded sample
+app/                    the sources
 sample/                 the sample family as a .ged file
 tools/make-sample.mjs   generates the sample
 tools/embed-fonts.py    refreshes the built-in fonts
@@ -168,8 +169,8 @@ tools/test/             browser tests and timings
 Run the tests with Node.js 22 or newer, Python 3 and Chromium on the path:
 
 ```sh
-tools/test/check.sh          # syntax and parser, a second or two
-tools/test/all.sh            # everything in headless Chromium, under a minute
+tools/test/check.sh          # build, parser and the built page, a few seconds
+tools/test/all.sh            # everything in headless Chromium, about two minutes
 tools/test/run.sh pages      # one suite, with screenshots in tools/test/out/pages/
 ```
 

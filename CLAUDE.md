@@ -1,13 +1,15 @@
-# Kindred — single-file GEDCOM viewer
+# Kindred, a GEDCOM viewer in one file
 
-User-facing overview: `README.md` (keep it in step with features and shortcuts). `index.html` is the whole app: no build, no dependencies, no network requests. Open it directly, or `index.html#sample` to load the embedded sample family.
+User-facing overview: `README.md` (keep it in step with features and shortcuts). `index.html` is the whole app in one file, without network requests. It is built from `app/` (Vite, Vue 3, vue-i18n) with `npm run build` and committed; never edit it by hand. `npm run dev` serves the sources. Open it directly, or `index.html#sample` to load the embedded sample family.
 
-## Layout of index.html
-- `<style id="fonts">`: Figtree and Fraunces as data URIs, written by `tools/embed-fonts.py`; do not edit or read it. Exports copy every `<style>`, which is how images get their fonts.
-- `<style>`: all CSS. Colours are CSS variables using `light-dark()`.
-- `<script id="sample-ged" type="text/plain">`: the sample GEDCOM, written by `node tools/make-sample.mjs` (seeded, fictional Lindqvist family, 951 people, 17 generations of ancestors with a few cousin marriages, three daughters who link the grandparent branches and two marriages across them; the deep part is appended last so older ids stay stable; I1 Maja Lindqvist is the home person). Do not hand-edit it; change the generator and rerun it.
-- `<script id="atlas" type="text/plain">`: world outlines and place names (Natural Earth 1:50m, public domain), written by `tools/make-world.py`; do not edit or read it.
-- The main `<script>` is wrapped in a block `{ ... }`, so nothing is global. Sections, in order: parsing (encoding detection, ANSEL, dates) → relations helpers → layout engine (`layoutTree`, contour collision avoidance) → camera (+ drawing surface, painted hit tests) → tree view → generation rail → ancestor slots → pedigree view → fan view → details panel → navigation (history, trail) → search → dialogs/statistics → files (IndexedDB, localStorage) → menu & keyboard → feature modules (kinship, highlights, lenses, timeline, research checks, life story, time travel, minimap, stars/recent, export, home person/direct lines/ancestor list, chain of hands, safe sharing, lights, patterns, family book, explorer, compare, places map, day and open questions, poster) → pages (profile, browse) → start.
+## Layout
+- `app/index.html`: the page. `<!--@@ <tag> file -->` puts a file into a block of its own (`vite.config.js`), because exports copy every `<style>` and the family book uses only `#fonts` and `#bookcss`.
+- `app/src/kindred.js`: everything not moved to Vue yet, wrapped in a block `{ ... }`, so nothing is global. Sections, in order: parsing (encoding detection, ANSEL, dates) → relations helpers → layout engine (`layoutTree`, contour collision avoidance) → camera (+ drawing surface, painted hit tests) → tree view → generation rail → ancestor slots → pedigree view → fan view → details panel → navigation (history, trail) → search → dialogs/statistics → files (IndexedDB, localStorage) → menu & keyboard → feature modules → pages (profile, browse) → start.
+- `app/src/components/`: Vue components. `openDialog()` takes a component, or HTML for the dialogs not moved yet. The charts stay canvas and SVG, drawn by plain functions.
+- `app/src/locales/{en,de}.json`: every text of a component, never text in the template. `i18n.js` stays on `en` until all texts are in the catalogues; the `i18n` step checks that both have the same ones.
+- `app/src/styles/`: `app.css` (colours are CSS variables using `light-dark()`), `book.css`, and `fonts.css` (Figtree and Fraunces as data URIs, written by `tools/embed-fonts.py`; do not edit or read it).
+- `sample/kindred-sample.ged`: the sample, written by `node tools/make-sample.mjs` (seeded, fictional Lindqvist family, 951 people, 17 generations of ancestors with a few cousin marriages, three daughters who link the grandparent branches and two marriages across them; the deep part is appended last so older ids stay stable; I1 Maja Lindqvist is the home person). Do not hand-edit it; change the generator, rerun it and build.
+- `app/data/atlas.txt`: world outlines and place names (Natural Earth 1:50m, public domain), written by `tools/make-world.py`; do not edit or read it.
 - New feature modules go just before `/* ---------- start ---------- */`.
 
 ## How rendering and navigation work
@@ -56,15 +58,15 @@ User-facing overview: `README.md` (keep it in step with features and shortcuts).
 - Looks: no cards with a coloured left edge. Whose colour it is shows as a dot or the avatar; lines of descent are a thread with beads (`.pt-l`).
 
 ## Rules
-- Keep it a single HTML file.
-- Never put a literal U+FFFD character in the file (publishing rejects it); write `'�'` escaped.
+- What is delivered stays a single HTML file that works offline.
+- No literal U+FFFD character may be in `index.html` (publishing rejects it); write it escaped, the build keeps it so.
 - One commit per finished step.
 - The published artifact is slug `b96fdd22-8408-4cf4-902e-9a1589be4c82` ("Kindred — GEDCOM viewer"). Publish with `publish_files` (index.html only). It declares the `downloads` capability; exports save through `claude.use('downloads')` and fall back to a plain link when opened locally.
 
 ## Testing
-- `tools/test/check.sh`: JS syntax, U+FFFD check, 26 parser tests (`ptest.mjs`).
-- `tools/test/all.sh`: everything, in parallel (about 40 s). Look for `FAIL`, `EXCEPTION` or `EVAL ERR`.
-- `tools/test/run.sh <name> [w h]`: runs `tools/test/steps/<name>.mjs` in headless Chromium against a copy of the page with an eval hook; screenshots land in `tools/test/out/<name>/`. Steps call `ev(expr)` to evaluate inside the app scope; the result must be serialisable. Each run has its own port and stops only its own browser.
+- `tools/test/check.sh`: builds `index.html`, checks it for U+FFFD and outside files, runs 26 parser tests (`ptest.mjs`) and opens the built page (`release` step).
+- `tools/test/all.sh`: everything, in parallel (about 2 minutes). Look for `FAIL`, `EXCEPTION` or `EVAL ERR`.
+- `tools/test/run.sh <name> [w h]`: runs `tools/test/steps/<name>.mjs` in headless Chromium against an unminified build with an eval hook; screenshots land in `tools/test/out/<name>/`. Steps call `ev(expr)` to evaluate inside the app scope; the result must be serialisable. Each run has its own port and stops only its own browser.
 - `leaf` covers the botanical tree and the generation bands, `shapes` the night sky, the tree rings and the river. `both` covers ancestors and descendants around one person, in fan and tree. `meet` covers where lines meet, `stats` the statistics per branch. `links` covers links, reload and Back for every view, page and dialog. `docs` covers documents, the picture folder and the viewer. `god` covers godparents. `born` covers the birthplace in the details panel. `relate` covers the diagram of a relationship (it must fit its dialog). `places` covers the best known place and the Places layer. `dive` covers the flight up the river, `migration` the film on the map, `crest` the family crest, `butterfly` the family without one person. `calendar`, `dna` and `notes` cover their pages, `menu` covers the main menu, `context` the right-click menus, `film` covers Lights, `settings` what is remembered, `compare` two files, `map` the places map, `day` days and open questions, `poster` the posters, `chain` the chain of hands, `share` safe sharing, `explore` the file page, search and filters, `patterns` and `book` (needs `pdftotext`) their pages, `pages` covers profile and browse, `readme` takes the README screenshots (copy them to `docs/`), `return` covers the way back, `deep` all views at 17 generations, `input` real mouse input and circular ancestry, `regression-*` the older features (card overlaps must be 0), `perf-*` timings on the sample and on 8,205 people.
 - `hover` compares pixels: pointing at someone may change nothing but the way to them, at any zoom and screen density.
 - In headless Chromium the search box `focus` event does not fire; call `showResults()` directly in tests.

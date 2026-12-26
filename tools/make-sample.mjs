@@ -1,7 +1,7 @@
 // Generates a fictional, deterministic sample family for Kindred and embeds it
 // into index.html (between the <script id="sample-ged"> tags).
 //   node tools/make-sample.mjs
-import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -517,11 +517,4 @@ line(0, 'TRLR');
 const ged = L.join('\n') + '\n';
 writeFileSync(join(root, 'sample', 'kindred-sample.ged'), ged);
 
-const html = join(root, 'index.html');
-if (existsSync(html)) {
-  const src = readFileSync(html, 'utf8');
-  const re = /(<script id="sample-ged" type="text\/plain">)[\s\S]*?(<\/script>)/;
-  if (!re.test(src)) throw new Error('sample-ged block not found in index.html');
-  writeFileSync(html, src.replace(re, (_, a, b) => `${a}\n${ged}${b}`));
-}
 console.log(`${alive.length} people, ${fams.length} families, ${(ged.length / 1024).toFixed(1)} KB`);

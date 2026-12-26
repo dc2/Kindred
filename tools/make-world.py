@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the world map into index.html (<script id="atlas">): outlines, lakes, borders, and the
+"""Write the world map into app/data/atlas.txt: outlines, lakes, borders, and the
 names of countries, states and larger cities. Data: Natural Earth 1:50m, public domain.
   python3 tools/make-world.py <folder>
 The folder needs these files from github.com/nvkelso/natural-earth-vector/tree/master/geojson, saved as .json:
@@ -7,9 +7,9 @@ ne_50m_land, ne_50m_lakes, ne_50m_admin_0_boundary_lines_land, ne_50m_admin_0_co
 ne_50m_admin_1_states_provinces, ne_50m_populated_places"""
 import json, os, re, sys
 
-src, page = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html')
+src, page = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'data', 'atlas.txt')
 load = lambda n: json.load(open(os.path.join(src, n + '.json'), encoding='utf-8'))['features']
-Q = 100  # steps per degree; the reader in index.html uses the same number
+Q = 100  # steps per degree; the reader in app/src/kindred.js uses the same number
 LANGS = ['en', 'de', 'fr', 'it', 'es', 'pt', 'nl', 'sv', 'pl', 'hu']
 
 def simplify(pts, tol):  # Douglas-Peucker
@@ -85,10 +85,5 @@ for f in sorted(load('ne_50m_populated_places'), key=big):
 parts = {'land': shapes('ne_50m_land', .02, .004), 'lakes': shapes('ne_50m_lakes', .025, .04), 'borders': borders('ne_50m_admin_0_boundary_lines_land', .02), 'countries': countries, 'states': states, 'cities': cities}
 text = '\n'.join(f'#{k}\n' + '\n'.join(v) for k, v in parts.items())
 assert '<' not in text and '�' not in text
-s = open(page, encoding='utf-8').read()
-tag = '<script id="atlas" type="text/plain">'
-if tag not in s:
-    i = s.index('<script id="sample-ged"'); s = s[:i] + tag + '</script>\n' + s[i:]
-i = s.index(tag) + len(tag); s = s[:i] + '\n' + text + '\n' + s[s.index('</script>', i):]
-open(page, 'w', encoding='utf-8').write(s)
+open(page, 'w', encoding='utf-8').write(text + '\n')
 for k, v in parts.items(): print(k, len(v), f"{sum(map(len, v)) / 1024:.0f} KB")

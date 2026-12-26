@@ -1,0 +1,42 @@
+{
+  "keys": {
+    "title": "Keyboard shortcuts",
+    "hint": "Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. Right-click anything for what you can do with it; Shift and right-click opens the browser’s own menu. The trail at the top leads back to the home person from anywhere.",
+    "names": {
+      "Backspace": "Backspace",
+      "Enter": "Enter",
+      "Space": "Space"
+    },
+    "does": {
+      "search": "Search",
+      "back": "Back to where you were",
+      "home": "Overview: return to the home person",
+      "root": "Start from the selected person",
+      "both": "Both ways: ancestors and descendants of the selected person",
+      "reset": "Reset the tree",
+      "father": "Go to father",
+      "mother": "Go to mother",
+      "down": "Back down toward the home person, or to the first child",
+      "siblings": "Previous or next sibling",
+      "views": "Tree, fan chart, timeline, pedigree, lights, map",
+      "stats": "Statistics",
+      "mapNames": "Names on the map",
+      "profile": "Open or close the profile",
+      "browse": "Browse people, surnames, places and sources",
+      "film": "Play or pause the family film in Lights",
+      "chain": "Chain of hands",
+      "lines": "Direct lines",
+      "ancestors": "Ancestor list",
+      "time": "Time travel",
+      "minimap": "Minimap",
+      "star": "Star the selected person",
+      "export": "Download the view as an image",
+      "clear": "Clear a highlight",
+      "zoom": "Zoom",
+      "fit": "Fit to screen",
+      "center": "Center on person",
+      "panel": "Toggle details panel",
+      "open": "Open a file"
+    }
+  }
+}

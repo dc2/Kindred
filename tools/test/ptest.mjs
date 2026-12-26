@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-const html = readFileSync(process.argv[2], 'utf8');
-const js = html.slice(html.indexOf("const ANSEL_SP"), html.indexOf("/* ---------- relations"));
+const src = readFileSync(process.argv[2], 'utf8');
+const js = src.slice(src.indexOf("const ANSEL_SP"), src.indexOf("/* ---------- relations"));
 const api = new Function(js + '; return {decode, parseTree, buildData, parseDate, ageBetween};')();
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 // dates
@@ -35,7 +35,7 @@ ok(g7 === g5 && g7 === '[["@P@","","","9 Feb 1763"]]', 'both forms give the same
 const gv = G(['2 ASSO @VOID@', '3 PHRASE Pat Oak', '3 ROLE GODP', '4 PHRASE avus', '2 ASSO @P@', '3 ROLE WITN'], ['1 ASSO @P@', '2 RELA Friend']);
 ok(gv === '[[null,"Pat Oak","avus","9 Feb 1763"]]', 'a bare name is matched to nobody, other roles are no godparents: ' + gv);
 // sample
-const sample = /<script id="sample-ged" type="text\/plain">([\s\S]*?)<\/script>/.exec(html)[1];
+const sample = readFileSync(process.argv[3], 'utf8');
 let t = performance.now(); const S = api.buildData(api.parseTree(sample));
 ok(S.people.size > 200, `sample ${S.people.size} people in ${(performance.now()-t).toFixed(1)} ms`);
 // big synthetic file

@@ -1,0 +1,42 @@
+{
+  "keys": {
+    "title": "Tastenkürzel",
+    "hint": "Ziehen verschiebt, Scrollen oder zwei Finger zoomen. Ein Klick auf eine Person zeigt ihre Details. Die Pfeile und +n auf einer Karte öffnen Vorfahren, Nachkommen und Geschwister (mit Umschalt-Klick den ganzen Zweig, − schließt ihn). Ein Doppelklick beginnt bei dieser Person. Ein Rechtsklick zeigt überall, was möglich ist; Umschalt und Rechtsklick öffnet das Menü des Browsers. Der Pfad oben führt von überall zurück zur Hauptperson.",
+    "names": {
+      "Backspace": "Rücktaste",
+      "Enter": "Eingabe",
+      "Space": "Leertaste"
+    },
+    "does": {
+      "search": "Suchen",
+      "back": "Zurück zur vorherigen Ansicht",
+      "home": "Übersicht: zurück zur Hauptperson",
+      "root": "Bei der ausgewählten Person beginnen",
+      "both": "Beide Richtungen: Vorfahren und Nachkommen der ausgewählten Person",
+      "reset": "Baum zurücksetzen",
+      "father": "Zum Vater",
+      "mother": "Zur Mutter",
+      "down": "Zurück in Richtung Hauptperson oder zum ersten Kind",
+      "siblings": "Voriges oder nächstes Geschwister",
+      "views": "Baum, Fächer, Zeitleiste, Ahnentafel, Lichter, Karte",
+      "stats": "Statistik",
+      "mapNames": "Namen auf der Karte",
+      "profile": "Profil öffnen oder schließen",
+      "browse": "Personen, Nachnamen, Orte und Quellen durchsehen",
+      "film": "Familienfilm in „Lichter“ abspielen oder anhalten",
+      "chain": "Kette der Hände",
+      "lines": "Direkte Linien",
+      "ancestors": "Ahnenliste",
+      "time": "Zeitreise",
+      "minimap": "Übersichtskarte",
+      "star": "Ausgewählte Person merken",
+      "export": "Ansicht als Bild herunterladen",
+      "clear": "Hervorhebung aufheben",
+      "zoom": "Zoomen",
+      "fit": "An den Bildschirm anpassen",
+      "center": "Person in die Mitte holen",
+      "panel": "Detailbereich ein- oder ausblenden",
+      "open": "Datei öffnen"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 #!/bin/sh
-# Quick static checks: JS syntax, no literal U+FFFD (breaks publishing), parser tests.
+# Quick checks: the build works, the page is one file without U+FFFD (breaks publishing), parser tests.
 T=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$T/../.." && pwd); mkdir -p "$T/out"
-python3 -c "
-import re,sys;s=open('$ROOT/index.html').read()
-open('$T/out/app.js','w').write(max(re.findall(r'<script>(.*?)</script>',s,re.S),key=len))" && node --check "$T/out/app.js" && echo "syntax ok"
+(cd "$ROOT" && node_modules/.bin/vite build --logLevel error) || exit 1; echo "build ok"
 echo "U+FFFD: $(grep -c $'\xef\xbf\xbd' "$ROOT/index.html") (must be 0)"
-echo "parser: $(node "$T/ptest.mjs" "$ROOT/index.html" | grep -c '^ok')/26 ok"
+echo "outside files: $(grep -cE '<(script|link)[^>]*(src|href)="[^d#]' "$ROOT/index.html") (must be 0)"
+echo "parser: $(node "$T/ptest.mjs" "$ROOT/app/src/kindred.js" "$ROOT/sample/kindred-sample.ged" | grep -c '^ok')/26 ok"
+PAGE="$ROOT/index.html" "$T/run.sh" release
