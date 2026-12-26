@@ -14,7 +14,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   const open = {}; for (const v of ['tree', 'leaf', 'sky', 'rings', 'river', 'fan', 'time', 'ped', 'film']) open[v] = `globalThis.show('${v}')`;
   for (const l of ['century', 'country', 'surname', 'lifespan', 'complete']) open[`lens-${l}`] = `globalThis.show('fan', '${l}')`;
   Object.assign(open, {'places-tree': `globalThis.show('tree'); $('#placesBtn').click()`, 'places-fan': `globalThis.show('fan'); $('#placesBtn').click()`, group: `globalThis.show('river'); $('#legend [data-lk="ln:1"], #legend .lg').click()`, 'group-lens': `globalThis.show('fan', 'lifespan'); $('#legend .lg').click()`,
-    year: `globalThis.show('tree'); state.tt = {year: 1916}; applyTT()`, film1900: `globalThis.show('film'); filmYear(1900)`, without: `globalThis.show('river'); showWithout([...ancestorsDist(state.home)].find(([, v]) => v.d === 3)[0]); state.hl.at = Infinity; applyHL()`,
+    year: `globalThis.show('tree'); state.tt = {year: 1916}; applyTT()`, film1900: `globalThis.show('film'); filmYear(1900)`,
     dive: `globalThis.show('river'); openDive()`, tip: `globalThis.show('fan'); tipOf(fatherOf(P(state.home)).id)`});
   await both({ev, shot, sleep}, open, 'chartWords()', /* Generations: the label of the rail, checked with the header */ /^(G\d+|\+\d+|Region: .*|Generations|Pause|Esc)$/);
   await ev(`setLang('de'); ${open.year}; 0`); await sleep(200); await check('ages on cards', `(c => !!c && / Jahre$/.test(c.dataset.age))($('.card[data-age]'))`);

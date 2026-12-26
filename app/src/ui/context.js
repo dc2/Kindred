@@ -1,5 +1,5 @@
 import { num, t } from '../i18n.js';
-import { D, P, hasChildren, hasParents, lifespan } from '../data/relations.js';
+import { D, P, hasParents, lifespan } from '../data/relations.js';
 import { $, clamp, dlg, esc, prefs, q, stage, state } from './dom.js';
 import { MOVE, animateCam, cam, zoomedAt } from '../charts/camera.js';
 import { hitAt } from '../charts/surface.js';
@@ -35,7 +35,6 @@ import { contactsOf, openGodNet } from '../pages/godnet.js';
 import { openDNA } from '../pages/dna.js';
 import { openNote } from '../pages/notebook.js';
 import { zoomDoc } from '../pages/documents.js';
-import { showWithout } from '../charts/butterfly.js';
 import { openCrest } from '../pages/crest.js';
 import { openDive } from '../charts/dive.js';
 
@@ -51,7 +50,6 @@ function ctxPerson(pid, key){
   if (charted && shows(pid)) it.push([t('ctx.details'), () => { select(pid, {key}); setPanel(true); }]); else it.push([t('ctx.show', {in: cxIn()}), () => goTo(pid, {chart: true})]);
   it.push([t('ctx.profile'), () => openProfile(pid)]); if (lifeRange(p)) it.push([t('ctx.day'), () => openDay(pid)]); if (journeys().has(pid)) it.push([t('ctx.lifeMap'), () => openBrowse('map', 'p:' + pid)]); it.push([t('menu.dna'), () => openDNA(pid)], [t('menu.crest'), () => openCrest(pid)], ...contactsOf(pid).length ? [[t('menu.god'), () => openGodNet(pid)]] : [], [t('ctx.note'), () => openNote(pid)]);
   if (pid !== state.home && ancestorsDist(state.home).has(pid)) it.push([t('ctx.dive'), () => openDive(pid)]);
-  if (hasChildren(p)) it.push([t('menu.without'), () => showWithout(pid)]);
   if (pid !== state.home) it.push([t('ctx.related', {name: firstName(P(state.home))}), () => openRelate(state.home, pid)]);
   if (n){ it.push('-'); if (n.up) it.push([t('ctx.openUp'), () => expand(pid, 'up', k, true)]); if (n.upOpen) it.push([t('ctx.hideUp'), () => collapse(pid, 'up', k)]); if (n.down) it.push([t('ctx.openDown'), () => expand(pid, 'down', k, true)]); if (n.downOpen) it.push([t('ctx.hideDown'), () => collapse(pid, 'down', k)]); if (n.sib) it.push([t('ctx.openSib'), () => expand(pid, 'sib', k)]); if (n.sibOpen) it.push([t('ctx.hideSib'), () => collapse(pid, 'sib', k)]); }
   it.push('-'); if (pid !== state.root || !charted) it.push([t('ctx.start', {view: cxView(), name: nm}), () => reroot(pid)]); it.push([t('ctx.both'), () => bothWays(pid), {k: pid === state.focus ? 'V' : ''}]); if (pid !== state.home) it.push([t('ctx.home'), () => setHome(pid)]); it.push([t(quick.isStar(pid) ? 'ctx.unstar' : 'ctx.star'), () => quick.toggle(pid)]);

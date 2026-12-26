@@ -88,8 +88,6 @@ Every person has a **profile** with a life story written from the records, a fam
 
 **Family crest.** Every surname gets a coat of arms of its own. Someone's shield joins those of their four grandparents, the border stands for the 16 great-great-grandparents, and the seal in the middle is theirs alone. Crests can also replace the initials all over Kindred.
 
-**Butterfly effect.** What if one ancestor had never lived? Right-click someone and watch the river go dark from them downwards, generation by generation, while the count of people never born goes up.
-
 **Posters.** Your ancestors as a botanical tree, a night sky or the rings of a tree, for A4 to A1 at 300 dpi or as SVG. Names and dates of living people are left out.
 
 ![Poster](docs/poster.png)

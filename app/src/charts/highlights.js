@@ -8,7 +8,6 @@ import { step } from '../ui/steps.js';
 import { copyExp, relationKind, render, setView } from '../ui/navigation.js';
 import { stepWord } from '../data/kinship.js';
 import { scheduleMinimap } from './minimap.js';
-import { withoutHTML } from './butterfly.js';
 
 /* ---------- highlights: a path, a legend group, or the hovered person's line ---------- */
 export function applyHL(){
@@ -17,7 +16,7 @@ export function applyHL(){
   decorateAll();
   for (const el of document.querySelectorAll('#fanLayer .fseg[data-pid], #tlLayer .tlbar')) el.classList.toggle('hl', !!h && h.pids.has(el.dataset.pid));
   $('#hlPill').hidden = !h;
-  if (h?.gone) $('#hlText').innerHTML = withoutHTML(h); else $('#hlText').textContent = h ? h.label : ''; $('#hlAgain').hidden = !h?.gone; $('#hlPill').classList.toggle('without', !!h?.gone); stage.classList.toggle('missing-one', !!h?.gone);
+  $('#hlText').textContent = h ? h.label : '';
   for (const b of document.querySelectorAll('#legend .lg')) b.classList.toggle('on', !!h && h.lk === b.dataset.lk);
   scheduleMinimap(); applyCam();
 }

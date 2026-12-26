@@ -98,15 +98,6 @@
     "living": "{n} Person am Leben | {n} Personen am Leben"
   },
   "minimap": "Die Übersichtskarte erscheint, wenn die Ansicht nicht ganz auf den Bildschirm passt",
-  "without": {
-    "head": "Ohne {name}:",
-    "never": "Person nie geboren | Personen nie geboren",
-    "label": "Ohne {name}: {n} Person nie geboren | Ohne {name}: {n} Personen nie geboren",
-    "counted": "In dieser Datei gezählt, nur Blutsverwandte",
-    "living": "{n} heute am Leben",
-    "among": "darunter {name}",
-    "childless": "{name} hat in dieser Datei keine Kinder"
-  },
   "dive": {
     "title": "Tauchgang",
     "noParents": "Von {name} sind keine Eltern in dieser Datei",

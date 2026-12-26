@@ -316,7 +316,6 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .crest{display:grid;grid-template-columns:250px minmax(0,1fr);gap:8px 30px;align-items:start}.crest .big svg{width:100%;height:auto;display:block}.crest ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:2px}.crest li button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:6px 8px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.crest li button:hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}.crest li svg{width:44px;height:44px;border-radius:8px;display:block}.crest li b{display:block;font-weight:600}.crest li small{color:var(--muted);font-size:13px}.crest h3{margin:0 0 6px}
 .crkin{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}.crkin button{width:84px;padding:8px 6px;border:0;border-radius:10px;background:none;color:inherit;font:500 12.5px/1.25 var(--sans);cursor:pointer}.crkin button:hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}.crkin svg{width:44px;height:52px;display:block;margin:0 auto 5px}.crkin small{display:block;color:var(--muted);font-weight:400}
 @media (max-width:640px){.crest{grid-template-columns:minmax(0,1fr)}.crest .big{max-width:200px;margin:0 auto}}
-.hlpill.without{left:calc(50% + 115px);max-width:calc(100% - 290px);border-radius:16px;padding:7px 9px 7px 18px}.hlpill #hlText .cnt{display:inline-block;overflow:visible;vertical-align:baseline;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.hlpill small{display:block;font-size:12px;font-weight:400;opacity:.8;overflow:hidden;text-overflow:ellipsis}.hlpill #hlAgain:not([hidden]){width:auto;border-radius:14px;padding:0 12px;font:600 12.5px var(--sans)}.hlpill #hlAgain[hidden]{display:none}
 .ctl-lens{left:14px;top:14px;flex-direction:column;align-items:stretch;gap:4px;padding:5px;max-width:230px}
 .ctl-lens label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);padding-left:7px;white-space:nowrap}
 .ctl-lens label svg{width:16px;height:16px;flex:none}
@@ -407,7 +406,7 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .sk-r{fill:var(--ink);opacity:.45}
 @media (max-width:720px){
   .ctl-lens{max-width:160px}.ctl-lens .lf{display:none}.legend{max-height:24vh}.ctl .lg{height:24px;font-size:12px;gap:6px;padding:0 6px}
-  .hlpill{max-width:calc(100% - 200px);left:auto;right:12px;transform:none}.hlpill.without{left:12px;right:12px;max-width:none}.hlpill.without #hlText{flex:1}.hlpill.without span,.hlpill.without small{white-space:normal}.missing-one .ctl-lens{display:none}
+  .hlpill{max-width:calc(100% - 200px);left:auto;right:12px;transform:none}
   .rpicks{grid-template-columns:1fr}.rpicks>.btn{justify-self:center;margin:0;transform:rotate(90deg)}
   .otd,.duprow{grid-template-columns:1fr}
 }

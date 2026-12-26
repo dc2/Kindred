@@ -12,7 +12,6 @@ import { bestPlace } from './places.js';
 import { lifeRange } from './timeline.js';
 import { hitFilm } from './lights.js';
 import { hitLeaf, linkGrade, markLeaf } from './shapes.js';
-import { goneAlpha } from './butterfly.js';
 
 /* ---------- drawing surface under the cards ---------- */
 export const under = $('#under'), ctx = under.getContext('2d');
@@ -32,7 +31,7 @@ export function paintFrame(){
 // how strongly to draw someone, given a highlight or the time-travel year
 export function ttState(pid){ const r = lifeRange(P(pid)), y = state.tt.year; return !r ? 'unk' : y < r.s ? 'unborn' : y > r.e ? 'gone' : 'alive'; }
 const TT_ALPHA = {unk: .22, unborn: .12, gone: .32, alive: 1};
-const alphaOf = pid => state.hl && !state.hl.pids.has(pid) ? state.hl.gone ? goneAlpha(state.hl, pid) : .26 : state.tt ? TT_ALPHA[ttState(pid)] : 1;
+const alphaOf = pid => state.hl && !state.hl.pids.has(pid) ? .26 : state.tt ? TT_ALPHA[ttState(pid)] : 1;
 export const nodeAlpha = pid => alphaOf(pid) * (shaky(pid) ? .55 : 1);
 export const sexVar = p => `var(--${p.sex === 'M' ? 'm' : p.sex === 'F' ? 'f' : 'u'})`;
 

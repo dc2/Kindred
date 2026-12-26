@@ -98,15 +98,6 @@
     "living": "{n} person living | {n} people living"
   },
   "minimap": "The minimap appears when the view does not fit on screen",
-  "without": {
-    "head": "Without {name}:",
-    "never": "person never born | people never born",
-    "label": "Without {name}: {n} person never born | Without {name}: {n} people never born",
-    "counted": "Counted in this file, by blood",
-    "living": "{n} living today",
-    "among": "{name} among them",
-    "childless": "{name} has no children in this file"
-  },
   "dive": {
     "title": "Dive",
     "noParents": "No parents of {name} are in this file",

@@ -12,7 +12,6 @@ const { t, locale } = useI18n();
         <button data-act="profile" role="menuitem" data-need="file">{{ t('menu.profile') }} <kbd>P</kbd></button>
         <button data-act="day" role="menuitem" data-need="file">{{ t('menu.day') }}</button>
         <button data-act="relate" role="menuitem" data-need="file">{{ t('menu.relate') }}</button>
-        <button data-act="without" role="menuitem" data-need="file" :title="t('menu.withoutTip')">{{ t('menu.without') }}</button>
         <button data-act="crest" role="menuitem" data-need="file">{{ t('menu.crest') }}</button>
         <button data-act="dna" role="menuitem" data-need="file">{{ t('menu.dna') }}</button>
       </div>

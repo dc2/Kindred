@@ -34,7 +34,6 @@ import { openNotes } from '../pages/notebook.js';
 import { setWeak } from '../data/weak.js';
 import { openGodNet } from '../pages/godnet.js';
 import { openMeets } from '../pages/meet.js';
-import { showWithout } from '../charts/butterfly.js';
 import { openCrest } from '../pages/crest.js';
 import { dive, diveKey, endDive, openDive } from '../charts/dive.js';
 
@@ -50,7 +49,6 @@ export function act(a){
   else if (a === 'stats' && D) showStats();
   else if (a === 'relate' && D) openRelate();
   else if (a === 'dive' && D) openDive();
-  else if (a === 'without' && D) showWithout(state.page?.k === 'person' ? state.page.id : state.focus);
   else if (a === 'crest' && D) openCrest(state.page?.k === 'person' ? state.page.id : state.focus);
   else if (a === 'chain' && D) openChain();
   else if (a === 'meet' && D) openMeets();

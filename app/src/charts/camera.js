@@ -1,5 +1,5 @@
 import { D } from '../data/relations.js';
-import { $, clamp, ease, prefs, reduced, stage, state, world } from '../ui/dom.js';
+import { $, clamp, ease, prefs, reduced, stage, world } from '../ui/dom.js';
 import { under } from './surface.js';
 import { drawTree, lastBounds, placeRail, syncCards } from './tree.js';
 import { PED, drawPed } from './pedigree.js';
@@ -74,7 +74,7 @@ export function fitBounds(b, maxK = 1.1){
   }
   if (prefs.view === 'film') return fitFilm();
   if (prefs.view === 'river'){ // its legend is always there: the chart lies beside it, on a narrow screen between it and the bar
-    const box = $('#legend').parentElement, side = w > 720, l = side ? box.offsetLeft + box.offsetWidth : 0, t = Math.max(side ? 0 : box.offsetTop + box.offsetHeight, state.hl?.gone ? $('#hlPill').offsetTop + $('#hlPill').offsetHeight : 0), end = side ? h - 100 : $('#genFan').offsetTop, k = clamp(Math.min((w - l - 30) / bw, (end - t - 20) / bh, maxK), kMin(), 2.5), c = camFor((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, k);
+    const box = $('#legend').parentElement, side = w > 720, l = side ? box.offsetLeft + box.offsetWidth : 0, t = side ? 0 : box.offsetTop + box.offsetHeight, end = side ? h - 100 : $('#genFan').offsetTop, k = clamp(Math.min((w - l - 30) / bw, (end - t - 20) / bh, maxK), kMin(), 2.5), c = camFor((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, k);
     return {...c, x: c.x + l / 2, y: c.y + (t + end - h) / 2};
   }
   const k = clamp(Math.min((w - 70) / bw, (h - 140) / bh, maxK), kMin(), 2.5);
