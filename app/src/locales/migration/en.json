@@ -1,0 +1,15 @@
+{
+  "tooFew": "Too few birthplaces are known on the map for a film",
+  "aria": "Film of how the ancestors moved until their lines met",
+  "title": "The way to {name}",
+  "play": "Play",
+  "pause": "Pause",
+  "again": "Again",
+  "space": "Space",
+  "year": "Year",
+  "end": "{who} {places}, about {km} km in all. Every line leads here.",
+  "who": "{n} ancestor | {n} ancestors",
+  "fromPlaces": "from {n} place | from {n} places",
+  "onePlace": "All in one place",
+  "bornIn": "The ancestors of the time were born in {n} places"
+}

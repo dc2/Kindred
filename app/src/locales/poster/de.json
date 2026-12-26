@@ -1,0 +1,35 @@
+{
+  "title": "Poster",
+  "style": {
+    "tree": "Botanisch",
+    "sky": "Nachthimmel",
+    "rings": "Jahresringe"
+  },
+  "family": "Die Familie von {name}",
+  "sub": "{who} {generations}",
+  "who": "{n} Vorfahr | {n} Vorfahren",
+  "inGenerations": "in {n} Generation | in {n} Generationen",
+  "legend": {
+    "tree": "Jedes Blatt steht für einen Vorfahren. Je dicker der Ast, desto mehr Vorfahren trägt er.",
+    "sky": "Jeder Stern steht für einen Vorfahren, jeder Kreis für eine Generation. Je größer der Stern, desto länger das Leben.",
+    "rings": "Wie die Jahresringe eines Baums, nur liegt die Vergangenheit außen: Jedes Stück endet im Geburtsjahr des Vorfahren.",
+    "pale": "Blasse Stücke: Jahr geschätzt oder weggelassen."
+  },
+  "none": "Noch keine Vorfahren",
+  "noneHint": "Für ein Poster müssen mindestens die Eltern von {name} bekannt sein. Bitte zuerst eine andere Person wählen.",
+  "lead": "Die Vorfahren von {name}, fertig zum Drucken.",
+  "styleLabel": "Stil",
+  "titleLabel": "Titel",
+  "generations": "Generationen",
+  "hide": "Namen und Daten lebender Personen weglassen",
+  "hideHint": "Nur der Titel und der Name von {name} bleiben stehen.",
+  "named": "{n} von {all} Plätzen in der Ahnentafel tragen einen Namen. Mit weniger Generationen ist Platz für mehr.",
+  "allNamed": "Alle Vorfahren sind mit Namen genannt.",
+  "paper": "Papierformat",
+  "png": "PNG herunterladen, {dpi} dpi",
+  "preview": "Vorschau des Posters",
+  "drawing": "Wird gezeichnet…",
+  "drawingPart": "Wird gezeichnet… {n} %",
+  "saved": "{name} gespeichert ({w} × {h} px, {size})",
+  "failed": "Das Poster konnte nicht erstellt werden: {why}. Eine kleinere Größe oder das SVG klappt vielleicht."
+}

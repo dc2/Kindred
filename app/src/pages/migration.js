@@ -1,19 +1,21 @@
+import { shallowReactive } from 'vue';
+import { num, t } from '../i18n.js';
 import { D, P } from '../data/relations.js';
-import { $, clamp, esc, prefs, reduced, state } from '../ui/dom.js';
+import { $, clamp, prefs, reduced, state } from '../ui/dom.js';
 import { branchOf } from '../charts/slots.js';
 import { code, step } from '../ui/steps.js';
 import { kmApart } from '../ui/dialogs.js';
 import { toast } from '../ui/files.js';
 import { byYear } from '../charts/lenses.js';
 import { homeSlots } from './lines.js';
-import { BACK_IC, countFrom, hub, memo, plural } from './pages.js';
-import { MAP_MIN, drawMap, inside, journeys, mapOn, mapSoon, mapZoomHTML, mp } from './map.js';
+import { countFrom, hub, memo } from './pages.js';
+import { MAP_MIN, drawMap, inside, journeys, mapOn, mapSoon, mp } from './map.js';
 import { leafGlow } from '../charts/shapes.js';
 
 /* ---------- migration film ---------- */
 /* The map by night: every ancestor of the person the map counts from is a thread from their birthplace to their child's, on its way from their own birth to the child's.
    The lines run together until all of them arrive. Someone without a place is passed over, a missing year is guessed at 30 years before the child's. */
-export const mig = {on: false, year: 0, tail: 0, follow: true, last: 0, at: null, raf: 0}, MIG_COL = ['#f6e7c8', '#f0c75e', '#e98a5e', '#76b7ee', '#98d189'];
+export const mig = shallowReactive({on: false, year: 0, tail: 0, follow: true, last: 0, at: null, raf: 0}), MIG_COL = ['#f6e7c8', '#f0c75e', '#e98a5e', '#76b7ee', '#98d189'];
 export const migration = () => memo('migration:' + hub(), () => {
   const js = journeys(), at = id => { const l = js.get(id); return l && (l.find(x => ['BIRT', 'CHR', 'BAPM'].includes(x.e.tag)) || l[0]).s; }, edges = [], seen = new Set(), yr = new Map(), now = new Date().getFullYear();
   for (const s of homeSlots().gens.flat()){
@@ -25,38 +27,36 @@ export const migration = () => memo('migration:' + hub(), () => {
   return {edges, go, y0: edges.length ? edges[0].y1 : 0, y1: edges.length ? Math.max(...edges.map(e => e.y2)) : 0, all: pts(go), km: go.reduce((n, e) => n + kmApart(e.a, e.b), 0)};
 });
 export function openMigration(){
-  if (migration().go.length < 2){ toast('Too few birthplaces are known on the map for a film'); return; }
+  if (migration().go.length < 2){ toast(t('migration.tooFew')); return; }
   mig.year = migration().y0; mig.tail = 0; mig.fresh = true; step(() => { state.page = {k: 'browse', tab: 'map', key: null, film: true, ...countFrom()}; });
 }
 export const leaveMigration = () => step(() => { const {film: _, ...g} = state.page; state.page = g; });
-export const filmMapHTML = () => `<div class="mapbox night"><div class="mapfld"><canvas id="mapCv" tabindex="0" role="img" aria-label="Film of how the ancestors moved until their lines met"></canvas>
-  <div class="ctl mapbar"><button data-navback aria-label="Back">${BACK_IC}</button><i></i><b>The way to ${esc(P(hub()).name)}</b></div><div class="migsay"><b id="migYear"></b><span id="migText"></span></div>
-  <div class="ctl migbar"><button class="tog" id="migPlay" title="Space">Play</button><input type="range" id="migAt" min="${Math.floor(migration().y0)}" max="${Math.ceil(migration().y1)}" step="1" aria-label="Year"></div>${mapZoomHTML()}</div></div>`;
 export function mountMigration(){
-  const cv = $('#mapCv'), M = migration(); mp.ro?.disconnect(); mp.ro = new ResizeObserver(() => { if (!$('#mapCv') || !state.page?.film) return; if (mig.follow) mp.cam = migView(); mapSoon(); }); mp.D = D; mp.key = undefined; mp.sel = mp.hover = null; mp.cl = []; mp.ck = null;
-  mig.follow = true; if (!(mig.year >= M.y0 && mig.year <= M.y1) || (!mig.fresh && !mig.year)) mig.year = M.y0; const go = mig.fresh; mig.fresh = false; mp.cam = migView(); mp.ro.observe(cv); $('#migPlay').onclick = () => playMigration(!mig.on); migSay(); drawMap();
-  if (go) playMigration(true); else { mig.on = false; mig.year = M.y1; mig.tail = 1; mp.cam = migView(); migSay(); drawMap(); } // by link or Back: the finished picture
+  const cv = $('#mapCv'), M = migration(); if (mp.D !== D) mp.pin = 0; mp.ro?.disconnect(); mp.ro = new ResizeObserver(() => { if (!$('#mapCv') || !state.page?.film) return; if (mig.follow) mp.cam = migView(); mapSoon(); }); mp.D = D; mp.key = undefined; mp.sel = mp.hover = null; mp.cl = []; mp.ck = null;
+  mig.follow = true; if (!(mig.year >= M.y0 && mig.year <= M.y1) || (!mig.fresh && !mig.year)) mig.year = M.y0; const go = mig.fresh; mig.fresh = false; mp.cam = migView(); mp.ro.observe(cv); drawMap();
+  if (go) playMigration(true); else { mig.on = false; mig.year = M.y1; mig.tail = 1; mp.cam = migView(); drawMap(); } // by link or Back: the finished picture
 }
 const migNow = () => migration().edges.filter(e => e.y1 <= mig.year && e.y2 > mig.year);
 export function migView(){ // everything under way, and at the end all of it
   const M = migration(), cv = $('#mapCv'), w = cv.clientWidth, h = cv.clientHeight, now = reduced || mig.tail ? [] : M.edges.filter(e => e.y1 <= mig.year + 6 && e.y2 > mig.year), l = now.length ? now.flatMap(e => [e.a, e.b]) : M.all, xs = l.map(s => s.x), ys = l.map(s => s.y);
   const [x1, x2, y1, y2] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], k = clamp(Math.min((w - Math.min(240, w * .25)) / (x2 - x1 || 1e-6), (h - 270) / (y2 - y1 || 1e-6)), MAP_MIN, 7); return {x: (x1 + x2) / 2, y: (y1 + y2) / 2 + 45 / k, k};
 }
-export function migSay(){
-  const M = migration(), n = new Set(migNow().map(e => e.a.key)).size, end = mig.year >= M.y1; $('#migYear').textContent = Math.floor(mig.year); $('#migAt').value = mig.year; $('#migPlay').textContent = mig.on ? 'Pause' : end ? 'Again' : 'Play';
-  $('#migText').textContent = end ? `${plural(new Set(M.edges.map(e => e.pid)).size, 'ancestor')} from ${plural(new Set(M.edges.map(e => e.a.key)).size, 'place')}, about ${(+M.km.toPrecision(2)).toLocaleString()} km in all. Every line leads here.` : n === 1 ? 'All in one place' : `The ancestors of the time were born in ${n.toLocaleString()} places`;
+export function migText(){ // where the film is, in words
+  const M = migration(), many = (k, l) => { const n = new Set(l).size; return t('migration.' + k, {n: num(n)}, n); };
+  if (mig.year >= M.y1) return t('migration.end', {who: many('who', M.edges.map(e => e.pid)), places: many('fromPlaces', M.edges.map(e => e.a.key)), km: num(+M.km.toPrecision(2))});
+  const n = new Set(migNow().map(e => e.a.key)).size; return n === 1 ? t('migration.onePlace') : t('migration.bornIn', {n: num(n)});
 }
 export function playMigration(on){
-  cancelAnimationFrame(mig.raf); mig.on = on; const M = migration(); if (!on){ if ($('#migPlay')) migSay(); return; }
+  cancelAnimationFrame(mig.raf); mig.on = on; const M = migration(); if (!on) return;
   if (mig.year >= M.y1){ mig.year = M.y0; mig.tail = 0; mig.follow = true; } cancelAnimationFrame(mp.fly); mig.last = performance.now(); mig.at = {...mp.cam}; const speed = Math.max(3, (M.y1 - M.y0) / 45);
   const run = t => {
     if (!mig.on) return; if (!mapOn() || !state.page.film || !$('#mapCv') || migration() !== M){ mig.on = false; return; }
     const dt = clamp(t - mig.last, 0, 100); mig.last = t; if (mig.year < M.y1) mig.year = Math.min(M.y1, mig.year + dt / 1000 * speed); else mig.tail = Math.min(1, mig.tail + dt / 3500);
     if (['x', 'y', 'k'].some(c => mp.cam[c] !== mig.at[c])) mig.follow = false; // moved by hand: leave the camera alone
     if (mig.follow){ const to = migView(), f = reduced ? 1 : 1 - Math.exp(-dt / 900), c = mp.cam; c.x += (to.x - c.x) * f; c.y += (to.y - c.y) * f; c.k *= (to.k / c.k) ** f; }
-    if (mig.tail >= 1) mig.on = false; migSay(); drawMap(); mig.at = {...mp.cam}; if (mig.on) mig.raf = requestAnimationFrame(run);
+    if (mig.tail >= 1) mig.on = false; drawMap(); mig.at = {...mp.cam}; if (mig.on) mig.raf = requestAnimationFrame(run);
   };
-  migSay(); mig.raf = requestAnimationFrame(run);
+  mig.raf = requestAnimationFrame(run);
 }
 export function paintMigration(g, X, Y, w, h, k){
   const M = migration(), y = mig.year, at = new Map(), mid = (a, b, t) => a + (b - a) * t; g.lineCap = 'round'; g.globalCompositeOperation = 'lighter';

@@ -28,7 +28,7 @@ import { branchBits, branchInfo, lightUp, ofBranch } from '../pages/browse.js';
 import { chainStart, handSteps } from '../pages/chain.js';
 import { livingPeople } from '../pages/share.js';
 import { median, patternsOf } from '../pages/patterns.js';
-import { journeys, litCard, mapSoon, mp, placeFix } from '../pages/map.js';
+import { journeys, mapSoon, mp, placeFix } from '../pages/map.js';
 
 /* ---------- statistics & dialogs ---------- */
 let dlgApp = null;
@@ -267,7 +267,7 @@ async function saveTable(k, b){
 
 export function branchInTree(b){ const ids = ofBranch(counting(state.page) ? kinScope() : D.people.keys(), b); showIn(ids, `${branchInfo()[b - 1].name}’s branch: ${plural(ids.length, 'person', 'people')}`); }
 export function showIn(ids, label){ const from = hub(); step(() => { state.page = null; if (prefs.view !== 'tree') setView('tree'); if (state.root !== from) reroot(from); lightUp(ids, label, 400); }); }
-export function branchOnMap(b){ openBrowse('map', null, {...countFrom(), id: hub()}); mp.pin = b; litCard(); mapSoon(); }
+export function branchOnMap(b){ openBrowse('map', null, {...countFrom(), id: hub()}); mp.pin = b; mapSoon(); }
 export const showKeys = () => openDialog(KeysDialog, '', 'keys');
 
 export function init() {

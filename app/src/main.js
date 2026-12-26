@@ -32,7 +32,6 @@ import { init as initCompare } from './pages/compare.js';
 import { init as initMap } from './pages/map.js';
 import { init as initDay } from './pages/day.js';
 import { init as initQuestions } from './pages/questions.js';
-import { init as initPoster } from './pages/poster.js';
 import { init as initContext } from './ui/context.js';
 import { init as initCalendar } from './pages/calendar.js';
 import { init as initDna } from './pages/dna.js';
@@ -50,7 +49,7 @@ import { init as initGodnet } from './pages/godnet.js';
 let resizeRaf = 0;
 
 // The modules only declare; their handlers are attached here, in this order, because several listen on the same element.
-for (const init of [initLang, initCamera, initSurface, initTree, initFan, initPanel, initSteps, initNavigation, initSearch, initDialogs, initFiles, initMenu, initHighlights, initLenses, initPlaces, initTimeline, initChecks, initTimetravel, initMinimap, initPages, initBrowse, initDiscover, initLights, initBook, initExplorer, initCompare, initMap, initDay, initQuestions, initPoster, initContext, initCalendar, initDna, initNotebook, initMeet, initDocuments, initButterfly, initCrest, initGodnet, initWeak]) init();
+for (const init of [initLang, initCamera, initSurface, initTree, initFan, initPanel, initSteps, initNavigation, initSearch, initDialogs, initFiles, initMenu, initHighlights, initLenses, initPlaces, initTimeline, initChecks, initTimetravel, initMinimap, initPages, initBrowse, initDiscover, initLights, initBook, initExplorer, initCompare, initMap, initDay, initQuestions, initContext, initCalendar, initDna, initNotebook, initMeet, initDocuments, initButterfly, initCrest, initGodnet, initWeak]) init();
 
 {
   // decorative fan on the welcome screen: a believable, partly-known pedigree

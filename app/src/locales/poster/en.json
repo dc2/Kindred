@@ -1,0 +1,35 @@
+{
+  "title": "Poster",
+  "style": {
+    "tree": "Botanical",
+    "sky": "Night sky",
+    "rings": "Tree rings"
+  },
+  "family": "The family of {name}",
+  "sub": "{who} {generations}",
+  "who": "{n} ancestor | {n} ancestors",
+  "inGenerations": "in {n} generation | in {n} generations",
+  "legend": {
+    "tree": "Every leaf is an ancestor. A thicker branch leads to more of them.",
+    "sky": "Every star is an ancestor, one circle for each generation. The larger the star, the longer the life.",
+    "rings": "Like the rings of a tree, but the past lies outside: each piece ends in the year that ancestor was born.",
+    "pale": "Pale pieces: year estimated or left out."
+  },
+  "none": "No ancestors yet",
+  "noneHint": "A poster needs at least the parents of {name}. Choose someone else first.",
+  "lead": "The ancestors of {name}, ready to print.",
+  "styleLabel": "Style",
+  "titleLabel": "Title",
+  "generations": "Generations",
+  "hide": "Leave out names and dates of living people",
+  "hideHint": "Only the title and {name}’s own name stay.",
+  "named": "{n} of {all} places in the pedigree carry a name. Fewer generations leave room for more.",
+  "allNamed": "Every ancestor carries a name.",
+  "paper": "Paper size",
+  "png": "Download PNG, {dpi} dpi",
+  "preview": "Preview of the poster",
+  "drawing": "Drawing…",
+  "drawingPart": "Drawing… {n}%",
+  "saved": "Saved {name} ({w} × {h} px, {size})",
+  "failed": "Could not make the poster: {why}. Try a smaller size or the SVG."
+}

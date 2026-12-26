@@ -1,3 +1,4 @@
+import { t } from '../i18n.js';
 import { ageBetween, norm } from '../data/gedcom.js';
 import { D, P, lifespan, parentFamily, shortPlace } from '../data/relations.js';
 import { $, esc, pageEl, prefs, state } from '../ui/dom.js';
@@ -24,7 +25,7 @@ import { startPage } from './discover.js';
 import { fitFilm } from '../charts/lights.js';
 import { patternsPage } from './patterns.js';
 import { ASK0, ask, askD, askFilter, askHTML, asked, filePage, findPage, setAskD, setFound } from './explorer.js';
-import { gmapsBtn, mapHTML, mapOn, mp, placeFix } from './map.js';
+import { gmapsBtn, mapOn, mp, placeFix } from './map.js';
 
 /* ---------- browse ---------- */
 export const listQ = {people: '', surnames: '', places: '', sources: '', sort: {name: 1, given: 1, born: 1, young: 1, age: 1}[prefs.sort] ? prefs.sort : 'name', only: ''};
@@ -36,10 +37,9 @@ const listBox = (tab, hint, extra = '') => `<div class="lh"><input type="search"
 export function browseHTML(g){
   if (askD !== D){ setAskD(D); Object.assign(ask, ASK0); listQ.people = listQ.surnames = listQ.places = listQ.sources = listQ.only = ''; } // another file, another question
   const n = {people: D.people.size, surnames: surnameIndex().size, places: placeIndex().size, sources: sourceIndex().size};
-  const body = g.tab === 'map' ? mapHTML(g.key) : g.key != null ? (g.tab === 'find' ? findPage(g.key) : g.tab === 'surnames' ? surnamePage(g.key) : g.tab === 'places' ? placePage(g.key) : sourcePage(g.key)) : g.tab === 'start' ? startPage() : g.tab === 'patterns' ? patternsPage() : g.tab === 'file' ? filePage()
+  const body = g.key != null ? (g.tab === 'find' ? findPage(g.key) : g.tab === 'surnames' ? surnamePage(g.key) : g.tab === 'places' ? placePage(g.key) : sourcePage(g.key)) : g.tab === 'start' ? startPage() : g.tab === 'patterns' ? patternsPage() : g.tab === 'file' ? filePage()
     : g.tab === 'people' ? listBox('people', 'Filter by name, place or year', `<select id="onlySel" aria-label="Show">${Object.entries(FILTERS).map(([v, l]) => `<option value="${v}"${v === listQ.only ? ' selected' : ''}>${l}</option>`).join('')}</select><select id="sortSel" aria-label="Sort by">${Object.entries(SORTS).map(([v, l]) => `<option value="${v}"${v === listQ.sort ? ' selected' : ''}>${l}</option>`).join('')}</select><span class="hint" id="listN"></span>`).replace('<div class="rows" id="rows">', () => askHTML() + '<div class="rows" id="rows">')
     : listBox(g.tab, `Filter ${g.tab}`).replace('<div class="rows" id="rows"></div>', () => `<div class="rows" id="rows">${listRows(g.tab)}</div>`);
-  if (g.tab === 'map') return body; // the map is a view of its own and takes all the room
   return `<nav class="pnav top"><div class="wrap"><div class="chips tabs">${Object.entries(PAGE_TABS).map(([t, l]) => `<button data-tab="${t}" aria-current="${t === g.tab}">${l}${n[t] != null ? ` <i>${n[t].toLocaleString()}</i>` : ''}</button>`).join('')}</div>${closeBtn()}</div></nav><div class="wrap body">${body}</div>`;
 }
 export function drawPeople(){
@@ -88,7 +88,7 @@ export function branchBits(id){
   const m = bitsMemo.m; if (m.has(id)) return m.get(id); m.set(id, 0); // meanwhile, should someone be their own ancestor
   const f = parentFamily(P(id)), b = f ? [f.husb, f.wife].reduce((b, x) => b | (x && D.people.has(x) ? branchBits(x) : 0), 0) : 0; m.set(id, b); return b;
 }
-export const branchInfo = () => { const gens = homeSlots().gens; return [1, 2, 3, 4].map(i => { const s = gens[2]?.find(s => s.n === i + 3); return {i, id: s?.pid, name: s ? P(s.pid).name : cap(['father’s father', 'father’s mother', 'mother’s father', 'mother’s mother'][i - 1]), role: ['father’s father', 'father’s mother', 'mother’s father', 'mother’s mother'][i - 1]}; }); };
+export const branchInfo = () => { const gens = homeSlots().gens; return [1, 2, 3, 4].map(i => { const s = gens[2]?.find(s => s.n === i + 3); return {i, id: s?.pid, name: s ? P(s.pid).name : cap(t('map.role.' + i)), role: t('map.role.' + i)}; }); };
 export const ofBranch = (ids, i) => [...ids].filter(id => i ? branchBits(id) & 1 << i - 1 : !branchBits(id));
 export function branchesHTML(ids){ // ids: everyone from somewhere
   const all = [...ids], slots = homeSlots().by, rows = branchInfo().map(b => { const l = ofBranch(all, b.i); return {...b, n: l.length, anc: l.filter(id => slots.has(id) && id !== hub()).length}; }).filter(b => b.n).sort((a, b) => b.n - a.n), none = ofBranch(all, 0).length;

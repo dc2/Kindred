@@ -1,0 +1,15 @@
+{
+  "tooFew": "Auf der Karte sind zu wenige Geburtsorte bekannt für einen Film",
+  "aria": "Film davon, wie die Vorfahren wanderten, bis ihre Linien zusammenkamen",
+  "title": "Der Weg zu {name}",
+  "play": "Abspielen",
+  "pause": "Anhalten",
+  "again": "Noch einmal",
+  "space": "Leertaste",
+  "year": "Jahr",
+  "end": "{who} {places}, zusammen etwa {km} km. Alle Linien führen hierher.",
+  "who": "{n} Vorfahr | {n} Vorfahren",
+  "fromPlaces": "aus {n} Ort | aus {n} Orten",
+  "onePlace": "Alle an einem Ort",
+  "bornIn": "Die Vorfahren dieser Zeit wurden an {n} Orten geboren"
+}

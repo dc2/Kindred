@@ -1,28 +1,30 @@
+import { num, t } from '../i18n.js';
+import { withPlain } from '../data/weak.js';
 import { D, P, lifespan } from '../data/relations.js';
-import { $, clamp, esc, f1, pageEl, prefs, savePrefs, seeded, state } from '../ui/dom.js';
+import { $, clamp, esc, f1, prefs, seeded, state } from '../ui/dom.js';
 import { branchOf, slotTree } from '../charts/slots.js';
 import { step } from '../ui/steps.js';
 import { fmtBytes, toast } from '../ui/files.js';
 import { byYear } from '../charts/lenses.js';
 import { lifeRange } from '../charts/timeline.js';
-import { plink } from '../data/story.js';
 import { DPI, download, svgToPNG } from '../charts/export.js';
-import { firstName, minMax, plural, refreshPage, yearsText } from './pages.js';
+import { firstName, minMax, yearsText } from './pages.js';
 import { livingPeople } from './share.js';
-import { pageFrame } from './book.js';
 import { leafShape, leafletSVG, wood, woodSVG } from '../charts/shapes.js';
 
 /* =====================================================================
    Poster studio — the ancestors as something to hang on a wall
    ===================================================================== */
-export const POSTERS = {tree: 'Botanical', sky: 'Night sky', rings: 'Tree rings'}, POSTER_W = 1000, POSTER_H = 1414; // the shape of A4, A3, A2…
-const PAPER = [['A4', 21, 29.7], ['A3', 29.7, 42], ['A2', 42, 59.4], ['A1', 59.4, 84.1]];
-export const poster = {style: POSTERS[prefs.poster] ? prefs.poster : 'tree', gens: prefs.posterGens || 7, hide: true, title: null, job: null}, POSTER_GENS = 12;
+// the names are looked up when used, so they follow the language
+export const POSTERS = {get tree(){ return t('poster.style.tree'); }, get sky(){ return t('poster.style.sky'); }, get rings(){ return t('poster.style.rings'); }}, POSTER_W = 1000, POSTER_H = 1414; // the shape of A4, A3, A2…
+export const PAPER = [['A4', 21, 29.7], ['A3', 29.7, 42], ['A2', 42, 59.4], ['A1', 59.4, 84.1]];
+export const poster = {style: prefs.poster in POSTERS ? prefs.poster : 'tree', gens: prefs.posterGens || 7, hide: true, title: null, job: null}, POSTER_GENS = 12;
 export function posterSlots(id, G){ // every ancestor with an angle from 0 to 1; larger branches get more room
   const {top, gens} = slotTree(id, G), w = new Map(); for (const g of gens.slice().reverse()) for (const s of g) w.set(s, Math.max(1, (s.fa ? w.get(s.fa) : 0) + (s.mo ? w.get(s.mo) : 0)));
   top.a = 0; top.b = 1; for (const g of gens) for (const s of g){ s.w = w.get(s); const f = s.fa ? s.fa.w ?? w.get(s.fa) : 0, m = s.mo ? w.get(s.mo) : 0, F = f ** .7, M = m ** .7, cut = s.a + (s.b - s.a) * (F && M ? F / (F + M) : F ? 1 : 0); if (s.fa){ s.fa.a = s.a; s.fa.b = cut; } if (s.mo){ s.mo.a = cut; s.mo.b = s.b; } s.at = (s.a + s.b) / 2; }
   return gens;
 }
+export const posterTitle = id => poster.title ?? t('poster.family', {name: P(id).name});
 let penMemo = null;
 export function textW(t, font){ penMemo ??= document.createElement('canvas').getContext('2d'); penMemo.font = font; return penMemo.measureText(t).width; }
 function posterSVG(id){
@@ -31,7 +33,7 @@ function posterSVG(id){
   const years = minMax(slots.filter(s => !living.has(s.pid)).map(s => byYear(P(s.pid)))), W = POSTER_W, H = POSTER_H, st = poster.style;
   const pal = {tree: {bg: '#f6f1e3', ink: '#33402f', soft: '#7b7f68', line: '#b9ad8c'}, sky: {bg: SKY.bg, ink: SKY.ink, soft: SKY.soft, line: SKY.ring}, rings: {bg: '#f4eadb', ink: '#4a2f1b', soft: '#8d6f55', line: '#c9ab88'}}[st];
   const draw = {tree: posterTree, sky: posterSky, rings: posterRings}[st]({gens, G, slots, nameOf, short, lifeOf, pal, years, root, living});
-  const title = poster.title ?? `The family of ${root.name}`, sub = [`${plural(seen.size, 'ancestor')} in ${plural(G, 'generation')}`, years && yearsText(years)].filter(Boolean).join(' · '); let fs = 50; while (fs > 18 && textW(title, `600 ${fs}px Fraunces`) > W - 170) fs--;
+  const title = posterTitle(id), sub = [t('poster.sub', {who: t('poster.who', {n: num(seen.size)}, seen.size), generations: t('poster.inGenerations', {n: num(G)}, G)}), years && yearsText(years)].filter(Boolean).join(' · '); let fs = 50; while (fs > 18 && textW(title, `600 ${fs}px Fraunces`) > W - 170) fs--;
   const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><style><![CDATA[${$('#fonts').textContent}]]></style><rect width="${W}" height="${H}" fill="${pal.bg}"/>${draw.body}
     <rect x="34" y="34" width="${W - 68}" height="${H - 68}" fill="none" stroke="${pal.line}" stroke-width="1.5"/><rect x="41" y="41" width="${W - 82}" height="${H - 82}" fill="none" stroke="${pal.line}" stroke-width=".6"/>
     <text x="${W / 2}" y="${H - 158}" text-anchor="middle" style="font:600 ${fs}px Fraunces,Georgia,serif;fill:${pal.ink}">${esc(title)}</text><text x="${W / 2}" y="${H - 122}" text-anchor="middle" style="font:500 17px Figtree,sans-serif;fill:${pal.soft}">${esc(sub)}</text><text x="${W / 2}" y="${H - 74}" text-anchor="middle" style="font:400 11.5px Figtree,sans-serif;fill:${pal.soft}">${esc(draw.legend)}</text></svg>`;
@@ -55,7 +57,7 @@ function posterTree({gens, G, slots, nameOf, short, lifeOf, pal, root, living}){
     if (textW(t, `600 ${fs}px Figtree`) > most) t = short(s); const tl = textW(t, `600 ${fs}px Figtree`); if (tl > most) fs *= Math.max(0, most) / tl; if (fs < 4.2) continue; named++;
     const yr = lifeOf(s), y2 = yr && fs > 7 && room > fs * 2.6; names.push(`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${flip ? f1(+deg + 180) : deg})" text-anchor="${flip ? 'end' : 'start'}" style="paint-order:stroke;stroke:${pal.bg};stroke-width:${f1(fs * .28)}px;stroke-linejoin:round;fill:${pal.ink}"><text x="${flip ? f1(-L - 3) : f1(L + 3)}" y="${f1(y2 ? fs * .02 : fs * .35)}" style="font:600 ${f1(fs)}px Figtree,sans-serif">${esc(t)}</text>${y2 ? `<text x="${flip ? f1(-L - 3) : f1(L + 3)}" y="${f1(fs * .98)}" style="font:400 ${f1(fs * .74)}px Figtree,sans-serif;fill:${pal.soft}">${esc(yr)}</text>` : ''}</g>`);
   }
-  const rn = root.name; return {body: out.join('') + leaves.join('') + names.join('') + `<text x="${cx}" y="${cy + 146}" text-anchor="middle" style="font:600 19px Fraunces,Georgia,serif;fill:${pal.ink}">${esc(rn)}</text>`, named, legend: 'Every leaf is an ancestor. A thicker branch leads to more of them.'};
+  const rn = root.name; return {body: out.join('') + leaves.join('') + names.join('') + `<text x="${cx}" y="${cy + 146}" text-anchor="middle" style="font:600 19px Fraunces,Georgia,serif;fill:${pal.ink}">${esc(rn)}</text>`, named, legend: t('poster.legend.tree')};
 }
 // every ancestor a star; the longer the life, the brighter
 // what the night sky and the tree rings look like, on the poster and as shapes of the tree
@@ -88,7 +90,7 @@ function posterSky({gens, slots, G, nameOf, short, lifeOf, pal, root, living}){
   const free = b => b[0] > 50 && b[2] < 950 && !boxes.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]); boxes.push([cx - 70, cy - 8, cx + 70, cy + 32]);
   for (const s of slots){ const full = nameOf(s); if (!full) continue; const y = lifeOf(s); done: for (const [t, fs] of [[full, 14.5 - s.g * .75], [short(s), 12.5 - s.g * .75], [short(s), 6.2]]){ if (fs < 5.6) continue; const w = Math.max(textW(t, `500 ${fs}px Figtree`), y ? textW(y, `400 ${fs * .8}px Figtree`) : 0), h = y ? fs * 1.95 : fs * 1.1; for (const [dx, an] of s.p[0] >= cx ? [[1, 'start'], [-1, 'end']] : [[-1, 'end'], [1, 'start']]) for (const dy of [0, -h * .6, h * .6]){ const x = s.p[0] + dx * (s.r + 4), top = s.p[1] + dy - h / 2, b = [dx > 0 ? x : x - w, top, dx > 0 ? x + w : x, top + h]; if (!free(b)) continue; boxes.push(b); named++; names.push(`<text x="${f1(x)}" y="${f1(top + fs * .85)}" text-anchor="${an}" style="font:500 ${f1(fs)}px Figtree,sans-serif;fill:${pal.ink};paint-order:stroke;stroke:${pal.bg};stroke-width:${f1(fs * .3)}px;stroke-linejoin:round">${esc(t)}${y ? `<tspan x="${f1(x)}" dy="${f1(fs * .95)}" style="font:400 ${f1(fs * .8)}px Figtree,sans-serif;fill:${pal.soft}">${esc(y)}</tspan>` : ''}</text>`); break done; } } }
   const rings = Array.from({length: G}, (_, i) => `<circle cx="${cx}" cy="${cy}" r="${f1(R(i + 1))}"/>`).join('');
-  return {body: `<g fill="#fff">${dust}</g><g fill="none" stroke="${pal.line}" stroke-width=".5" opacity=".35" stroke-dasharray="1 5">${rings}</g><g stroke="${SKY.line}" stroke-width=".9" fill="none">${out.join('')}</g>${stars.join('')}<circle cx="${cx}" cy="${cy}" r="17" fill="#fff3cf" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="6.5" fill="#fff3cf"/><text x="${cx}" y="${cy + 26}" text-anchor="middle" style="font:600 15px Fraunces,Georgia,serif;fill:${pal.ink};paint-order:stroke;stroke:${pal.bg};stroke-width:4px">${esc(root.name)}</text>${names.join('')}`, named, legend: 'Every star is an ancestor, one circle for each generation. The larger the star, the longer the life.'};
+  return {body: `<g fill="#fff">${dust}</g><g fill="none" stroke="${pal.line}" stroke-width=".5" opacity=".35" stroke-dasharray="1 5">${rings}</g><g stroke="${SKY.line}" stroke-width=".9" fill="none">${out.join('')}</g>${stars.join('')}<circle cx="${cx}" cy="${cy}" r="17" fill="#fff3cf" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="6.5" fill="#fff3cf"/><text x="${cx}" y="${cy + 26}" text-anchor="middle" style="font:600 15px Fraunces,Georgia,serif;fill:${pal.ink};paint-order:stroke;stroke:${pal.bg};stroke-width:4px">${esc(root.name)}</text>${names.join('')}`, named, legend: t('poster.legend.sky')};
 }
 // a slice through time: the centre is now, every ring reaches back to the year someone was born
 function posterRings({gens, slots, G, nameOf, short, lifeOf, pal, root, living}){
@@ -108,37 +110,21 @@ function posterRings({gens, slots, G, nameOf, short, lifeOf, pal, root, living})
   }
   const grain = [], step = y0 - lo > 260 ? 100 : 50; for (let y = Math.ceil(lo / 10) * 10; y < y0; y += 10) if (y % step) grain.push(`<circle cx="${cx}" cy="${cy}" r="${f1(R(y))}" stroke-width=".35" opacity=".35"/>`);
   const marks = []; for (let y = Math.ceil(lo / step) * step; y < y0 - 8; y += step) marks.push(`<circle cx="${cx}" cy="${cy}" r="${f1(R(y))}" fill="none" stroke="${pal.ink}" stroke-width=".8" opacity=".55" stroke-dasharray="3 3"/><g transform="translate(${cx} ${f1(cy - R(y))})"><rect x="-17" y="-7" width="34" height="14" rx="7" fill="${pal.bg}"/><text text-anchor="middle" y="3.8" style="font:600 10.5px Figtree,sans-serif;fill:${pal.ink}">${y}</text></g>`);
-  const nm = firstName(root); return {body: `<defs>${defs.join('')}</defs><circle cx="${cx}" cy="${cy}" r="441" fill="#5b3a22"/><circle cx="${cx}" cy="${cy}" r="433" fill="#ead3b4"/><g stroke="${pal.bg}" stroke-width=".8">${out.join('')}</g><g fill="none" stroke="#5b3a22">${grain.join('')}</g><g fill="#2f1c0f">${names.join('')}</g>${marks.join('')}<circle cx="${cx}" cy="${cy}" r="46" fill="#f4dfc0" stroke="#5b3a22" stroke-width="1"/><text x="${cx}" y="${cy + 2}" text-anchor="middle" style="font:600 ${f1(Math.min(16, 78 / Math.max(1, textW(nm, '600 1px Fraunces'))))}px Fraunces,Georgia,serif;fill:${pal.ink}">${esc(nm)}</text>${living.has(root.id) || !byYear(root) ? '' : `<text x="${cx}" y="${cy + 17}" text-anchor="middle" style="font:400 10.5px Figtree,sans-serif;fill:${pal.soft}">${y0}</text>`}`, named, left: est, legend: `Like the rings of a tree, but the past lies outside: each piece ends in the year that ancestor was born.${est ? ' Pale pieces: year estimated or left out.' : ''}`};
+  const nm = firstName(root); return {body: `<defs>${defs.join('')}</defs><circle cx="${cx}" cy="${cy}" r="441" fill="#5b3a22"/><circle cx="${cx}" cy="${cy}" r="433" fill="#ead3b4"/><g stroke="${pal.bg}" stroke-width=".8">${out.join('')}</g><g fill="none" stroke="#5b3a22">${grain.join('')}</g><g fill="#2f1c0f">${names.join('')}</g>${marks.join('')}<circle cx="${cx}" cy="${cy}" r="46" fill="#f4dfc0" stroke="#5b3a22" stroke-width="1"/><text x="${cx}" y="${cy + 2}" text-anchor="middle" style="font:600 ${f1(Math.min(16, 78 / Math.max(1, textW(nm, '600 1px Fraunces'))))}px Fraunces,Georgia,serif;fill:${pal.ink}">${esc(nm)}</text>${living.has(root.id) || !byYear(root) ? '' : `<text x="${cx}" y="${cy + 17}" text-anchor="middle" style="font:400 10.5px Figtree,sans-serif;fill:${pal.soft}">${y0}</text>`}`, named, left: est, legend: t('poster.legend.rings') + (est ? ' ' + t('poster.legend.pale') : '')};
 }
 export function openPoster(id = state.focus){ if (D) step(() => { state.page = {k: 'poster', id}; }); }
-export function posterHTML(id){
-  if (poster.id !== id || poster.D !== D){ poster.title = null; poster.hide = true; poster.id = id; poster.D = D; }
-  const max = Math.min(POSTER_GENS, slotTree(id, POSTER_GENS).gens.length - 1), nm = P(id).name; if (max < 1) return pageFrame('Poster', `<div class="wrap body"><h1>No ancestors yet</h1><p class="lead">A poster needs at least the parents of ${esc(nm)}. Choose someone else first.</p></div>`);
-  const use = clamp(poster.gens, Math.min(2, max), max), keep = poster.gens; poster.gens = use; const ex = posterSVG(id); poster.gens = keep; poster.ex = ex; if (poster.url) URL.revokeObjectURL(poster.url); poster.url = URL.createObjectURL(new Blob([ex.text], {type: 'image/svg+xml'}));
-  return pageFrame('Poster', `<div class="wrap body pst"><div class="pst-o"><h1>Poster</h1><p class="lead">The ancestors of ${plink(P(id))}, ready to print.</p>
-    <div class="seg pst-s" role="group" aria-label="Style">${Object.entries(POSTERS).map(([k, l]) => `<button data-poster="${k}" aria-selected="${k === poster.style}">${l}</button>`).join('')}</div>
-    <label>Title<input type="text" id="psTitle" maxlength="70" value="${esc(poster.title ?? `The family of ${nm}`)}" autocomplete="off"></label>
-    <label>Generations<select id="psGens">${Array.from({length: max - Math.min(2, max) + 1}, (_, i) => i + Math.min(2, max)).map(n => `<option${n === use ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
-    <label class="chk"><input type="checkbox" id="psHide"${poster.hide ? ' checked' : ''}><span><b>Leave out names and dates of living people</b><br>Only the title and ${esc(firstName(P(id)))}’s own name stay.</span></label>
-    <p class="hint" id="psNote">${posterNote(ex)}</p>
-    <label>Paper size<select id="psSize">${PAPER.map(([n, w, h]) => `<option value="${n}"${n === (prefs.posterSize || 'A3') ? ' selected' : ''}>${n}, ${w} × ${h} cm</option>`).join('')}</select></label>
-    <div class="pa"><button class="btn primary" data-posterdo="png">Download PNG, ${DPI} dpi</button><button class="btn" data-posterdo="svg">Download SVG</button></div><p class="hint" id="psJob" role="status"></p></div>
-    <div class="pst-v"><img id="psImg" src="${poster.url}" alt="Preview of the poster" width="${ex.w}" height="${ex.h}"></div></div>`);
+// Another person or file starts afresh, with living people left out.
+export function startPoster(id){ if (poster.id !== id || poster.D !== D) Object.assign(poster, {title: null, hide: true, id, D}); }
+// A poster is handed on, so it never shows anyone uncertain: everything about it is worked out withPlain().
+export const posterMax = id => withPlain(() => Math.min(POSTER_GENS, slotTree(id, POSTER_GENS).gens.length - 1));
+export function makePoster(id, gens){
+  const keep = poster.gens; poster.gens = gens; try { poster.ex = withPlain(() => posterSVG(id)); } finally { poster.gens = keep; }
+  if (poster.url) URL.revokeObjectURL(poster.url); poster.url = URL.createObjectURL(new Blob([poster.ex.text], {type: 'image/svg+xml'})); return {...poster.ex, url: poster.url};
 }
-const posterNote = ex => ex.named < ex.total ? `${ex.named.toLocaleString()} of ${ex.total.toLocaleString()} places in the pedigree carry a name. Fewer generations leave room for more.` : 'Every ancestor carries a name.';
-
-let posterTimer = 0;
-
-export function init() {
-  pageEl.addEventListener('click', async e => {
-    const s = e.target.closest('[data-poster]'), b = e.target.closest('[data-posterdo]');
-    if (s){ poster.style = prefs.poster = s.dataset.poster; savePrefs(); refreshPage(); return; } if (!b || poster.job) return;
-    const ex = poster.ex, name = (poster.title ?? `The family of ${P(state.page.id).name}`).replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'Poster';
-    if (b.dataset.posterdo === 'svg'){ download(new Blob([ex.text], {type: 'image/svg+xml'}), name + '.svg'); return; }
-    const say = t => { const o = $('#psJob'); if (o) o.textContent = t; }, w = PAPER.find(p => p[0] === $('#psSize').value)[1]; poster.job = true; say('Drawing…');
-    try { const r = await svgToPNG(ex, Math.round(w / 2.54 * DPI) / ex.w, {progress: v => say(`Drawing… ${Math.round(v * 100)}%`)}); if (await download(r.blob, name + '.png')) toast(`Saved ${name}.png (${r.w.toLocaleString()} × ${r.h.toLocaleString()} px, ${fmtBytes(r.blob.size)})`); } catch (err){ toast('Could not make the poster: ' + err.message + '. Try a smaller size or the SVG.'); }
-    poster.job = null; say('');
-  });
-  pageEl.addEventListener('input', e => { if (e.target.id !== 'psTitle') return; poster.title = e.target.value; clearTimeout(posterTimer); posterTimer = setTimeout(() => { if (state.page?.k !== 'poster') return; const keep = poster.gens; poster.gens = +$('#psGens').value; poster.ex = posterSVG(state.page.id); poster.gens = keep; URL.revokeObjectURL(poster.url); $('#psImg').src = poster.url = URL.createObjectURL(new Blob([poster.ex.text], {type: 'image/svg+xml'})); }, 250); });
-  pageEl.addEventListener('change', e => { const t = e.target; if (t.id === 'psGens') poster.gens = prefs.posterGens = +t.value; else if (t.id === 'psHide') poster.hide = t.checked; else if (t.id === 'psSize'){ prefs.posterSize = t.value; savePrefs(); return; } else return; savePrefs(); refreshPage(); $('#' + t.id)?.focus(); });
+export async function savePoster(id, kind, size, say){
+  if (poster.job) return; const ex = poster.ex, name = posterTitle(id).replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || t('poster.title');
+  if (kind === 'svg'){ download(new Blob([ex.text], {type: 'image/svg+xml'}), name + '.svg'); return; }
+  const w = PAPER.find(p => p[0] === size)[1]; poster.job = true; say(t('poster.drawing'));
+  try { const r = await svgToPNG(ex, Math.round(w / 2.54 * DPI) / ex.w, {progress: v => say(t('poster.drawingPart', {n: Math.round(v * 100)}))}); if (await download(r.blob, name + '.png')) toast(t('poster.saved', {name: name + '.png', w: num(r.w), h: num(r.h), size: fmtBytes(r.blob.size)})); } catch (err){ toast(t('poster.failed', {why: err.message})); }
+  poster.job = null; say('');
 }
