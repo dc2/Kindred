@@ -5,6 +5,7 @@
     "records": "Rekorde",
     "chains": "Längste Ketten",
     "life": "Alter und Jahreszeiten",
+    "time": "Damals und heute",
     "people": "Personen",
     "couples": "Paare",
     "surnames": "Nachnamen",
@@ -318,5 +319,20 @@
     "job": "Häufigster Beruf"
   },
   "branches": "Ein Zweig ist ein Großelternteil mit dessen Vorfahren, daher zählt {name} in mehreren mit. Heiratsalter sind mittlere Werte und stehen da, wo mindestens fünf bekannt sind.",
-  "branchesWide": "Ein Zweig ist ein Großelternteil mit dessen Vorfahren und allen, die von ihnen abstammen, daher zählen {name} und die engste Familie in mehreren mit. Heiratsalter sind mittlere Werte und stehen da, wo mindestens fünf bekannt sind."
+  "branchesWide": "Ein Zweig ist ein Großelternteil mit dessen Vorfahren und allen, die von ihnen abstammen, daher zählen {name} und die engste Familie in mehreren mit. Heiratsalter sind mittlere Werte und stehen da, wo mindestens fünf bekannt sind.",
+  "time": {
+    "ages": "Alter beim Tod",
+    "women": "Frauen",
+    "men": "Männer",
+    "apart": "Wie weit voneinander Paare geboren wurden",
+    "same": "gleich",
+    "samePlace": "Am selben Ort geboren",
+    "km": "{n} km auseinander",
+    "diedAt": "Gestorben im Alter von {n} Jahr | Gestorben im Alter von {n} Jahren",
+    "stay": "Gestorben, wo sie geboren wurden",
+    "stayTip": "{n} von {all} Person | {n} von {all} Personen",
+    "of": "von {n}",
+    "births": "Geburten im Jahreslauf",
+    "weddings": "Hochzeiten im Jahreslauf"
+  }
 }

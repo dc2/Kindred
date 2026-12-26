@@ -18,13 +18,14 @@ import StatsLife from './StatsLife.vue';
 import StatsOverview from './StatsOverview.vue';
 import StatsRecords from './StatsRecords.vue';
 import StatsTable from './StatsTable.vue';
+import StatsTime from './StatsTime.vue';
 
 const { tab, sec: wanted } = defineProps({ tab: [Number, String], sec: String });
 const { t, n } = useI18n();
 const got = statScopes(), all = tab === 'all' && got.length > 1, b = got.some((x) => x.i === tab) ? tab : 0; // b: the branch, 0 for everyone
 const sec = ST_SECS.includes(wanted) ? wanted : 'overview', table = !all && !!ST_TABLES[sec];
 const me = P(hub()), name = firstName(me), near = connected(hub()).size, rest = D.people.size - near;
-const Section = { overview: StatsOverview, records: StatsRecords, chains: StatsChains, life: StatsLife }[sec];
+const Section = { overview: StatsOverview, records: StatsRecords, chains: StatsChains, life: StatsLife, time: StatsTime }[sec];
 const color = b ? { '--c': `var(--b${b})` } : null;
 
 const tabs = useTemplateRef('tabs');

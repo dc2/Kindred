@@ -5,6 +5,7 @@
     "records": "Records",
     "chains": "Longest chains",
     "life": "Ages and seasons",
+    "time": "Then and now",
     "people": "People",
     "couples": "Couples",
     "surnames": "Surnames",
@@ -318,5 +319,20 @@
     "job": "Top occupation"
   },
   "branches": "A branch is one grandparent and that grandparent’s ancestors, so {name} counts in more than one. Ages at marriage are the middle value, shown where at least five are known.",
-  "branchesWide": "A branch is one grandparent and that grandparent’s ancestors, with everyone descended from them, so {name} and close family count in more than one. Ages at marriage are the middle value, shown where at least five are known."
+  "branchesWide": "A branch is one grandparent and that grandparent’s ancestors, with everyone descended from them, so {name} and close family count in more than one. Ages at marriage are the middle value, shown where at least five are known.",
+  "time": {
+    "ages": "Age at death",
+    "women": "Women",
+    "men": "Men",
+    "apart": "How far apart couples were born",
+    "same": "same",
+    "samePlace": "Born in the same place",
+    "km": "{n} km apart",
+    "diedAt": "Died at the age of {n}",
+    "stay": "Died where they were born",
+    "stayTip": "{n} of {all} person | {n} of {all} people",
+    "of": "of {n}",
+    "births": "Births through the year",
+    "weddings": "Weddings through the year"
+  }
 }

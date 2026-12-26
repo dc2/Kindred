@@ -25,7 +25,7 @@ import { stT } from './stats-tables.js';
    'all' puts the branches side by side. Pictures are in stats-pictures.js, tables in stats-tables.js
    ===================================================================== */
 export const nText = (key, n, named) => t(key, {n: num(n), ...named}, n); // a text with a number in it, written as the language does
-const pairName = (a, b) => t('common.and', {a: a.name, b: b.name}), centuryName = c => t('stats.century', {y: c, n: c / 100 + 1});
+export const pairName = (a, b) => t('common.and', {a: a.name, b: b.name}), centuryName = c => t('stats.century', {y: c, n: c / 100 + 1});
 export const countOf = arr => { const m = new Map(); for (const v of arr) if (v) m.set(v, (m.get(v) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
 export const branchSlots = i => homeSlots().gens.slice(1).flat().filter(s => i ? s.g > 1 && branchOf(s) === i : true);
 export const bornIn = p => (p.birth?.date || p.birthAlt?.date)?.qual ? t('stats.about', {y: byYear(p)}) : String(byYear(p));
@@ -45,7 +45,7 @@ export function statsOf(b){
     pc: {rows: rows.map((known, g) => ({g, known, total: 2 ** (g - (b ? 2 : 0))})).filter(Boolean)}};
 }
 /* The statistics page: {k: 'stats', tab: b, key: section}. Everything is worked out for the people of the scope b and kept per file */
-export const ST_SECS = ['overview', 'records', 'chains', 'life', 'people', 'couples', 'surnames', 'given', 'places', 'jobs'];
+export const ST_SECS = ['overview', 'records', 'chains', 'life', 'time', 'people', 'couples', 'surnames', 'given', 'places', 'jobs'];
 export const statScopes = () => branchInfo().filter(x => branchSlots(x.i).length);
 export function showStats(b = 0, key = state.page?.k === 'stats' ? state.page.key : 'overview', from = countFrom()){
   if (!D) return; step(() => {
