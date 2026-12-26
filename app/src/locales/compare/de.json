@@ -1,0 +1,78 @@
+{
+  "bar": "Vergleich",
+  "none": "Kein Vergleich geöffnet",
+  "noneLead": "Wähle eine zweite GEDCOM-Datei, um sie mit dieser zu vergleichen.",
+  "choose": "Datei wählen…",
+  "tab": {
+    "b": "Nur in der anderen Datei",
+    "diff": "Unterschiedlich",
+    "a": "Nur in dieser Datei"
+  },
+  "title": "Zwei Dateien im Vergleich",
+  "same": "Keine Unterschiede",
+  "files": "Diese Datei ist {mine}, die andere {other}.",
+  "both": "{n} Person steht in beiden, davon {same} mit gleichen Angaben. | {n} Personen stehen in beiden, davon {same} mit gleichen Angaben.",
+  "bothSame": "{n} Person steht in beiden, mit gleichen Angaben. | {n} Personen stehen in beiden, mit gleichen Angaben.",
+  "nobody": "Sie haben niemanden gemeinsam.",
+  "copies": "Das sieht nach zwei Kopien einer Datei aus. Personen werden deshalb nach Datensatznummer zugeordnet, dann nach Name, Daten und Verwandten.",
+  "others": "Personen werden nach Name, Daten, Orten und Verwandten zugeordnet. Unsichere Treffer bleiben getrennt, daher kann jemand in beiden Listen stehen.",
+  "what": "Verglichen werden Namen, Geschlecht, Ereignisse, Familie, Notizen, Quellen, Fotos und Dokumente. Keine der Dateien wird verändert.",
+  "light": "Im Diagramm hervorheben",
+  "csv": "Alle Unterschiede als CSV speichern",
+  "swap": "Die andere Datei öffnen",
+  "again": "Mit einer anderen Datei vergleichen…",
+  "hint": {
+    "b": "Eine Zeile öffnen, um zu sehen, was die andere Datei weiß.",
+    "diff": "Dieselben Personen mit unterschiedlichen Angaben.",
+    "a": "Personen, die in der anderen Datei fehlen."
+  },
+  "empty": {
+    "b": "Alle aus der anderen Datei stehen auch in dieser.",
+    "diff": "Alle, die in beiden Dateien stehen, haben dieselben Angaben.",
+    "a": "Alle aus dieser Datei stehen auch in der anderen."
+  },
+  "onlyName": "Nur der Name ist erfasst.",
+  "thisFile": "Diese Datei",
+  "otherFile": "Andere Datei",
+  "open": "Profil öffnen",
+  "born": "geboren {years}",
+  "apart": "{n} Person ohne Verbindung zu jemandem, der in beiden Dateien steht | {n} Personen ohne Verbindung zu jemandem, der in beiden Dateien steht",
+  "joined": "{n} Personen, verbunden über {via}, {rel}",
+  "rel": {
+    "child": { "M": "Sohn von {who}", "F": "Tochter von {who}", "U": "Kind von {who}" },
+    "parent": { "M": "Vater von {who}", "F": "Mutter von {who}", "U": "Elternteil von {who}" },
+    "partner": { "M": "Partner von {who}", "F": "Partnerin von {who}", "U": "Partner von {who}" }
+  },
+  "one": {
+    "child": { "M": "Sohn von {who}", "F": "Tochter von {who}", "U": "Kind von {who}" },
+    "parent": { "M": "Vater von {who}", "F": "Mutter von {who}", "U": "Elternteil von {who}" },
+    "partner": { "M": "Partner von {who}", "F": "Partnerin von {who}", "U": "Partner von {who}" }
+  },
+  "f": {
+    "name": "Name",
+    "otherName": "Weiterer Name",
+    "sex": "Geschlecht",
+    "father": "Vater",
+    "mother": "Mutter",
+    "partner": "Partner",
+    "child": "Kind",
+    "parents": "Eltern",
+    "partners": "Partner",
+    "children": "Kinder",
+    "note": "Notiz",
+    "source": "Quelle",
+    "photo": "Foto",
+    "document": "Dokument",
+    "with": "{what} mit {name}"
+  },
+  "sex": { "M": "Männlich", "F": "Weiblich", "U": "Unbekannt" },
+  "yes": "ja",
+  "cause": "Ursache: {what}",
+  "busy": "Vergleich mit {name}…",
+  "noPeople": "Keine Personen gefunden. Ist das eine GEDCOM-Datei?",
+  "failed": "Der Vergleich mit dieser Datei ist fehlgeschlagen: {why}",
+  "swapped": "{name} ist jetzt geöffnet. Deine erste Datei ist im Vergleich nun die andere.",
+  "col": { "where": "Wo", "name": "Name", "life": "Lebensdaten", "what": "Angabe" },
+  "file": "Vergleich.csv",
+  "saved": "{n} Zeile gespeichert | {n} Zeilen gespeichert"
+}
