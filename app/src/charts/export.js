@@ -1,14 +1,15 @@
+import ExportDialog from '../components/ExportDialog.vue';
+import { t } from '../i18n.js';
 import { D, P, hasParents, initials, surnameOf } from '../data/relations.js';
 import { LAY } from './layout.js';
-import { $, clamp, dlg, esc, fanLayer, prefs, stage, state } from '../ui/dom.js';
+import { clamp, esc, fanLayer, prefs, stage, state } from '../ui/dom.js';
 import { applyCam, onFan, shaped } from './camera.js';
 import { nodeAlpha } from './surface.js';
 import { CARD_TXT, cardEls, cardMeta, lastBounds, svgPen, traceLink, tracePair, treeLinks } from './tree.js';
 import { pedSVG } from './pedigree.js';
 import { FF, fanDepth, fanDownDepth, fanSpots, fitFs, fitText, sizeMarks } from './fan.js';
-import { VIEW_NAMES } from '../ui/navigation.js';
 import { openDialog } from '../ui/dialogs.js';
-import { fmtBytes, toast } from '../ui/files.js';
+import { toast } from '../ui/files.js';
 import { LENS_NAMES, lens } from './lenses.js';
 import { groundSVG, placesOn } from './places.js';
 import { syncBars, tlLayer, tlState } from './timeline.js';
@@ -120,11 +121,11 @@ export async function svgToPNG(ex, k = 2, {progress, signal} = {}){
   let writer = null;
   try {
     img.src = u;
-    try { await img.decode(); } catch (e) { throw new Error('could not render the image'); }
+    try { await img.decode(); } catch (e) { throw new Error(t('export.noRender')); }
     const TW = Math.min(W, 8192), SH = clamp(Math.floor(16e6 / W), 32, 2048), cv = document.createElement('canvas');
     cv.width = TW; cv.height = Math.min(SH, H);
     const cx = cv.getContext('2d', {willReadFrequently: true, alpha: false});
-    if (!cx) throw new Error('the browser ran out of memory');
+    if (!cx) throw new Error(t('export.noMemory'));
     const zip = new CompressionStream('deflate'), parts = [];
     writer = zip.writable.getWriter();
     const reading = (async () => { const r = zip.readable.getReader(); for (;;){ const {done, value} = await r.read(); if (done) return; parts.push(pngChunk('IDAT', value)); } })();
@@ -159,38 +160,10 @@ export async function svgToPNG(ex, k = 2, {progress, signal} = {}){
 }
 // the sizes on offer: many programs give up on images beyond these limits
 const PNG_SIDE = 60000, PNG_AREA = 400e6;
-function pngSizes(ex){
+export function pngSizes(ex){
   const max = Math.min(PNG_SIDE / ex.w, PNG_SIDE / ex.h, Math.sqrt(PNG_AREA / (ex.w * ex.h)));
-  const out = [['Screen', 2], ['High', 4], ['Very high', 8]].filter(s => s[1] <= max);
-  if (out.length < 3 && max > 1.3 * (out.at(-1)?.[1] || 0)) out.push(['Largest', Math.floor(max * 100) / 100]);
+  const out = [['screen', 2], ['high', 4], ['veryHigh', 8]].filter(s => s[1] <= max);
+  if (out.length < 3 && max > 1.3 * (out.at(-1)?.[1] || 0)) out.push(['largest', Math.floor(max * 100) / 100]);
   return out.map(([name, k]) => ({name, k, w: Math.round(ex.w * k), h: Math.round(ex.h * k)}));
 }
-let exportURL = null;
-export function openExport(){
-  const ex = exportSVG(); if (!ex) return;
-  if (exportURL) URL.revokeObjectURL(exportURL);
-  exportURL = URL.createObjectURL(new Blob([ex.text], {type: 'image/svg+xml'}));
-  const what = VIEW_NAMES[prefs.view], sizes = pngSizes(ex), cm = px => { const v = px / DPI * 2.54; return v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString(); };
-  let pick = 0; sizes.forEach((s, i) => { if (s.k <= 4 && s.w * s.h <= 120e6) pick = i; }); // sharp, but quick to make and to open
-  openDialog(`<h2>Download ${prefs.view === 'film' ? 'the lights' : `this ${what}`}</h2>
-    <p class="missing" style="margin-top:-8px">Everything currently shown, with its colours and highlights${state.tt && prefs.view !== 'time' && prefs.view !== 'film' ? ' and the time-travel year' : ''}.</p>
-    <div class="ex-prev"><img src="${exportURL}" alt="Preview of the image"></div>
-    <fieldset class="ex-size"><legend>PNG resolution</legend>${sizes.map((s, i) => `<label><input type="radio" name="exk" value="${i}"${i === pick ? ' checked' : ''}><b>${s.name}</b><span>${s.w.toLocaleString()} × ${s.h.toLocaleString()} px</span><span>prints ${cm(s.w)} × ${cm(s.h)} cm at ${DPI} dpi</span></label>`).join('')}</fieldset>
-    <div class="acts2 ex-acts"><button class="btn primary" data-ex="png">Download PNG</button><button class="btn" data-ex="svg">Download SVG <span>sharp at any size</span></button></div>
-    <div class="ex-prog" hidden><progress max="1" value="0" aria-label="Rendering the image"></progress><span></span><button class="btn sm" data-ex="stop">Cancel</button></div>`, 'wide', 'export');
-  const box = $('#dlgBody'), acts = box.querySelector('.ex-acts'), prog = box.querySelector('.ex-prog');
-  let job = null;
-  dlg.addEventListener('close', () => job?.abort(), {once: true});
-  box.querySelector('.ex-prog button').onclick = () => job?.abort();
-  acts.addEventListener('click', async e => {
-    const bt = e.target.closest('[data-ex]'); if (!bt || job) return;
-    if (bt.dataset.ex === 'svg'){ download(new Blob([ex.text], {type: 'image/svg+xml'}), ex.name + '.svg'); return; }
-    const s = sizes[box.querySelector('[name=exk]:checked').value], show = v => { prog.firstElementChild.value = v; prog.children[1].textContent = `Rendering… ${Math.round(v * 100)}%`; };
-    job = new AbortController(); acts.hidden = true; prog.hidden = false; show(0);
-    try {
-      const r = await svgToPNG(ex, s.k, {progress: show, signal: job.signal});
-      if (await download(r.blob, ex.name + '.png')) toast(`Saved ${ex.name}.png (${r.w.toLocaleString()} × ${r.h.toLocaleString()} px, ${fmtBytes(r.blob.size)})`);
-    } catch (err){ if (!job.signal.aborted) toast('Could not make the PNG: ' + err.message + '. Try a smaller size or the SVG.'); }
-    job = null; acts.hidden = false; prog.hidden = true;
-  });
-}
+export function openExport(){ const ex = exportSVG(); if (ex) openDialog(ExportDialog, 'wide', 'export', {ex}); }

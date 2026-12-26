@@ -1,7 +1,7 @@
+import { ORD } from '../locales/kin.js';
 import { ageBetween } from './gedcom.js';
 import { F, P, fatherOf, motherOf, parentFamily, spouseIn } from './relations.js';
 import { esc } from '../ui/dom.js';
-import { ORD } from './kinship.js';
 import { lifeRange } from '../charts/timeline.js';
 
 /* =====================================================================

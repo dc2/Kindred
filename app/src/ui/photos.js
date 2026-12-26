@@ -1,7 +1,7 @@
+import { t } from '../i18n.js';
 import { IMG_EXT } from '../data/gedcom.js';
 import { initials } from '../data/relations.js';
 import { esc, prefs } from './dom.js';
-import { plural } from '../pages/pages.js';
 import { crestMini } from '../pages/crest.js';
 
 /* ---------- photos ---------- */
@@ -26,14 +26,18 @@ export function mediaURL(file){
   const x = findPic(file); return x ? x.url ||= URL.createObjectURL(x.f) : null;
 }
 export const isImage = m => IMG_EXT.test(m.file) || /^data:image/.test(m.file);
-export const picHint = n => `<p class="missing">${plural(n, 'file')} not ${pics.n ? `found in “${esc(pics.name)}”` : 'linked'}. <button class="link" data-act="pics">${pics.wait ? `Allow access to “${esc(pics.wait.name)}”` : pics.n ? 'Link another folder' : 'Link picture folder'}</button></p>`;
+export function picHint(n){
+  const files = t('common.files', n), link = pics.wait ? t('docs.allow', {folder: pics.wait.name}) : t(pics.n ? 'docs.linkOther' : 'docs.link');
+  return `<p class="missing">${esc(pics.n ? t('docs.notFound', {files, folder: pics.name}) : t('docs.notLinked', {files}))} <button class="link" data-act="pics">${esc(link)}</button></p>`;
+}
 function photoOf(p){
   const imgs = p.media.filter(isImage);
   imgs.sort((a, b) => (b.prim ? 1 : 0) - (a.prim ? 1 : 0));
   for (const m of imgs){ const u = mediaURL(m.file); if (u) return u; }
   return null;
 }
-export const avatar = (p, cls = '') => {
+export function avatarInner(p){
   const u = photoOf(p);
-  return `<span class="av ${cls}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" draggable="false">` : prefs.crests ? crestMini(p) : esc(initials(p).toUpperCase())}</span>`;
-};
+  return u ? `<img src="${esc(u)}" alt="" loading="lazy" draggable="false">` : prefs.crests ? crestMini(p) : esc(initials(p).toUpperCase());
+}
+export const avatar = (p, cls = '') => `<span class="av ${cls}">${avatarInner(p)}</span>`;

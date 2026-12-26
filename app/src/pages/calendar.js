@@ -1,10 +1,11 @@
+import { bloodLabel } from '../locales/kin.js';
 import { MN } from '../data/gedcom.js';
 import { D, F, P } from '../data/relations.js';
 import { $, esc, pageEl, prefs, savePrefs, state } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
 import { step } from '../ui/steps.js';
 import { toast } from '../ui/files.js';
-import { ancestorsDist, bloodLabel, kinship } from '../data/kinship.js';
+import { ancestorsDist, kinship } from '../data/kinship.js';
 import { cap } from '../data/story.js';
 import { download } from '../charts/export.js';
 import { allEvents, firstName, memo, moreRows, plural, refreshPage, rowsHTML } from './pages.js';

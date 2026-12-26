@@ -1,3 +1,4 @@
+import { greats } from '../locales/kin.js';
 import { D, P, lifespan, shortPlace, surnameOf } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
 import { $, IC, cardsEl, clamp, esc, prefs, state } from '../ui/dom.js';
@@ -8,7 +9,7 @@ import { PED, pedState } from './pedigree.js';
 import { FF, fitFs, fitText } from './fan.js';
 import { setPanel } from '../ui/panel.js';
 import { collapse, expand, reroot, select } from '../ui/navigation.js';
-import { ancestorsDist, greats, kinship, stepWord } from '../data/kinship.js';
+import { ancestorsDist, kinship, stepWord } from '../data/kinship.js';
 import { applyHL } from './highlights.js';
 import { byYear, lens, renderLegend } from './lenses.js';
 import { paintGround, placesOn, townText } from './places.js';

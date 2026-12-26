@@ -1,3 +1,4 @@
+import { bloodLabel } from '../locales/kin.js';
 import { norm } from '../data/gedcom.js';
 import { D, F, P, childrenOf, fatherOf, hasParents, lifespan, motherOf, parentFamily, shortPlace, siblingsOf, spouseIn, word } from '../data/relations.js';
 import { esc, pageEl, state } from '../ui/dom.js';
@@ -5,7 +6,7 @@ import { avatar } from '../ui/photos.js';
 import { lifeItems, placeBtn } from '../ui/panel.js';
 import { step } from '../ui/steps.js';
 import { toast } from '../ui/files.js';
-import { ancestorsDist, bloodLabel } from '../data/kinship.js';
+import { ancestorsDist } from '../data/kinship.js';
 import { byYear } from '../charts/lenses.js';
 import { cap, listJoin, numw, plink } from '../data/story.js';
 import { download } from '../charts/export.js';

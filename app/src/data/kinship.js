@@ -1,4 +1,5 @@
-import { F, P, lifespan, parentFamily, spouseIn, word } from './relations.js';
+import { F, P, lifespan, parentFamily, spouseIn } from './relations.js';
+import { bloodLabel, kin } from '../locales/kin.js';
 import { clamp, esc } from '../ui/dom.js';
 import { FF, fitText } from '../charts/fan.js';
 
@@ -17,20 +18,6 @@ export function ancestorsDist(pid, max = 60){
     gen = next;
   }
   return m;
-}
-export const ORD = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
-export const greats = n => n <= 0 ? '' : n === 1 ? 'great-' : `${n}× great-`;
-export function bloodLabel(a, b, sex, half){
-  const g = (m, f, u) => sex === 'M' ? m : sex === 'F' ? f : u;
-  if (b === 0) return a === 1 ? g('father', 'mother', 'parent') : greats(a - 2) + g('grandfather', 'grandmother', 'grandparent');
-  if (a === 0) return b === 1 ? g('son', 'daughter', 'child') : greats(b - 2) + g('grandson', 'granddaughter', 'grandchild');
-  const h = half ? 'half-' : '';
-  if (a === 1 && b === 1) return h + g('brother', 'sister', 'sibling');
-  const hw = half ? 'half ' : '';
-  if (a === 1) return (b === 2 ? h : hw + greats(b - 3) + 'grand') + g('nephew', 'niece', 'niece or nephew');
-  if (b === 1) return (a === 2 ? h : hw + greats(a - 2)) + g('uncle', 'aunt', 'aunt or uncle');
-  const c = Math.min(a, b) - 1, r = Math.abs(a - b);
-  return `${half ? 'half ' : ''}${ORD(c)} cousin${r ? ' ' + (r === 1 ? 'once' : r === 2 ? 'twice' : r + ' times') + ' removed' : ''}`;
 }
 export function bloodKin(xId, rId){
   if (xId === rId) return null;
@@ -63,45 +50,34 @@ function graphPath(from, to, limit = 200000){
 }
 export function kinship(xId, rId){
   if (!xId || !rId) return null;
-  const X = P(xId), R = P(rId), poss = `${R.given || R.name}’s`;
-  const g = (m, f, u) => X.sex === 'M' ? m : X.sex === 'F' ? f : u;
-  if (xId === rId) return {label: 'same person', text: 'the same person', path: [rId], kind: 'self'};
+  const X = P(xId), R = P(rId), name = R.given || R.name, k = kin(), sx = X.sex;
+  if (xId === rId) return {label: k.same, text: k.sameText, path: [rId], kind: 'self'};
   const bk = bloodKin(xId, rId);
-  if (bk) return {...bk, text: `${poss} ${bk.label}`};
-  for (const fid of R.fams){ const f = F(fid); if (spouseIn(f, rId) === xId){ const l = (f.divorced ? 'former ' : '') + g('husband', 'wife', 'partner'); return {label: l, text: `${poss} ${l}`, path: [rId, xId], kind: 'marriage'}; } }
+  if (bk) return {...bk, text: k.of(bk.label, name)};
+  for (const fid of R.fams){ const f = F(fid); if (spouseIn(f, rId) === xId){ const l = k.partner(sx, f.divorced); return {label: l, text: k.of(l, name), path: [rId, xId], kind: 'marriage'}; } }
   for (const fid of R.fams){
     const sid = spouseIn(F(fid), rId); if (!sid) continue;
-    const k = bloodKin(xId, sid); if (!k) continue;
-    const sw = word(P(sid), 'husband', 'wife', 'partner');
-    let l;
-    if (k.a === 1 && k.b === 0) l = g('father', 'mother', 'parent') + '-in-law';
-    else if (k.a === 1 && k.b === 1) l = g('brother', 'sister', 'sibling') + '-in-law';
-    else if (k.a === 0 && k.b === 1) l = g('stepson', 'stepdaughter', 'stepchild');
-    else l = `${sw}’s ${k.label}`;
-    return {label: l, text: `${poss} ${l}`, path: [rId, ...k.path], kind: 'marriage'};
+    const b = bloodKin(xId, sid); if (!b) continue;
+    const l = b.a === 1 && b.b === 0 ? k.parentInLaw(sx) : b.a === 1 && b.b === 1 ? k.siblingInLaw(sx) : b.a === 0 && b.b === 1 ? k.stepChild(sx) : k.partnersKin(P(sid).sex, b.label);
+    return {label: l, text: k.of(l, name), path: [rId, ...b.path], kind: 'marriage'};
   }
   for (const fid of X.fams){
     const yid = spouseIn(F(fid), xId); if (!yid) continue;
-    const k = bloodKin(yid, rId); if (!k) continue;
-    let l, text;
-    if (k.a === 0 && k.b === 1) l = g('son', 'daughter', 'child') + '-in-law';
-    else if (k.a === 1 && k.b === 1) l = g('brother', 'sister', 'sibling') + '-in-law';
-    else if (k.a === 1 && k.b === 0) l = g('stepfather', 'stepmother', 'step-parent');
-    else if (k.b === 1 && k.a >= 2) l = bloodLabel(k.a, 1, X.sex, false) + ' by marriage';
-    if (l) text = `${poss} ${l}`;
-    else { l = `${g('husband', 'wife', 'partner')} of ${R.given || R.name}’s ${k.label}`; text = `the ${g('husband', 'wife', 'partner')} of ${poss} ${k.label}, ${P(yid).name}`; }
-    return {label: l, text, path: [...k.path, xId], kind: 'marriage', side: k.side};
+    const b = bloodKin(yid, rId); if (!b) continue;
+    const l = b.a === 0 && b.b === 1 ? k.childInLaw(sx) : b.a === 1 && b.b === 1 ? k.siblingInLaw(sx) : b.a === 1 && b.b === 0 ? k.stepParent(sx) : b.b === 1 && b.a >= 2 ? k.byMarriage(bloodLabel(b.a, 1, sx, false)) : null;
+    const y = P(yid).name;
+    return {label: l || k.kinsPartner(sx, name, b.label, y), text: l ? k.of(l, name) : k.kinsPartnerText(sx, name, b.label, y), path: [...b.path, xId], kind: 'marriage', side: b.side};
   }
   const path = graphPath(rId, xId);
-  if (path) return {label: 'relative by marriage', text: `connected to ${poss} family by marriage, ${path.length - 2} steps away`, path, kind: 'distant'};
-  return {label: 'not connected', text: `not connected to ${R.given || R.name} in this file`, path: null, kind: 'none'};
+  if (path) return {label: k.distant, text: k.distantText(name, path.length - 2), path, kind: 'distant'};
+  return {label: k.none, text: k.noneText(name), path: null, kind: 'none'};
 }
 export function stepWord(u, v){
-  const pu = P(u), pv = P(v), f = parentFamily(pu);
-  if (pu.famc.some(fc => { const ff = F(fc.id); return ff.husb === v || ff.wife === v; })) return {w: word(pv, 'father', 'mother', 'parent'), dl: -1};
-  if (pu.fams.some(fid => F(fid).children.includes(v))) return {w: word(pv, 'son', 'daughter', 'child'), dl: 1};
-  if (pu.fams.some(fid => spouseIn(F(fid), u) === v)) return {w: word(pv, 'husband', 'wife', 'partner'), dl: 0};
-  if (f && f.children.includes(v)) return {w: word(pv, 'brother', 'sister', 'sibling'), dl: 0};
+  const pu = P(u), {sex} = P(v), f = parentFamily(pu);
+  if (pu.famc.some(fc => { const ff = F(fc.id); return ff.husb === v || ff.wife === v; })) return {w: bloodLabel(1, 0, sex), dl: -1};
+  if (pu.fams.some(fid => F(fid).children.includes(v))) return {w: bloodLabel(0, 1, sex), dl: 1};
+  if (pu.fams.some(fid => spouseIn(F(fid), u) === v)) return {w: kin().partner(sex), dl: 0};
+  if (f && f.children.includes(v)) return {w: bloodLabel(1, 1, sex), dl: 0};
   return {w: '', dl: 0};
 }
 export function pathDiagram(path, room = 660){ // room: the width there is

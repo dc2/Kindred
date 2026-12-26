@@ -20,7 +20,7 @@ const evalHook = {
     const chunk = Object.values(bundle).find((c) => c.isEntry);
     // the bundler marks where each file starts: // app/src/ui/dom.js
     const parts = chunk.code.split(/^\/\/ ((?:app\/src|node_modules)\/.*|\\0.*)$/m);
-    const ours = parts.filter((_, i) => parts[i - 1]?.startsWith('app/src/') && i % 2 === 0).join('');
+    const ours = parts.filter((_, i) => i % 2 === 0 && /^app\/src\/.*\.js$/.test(parts[i - 1])).join('');
     const renamed = [...ours.matchAll(/^(?:async )?(function|const|let|class) (\w+)(\$\d+)\b/gm)].filter((m) => m[2] !== 'init');
     if (!ours || renamed.some((m) => m[1] === 'let')) this.error('eval hook: cannot give renamed variables their names back');
     const names = renamed.map(([, , name, n]) => `${name} = ${name}${n}`).join(', ');

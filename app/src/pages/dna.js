@@ -1,3 +1,4 @@
+import { bloodLabel, greats } from '../locales/kin.js';
 import { D, F, P, lifespan } from '../data/relations.js';
 import { esc, pageEl, prefs, state } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
@@ -5,7 +6,7 @@ import { polar, ringPath } from '../charts/fan.js';
 import { step } from '../ui/steps.js';
 import { VIEW_NAMES, shows } from '../ui/navigation.js';
 import { toast } from '../ui/files.js';
-import { bloodKin, bloodLabel, greats } from '../data/kinship.js';
+import { bloodKin } from '../data/kinship.js';
 import { applyHL } from '../charts/highlights.js';
 import { byYear } from '../charts/lenses.js';
 import { cap, plink } from '../data/story.js';

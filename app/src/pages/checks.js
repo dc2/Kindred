@@ -1,43 +1,44 @@
+import { num, t } from '../i18n.js';
+import { genName } from '../locales/kin.js';
+import ChecksDialog from '../components/ChecksDialog.vue';
 import { MN, ageBetween, norm } from '../data/gedcom.js';
-import { D, F, P, hasParents, lifespan, parentFamily, shortPlace } from '../data/relations.js';
+import { D, F, P, hasParents, parentFamily } from '../data/relations.js';
 import { dlg, esc, state } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
 import { slotTree } from '../charts/slots.js';
 import { PED } from '../charts/pedigree.js';
 import { goTo } from '../ui/navigation.js';
-import { bars, openDialog } from '../ui/dialogs.js';
-import { ancestorsDist, bloodLabel } from '../data/kinship.js';
+import { openDialog } from '../ui/dialogs.js';
+import { ancestorsDist } from '../data/kinship.js';
 import { byYear, catColor, countryOf } from '../charts/lenses.js';
 
 /* =====================================================================
    Research checks
    ===================================================================== */
-function researchChecks(){
+export function researchChecks(){
   const NOW = new Date().getFullYear(), odd = [];
-  const push = (p, msg) => odd.push({p, msg});
+  const push = (p, what, about) => odd.push({p, what, with: about});
   for (const p of D.people.values()){
     const bd = p.birth?.date || p.birthAlt?.date, dd = p.death?.date || p.deathAlt?.date;
-    if (bd && dd && bd.sort != null && dd.sort != null && bd.qual !== 'before' && dd.qual !== 'after' && dd.sort < bd.sort) push(p, 'Death date is before the birth date');
-    const age = ageBetween(bd, dd); if (age && age.y > 110) push(p, `Lived ${age.y} years`);
-    if (bd?.y && bd.y > NOW) push(p, 'Birth date is in the future');
+    if (bd && dd && bd.sort != null && dd.sort != null && bd.qual !== 'before' && dd.qual !== 'after' && dd.sort < bd.sort) push(p, 'deathFirst');
+    const age = ageBetween(bd, dd); if (age && age.y > 110) push(p, 'old', {n: age.y});
+    if (bd?.y && bd.y > NOW) push(p, 'future');
     const f = parentFamily(p);
-    if (f && bd?.y) for (const [pid, w] of [[f.husb, 'father'], [f.wife, 'mother']]){
+    if (f && bd?.y) for (const [pid, w] of [[f.husb, 'Father'], [f.wife, 'Mother']]){
       if (!pid) continue;
       const par = P(pid), pb = byYear(par);
       if (pb){
         const d = bd.y - pb;
-        if (d < 0) push(p, `Born before ${w} ${par.name} was born`);
-        else if (d < 13) push(p, `Born when ${w} ${par.name} was ${d}`);
-        else if (w === 'mother' && d > 55) push(p, `Born when mother ${par.name} was ${d}`);
-        else if (w === 'father' && d > 80) push(p, `Born when father ${par.name} was ${d}`);
+        if (d < 0) push(p, `before${w}`, {name: par.name});
+        else if (d < 13 || d > (w === 'Mother' ? 55 : 80)) push(p, `when${w}`, {name: par.name, n: d});
       }
       const pd = par.death?.tag === 'DEAT' ? par.death.date : null;
       if (pd && pd.y && !pd.qual && !bd.qual){
-        if (w === 'mother' && pd.m && bd.m && bd.sort > pd.sort) push(p, `Born after mother ${par.name} died`);
-        if (w === 'father' && bd.y > pd.y + 1) push(p, `Born more than a year after father ${par.name} died`);
+        if (w === 'Mother' && pd.m && bd.m && bd.sort > pd.sort) push(p, 'afterMother', {name: par.name});
+        if (w === 'Father' && bd.y > pd.y + 1) push(p, 'afterFather', {name: par.name});
       }
     }
-    for (const fid of p.fams){ const a = ageBetween(bd, F(fid).marriage?.date); if (a && a.y < 14) push(p, `Married at ${a.y}`); }
+    for (const fid of p.fams){ const a = ageBetween(bd, F(fid).marriage?.date); if (a && a.y < 14) push(p, 'marriedAt', {n: a.y}); }
   }
   const A = ancestorsDist(state.root), ends = [];
   for (const [id, v] of A) if (v.d > 0 && !hasParents(P(id))) ends.push({p: P(id), d: v.d});
@@ -54,51 +55,29 @@ function researchChecks(){
     if (a && b && Math.abs(a - b) <= 2 && arr[i].sex === arr[j].sex) dups.push([arr[i], arr[j]]);
   }
   const ppl = [...D.people.values()], n = ppl.length;
-  const miss = [
-    ['No birth date', ppl.filter(p => !(p.birth?.date || p.birthAlt?.date)).length],
-    ['No birthplace', ppl.filter(p => !p.birth?.place).length],
-    ['No parents recorded', ppl.filter(p => !hasParents(p)).length],
-    ['No sources cited', ppl.filter(p => !p.sources.length && !p.events.some(e => e.sources.length)).length],
-    ['Sex unknown', ppl.filter(p => p.sex === 'U').length],
-  ];
+  const miss = {
+    birth: ppl.filter(p => !(p.birth?.date || p.birthAlt?.date)).length,
+    place: ppl.filter(p => !p.birth?.place).length,
+    parents: ppl.filter(p => !hasParents(p)).length,
+    sources: ppl.filter(p => !p.sources.length && !p.events.some(e => e.sources.length)).length,
+    sex: ppl.filter(p => p.sex === 'U').length,
+  };
   return {odd, ends, dups, miss, n};
 }
 // how much of each generation of ancestors is known (Ahnentafel slots), and who appears twice
-function pedigreeCompleteness(root, G = PED.max){
+export function pedigreeCompleteness(root, G = PED.max){
   const {gens} = slotTree(root, G), seen = new Map();
   const rows = gens.slice(1).map((gen, i) => ({g: i + 1, known: gen.length, total: 2 ** (i + 1)}));
   for (const s of gens.slice(1).flat()) seen.set(s.pid, (seen.get(s.pid) || 0) + 1);
   const twice = [...seen].filter(([, n]) => n > 1).map(([id, n]) => ({p: P(id), n}));
   return {rows, twice, distinct: seen.size};
 }
-export const genName = g => g === 1 ? 'Parents' : g === 2 ? 'Grandparents' : g === 3 ? 'Great-grandparents' : `${g - 2}× great-grandparents`;
-export function completenessHTML(pc){
-  if (!pc.rows.length) return '<p class="missing">No ancestors recorded yet.</p>';
-  return `<div class="bars pc">${pc.rows.map(r => { const t = r.known / r.total;
-    return `<div class="barrow"><span class="lb">${genName(r.g)}</span><span class="tr"><i style="width:${(t * 100).toFixed(1)}%;--t:${t.toFixed(3)}"></i></span><span class="v"><b>${t > 0 && t < .01 ? '&lt;1' : Math.round(t * 100)}%</b> ${r.known.toLocaleString()} of ${r.total.toLocaleString()}</span></div>`; }).join('')}</div>`;
+export function completenessHTML(pc){ // also on the statistics page
+  if (!pc.rows.length) return `<p class="missing">${t('checks.noAncestors')}</p>`;
+  return `<div class="bars pc">${pc.rows.map(r => { const v = r.known / r.total;
+    return `<div class="barrow"><span class="lb">${genName(r.g)}</span><span class="tr"><i style="width:${(v * 100).toFixed(1)}%;--t:${v.toFixed(3)}"></i></span><span class="v"><b>${v > 0 && v < .01 ? '&lt;1' : Math.round(v * 100)}%</b> ${t('checks.knownOf', {known: num(r.known), total: num(r.total)})}</span></div>`; }).join('')}</div>`;
 }
-export function showChecks(){
-  const r = researchChecks(), rp = P(state.root), pc = pedigreeCompleteness(state.root);
-  const row = (p, msg) => `<button class="pr s-${p.sex}" data-go="${esc(p.id)}">${avatar(p, 'sm')}<span class="t"><span class="n">${esc(p.name)}</span><span class="y">${esc(msg)}</span></span></button>`;
-  const list = (arr, fn, max = 60) => arr.slice(0, max).map(fn).join('') + (arr.length > max ? `<p class="missing">and ${arr.length - max} more</p>` : '');
-  openDialog(`<h2>Research checks</h2>
-    <p class="missing" style="margin-top:-8px">Things in this file worth a second look. Click anyone to go to them.</p>
-    <div class="kpis">
-      <div class="kpi"><b>${pc.distinct}</b><span>ancestors known</span></div>
-      <div class="kpi"><b>${r.odd.length}</b><span>possible errors</span></div>
-      <div class="kpi"><b>${r.ends.length}</b><span>end-of-line ancestors</span></div>
-      <div class="kpi"><b>${r.dups.length}</b><span>possible duplicates</span></div>
-    </div>
-    <h3>How far back ${esc(rp.name)}’s ancestry is known</h3>${completenessHTML(pc)}
-    ${pc.twice.length ? `<p class="missing" style="margin-top:-12px">${pc.twice.length} ancestor${pc.twice.length > 1 ? 's appear' : ' appears'} more than once, a sign of cousin marriage: ${pc.twice.slice(0, 6).map(t => `<button class="link" data-go="${esc(t.p.id)}">${esc(t.p.name)}</button> (${t.n}×)`).join(', ')}.</p>` : ''}
-    <h3>Possible errors</h3>${r.odd.length ? list(r.odd, o => row(o.p, o.msg)) : '<p class="missing">No impossible dates or ages found.</p>'}
-    <h3 style="margin-top:20px">End-of-line ancestors of ${esc(rp.name)}</h3>
-    <p class="missing" style="margin-top:-4px">The next people to research: their parents are not in the file yet.</p>
-    ${r.ends.length ? list(r.ends, e => row(e.p, `${bloodLabel(e.d, 0, e.p.sex)} · ${lifespan(e.p) || 'no dates'}`)) : '<p class="missing">None — every ancestor shown has parents recorded.</p>'}
-    <h3 style="margin-top:20px">Possible duplicates</h3>
-    ${r.dups.length ? r.dups.slice(0, 40).map(([a, b]) => `<div class="duprow">${row(a, lifespan(a) + (a.birth?.place ? ' · ' + shortPlace(a.birth.place) : ''))}${row(b, lifespan(b) + (b.birth?.place ? ' · ' + shortPlace(b.birth.place) : ''))}</div>`).join('') : '<p class="missing">No people share a name and birth year.</p>'}
-    <h3 style="margin-top:20px">Missing details</h3>${bars(r.miss, r.n)}`, '', 'checks');
-}
+export const showChecks = () => openDialog(ChecksDialog, '', 'checks');
 
 /* ---------- statistics extras: migration and anniversaries ---------- */
 export function migrationSVG(ppl){

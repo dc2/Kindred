@@ -31,8 +31,7 @@ import { journeys, litCard, mapSoon, mp, placeFix } from '../pages/map.js';
 
 /* ---------- statistics & dialogs ---------- */
 let dlgApp = null;
-// body: a Vue component, or HTML for the dialogs not moved to Vue yet
-export function openDialog(body, cls, key){ step(() => { dlgApp?.unmount(); dlgApp = null; state.dlg = key; dlg.className = cls || ''; if (typeof body === 'string') $('#dlgBody').innerHTML = body; else (dlgApp = createApp(body).use(i18n)).mount('#dlgBody'); if (!dlg.open) dlg.showModal(); $('#dlgBody').scrollTop = 0; }); }
+export function openDialog(component, cls, key, props){ step(() => { dlgApp?.unmount(); state.dlg = key; dlg.className = cls || ''; dlgApp = createApp(component, props).use(i18n); dlgApp.mount('#dlgBody'); if (!dlg.open) dlg.showModal(); $('#dlgBody').scrollTop = 0; }); }
 
 export const bars = (entries, max) => `<div class="bars">${entries.map(([l, v]) => `<div class="barrow"><span class="lb">${esc(l)}</span><span class="tr"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="v">${v.toLocaleString()}</span></div>`).join('')}</div>`;
 /* Statistics of everyone (b = 0) or of one of the four branches: its ancestors and everyone descended from them, as on the map.

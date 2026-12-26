@@ -1,3 +1,4 @@
+import { greats } from '../locales/kin.js';
 import { F, P, lifespan } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
 import { $, clamp, esc, prefs, savePrefs, stage, state, tip } from '../ui/dom.js';
@@ -7,7 +8,6 @@ import { genOf, genTag, setLastBounds } from './tree.js';
 import { FF, hideTip, mctx } from './fan.js';
 import { setPanel } from '../ui/panel.js';
 import { render, select } from '../ui/navigation.js';
-import { greats } from '../data/kinship.js';
 import { applyHL } from './highlights.js';
 import { byYear, lens, renderLegend } from './lenses.js';
 import { scheduleMinimap } from './minimap.js';

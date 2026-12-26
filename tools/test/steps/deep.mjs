@@ -11,7 +11,7 @@ export default async ({ev: ev0, shot, sleep}) => { const ev = x => ev0(`__ev(${J
   const hit = await ev(`(()=>{ const s = pedState.sel, k = kxOf(cam.k); const h = hitPed(cam.x + (s.g + .5) * PED.col * k, cam.y + (s.y + .5) * PED.row * cam.k); return h && h.pid === s.pid })()`); console.log('pedigree hit test:', hit);
   await ev(`setView('fan')`); await sleep(600); await shot('7-fan'); console.log('fan rings:', await ev(`$('#fanOut').textContent`), 'segments', await ev(`document.querySelectorAll('.fseg').length`));
   await ev(`showLines()`); await sleep(300); await shot('8-lines');
-  await ev(`document.querySelector('[data-line="2"]').click()`); await sleep(500); await shot('9-longest-line');
+  await ev(`document.querySelector('.dlines button:nth-child(3)').click()`); await sleep(500); await shot('9-longest-line');
   console.log('line:', await ev(`$('#hlText').textContent + ' | ' + cardEls.size + ' cards | zoom ' + cam.k.toFixed(2)`));
   await ev(`showAncestors(); $('#dlgBody details:nth-of-type(9)').open = true`); await sleep(400); await shot('10-list'); await ev(`dlg.close()`);
   await ev(`setTT(true); setView('ped'); state.tt.year = 1650; applyTT()`); await sleep(400); await shot('11-ped-1650');

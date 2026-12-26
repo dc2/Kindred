@@ -1,12 +1,10 @@
+import ShareDialog from '../components/ShareDialog.vue';
 import { isPtr, norm, parseTree, sub, subNode } from '../data/gedcom.js';
 import { D, P } from '../data/relations.js';
-import { $, dlg, state } from '../ui/dom.js';
-import { rowHTML } from '../ui/panel.js';
+import { state } from '../ui/dom.js';
 import { openDialog } from '../ui/dialogs.js';
-import { loadText, toast } from '../ui/files.js';
 import { byYear } from '../charts/lenses.js';
-import { download } from '../charts/export.js';
-import { birthOf, deathOf, placeKey, plural } from './pages.js';
+import { birthOf, deathOf, placeKey } from './pages.js';
 
 /* =====================================================================
    Safe sharing — a copy of the file without the details of living people
@@ -37,7 +35,7 @@ export function namesIn(living){
   return t => { const x = norm(t); if (!names.size || !x) return false; for (const w of new Set(x.split(/[^\p{L}\p{N}]+/u))) if (names.has(w)) for (const s of names.get(w)) if (new RegExp(`(^|[^\\p{L}])${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(x)) return true; return false; };
 }
 const PRIVATE_TAGS = new Set(['NOTE', 'SNOTE', 'OBJE', 'TEXT']);
-function safeCopy({mode = 'mask', notes = false} = {}){
+export function safeCopy({mode = 'mask', notes = false} = {}){
   const recs = parseTree(state.text), living = livingPeople(), gone = new Set(), stats = {living: living.size, notes: 0, named: 0};
   const mentions = namesIn(living);
   const leaf = (tag, value) => ({tag, value, xref: null, kids: null}), ptr = k => isPtr(k.value) ? k.value.trim() : null, pub = new Set();
@@ -97,22 +95,4 @@ export function gedText(recs, v7){ // records back to GEDCOM lines
   for (const r of recs) put(0, r);
   return '\ufeff' + lines.join('\r\n') + '\r\n';
 }
-export function openShare(){
-  const ids = [...livingPeople()], ps = ids.map(P).sort((a, b) => (byYear(a) || 9e9) - (byYear(b) || 9e9)), unsure = ps.filter(p => !byYear(p)).length;
-  openDialog(`<h2>Share safely</h2>
-    <p class="missing" style="margin-top:-8px">Make a copy of your GEDCOM file without the details of living people. Your own file stays as it is.</p>
-    <div class="kpis share"><div class="kpi"><b>${ps.length.toLocaleString()}</b><span>treated as living</span></div><div class="kpi"><b>${(D.people.size - ps.length).toLocaleString()}</b><span>shared in full</span></div></div>
-    <p>Anyone without a recorded death counts as living, unless dates in the file show they would be over ${ALIVE_MAX}.${unsure ? ` ${plural(unsure, 'person', 'people')} without a birth year ${unsure === 1 ? 'is' : 'are'} included to be safe.` : ''}</p>
-    ${ps.length ? `<details><summary>Who is treated as living</summary><div>${ps.slice(0, 300).map(p => rowHTML(p)).join('')}${ps.length > 300 ? `<p class="missing">and ${ps.length - 300} more</p>` : ''}</div></details>` : ''}
-    <fieldset class="ex-size"><legend>Living people</legend><label><input type="radio" name="shm" value="mask" checked><b>Show as “Living”</b><span>Names, dates and everything else removed; their place in the tree and their sex stay.</span></label><label><input type="radio" name="shm" value="drop"><b>Leave them out</b><span>As if they were not in the file.</span></label></fieldset>
-    <label class="chk"><input type="checkbox" id="shNotes" checked><span><b>Also leave out all notes, quoted text and photo links</b><br>Recommended. If you keep them, only passages with a living person’s first name and surname are removed; nicknames and descriptions like “her youngest son” are not recognised.</span></label>
-    <p class="missing">The name and address of whoever made the file are always removed. Read the copy through before you pass it on.</p>
-    <div class="acts2 ex-acts"><button class="btn" data-sh="look">Open the copy here</button><button class="btn primary" data-sh="save">Download safe copy</button></div>`, '', 'share');
-  const box = $('#dlgBody');
-  box.querySelector('.ex-acts').addEventListener('click', async e => {
-    const b = e.target.closest('[data-sh]'); if (!b) return;
-    const r = safeCopy({mode: box.querySelector('[name=shm]:checked').value, notes: !$('#shNotes').checked}), name = state.fileName.replace(/\.(ged|gedcom|txt)$/i, '') + ' (safe copy).ged';
-    if (b.dataset.sh === 'look'){ dlg.close(); await loadText(r.text.slice(1), name, {save: false}); toast('This is the safe copy. Open your own file again to go on with it.'); return; }
-    if (await download(new Blob([r.text], {type: 'text/plain'}), name)) toast(`Saved ${name}`);
-  });
-}
+export const openShare = () => openDialog(ShareDialog, '', 'share');

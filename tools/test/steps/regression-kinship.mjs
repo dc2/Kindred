@@ -14,8 +14,8 @@ export default async ({ev: ev0, shot, sleep}) => {
   await ev(`clearHL()`);
   // relate dialog
   await ev(`act('relate')`); await sleep(1200);
-  await shot('03-relate'); await ev(`relPair.b=[...D.people.keys()].find(id=>{const k=kinship(id,state.root);return k.kind==='blood'&&k.label.includes('cousin')}); drawRelPick('b'); drawRelOut()`); await sleep(1300); console.log('cousin:', await ev(`$('.kin-big').textContent + ' | ' + $('#relOut .missing')?.textContent`)); await shot('03b-relate-cousin');
-  await ev(`relPair.b = [...D.people.keys()].find(id => kinship(id,state.root).kind==='marriage' && kinship(id,state.root).path.length>3) ; drawRelPick('b'); drawRelOut()`); await sleep(1200);
+  await shot('03-relate'); await ev(`relPair.b=[...D.people.keys()].find(id=>{const k=kinship(id,state.root);return k.kind==='blood'&&k.label.includes('cousin')})`); await sleep(1300); console.log('cousin:', await ev(`$('.kin-big').textContent + ' | ' + $('#relOut .missing')?.textContent`)); await shot('03b-relate-cousin');
+  await ev(`relPair.b = [...D.people.keys()].find(id => kinship(id,state.root).kind==='marriage' && kinship(id,state.root).path.length>3) `); await sleep(1200);
   console.log('relate in-law:', await ev(`$('.kin-big').textContent`));
   await shot('04-relate-inlaw');
   await ev(`dlg.close()`);

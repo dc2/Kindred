@@ -1,3 +1,4 @@
+import { bloodLabel, genName } from '../locales/kin.js';
 import { D, P } from '../data/relations.js';
 import { $, clamp, esc, fanLayer, pageEl, prefs, savePrefs, state } from '../ui/dom.js';
 import { animateCam, dragDist } from '../charts/camera.js';
@@ -7,10 +8,8 @@ import { PED, pedState } from '../charts/pedigree.js';
 import { FAN_MAX, FF, fanDepth, fanSegs, polar } from '../charts/fan.js';
 import { step } from '../ui/steps.js';
 import { copyExp, render, reroot, setView } from '../ui/navigation.js';
-import { bloodLabel } from '../data/kinship.js';
 import { applyHL, fitPids, openPath } from '../charts/highlights.js';
 import { byYear, catColor } from '../charts/lenses.js';
-import { genName } from './checks.js';
 import { listJoin, numw, plink } from '../data/story.js';
 import { rc } from '../charts/minimap.js';
 import { homeSlots, pct } from './lines.js';
