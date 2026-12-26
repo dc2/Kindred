@@ -1,3 +1,4 @@
+import { shaky } from '../data/weak.js';
 import { greats } from '../locales/kin.js';
 import { F, P, lifespan } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
@@ -38,7 +39,7 @@ export function lifeRange(p){
 function barHTML(it, plain){
   const p = it.p, X = tlState.X, x1 = X(it.s), x2 = Math.max(X(it.e), x1 + 8), w = x2 - x1, bh = 20, by = it.y, L2 = lens();
   const col = L2.keyOf ? (L2.color(p) || 'var(--u)') : sexVar(p);
-  const open = `<g class="tlbar${p.id === state.focus ? ' sel' : ''}${state.hl && state.hl.pids.has(p.id) ? ' hl' : ''}" data-pid="${esc(p.id)}" style="--bc:${col}">`;
+  const open = `<g class="tlbar${shaky(p.id) ? ' weak' : ''}${p.id === state.focus ? ' sel' : ''}${state.hl && state.hl.pids.has(p.id) ? ' hl' : ''}" data-pid="${esc(p.id)}" style="--bc:${col}">`;
   if (plain) return `${open}<rect class="b" x="${x1}" y="${by}" width="${w}" height="${bh}"/></g>`;
   const mask = it.open || it.estE ? ' mask="url(#tlFadeR)"' : it.estS ? ' mask="url(#tlFadeL)"' : '';
   const nm = p.name, fits = (mctx.font = `600 12.5px ${FF}`, mctx.measureText(nm).width + 16 < w);

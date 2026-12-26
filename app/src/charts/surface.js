@@ -1,3 +1,5 @@
+import { t } from '../i18n.js';
+import { shaky } from '../data/weak.js';
 import { D, P, hasParents, lifespan } from '../data/relations.js';
 import { $, esc, prefs, stage, state, tip } from '../ui/dom.js';
 import { animateCam, applyCam, cam, drag, dragDist, shaped, viewSize, zoomedAt } from './camera.js';
@@ -30,7 +32,8 @@ export function paintFrame(){
 // how strongly to draw someone, given a highlight or the time-travel year
 export function ttState(pid){ const r = lifeRange(P(pid)), y = state.tt.year; return !r ? 'unk' : y < r.s ? 'unborn' : y > r.e ? 'gone' : 'alive'; }
 const TT_ALPHA = {unk: .22, unborn: .12, gone: .32, alive: 1};
-export const nodeAlpha = pid => state.hl && !state.hl.pids.has(pid) ? state.hl.gone ? goneAlpha(state.hl, pid) : .26 : state.tt ? TT_ALPHA[ttState(pid)] : 1;
+const alphaOf = pid => state.hl && !state.hl.pids.has(pid) ? state.hl.gone ? goneAlpha(state.hl, pid) : .26 : state.tt ? TT_ALPHA[ttState(pid)] : 1;
+export const nodeAlpha = pid => alphaOf(pid) * (shaky(pid) ? .55 : 1);
 export const sexVar = p => `var(--${p.sex === 'M' ? 'm' : p.sex === 'F' ? 'f' : 'u'})`;
 
 // a click, double click or hover on something that is painted rather than an element
@@ -43,7 +46,7 @@ let farClick = 0;
 
 export let hoverSlot = null;
 
-export const personTip = (p, rel) => `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${rel ? `<span>${esc(rel)}</span>` : ''}${(b => b ? `<span>${esc(b.how)}</span>` : '')(bestPlace(p))}`;
+export const personTip = (p, rel) => `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${rel ? `<span>${esc(rel)}</span>` : ''}${(b => b ? `<span>${esc(b.how)}</span>` : '')(bestPlace(p))}${shaky(p.id) ? `<span>${esc(t('weak.tip'))}</span>` : ''}`;
 export function showTip(e, html){
   tip.innerHTML = html; tip.hidden = false;
   tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + 'px';

@@ -29,7 +29,10 @@ const p = P(pid), aka = alsoNames(p), starred = quick.isStar(pid), isRoot = pid 
 const born = bestPlace(p), maps = born && gmapsURL(born.key);
 const k = isRoot ? null : kinship(pid, state.root);
 const story = storyOf(p), srcs = srcsOf(p), docs = docsOf(p), notes = p.notes.concat(p.fams.flatMap((id) => F(id).notes));
-const parents = p.famc.flatMap(({ id, pedi }) => [F(id).husb, F(id).wife].filter(Boolean).map((x) => ({ p: P(x), rel: cap(kin().parent(P(x).sex, pedi === 'birth' ? '' : pedi)) })));
+const parents = p.famc.flatMap(({ id, pedi }) => [F(id).husb, F(id).wife].filter(Boolean).map((x) => {
+  const rel = cap(kin().parent(P(x).sex, pedi === 'birth' ? '' : pedi)), m = p.maybe.find((y) => y.id === x);
+  return { p: P(x), rel: m ? t('weak.parent', { rel }) : rel, note: [lifespan(P(x)), m?.level].filter(Boolean).join(' · ') };
+}));
 const full = siblingsOf(p), known = new Set([pid, ...full.map((s) => s.id)]), half = [];
 for (const par of [fatherOf(p), motherOf(p)]) for (const id of par?.fams || []) for (const c of F(id).children) if (!known.has(c)) { known.add(c); half.push(P(c)); }
 const siblings = [...full.map((s) => ({ p: s, rel: cap(bloodLabel(1, 1, s.sex)) })), ...half.map((s) => ({ p: s, rel: cap(bloodLabel(1, 1, s.sex, true)) }))];
@@ -74,7 +77,7 @@ onUnmounted(() => watcher.disconnect());
     <button v-if="pid !== state.home" class="btn" data-home>{{ t('panel.home') }}</button>
   </div>
   <PanelSection v-if="parents.length || fams.length || siblings.length" id="family">
-    <PersonRow v-for="x in parents" :key="x.p.id" :p="x.p" :note="lifespan(x.p)" :rel="x.rel" />
+    <PersonRow v-for="x in parents" :key="x.p.id" :p="x.p" :note="x.note" :rel="x.rel" />
     <div v-for="{ f, partner, wedding } in fams" :key="f.id" class="fam">
       <div v-if="wedding" class="fh">{{ wedding }}</div>
       <PersonRow v-if="partner" :p="partner" :note="lifespan(partner)" :rel="cap(kin().partner(partner.sex, f.divorced))" />

@@ -158,6 +158,8 @@ function citations(n, ctx, docs){ // docs: takes the pictures that come with the
 }
 // Godparents: ROLE GODP is GEDCOM 7, under the christening or the person; RELA in words is 5.5.1.
 export const isGod = k => k.tag === 'ASSO' && (sub(k, 'ROLE').toUpperCase() === 'GODP' || /^(god ?(parent|father|mother)|(tauf)?pat(e|in))$/i.test(sub(k, 'RELA')));
+// Parents named at the person but not proven: ROLE FATH or MOTH, how sure it is in words under it.
+export const isMaybe = k => k.tag === 'ASSO' && isPtr(k.value) && /^(FATH|MOTH)$/.test(sub(k, 'ROLE'));
 const parseGod = (k, date, ctx) => ({id: k.value.trim(), name: sub(k, 'PHRASE'), as: sub(subNode(k, 'ROLE') || {}, 'PHRASE'), date,
   note: (k.kids || []).filter(c => c.tag === 'NOTE' || c.tag === 'SNOTE').map(c => noteText(c, ctx)).filter(Boolean).join('\n'), sources: citations(k, ctx)});
 // Someone else's christening told at a parent (EVEN): the godparents there have ROLE OTHER and are called so in words, since GODP would make them godparents of the parent.
@@ -182,7 +184,7 @@ function parseEvent(k, ctx){
   return e;
 }
 function buildPerson(r, ctx){
-  const p = {id: r.xref, sex: 'U', names: [], events: [], famc: [], fams: [], notes: [], media: [], docs: [], sources: [], gods: [], uid: ''};
+  const p = {id: r.xref, sex: 'U', names: [], events: [], famc: [], fams: [], notes: [], media: [], docs: [], sources: [], gods: [], maybe: [], uid: ''};
   for (const k of r.kids || []){
     switch (k.tag){
       case 'NAME': p.names.push(parseName(k)); break;
@@ -193,7 +195,7 @@ function buildPerson(r, ctx){
       case 'OBJE': for (const m of mediaOf(k, ctx)) (isPhoto(m, true) ? p.media : p.docs).push(m); break;
       case 'SOUR': p.sources.push(...citations({kids: [k]}, ctx, p.docs)); break;
       case '_UID': case 'UID': p.uid = k.value.trim(); break;
-      case 'ASSO': if (isGod(k)) p.gods.push(parseGod(k, null, ctx)); break;
+      case 'ASSO': if (isGod(k)) p.gods.push(parseGod(k, null, ctx)); else if (isMaybe(k)) p.maybe.push({id: k.value.trim(), slot: sub(k, 'ROLE') === 'FATH' ? 'husb' : 'wife', level: sub(subNode(k, 'ROLE'), 'PHRASE')}); break;
       default: if (EV[k.tag]){ const e = parseEvent(k, ctx); p.events.push(e); for (const c of k.kids || []) if (isGod(c)) p.gods.push(parseGod(c, e.date, ctx)); }
     }
   }
@@ -226,7 +228,20 @@ function buildFamily(r, ctx){
 }
 export const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[łŁ]/g, 'l').replace(/[øØ]/g, 'o').toLowerCase();
 
-export function buildData(recs){
+// Uncertain parents become parents like any others: in the couple's own family where there is one, else beside the known parent, else in a family of their own.
+// Someone the file links as well stays where they are. A parent already known is never replaced.
+function addMaybe(people, families){
+  const link = (f, slot, id) => { f[slot] = id; const p = people.get(id); if (!p.fams.includes(f.id)) p.fams.push(f.id); };
+  for (const p of people.values()){
+    const own = p.famc.length ? families.get(p.famc[0].id) : null, list = p.maybe.filter(m => !own || !own[m.slot]); if (!list.length) continue;
+    if (own){ for (const m of list){ link(own, m.slot, m.id); for (const c of own.children){ const q = people.get(c); if (q && !q.maybe.some(x => x.id === m.id)) q.maybe.push(m); } } continue; }
+    const id = slot => list.find(m => m.slot === slot)?.id || null, h = id('husb'), w = id('wife');
+    let f = [...families.values()].find(f => f.husb === h && f.wife === w);
+    if (!f){ f = {id: `@MAYBE ${p.id.slice(1)}`, husb: null, wife: null, children: [], events: [], notes: [], sources: [], marriage: null, divorced: false}; families.set(f.id, f); if (h) link(f, 'husb', h); if (w) link(f, 'wife', w); }
+    f.children.push(p.id); p.famc.push({id: f.id, pedi: ''});
+  }
+}
+export function buildData(recs, weak = false){
   const ctx = {notes: new Map(), sources: new Map(), objects: new Map(), cites: new Map()};
   let head = null;
   for (const r of recs){
@@ -260,6 +275,8 @@ export function buildData(recs){
       if (f.husb !== p.id && f.wife !== p.id){ if (!f.husb && p.sex !== 'F') f.husb = p.id; else if (!f.wife) f.wife = p.id; }
     }
   }
+  for (const p of people.values()) p.maybe = p.maybe.filter(m => m.id !== p.id && people.has(m.id));
+  const unsure = [...people.values()].some(p => p.maybe.length); if (weak) addMaybe(people, families);
   for (const f of families.values()){
     f.children = f.children.filter(c => people.has(c));
     const ys = f.children.map(c => people.get(c).birth?.date?.sort);
@@ -281,7 +298,7 @@ export function buildData(recs){
   }
   let home = null;
   if (head) for (const t of ['_ROOT', '_HOME', '_HOMEPERSON']){ const v = sub(head, t); if (v && people.has(v)) { home = v; break; } }
-  return {people, families, index, home: home || firstId, sources: ctx.sources, cites: ctx.cites,
+  return {weak: unsure, people, families, index, home: home || firstId, sources: ctx.sources, cites: ctx.cites,
     source: head ? (sub(subNode(head, 'SOUR') || {kids: null}, 'NAME') || sub(head, 'SOUR')) : '',
     version: head ? sub(subNode(head, 'GEDC') || {kids: null}, 'VERS') : ''};
 }

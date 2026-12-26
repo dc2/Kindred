@@ -1,3 +1,4 @@
+import { shaky } from '../data/weak.js';
 import { D, F, P, childrenOf, hasChildren, hasParents, lifespan, spouseIn, surnameOf } from '../data/relations.js';
 import { $, clamp, esc, f1, fanLayer, prefs, state, tip } from '../ui/dom.js';
 import { MOVE, animateCam, cam, drag, dragDist, fitBounds, shaped } from './camera.js';
@@ -168,7 +169,7 @@ export function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
     }
     // a tick on the outer rim: this line goes further back than the chart shows
     const more = (s.down ? g === Gd && hasChildren(p) : g === G && hasParents(p)) ? `<path class="fmore" d="${ringPath(r2 + 3, r2 + 7, t1 + Math.min(da * .2, 3 / r2), t2 - Math.min(da * .2, 3 / r2))}"/>` : '';
-    out += `<g class="fseg${dark ? ' dk' : ''}" data-pid="${esc(pid)}" data-n="${n}"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="${fill}"/>${town ? `<path class="fpl${town[0] === '~' ? ' guess' : ''}" d="${ringPath(r2 - 8, r2 - 1, t1 + Math.min(da / 4, 1 / r2), t2 - Math.min(da / 4, 1 / r2))}" style="fill:${placeCol(p)}"/>` : ''}${label}${more}</g>`;
+    out += `<g class="fseg${dark ? ' dk' : ''}${shaky(pid) ? ' weak' : ''}" data-pid="${esc(pid)}" data-n="${n}"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="${fill}"/>${town ? `<path class="fpl${town[0] === '~' ? ' guess' : ''}" d="${ringPath(r2 - 8, r2 - 1, t1 + Math.min(da / 4, 1 / r2), t2 - Math.min(da / 4, 1 / r2))}" style="fill:${placeCol(p)}"/>` : ''}${label}${more}</g>`;
   }
   if (deco) out += `<g class="fcenter"><circle r="${R[0]}"/></g>`;
   else {

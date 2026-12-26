@@ -1,3 +1,4 @@
+import { plainData } from '../data/weak.js';
 import { buildData, decode, norm, parseTree } from '../data/gedcom.js';
 import { D, F, P, childrenOf, fatherOf, lifespan, motherOf, setD, spouseIn } from '../data/relations.js';
 import { $, esc, pageEl, state } from '../ui/dom.js';
@@ -18,7 +19,7 @@ import { docName, docsOf } from './documents.js';
    ===================================================================== */
 export let cmp = null; // {A, B, name, pair: Map A id -> B id, back, diffs, only: {a, b}}
 // run something as if another file were open; nothing drawn, nothing kept
-function withData(d, fn){ const keep = [D, bookD, bookMemo]; setD(d); try { return fn(); } finally { setD(keep[0]); setBookD(keep[1]); setBookMemo(keep[2]); } }
+export function withData(d, fn){ const keep = [D, bookD, bookMemo]; setD(d); try { return fn(); } finally { setD(keep[0]); setBookD(keep[1]); setBookMemo(keep[2]); } }
 const flat = t => norm(String(t || '')).replace(/[\s,.;]+/g, ' ').trim();
 function sumOf(p){ // everything the matching and the comparison need to know, read once
   const b = birthOf(p), d = deathOf(p), id = x => x && x.id, notes = p.notes.map(n => n.trim());
@@ -90,7 +91,7 @@ function branchesOf(M, isNew){
   return out.sort((x, y) => !!y.at.length - !!x.at.length || y.ids.length - x.ids.length);
 }
 function compareWith(B, name){
-  const sums = d => withData(d, () => new Map([...d.people.values()].map(p => [p.id, sumOf(p)]))), A = sums(D), Bs = sums(B), m = matchPeople(A, Bs), diffs = [];
+  const sums = d => withData(d, () => new Map([...d.people.values()].map(p => [p.id, sumOf(p)]))), A = sums(plainData()), Bs = sums(B), m = matchPeople(A, Bs), diffs = [];
   for (const [i, j] of m.pair){ const d = diffOf(A.get(i), Bs.get(j), m, A, Bs); if (d.length) diffs.push({id: i, b: j, d}); }
   diffs.sort((x, y) => A.get(x.id).name.localeCompare(A.get(y.id).name));
   cmp = {D, data: B, name, A, B: Bs, ...m, diffs, only: {a: branchesOf(A, id => !m.pair.has(id)), b: branchesOf(Bs, id => !m.back.has(id))}, n: {a: A.size - m.pair.size, b: Bs.size - m.pair.size}};

@@ -1,3 +1,4 @@
+import { isWeak, shaky } from '../data/weak.js';
 import { greats } from '../locales/kin.js';
 import { D, P, lifespan, shortPlace, surnameOf } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
@@ -24,6 +25,7 @@ import { STAR_IC, quick } from '../ui/quick.js';
 export const FAR = .42; // below this zoom cards are painted as labelled blocks
 export let cardEls = new Map(), treeRows = new Map(), treeLinks = [], lastBounds = null, lastNodes = [];
 export const live = new Map();
+const WEAK_DASH = [9, 7];
 const ROWH = LAY.H + LAY.GY;
 export const CARD_TXT = LAY.W - 10 - 40 - 10 - 12; // padding, avatar, gap, padding
 let reachMemo = new Map(), reachOf = null;
@@ -56,6 +58,7 @@ function decorate(c){
   if (c.pid === state.focus) cls += ' sel';
   if (c.pid === state.root) cls += ' root';
   if (c.n.dup) cls += ' dup';
+  if (shaky(c.pid)) cls += ' weak';
   if (lc) cls += ' lensed';
   if (state.hl && state.hl.pids.has(c.pid)) cls += ' hl';
   if (state.hover && state.hover.pids.has(c.pid)) cls += ' lin';
@@ -98,7 +101,7 @@ export function dropCards(){ cardsEl.textContent = ''; for (const c of live.valu
 export function renderTree(opts = {}){
   const {W, H} = LAY;
   const L = layoutTree(state.root, state.exp), old = cardEls;
-  lastNodes = L.nodes; treeLinks = L.links; state.hover = null;
+  lastNodes = L.nodes; treeLinks = L.links.flatMap(splitWeak); state.hover = null;
   dropCards();
   cardEls = new Map(); treeRows = new Map();
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
@@ -155,6 +158,12 @@ export function ensureVisible(b, anchor){
 
 // Lines are described once and traced either onto the canvas or into an SVG path string.
 export const svgPen = () => ({d: '', moveTo(x, y){ this.d += `M${x},${y}`; }, lineTo(x, y){ this.d += `L${x},${y}`; }, quadraticCurveTo(a, b, x, y){ this.d += `Q${a},${b} ${x},${y}`; }, bezierCurveTo(a, b, c, d, x, y){ this.d += `C${a},${b} ${c},${d} ${x},${y}`; }});
+// children who are uncertain hang on a line of their own
+function splitWeak(l){
+  if (l.kind !== 'fam' || !D.weak) return [l];
+  const pid = k => lastNodes.find(n => n.key === k)?.pid, up = [l.a, l.b].filter(Boolean).map(pid), soft = l.kids.filter(k => { const c = P(pid(k)); return up.some(id => isWeak(c, id)); });
+  return !soft.length ? [l] : soft.length === l.kids.length ? [{...l, weak: true}] : [{...l, kids: l.kids.filter(k => !soft.includes(k))}, {...l, kids: soft, weak: true}];
+}
 function boundLink(l){
   let x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity;
   for (const k of [l.a, l.b, ...(l.kids || [])]){ const c = k && cardEls.get(k); if (!c) continue; x1 = Math.min(x1, c.x); x2 = Math.max(x2, c.x); y1 = Math.min(y1, c.y); y2 = Math.max(y2, c.y); }
@@ -200,9 +209,9 @@ export function drawTree(){
   const seen = treeLinks.filter(l => l.box[0] <= vx2 && l.box[2] >= vx1 && l.box[1] <= vy2 && l.box[3] >= vy1);
   if (placesOn()) paintGround(cardsIn(...worldView(20)), seen);
   ctx.strokeStyle = rc('var(--line)'); ctx.globalAlpha = state.hl ? .3 : 1;
-  for (const [div, wd] of [[false, 2], [true, 2.5]]){
-    ctx.lineWidth = Math.max(wd, .9 / k); ctx.setLineDash(div ? [2, 6] : []);
-    ctx.beginPath(); for (const l of seen) if (!!l.div === div) traceLink(l, ctx); ctx.stroke();
+  for (const [is, wd, dash] of [[l => !l.div && !l.weak, 2, []], [l => l.div, 2.5, [2, 6]], [l => l.weak, 2.5, WEAK_DASH]]){
+    ctx.lineWidth = Math.max(wd, .9 / k); ctx.setLineDash(dash);
+    ctx.beginPath(); for (const l of seen) if (is(l)) traceLink(l, ctx); ctx.stroke();
   }
   ctx.setLineDash([]);
   const strong = (pairs, wd) => { ctx.strokeStyle = rc('var(--brand-ink)'); ctx.lineWidth = Math.max(wd, wd * .6 / k); ctx.beginPath(); for (const p of pairs) tracePair(p, ctx); ctx.stroke(); };

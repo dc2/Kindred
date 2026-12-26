@@ -1,3 +1,4 @@
+import { shaky } from '../data/weak.js';
 import { P, lifespan } from '../data/relations.js';
 import { $, esc, prefs, state } from '../ui/dom.js';
 import { animateCam, cam, fitBounds, flushCam, kxOf, viewSize } from './camera.js';
@@ -76,6 +77,7 @@ export function drawPed(){
     ctx.globalAlpha = sel ? 1 : nodeAlpha(s.pid);
     ctx.fillStyle = rc(sel ? 'var(--brand)' : fill);
     ctx.beginPath(); ctx.roundRect(x1 + 1, y1 + gap, cw - 2, Math.max(.8, bh - 2 * gap), Math.min(6, bh / 4)); ctx.fill();
+    if (bh > 5 && shaky(s.pid)){ ctx.globalAlpha = .9; ctx.strokeStyle = muted; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = sel ? 1 : nodeAlpha(s.pid); }
     if (line.has(s) || hov.has(s)) outline.push([x1, y1, bh, gap]);
     if (bh < 11.5) continue;
     // the label sits in the middle of whatever part of the block is visible
@@ -121,7 +123,7 @@ export function pedSVG(){
     out += `<text x="${x + 10}" y="-10" style="font:600 13px var(--sans);fill:var(--ink)">${genTag(base + g)} <tspan style="font-weight:400;fill:var(--muted)">${gen.length} of ${2 ** g}</tspan></text>`;
     for (const s of gen){
       const p = P(s.pid), y = s.y * PED.row, bh = s.rows * PED.row, sel = s.pid === state.focus;
-      out += `<g opacity="${nodeAlpha(s.pid)}"><rect x="${x + 1}" y="${y + 1}" width="${PED.col - 2}" height="${bh - 2}" rx="5" style="fill:${sel ? 'var(--brand)' : pedFill(s)}"/><text x="${x + 10}" y="${y + bh / 2 + 4}" style="font:600 12px var(--sans);fill:${sel ? '#fff' : 'var(--ink)'}">${times.get(s.pid) > 1 ? '↺ ' : ''}${esc(fitName(p, `600 12px ${FF}`, PED.col - 62))}${byYear(p) ? ` <tspan style="font-weight:400;fill:${sel ? '#fff' : 'var(--muted)'}">${byYear(p)}</tspan>` : ''}</text></g>`;
+      out += `<g opacity="${nodeAlpha(s.pid)}"><rect x="${x + 1}" y="${y + 1}" width="${PED.col - 2}" height="${bh - 2}" rx="5" style="fill:${sel ? 'var(--brand)' : pedFill(s)}"${shaky(s.pid) ? ' stroke="#888" stroke-dasharray="5 4"' : ''}/><text x="${x + 10}" y="${y + bh / 2 + 4}" style="font:600 12px var(--sans);fill:${sel ? '#fff' : 'var(--ink)'}">${times.get(s.pid) > 1 ? '↺ ' : ''}${esc(fitName(p, `600 12px ${FF}`, PED.col - 62))}${byYear(p) ? ` <tspan style="font-weight:400;fill:${sel ? '#fff' : 'var(--muted)'}">${byYear(p)}</tspan>` : ''}</text></g>`;
     }
   });
   return out + meetSVG(pedMeets(g => g * PED.col, r => r * PED.row), p => p, .9);

@@ -91,7 +91,7 @@
             <button data-act="keys" role="menuitem">Keyboard shortcuts <kbd>?</kbd></button>
         </div>
         <div hidden><!-- one click away elsewhere, listed so that the search box finds them -->
-            <button data-act="map">Map of places</button><button data-act="migration">Migration film</button><button data-act="dive">Dive into the past</button><button data-act="stats">Statistics</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="sky">Night sky</button><button data-act="rings">Tree rings</button><button data-act="river">River</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
+            <button data-act="map">Map of places</button><button data-act="migration">Migration film</button><button data-act="dive">Dive into the past</button><button data-act="stats">Statistics</button><button data-act="weak">Uncertain parents</button><button data-act="film">Family film</button><button data-act="leaf">Botanical tree</button><button data-act="sky">Night sky</button><button data-act="rings">Tree rings</button><button data-act="river">River</button><button data-act="patterns">Family patterns</button><button data-act="file">About this file</button>
         </div>
       </div>
     </div>
@@ -120,6 +120,7 @@
           <select id="lensSel" aria-label="Colour people by">
             <option value="default">Family</option><option value="century">Birth century</option><option value="country">Birthplace</option><option value="surname">Surname</option><option value="lifespan">Lifespan</option><option value="complete">Record completeness</option>
           </select></label>
+        <button class="tog" id="weakBtn" aria-pressed="false" title="Show parents the file names as probable or possible, but not proven: dashed and paler" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3" stroke-dasharray="2.5 3.5"/><path d="M8.500 15.500l7-7" stroke-dasharray="2 3.5"/></svg>Uncertain</button>
         <button class="tog" id="placesBtn" aria-pressed="false" title="Show where everyone belongs: who shares a place, and where a line moved on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Places</button>
         <div class="legend" id="legend" hidden></div>
       </div>

@@ -464,5 +464,11 @@
     "keyMaybe": "Unsichere Taufe",
     "keyBare": "Nur ein Name, nicht verknüpft",
     "open": "Als Netz zeigen"
+  },
+  "weak": {
+    "tip": "Unsicher: beruht auf einem nicht bewiesenen Elternteil",
+    "parent": "{rel}, unbewiesen",
+    "title": "Mögliche Eltern, nicht bewiesen",
+    "page": "Unsichere Eltern sind eingeschaltet und zählen hier mit."
   }
 }

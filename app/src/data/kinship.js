@@ -1,4 +1,5 @@
-import { F, P, lifespan, parentFamily, spouseIn } from './relations.js';
+import { weakPair } from './weak.js';
+import { D, F, P, lifespan, parentFamily, spouseIn } from './relations.js';
 import { bloodLabel, kin } from '../locales/kin.js';
 import { clamp, esc } from '../ui/dom.js';
 import { FF, fitText } from '../charts/fan.js';
@@ -19,7 +20,9 @@ export function ancestorsDist(pid, max = 60){
   }
   return m;
 }
-export function bloodKin(xId, rId){
+const unsure = path => !!path && D.weak && path.some((id, i) => i && weakPair(path[i - 1], id));
+export function bloodKin(xId, rId){ const k = sureKin(xId, rId); return k && unsure(k.path) ? {...k, label: kin().maybe(k.label)} : k; }
+function sureKin(xId, rId){
   if (xId === rId) return null;
   const A = ancestorsDist(rId), B = ancestorsDist(xId);
   let best = null;
@@ -48,22 +51,23 @@ function graphPath(from, to, limit = 200000){
   }
   return null;
 }
-export function kinship(xId, rId){
+export function kinship(xId, rId){ const k = sureKinship(xId, rId); return k && unsure(k.path) ? {...k, label: kin().maybe(k.label), text: kin().maybe(k.text)} : k; }
+function sureKinship(xId, rId){
   if (!xId || !rId) return null;
   const X = P(xId), R = P(rId), name = R.given || R.name, k = kin(), sx = X.sex;
   if (xId === rId) return {label: k.same, text: k.sameText, path: [rId], kind: 'self'};
-  const bk = bloodKin(xId, rId);
+  const bk = sureKin(xId, rId);
   if (bk) return {...bk, text: k.of(bk.label, name)};
   for (const fid of R.fams){ const f = F(fid); if (spouseIn(f, rId) === xId){ const l = k.partner(sx, f.divorced); return {label: l, text: k.of(l, name), path: [rId, xId], kind: 'marriage'}; } }
   for (const fid of R.fams){
     const sid = spouseIn(F(fid), rId); if (!sid) continue;
-    const b = bloodKin(xId, sid); if (!b) continue;
+    const b = sureKin(xId, sid); if (!b) continue;
     const l = b.a === 1 && b.b === 0 ? k.parentInLaw(sx) : b.a === 1 && b.b === 1 ? k.siblingInLaw(sx) : b.a === 0 && b.b === 1 ? k.stepChild(sx) : k.partnersKin(P(sid).sex, b.label);
     return {label: l, text: k.of(l, name), path: [rId, ...b.path], kind: 'marriage'};
   }
   for (const fid of X.fams){
     const yid = spouseIn(F(fid), xId); if (!yid) continue;
-    const b = bloodKin(yid, rId); if (!b) continue;
+    const b = sureKin(yid, rId); if (!b) continue;
     const l = b.a === 0 && b.b === 1 ? k.childInLaw(sx) : b.a === 1 && b.b === 1 ? k.siblingInLaw(sx) : b.a === 1 && b.b === 0 ? k.stepParent(sx) : b.b === 1 && b.a >= 2 ? k.byMarriage(bloodLabel(b.a, 1, sx, false)) : null;
     const y = P(yid).name;
     return {label: l || k.kinsPartner(sx, name, b.label, y), text: l ? k.of(l, name) : k.kinsPartnerText(sx, name, b.label, y), path: [...b.path, xId], kind: 'marriage', side: b.side};

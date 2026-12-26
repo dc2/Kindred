@@ -1,3 +1,4 @@
+import { isWeak, shaky } from '../data/weak.js';
 import { D, P, fatherOf, hasChildren, hasParents, lifespan, parentFamily, surnameOf } from '../data/relations.js';
 import { $, clamp, esc, f1, fanLayer, prefs, seeded, stage, state } from '../ui/dom.js';
 import { MOVE, animateCam, applyCam, cam, camTo, fitBounds, pinch } from './camera.js';
@@ -230,7 +231,7 @@ function skyPaint(c, pl, z, box){
   const seen = pl.items.filter(o => o.x2 > box[0] && o.x1 < box[2] && o.y2 > box[1] && o.y1 < box[3]), glow = (col, [x, y], r, a) => { c.globalAlpha = a; c.drawImage(leafGlow(col), x - r, y - r, 2 * r, 2 * r); };
   c.lineCap = 'round'; c.fillStyle = '#fff'; skyDust(box, 260 / 2 ** Math.round(Math.log2(z)), (x, y, r, a) => { c.globalAlpha = a; c.beginPath(); c.arc(x, y, r / z, 0, 7); c.fill(); });
   c.strokeStyle = SKY.ring; c.globalAlpha = prefs.fanGrid ? .75 : .35; c.lineWidth = 1 / z; c.setLineDash(prefs.fanGrid ? [] : [1.5 / z, 6 / z]); for (const [r, a, b] of pl.circles){ c.beginPath(); c.arc(0, 0, r, a - Math.PI / 2, b - Math.PI / 2); c.stroke(); } c.setLineDash([]);
-  c.strokeStyle = SKY.line; for (const it of seen){ const [k, q] = it.w.mid; c.globalAlpha = nodeAlpha(it.pid) * clamp(.95 - it.g * .05, .4, .9); c.lineWidth = Math.max(1.3, .7 / z); c.beginPath(); c.moveTo(k.x, k.y); c.lineTo(q.x, q.y); c.stroke(); }
+  c.strokeStyle = SKY.line; for (const it of seen){ const [k, q] = it.w.mid; c.globalAlpha = nodeAlpha(it.pid) * clamp(.95 - it.g * .05, .4, .9); c.lineWidth = Math.max(1.3, .7 / z); c.setLineDash(shaky(it.pid) ? [5, 5] : []); c.beginPath(); c.moveTo(k.x, k.y); c.lineTo(q.x, q.y); c.stroke(); } c.setLineDash([]);
   for (const it of seen){ const a = nodeAlpha(it.pid), col = rc(starFill(it)), r = Math.max(it.size, 1 / z); if (it.size * z > 1.2) glow(col, it.p, r * 4, a * .5); c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.arc(...it.p, r, 0, 7); c.fill(); if (r * z > 4){ c.globalAlpha = a * .7; c.fillStyle = '#fff'; c.beginPath(); c.arc(...it.p, r * .45, 0, 7); c.fill(); }
     if (it.more){ c.globalAlpha = a * .8; c.strokeStyle = SKY.soft; c.lineWidth = .9; c.beginPath(); c.arc(...it.p, r + 3, 0, 7); c.stroke(); } }
   c.textBaseline = 'alphabetic'; for (const it of seen) if (it.t && it.fs * z >= 4) leafText(c, it, nodeAlpha(it.pid), SKY.ink, SKY.soft, SKY.bg, z);
@@ -309,6 +310,7 @@ export const RIVER = {bg: '#0b1218', ink: '#f1ead9', soft: '#a6b3bd', line: '#5f
 export const LINK_NAMES = ['No source yet', 'Partly sourced', 'Well sourced'], LINK_DASH = [[1, 5], [8, 6], []];
 export function linkGrade(p){
   const m = memo('linkGrade', () => new Map()); if (m.has(p.id)) return m.get(p.id); const cited = e => e.sources.length || e.docs.length, f = parentFamily(p);
+  if (f && (isWeak(p, f.husb) || isWeak(p, f.wife))){ m.set(p.id, 0); return 0; }
   const g = p.events.some(e => ['BIRT', 'CHR', 'BAPM'].includes(e.tag) && cited(e) && !e.weak) ? 2 : p.sources.length || p.docs.length || p.events.some(cited) || f && (f.sources.length || f.events.some(e => e.sources.length)) ? 1 : 0; m.set(p.id, g); return g;
 }
 export const linkKey = p => hasParents(p) ? 'ln:' + linkGrade(p) : '', linkLegend = () => [2, 1, 0].map(g => ({key: 'ln:' + g, label: LINK_NAMES[g], title: ['No source for this person or the parents’ marriage', 'A source for something else, but none, or a doubtful one, for the birth or christening', 'A source or a scan for the birth or christening'][g], dash: LINK_DASH[g].join(' ')}));

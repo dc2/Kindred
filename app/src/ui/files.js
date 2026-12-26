@@ -1,3 +1,4 @@
+import { syncWeak } from '../data/weak.js';
 import { IMG_EXT, buildData, decode, parseTree } from '../data/gedcom.js';
 import { D, setD } from '../data/relations.js';
 import { autoExpansion } from '../charts/layout.js';
@@ -35,7 +36,7 @@ export async function loadText(text, name, opts = {}){
   busy(`Building the tree for ${name}…`);
   await frame();
   let data;
-  try { data = buildData(parseTree(text)); }
+  try { data = buildData(parseTree(text), prefs.weak); }
   catch (e){ busy(null); toast('Could not read this file: ' + e.message); return false; }
   if (!data.people.size){ busy(null); toast('No people found — is this a GEDCOM file?'); return false; }
   const link = D ? null : location.hash.slice(1); rememberView(); setD(data); setCmp(null); state.page = null;
@@ -58,7 +59,7 @@ export async function loadText(text, name, opts = {}){
   $('#fileName').textContent = name;
   $('#fileCount').textContent = `${D.people.size.toLocaleString()} people`;
   for (const id of ['fileChip', 'browseBtn', 'statsBtn', 'searchBox', 'viewSeg', 'panelBtn', 'zoomCtl', 'lensBox', 'trail']) $('#' + id).hidden = false;
-  $('#welcome').hidden = true;
+  $('#welcome').hidden = true; syncWeak();
   setLensCache(null); state.hl = null; state.tt = null;
   clearLayers();
   setPanel(prefs.panel && innerWidth > 720);

@@ -1,3 +1,4 @@
+import { shaky } from '../data/weak.js';
 import { D, F, P, childrenOf, fatherOf, lifespan, motherOf, siblingsOf, spouseIn } from '../data/relations.js';
 import { TREE_MAX, expansionTo, layoutTree } from './layout.js';
 import { $, clamp, esc, prefs, reduced, savePrefs, state } from '../ui/dom.js';
@@ -125,7 +126,7 @@ export function drawFilm(){
   const {w, h} = paintFrame(), g = ctx, F0 = filmData(), all = film.year == null, yr = film.year ?? Infinity, kx = F0.W * kxOf(cam.k), ky = FILM_Y * cam.k;
   const X = o => cam.x + o.x * kx, Y = y => cam.y + (y - F0.y0) * ky, off = (x, y) => x < -40 || x > w + 40 || y < -40 || y > h + 40;
   const old = yr - FILM_SPAN * 1.15, faint = film.follow ? 0 : .5, dim = y => all ? 1 : clamp((y - old) / 50, faint, 1), grow = y => all ? 1 : clamp((yr - y) / 2.5, 0, 1);
-  const lit = o => all || yr <= o.e, hl = state.hl && state.hl.pids, hi = o => hl && !hl.has(o.pid) ? .18 : 1;
+  const lit = o => all || yr <= o.e, hl = state.hl && state.hl.pids, hi = o => (hl && !hl.has(o.pid) ? .18 : 1) * (shaky(o.pid) ? .5 : 1);
   const vis = []; let alive = 0, near = 0;
   for (const o of F0.ps){ if (o.s > yr) break; const l = lit(o); if (l) alive++; if (off(X(o), Y(o.s)) || !dim(o.s)) continue; vis.push(o); if (l) near++; }
   const step = [10, 25, 50, 100, 200].find(q => q * ky > 44) || 500, last = Math.min(yr, F0.y1);

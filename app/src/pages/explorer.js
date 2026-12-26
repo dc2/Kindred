@@ -1,4 +1,4 @@
-import { EV, isGod, isPtr, norm, parseDate, parseTree, sub, subNode } from '../data/gedcom.js';
+import { EV, isGod, isMaybe, isPtr, norm, parseDate, parseTree, sub, subNode } from '../data/gedcom.js';
 import { D, F, P, childrenOf, fatherOf, lifespan, motherOf } from '../data/relations.js';
 import { esc, pageEl, q, state } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
@@ -37,7 +37,7 @@ const SHOWN = {INDI: new Set(['NAME', 'SEX', 'FAMC', 'FAMS', 'NOTE', 'SNOTE', 'O
 function extrasOf(rec, kind){
   const out = [], flat = k => [rawValue(k), ...(k.kids || []).map(c => `<small>${esc(tagName(c.tag))}:</small> ${flat(c)}`)].filter(x => x.trim()).join(' ');
   for (const k of rec?.kids || []){
-    if (kind === 'INDI' && isGod(k)) continue;
+    if (kind === 'INDI' && (isGod(k) || isMaybe(k))) continue;
     if (!SHOWN[kind].has(k.tag)) out.push({l: tagName(k.tag), h: flat(k)});
     else if (EV[k.tag]) for (const c of k.kids || []) if (!SHOWN.EV.has(c.tag) && !(kind === 'INDI' && isGod(c)) && !(c.tag === 'ADDR' && !subNode(k, 'PLAC'))) out.push({l: `${k.tag === 'EVEN' || k.tag === 'FACT' ? sub(k, 'TYPE') || tagName(k.tag) : tagName(k.tag)}: ${tagName(c.tag).toLowerCase()}`, h: flat(c)});
   }

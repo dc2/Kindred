@@ -464,5 +464,11 @@
     "keyMaybe": "Uncertain christening",
     "keyBare": "Only a name, not linked",
     "open": "Show as a network"
+  },
+  "weak": {
+    "tip": "Uncertain: rests on a parent who is not proven",
+    "parent": "{rel}, unproven",
+    "title": "Possible parents, not proven",
+    "page": "Uncertain parents are switched on and count here as well."
   }
 }

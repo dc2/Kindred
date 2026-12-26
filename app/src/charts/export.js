@@ -59,7 +59,7 @@ function exportSVG(){
   let body = '';
   if (prefs.view === 'tree'){
     const path = (cls, draw) => { const pen = svgPen(); draw(pen); return pen.d ? `<path class="${cls}" d="${pen.d}"/>` : ''; };
-    body = (placesOn() ? groundSVG() : '') + `<g${state.hl ? ' opacity=".3"' : ''}>${treeLinks.map(l => path(`ln ${l.kind}${l.div ? ' div' : ''}`, pen => traceLink(l, pen))).join('')}</g>` +
+    body = (placesOn() ? groundSVG() : '') + `<g${state.hl ? ' opacity=".3"' : ''}>${treeLinks.map(l => path(`ln ${l.kind}${l.div ? ' div' : l.weak ? ' weak' : ''}`, pen => traceLink(l, pen))).join('')}</g>` +
       (state.hl && state.hl.pairs ? path('hlln', pen => state.hl.pairs.forEach(x => tracePair(x, pen))) : '') + exportCards();
   } else if (prefs.view === 'ped'){
     body = pedSVG();
