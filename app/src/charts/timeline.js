@@ -93,8 +93,9 @@ export function renderTimeline(opts = {}){
     it.y = y; y += TLC.row;
   }
   const H = y + 24, NOW = new Date().getFullYear();
-  let grid = '';
-  for (let yr = y0; yr <= y1; yr += 10) grid += `<line class="tg${yr % 50 === 0 ? ' mj' : ''}" x1="${X(yr)}" y1="0" x2="${X(yr)}" y2="${H}"/>`;
+  // one path for all: as elements of their own the browser compares each with every bar, in every frame
+  const lines = {mj: '', mn: ''}; for (let yr = y0; yr <= y1; yr += 10) lines[yr % 50 ? 'mn' : 'mj'] += `M${X(yr)} 0V${H}`;
+  const grid = `<path class="tg" d="${lines.mn}"/><path class="tg mj" d="${lines.mj}"/>`;
   let eras = '';
   for (const [a, b, name] of ERAS) if (b >= y0 && a <= y1) eras += `<rect class="era" x="${X(a)}" y="0" width="${X(b + 1) - X(a)}" height="${H}"/><text class="era-t" transform="translate(${X(a) + 13},10) rotate(90)">${t(`chart.${name}`)}</text>`;
   eras += `<line class="now" x1="${X(NOW)}" y1="0" x2="${X(NOW)}" y2="${H}"/>`;

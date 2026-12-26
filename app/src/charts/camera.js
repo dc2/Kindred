@@ -18,7 +18,7 @@ export const MOVE = 240; // no camera move takes longer than this
 export const shaped = (v = prefs.view) => v === 'leaf' || v === 'sky' || v === 'rings' || v === 'river'; // the tree in another shape, see SHAPES
 export const onFan = (v = prefs.view) => v === 'fan' || shaped(v); // all draw on fanLayer, with the same steppers
 export const kxOf = k => prefs.view === 'ped' ? clamp(k, .5, 1.3) : prefs.view === 'film' ? k * cam.ax : prefs.view === 'time' && lastBounds ? Math.max(k, Math.min(1, (viewSize().w - 70) / (lastBounds.x2 - lastBounds.x1))) : k; // the timeline always fills the width, only its rows get thinner
-const kMin = () => prefs.view === 'ped' && lastBounds ? Math.min(.03, 500 / lastBounds.y2) : prefs.view === 'time' && lastBounds ? Math.min(.3, (viewSize().h - 190) / lastBounds.y2) : prefs.view === 'tree' && lastBounds ? Math.min(.03, 500 / (lastBounds.x2 - lastBounds.x1)) : .03;
+const kMin = () => prefs.view === 'ped' && lastBounds ? Math.min(.03, 500 / lastBounds.y2) : prefs.view === 'time' && lastBounds ? clamp((viewSize().h - 240) / lastBounds.y2, .02, .3) : prefs.view === 'tree' && lastBounds ? Math.min(.03, 500 / (lastBounds.x2 - lastBounds.x1)) : .03;
 export const clampK = k => clamp(k, kMin(), prefs.view === 'film' ? 12 : 2.5);
 export function applyCam(){ if (!camDirty) camDirty = requestAnimationFrame(flushCam); }
 /* A frame may only move what is there. Anything written to the page beyond that makes the browser go through every layer of the chart again, which takes longer than the frame has. */
@@ -74,7 +74,7 @@ export function fitBounds(b, maxK = 1.1){
     return {x: full < w - 40 ? (w - full) / 2 : 20, y: PED.head + 8 + Math.max(0, (h - PED.head - 80 - bh * k) / 2), k};
   }
   if (prefs.view === 'film') return fitFilm();
-  if (prefs.view === 'time'){ const k = clamp(Math.min((w - 70) / bw, (h - 190) / bh, maxK), kMin(), 2.5); return {x: (w - bw * kxOf(k)) / 2, y: 90 + (h - 190 - bh * k) / 2, k}; }
+  if (prefs.view === 'time'){ const box = $('#lensBox'), top = Math.min(140, box.offsetTop + box.offsetHeight + 8), room = h - top - 100, k = clamp(Math.min((w - 70) / bw, room / bh, maxK), kMin(), 2.5); return {x: (w - bw * kxOf(k)) / 2, y: top + (room - bh * k) / 2, k}; }
   if (prefs.view === 'river'){ // its legend is always there: the chart lies beside it, on a narrow screen between it and the bar
     const box = $('#legend').parentElement, side = w > 720, l = side ? box.offsetLeft + box.offsetWidth : 0, t = side ? 0 : box.offsetTop + box.offsetHeight, end = side ? h - 100 : $('#genFan').offsetTop, k = clamp(Math.min((w - l - 30) / bw, (end - t - 20) / bh, maxK), kMin(), 2.5), c = camFor((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, k);
     return {...c, x: c.x + l / 2, y: c.y + (t + end - h) / 2};
