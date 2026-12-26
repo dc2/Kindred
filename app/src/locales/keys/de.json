@@ -1,6 +1,6 @@
 {
   "title": "Tastenkürzel",
-  "hint": "Ziehen verschiebt, Scrollen oder zwei Finger zoomen. Ein Klick auf eine Person zeigt ihre Details. Die Pfeile und +n auf einer Karte öffnen Vorfahren, Nachkommen und Geschwister (mit Umschalt-Klick den ganzen Zweig, − schließt ihn). Ein Doppelklick wählt aus und öffnet bei jemandem, der schon ausgewählt ist, das Profil; auf einer Linie gilt er der Person, zu der sie führt. Die Eingabetaste beginnt bei der ausgewählten Person. Ein Rechtsklick zeigt überall, was möglich ist; Umschalt und Rechtsklick öffnet das Menü des Browsers. Der Pfad oben führt von überall zurück zur Hauptperson.",
+  "hint": "Ziehen verschiebt, Scrollen oder zwei Finger zoomen. Ein Klick auf eine Person zeigt ihre Details, ein Doppelklick öffnet ihr Profil; eine Linie gilt als die Person, zu der sie führt. Die Pfeile und +n auf einer Karte öffnen Vorfahren, Nachkommen und Geschwister (mit Umschalt-Klick den ganzen Zweig, − schließt ihn). Die Eingabetaste beginnt bei der ausgewählten Person. Ein Rechtsklick zeigt überall, was möglich ist; Umschalt und Rechtsklick öffnet das Menü des Browsers. Der Pfad oben führt von überall zurück zur Hauptperson.",
   "names": {
     "Backspace": "Rücktaste",
     "Enter": "Eingabe",

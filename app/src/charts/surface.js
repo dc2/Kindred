@@ -3,14 +3,14 @@ import { shaky } from '../data/weak.js';
 import { D, P, hasParents, lifespan } from '../data/relations.js';
 import { $, esc, prefs, stage, state, tip } from '../ui/dom.js';
 import { animateCam, applyCam, cam, drag, dragDist, shaped, viewSize, zoomedAt } from './camera.js';
-import { FAR, hitFar } from './tree.js';
+import { FAR, hitFar, hitTreeLine } from './tree.js';
 import { hitPed, pedState } from './pedigree.js';
 import { descTip, hideTip, relation } from './fan.js';
 import { setPanel } from '../ui/panel.js';
 import { select } from '../ui/navigation.js';
 import { bestPlace } from './places.js';
 import { lifeRange } from './timeline.js';
-import { hitFilm } from './lights.js';
+import { hitFilm, hitFilmLine } from './lights.js';
 import { linkGrade, proofOn } from './proof.js';
 import { hitLeaf, markLeaf } from './shapes.js';
 
@@ -57,10 +57,17 @@ export function showTip(e, html){
 // other modules change these through here: imports are read-only
 export const setHoverSlot = (v) => (hoverSlot = v);
 
+// a line is the step from someone to the parents: it stands for the child
+export function lineAt(e){
+  if (e.target.closest('.card,.ctl,.welcome,.rail,.genhead,.hlpill')) return null;
+  const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  return prefs.view === 'tree' ? hitTreeLine(x, y) : prefs.view === 'film' ? hitFilmLine(x, y) : null;
+}
+
 export function init() {
   stage.addEventListener('click', e => {
     if (dragDist > 5) return;
-    const hit = hitAt(e); if (!hit) return;
+    const hit = hitAt(e); if (!hit){ const id = lineAt(e); if (id) select(id); return; }
     hideTip();
     if (prefs.view === 'ped'){ if (hit.pid === state.focus) setPanel(true); pedState.selFor = hit.pid; pedState.sel = hit.slot; applyCam(); }
     if (shaped() && hit.pid === state.focus){ markLeaf(hit.n); setPanel(true); return; }
