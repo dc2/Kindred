@@ -56,6 +56,7 @@ export function renderPanel(){
   panelApp?.unmount(); panelApp = createApp(PersonPanel, {pid: state.focus}).use(i18n); panelApp.mount(panelBody);
   panel.scrollTop = 0;
 }
+export function clearPanel(){ panelApp?.unmount(); panelApp = null; } // without a file there is no one to show, in no language
 
 export function zoomImage(e){
   const img = e.target.closest('.gal img');
@@ -73,7 +74,7 @@ export function init() {
     if (go){ goTo(go.dataset.go, {keepPanel: true}); return; }
     if (e.target.closest('[data-reroot]')){ reroot(state.focus); return; }
     if (e.target.closest('[data-home]')){ setHome(state.focus); return; }
-    if (e.target.closest('[data-showkin]')){ const k = kinship(state.focus, state.root), p = P(state.focus); if (k && k.path) showPath(k.path, `${p.given || p.name} is ${k.text}`); return; }
+    if (e.target.closest('[data-showkin]')){ const k = kinship(state.focus, state.root), p = P(state.focus); if (k && k.path) showPath(k.path, t('common.nameIs', {name: p.given || p.name, kin: k.text})); return; }
     if (e.target.closest('[data-relate]')){ openRelate(state.root, state.focus); return; }
     if (e.target.closest('[data-star]')){ quick.toggle(state.focus); return; }
     zoomImage(e);

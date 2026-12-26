@@ -1,0 +1,49 @@
+{
+  "view": {
+    "tree": "tree",
+    "leaf": "botanical tree",
+    "sky": "night sky",
+    "rings": "tree rings",
+    "river": "river",
+    "fan": "fan chart",
+    "time": "timeline",
+    "ped": "pedigree",
+    "film": "lights"
+  },
+  "in": {
+    "tree": "in the tree",
+    "leaf": "in the botanical tree",
+    "sky": "in the night sky",
+    "rings": "in the tree rings",
+    "river": "in the river",
+    "fan": "in the fan chart",
+    "time": "in the timeline",
+    "ped": "in the pedigree",
+    "film": "in the lights"
+  },
+  "dlg": {
+    "checks": "research checks",
+    "keys": "shortcuts",
+    "share": "safe sharing",
+    "export": "image",
+    "lines": "direct lines",
+    "list": "ancestor list",
+    "related": "how related",
+    "doc": "document",
+    "crest": "crest"
+  },
+  "back": "Back to {name} — Backspace or Alt+←",
+  "backIn": "Back to {name} ({where}) — Backspace or Alt+←",
+  "noBack": "Nothing to go back to yet",
+  "home": "Return to the overview of {name}’s family (H)",
+  "down": "Down to {name}",
+  "up": "Up to {name}",
+  "over": "Over to {name}",
+  "toward": "{name}: one step back toward {home} (↓)",
+  "shown": "{n} of {all} person | {n} of {all} people",
+  "starred": "Starred {name} — find them under search",
+  "unstarred": "Removed {name} from starred",
+  "quickNone": "Type a name, place or year. People you star or visit will show up here.",
+  "stars": "Starred",
+  "recent": "Recently viewed"
+}

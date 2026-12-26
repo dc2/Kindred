@@ -1,0 +1,49 @@
+{
+  "view": {
+    "tree": "Baum",
+    "leaf": "botanischer Baum",
+    "sky": "Nachthimmel",
+    "rings": "Jahresringe",
+    "river": "Fluss",
+    "fan": "Fächer",
+    "time": "Zeitleiste",
+    "ped": "Ahnentafel",
+    "film": "Lichter"
+  },
+  "in": {
+    "tree": "im Baum",
+    "leaf": "im botanischen Baum",
+    "sky": "am Nachthimmel",
+    "rings": "in den Jahresringen",
+    "river": "im Fluss",
+    "fan": "im Fächer",
+    "time": "in der Zeitleiste",
+    "ped": "in der Ahnentafel",
+    "film": "in den Lichtern"
+  },
+  "dlg": {
+    "checks": "Prüfhinweise",
+    "keys": "Tastenkürzel",
+    "share": "Sicher weitergeben",
+    "export": "Bild",
+    "lines": "direkte Linien",
+    "list": "Ahnenliste",
+    "related": "Verwandtschaft",
+    "doc": "Dokument",
+    "crest": "Wappen"
+  },
+  "back": "Zurück zu {name}, Rücktaste oder Alt+←",
+  "backIn": "Zurück zu {name} ({where}), Rücktaste oder Alt+←",
+  "noBack": "Noch kein Schritt, zu dem es zurückgeht",
+  "home": "Zurück zur Übersicht der Familie von {name} (H)",
+  "down": "Hinunter zu {name}",
+  "up": "Hinauf zu {name}",
+  "over": "Hinüber zu {name}",
+  "toward": "{name}: ein Schritt zurück in Richtung {home} (↓)",
+  "shown": "{n} von {all} Person | {n} von {all} Personen",
+  "starred": "{name} ist gemerkt und steht jetzt unter der Suche",
+  "unstarred": "{name} ist nicht mehr gemerkt",
+  "quickNone": "Name, Ort oder Jahr eingeben. Gemerkte und besuchte Personen stehen dann hier.",
+  "stars": "Gemerkt",
+  "recent": "Zuletzt angesehen"
+}

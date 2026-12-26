@@ -1,0 +1,14 @@
+{
+  "people": "{n} Person | {n} Personen",
+  "building": "Der Baum für {name} wird aufgebaut…",
+  "reading": "{name} wird gelesen ({size})…",
+  "unreadable": "Diese Datei konnte nicht gelesen werden: {why}",
+  "cannotOpen": "Diese Datei konnte nicht geöffnet werden: {why}",
+  "nobody": "Keine Personen gefunden. Ist das eine GEDCOM-Datei?",
+  "picsFound": "{n} von {all} Bild in „{folder}“ gefunden | {n} von {all} Bildern in „{folder}“ gefunden",
+  "noPics": "In dieser Datei sind keine Bilder genannt",
+  "picsLooking": "In {folder} wird nach Bildern gesucht…",
+  "folderUnreadable": "Dieser Ordner konnte nicht gelesen werden: {why}",
+  "folderEmpty": "In diesem Ordner sind keine Bilder",
+  "picsHidden": "Die Bilder bleiben verborgen, bis der Zugriff erlaubt ist"
+}

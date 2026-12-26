@@ -1,0 +1,14 @@
+{
+  "people": "{n} person | {n} people",
+  "building": "Building the tree for {name}…",
+  "reading": "Reading {name} ({size})…",
+  "unreadable": "Could not read this file: {why}",
+  "cannotOpen": "Could not open this file: {why}",
+  "nobody": "No people found — is this a GEDCOM file?",
+  "picsFound": "{n} of {all} picture found in “{folder}” | {n} of {all} pictures found in “{folder}”",
+  "noPics": "This file does not mention any pictures",
+  "picsLooking": "Looking for pictures in {folder}…",
+  "folderUnreadable": "Could not read this folder: {why}",
+  "folderEmpty": "No pictures in this folder",
+  "picsHidden": "The pictures stay hidden until you allow access"
+}

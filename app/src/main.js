@@ -1,3 +1,4 @@
+import './ui/shell.js'; // first: the page has to be there before the others look for its elements
 import { D } from './data/relations.js';
 import { $, stage } from './ui/dom.js';
 import { applyCam, cam, fitBounds, onFan } from './charts/camera.js';

@@ -1,3 +1,4 @@
+import { t } from '../i18n.js';
 import { D, P, lifespan } from '../data/relations.js';
 import { autoExpansion } from '../charts/layout.js';
 import { $, dlg, esc, ls, pageEl, prefs, savePrefs, state } from './dom.js';
@@ -5,7 +6,7 @@ import { MOVE, animateCam, cam, camFor, camGoal, camTo, clampK, flushCam, kxOf, 
 import { genTag } from '../charts/tree.js';
 import { hideTip } from '../charts/fan.js';
 import { renderPanel } from './panel.js';
-import { VIEW_NAMES, clearLayers, goTo, render, reroot, setView } from './navigation.js';
+import { clearLayers, goTo, render, reroot, setView } from './navigation.js';
 import { ST_SECS, showKeys } from './dialogs.js';
 import { kinship, stepWord } from '../data/kinship.js';
 import { openRelate } from './related.js';
@@ -42,26 +43,26 @@ export function resetNav(){
 const hashFor = () => '#' + linkNow();
 /* A link for everything one can look at: what is after the # says which view, page, dialog or place on the map.
    Letters, digits and hyphens only, and no names: people go by their record id, places and surnames by a short code. */
-export const code = t => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
+export const code = text => { let h = 2166136261; for (const c of String(text)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
 const uncode = (keys, c) => { for (const k of keys) if (code(k) === c) return k; };
 const LISTS = {places: () => placeIndex().keys(), surnames: () => surnameIndex().keys(), sources: () => sourceIndex().keys()};
 function linkNow(){
-  const t = id => state.tok.get(id), g = state.page, [d, a, b] = dlg.open && state.dlg ? state.dlg.split('\n') : [];
-  if (d === 'doc') return `doc-${t(a)}-${b}`;
-  if (d === 'crest') return `crest-${t(a)}`;
-  if (d) return d === 'related' ? `related-${t(a)}-and-${t(b)}` : d === 'lines' || d === 'list' ? `${d}-${t(state.root)}` : d;
-  if (!g){ const y = prefs.view === 'film' ? (film.D === D ? film.year : null) : prefs.view === 'time' ? null : state.tt?.year; return `${prefs.view}-${t(state.focus)}${state.root === state.focus ? '' : `-from-${t(state.root)}`}${y > 0 ? `-y${Math.round(y)}` : ''}`; }
-  if (g.k === 'day') return `day-${g.key}-${t(g.id)}`; if (g.k === 'dna') return `dna-${g.tab}-${t(g.id)}`; if (g.k === 'cal') return `cal-${g.key}`; if (g.k === 'clues') return `clues-${g.tab}`;
-  const from = counting(g) ? `${g.wide ? '-wide' : ''}${hub() === state.home ? '' : `-from-${t(hub())}`}` : '';
+  const tok = id => state.tok.get(id), g = state.page, [d, a, b] = dlg.open && state.dlg ? state.dlg.split('\n') : [];
+  if (d === 'doc') return `doc-${tok(a)}-${b}`;
+  if (d === 'crest') return `crest-${tok(a)}`;
+  if (d) return d === 'related' ? `related-${tok(a)}-and-${tok(b)}` : d === 'lines' || d === 'list' ? `${d}-${tok(state.root)}` : d;
+  if (!g){ const y = prefs.view === 'film' ? (film.D === D ? film.year : null) : prefs.view === 'time' ? null : state.tt?.year; return `${prefs.view}-${tok(state.focus)}${state.root === state.focus ? '' : `-from-${tok(state.root)}`}${y > 0 ? `-y${Math.round(y)}` : ''}`; }
+  if (g.k === 'day') return `day-${g.key}-${tok(g.id)}`; if (g.k === 'dna') return `dna-${g.tab}-${tok(g.id)}`; if (g.k === 'cal') return `cal-${g.key}`; if (g.k === 'clues') return `clues-${g.tab}`;
+  const from = counting(g) ? `${g.wide ? '-wide' : ''}${hub() === state.home ? '' : `-from-${tok(hub())}`}` : '';
   if (g.k === 'stats') return `stats${g.tab ? `-${g.tab}` : ''}${g.key !== 'overview' ? `-${g.key}` : ''}${from}`;
   if (g.k === 'god' && g.key) return `god-name-${code(g.key)}`;
-  if (g.k !== 'browse') return g.id ? `${g.k}-${t(g.id)}` : g.k; if (g.tab === 'start') return 'browse';
+  if (g.k !== 'browse') return g.id ? `${g.k}-${tok(g.id)}` : g.k; if (g.tab === 'start') return 'browse';
   if (g.film) return `map-film${from}`;
-  if (g.tab === 'map'){ const sel = mp.sel?.items.length === 1 ? mp.sel.items[0].s.key : null, pid = mapPerson(g.key); return `map${pid ? `-p-${t(pid)}` : g.key?.startsWith('l:') ? `-l-${code(g.key.slice(2))}` : ''}${sel ? `-at-${code(sel)}` : ''}${mp.yr != null && !pid ? `-y${mp.yr}` : ''}${from}`; }
+  if (g.tab === 'map'){ const sel = mp.sel?.items.length === 1 ? mp.sel.items[0].s.key : null, pid = mapPerson(g.key); return `map${pid ? `-p-${tok(pid)}` : g.key?.startsWith('l:') ? `-l-${code(g.key.slice(2))}` : ''}${sel ? `-at-${code(sel)}` : ''}${mp.yr != null && !pid ? `-y${mp.yr}` : ''}${from}`; }
   return g.tab === 'find' ? 'people' : g.tab + (g.key != null && LISTS[g.tab] ? '-' + code(g.key) : '');
 }
 export function readLink(h){ // the other way round; null if it means nothing in this file
-  const id = t => state.untok.get(t), page = (k, more) => ({page: {k, ...more}}); let m;
+  const id = x => state.untok.get(x), page = (k, more) => ({page: {k, ...more}}); let m;
   if (id(h)) return {focus: id(h)}; // links from before there were views in them
   if ((m = /^(tree|leaf|sky|rings|river|fan|time|ped|film)-(.+?)(?:-from-(.+?))?(?:-y(\d{1,4}))?$/.exec(h)) && id(m[2])) return {view: m[1], focus: id(m[2]), root: id(m[3]) || id(m[2]), year: m[4] ? +m[4] : null};
   if ((m = /^(person|chain|book|poster)-(.+)$/.exec(h)) && id(m[2])) return {...page(m[1], {id: id(m[2])}), ...m[1] === 'person' ? {focus: id(m[2])} : {}};
@@ -181,7 +182,7 @@ export function goBack(){
 // everyone between the home person and the selected one
 export const trailPath = () => { const k = D && kinship(state.focus, state.home); return k && k.path ? k.path : D ? [state.focus] : []; };
 // the next person on the way back to the home person
-export function towardHome(){ const t = trailPath(); return t.length > 1 ? t[t.length - 2] : null; }
+export function towardHome(){ const way = trailPath(); return way.length > 1 ? way[way.length - 2] : null; }
 export function overview(){
   if (!D) return;
   step(() => {
@@ -189,26 +190,26 @@ export function overview(){
     render({fit: true}); renderPanel();
   });
 }
-const DLG_NAMES = {checks: 'research checks', keys: 'shortcuts', share: 'safe sharing', export: 'image', lines: 'direct lines', list: 'ancestor list', related: 'how related', doc: 'document', crest: 'crest'};
 export function drawTrail(){
   const bar = $('#trail'); bar.hidden = !D; if (!D) return;
   const prev = nav.i > 0 && nav.list[nav.i - 1], b = $('#backBtn'), hp = P(state.home);
   b.disabled = !prev;
-  b.title = prev ? `Back to ${P(prev.focus).name}${prev.dlg || prev.page ? ` (${prev.dlg ? DLG_NAMES[prev.dlg.split('\n')[0]] : pageName(prev.page)})` : prev.view !== prefs.view || state.page ? ` (${VIEW_NAMES[prev.view]})` : ''} — Backspace or Alt+←` : 'Nothing to go back to yet';
+  const where = prev && (prev.dlg ? t(`nav.dlg.${prev.dlg.split('\n')[0]}`) : prev.page ? pageName(prev.page) : prev.view !== prefs.view || state.page ? t(`nav.view.${prev.view}`) : '');
+  b.title = prev ? t(where ? 'nav.backIn' : 'nav.back', {name: P(prev.focus).name, where}) : t('nav.noBack');
   for (const x of pageEl.querySelectorAll('[data-navback]')){ x.disabled = b.disabled; x.title = b.title; }
-  $('#homeBtn').title = `Return to the overview of ${hp.name}’s family (H)`;
-  const t = trailPath(), next = towardHome(), nb = $('#downBtn');
+  $('#homeBtn').title = t('nav.home', {name: hp.name});
+  const way = trailPath(), next = towardHome(), nb = $('#downBtn');
   let g = 1;
-  $('#crumbs').innerHTML = t.map((id, i) => {
-    if (i) g -= stepWord(t[i - 1], id).dl;
-    const p = P(id), last = i === t.length - 1;
+  $('#crumbs').innerHTML = way.map((id, i) => {
+    if (i) g -= stepWord(way[i - 1], id).dl;
+    const p = P(id), last = i === way.length - 1;
     return `<button data-go="${esc(id)}"${last ? ' aria-current="true"' : ''} title="${esc(p.name)}${lifespan(p) ? ', ' + esc(lifespan(p)) : ''}"><i>${genTag(g)}</i>${esc(last ? p.name : (p.given || p.name).split(' ')[0])}</button>`;
   }).join('<span aria-hidden="true">›</span>');
   nb.hidden = !next;
   if (next){
     const dl = stepWord(state.focus, next).dl, n = P(next);
-    $('#downText').textContent = `${dl > 0 ? 'Down' : dl < 0 ? 'Up' : 'Over'} to ${(n.given || n.name).split(' ')[0]}`;
-    nb.title = `${n.name}: one step back toward ${hp.name} (↓)`; nb.dataset.dl = dl;
+    $('#downText').textContent = t(`nav.${dl > 0 ? 'down' : dl < 0 ? 'up' : 'over'}`, {name: (n.given || n.name).split(' ')[0]});
+    nb.title = t('nav.toward', {name: n.name, home: hp.name}); nb.dataset.dl = dl;
   }
   $('#crumbs').scrollLeft = 1e6;
 }

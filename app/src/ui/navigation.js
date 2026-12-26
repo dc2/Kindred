@@ -1,3 +1,4 @@
+import { num, t } from '../i18n.js';
 import { D, F, P, childrenOf, parentFamily, spouseIn } from '../data/relations.js';
 import { LAY, TREE_MAX, autoExpansion, expansionTo } from '../charts/layout.js';
 import { $, app, clamp, fanLayer, prefs, savePrefs, stage, state } from './dom.js';
@@ -24,12 +25,11 @@ import { showMeetBtn } from '../pages/meet.js';
 import { leafSel, setLeafAll, setLeafNow, setLeafPic, setLeafSel } from '../charts/shapes.js';
 
 /* ---------- navigation ---------- */
-export const VIEW_NAMES = {tree: 'tree', leaf: 'botanical tree', sky: 'night sky', rings: 'tree rings', river: 'river', fan: 'fan chart', time: 'timeline', ped: 'pedigree', film: 'lights'};
 export function buildTokens(){
   state.tok.clear(); state.untok.clear();
   for (const id of D.people.keys()){
-    const t = id.replace(/^@|@$/g, '').replace(/[^A-Za-z0-9-]/g, '-') || 'p';
-    let u = t, i = 2; while (state.untok.has(u)) u = t + '-' + i++;
+    const tok = id.replace(/^@|@$/g, '').replace(/[^A-Za-z0-9-]/g, '-') || 'p';
+    let u = tok, i = 2; while (state.untok.has(u)) u = tok + '-' + i++;
     state.tok.set(id, u); state.untok.set(u, id);
   }
 }
@@ -168,7 +168,7 @@ export function render(opts = {}){
   for (const b of document.querySelectorAll('#spanSeg button')) b.setAttribute('aria-selected', +b.dataset.span === prefs.fanSpan);
   if (prefs.view === 'tree'){
     renderTree(opts);
-    $('#shownOut').textContent = `${new Set(lastNodes.map(n => n.pid)).size.toLocaleString()} of ${D.people.size.toLocaleString()} people`;
+    $('#shownOut').textContent = t('nav.shown', {n: num(new Set(lastNodes.map(n => n.pid)).size), all: num(D.people.size)}, D.people.size);
   } else if (prefs.view === 'time') renderTimeline(opts);
   else if (prefs.view === 'ped') renderPed(opts);
   else if (prefs.view === 'film') renderFilm(opts);

@@ -1,10 +1,11 @@
+import { t } from '../i18n.js';
 import { bloodLabel, greats } from '../locales/kin.js';
 import { D, F, P, lifespan } from '../data/relations.js';
 import { esc, pageEl, prefs, state } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
 import { polar, ringPath } from '../charts/fan.js';
 import { step } from '../ui/steps.js';
-import { VIEW_NAMES, shows } from '../ui/navigation.js';
+import { shows } from '../ui/navigation.js';
 import { toast } from '../ui/files.js';
 import { bloodKin } from '../data/kinship.js';
 import { applyHL } from '../charts/highlights.js';
@@ -82,7 +83,7 @@ export function dnaHTML(id, tab){
     cap2 = tab === 'y' ? 'One line out of all: father to father.' : 'One line out of all: mother to mother.';
   }
   return pageFrame('DNA', `<div class="wrap body"><h1>DNA of ${esc(p.name)}</h1><div class="seg" role="group" aria-label="Kind of DNA">${Object.entries(DNA_TABS).map(([k, l]) => `<button data-dna="${k}" aria-selected="${k === tab}">${l}</button>`).join('')}</div>
-    <div class="dna"><div>${main}${dnaSet.length > 1 ? `<div class="pa" style="margin-top:18px"><button class="btn" data-dnahl>Highlight ${plural(dnaSet.length, 'person', 'people')} in the ${VIEW_NAMES[prefs.view]}</button></div>` : ''}</div><figure>${dnaFan(p, tab)}<figcaption>${cap2}</figcaption></figure></div>
+    <div class="dna"><div>${main}${dnaSet.length > 1 ? `<div class="pa" style="margin-top:18px"><button class="btn" data-dnahl>Highlight ${plural(dnaSet.length, 'person', 'people')} ${t(`nav.in.${prefs.view}`)}</button></div>` : ''}</div><figure>${dnaFan(p, tab)}<figcaption>${cap2}</figcaption></figure></div>
     <p class="hint">Worked out from the family tree only: Kindred reads no DNA results. These are averages, and they hold only if the parents in the file are the biological ones. Parents marked as adoptive or foster are left out.</p></div>`);
 }
 

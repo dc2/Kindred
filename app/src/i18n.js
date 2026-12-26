@@ -7,7 +7,7 @@ const files = import.meta.glob('./locales/*/*.json', { eager: true, import: 'def
 const messages = { en: {}, de: {} };
 for (const [path, texts] of Object.entries(files)) { const [, area, lang] = /locales\/(.+)\/(\w+)\.json$/.exec(path); messages[lang][area] = texts; }
 
-// Stays English until every text is in the catalogues: a page in two languages helps nobody.
+// ui/lang.js sets the language chosen, or that of the browser, before anything is drawn from a file.
 export const i18n = createI18n({
   legacy: false,
   locale: 'en',
