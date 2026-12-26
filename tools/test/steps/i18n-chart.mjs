@@ -5,7 +5,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   // what is painted is noted down; chartWords() is that, the elements of the chart, a tooltip and the picture it exports
   await ev(`globalThis.painted = new Set(); { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function(s, ...a){ painted.add(String(s)); return f.call(this, s, ...a); }; }
     globalThis.chartWords = () => { const box = document.createElement('div'), add = s => { const e = document.createElement('p'); e.textContent = s; box.append(e); };
-      painted.clear(); setLeafPic(null); flushCam(); painted.forEach(add);
+      painted.clear(); setLeafPic(null); do flushCam(); while (shaped() && leafBusy); painted.forEach(add);
       for (const s of ['#legend', '#rail', '#genHead', '#cards', '#fanLayer', '#tlLayer', '#hlText', '#diveCard', '#tip', '#tlScrub']) if ($(s) && !$(s).hidden) box.append($(s).cloneNode(true));
       for (const s of ['#ttOut', '#tlOut', '#pedOut', '#fmYear', '#fmAlive', '#fmSay', '#fmPlay']) if ($(s) && $(s).offsetParent) add($(s).textContent);
       const x = document.createElement('div'); x.innerHTML = exportSVG().text.replace(/<style>[\\s\\S]*?<\\/style>/, ''); box.append(x); add(exportSVG().name.replaceAll('-', ' ')); return box; };

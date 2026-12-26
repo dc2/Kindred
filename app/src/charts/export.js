@@ -7,7 +7,7 @@ import { applyCam, onFan, shaped } from './camera.js';
 import { nodeAlpha } from './surface.js';
 import { CARD_TXT, cardEls, cardMeta, lastBounds, svgPen, traceLink, tracePair, treeLinks } from './tree.js';
 import { pedSVG } from './pedigree.js';
-import { FF, fanDepth, fanDownDepth, fanSpots, fitFs, fitText, sizeMarks } from './fan.js';
+import { FF, fanDepth, fanDownDepth, fanSpots, fitFs, fitText, sizeMarks, smallNames } from './fan.js';
 import { openDialog } from '../ui/dialogs.js';
 import { toast } from '../ui/files.js';
 import { lens } from './lenses.js';
@@ -65,7 +65,7 @@ function exportSVG(){
     body = pedSVG();
   } else if (lights){
     body = lights.body;
-  } else if (onFan()) { for (const s of fanSpots){ s.on = true; s.el.style.display = ''; } sizeMarks(1); body = (shaped() ? SHAPES[prefs.view].svg() : '') + ser(fanLayer); applyCam(); }
+  } else if (onFan()) { for (const s of fanSpots){ s.on = true; s.el.style.display = ''; } smallNames(true); sizeMarks(1); body = (shaped() ? SHAPES[prefs.view].svg() : '') + ser(fanLayer); smallNames(); applyCam(); }
   else {
     syncBars(true); body = ser(tlLayer); tlState.drawn = null; applyCam();
     if (tlState) for (let yr = Math.ceil(tlState.y0 / 10) * 10; yr <= tlState.y1; yr += 10)

@@ -35,7 +35,7 @@ export function openDive(pid = state.focus){
   diveTo(0);
 }
 const divePoint = i => { const o = dive.stops[i], {h} = viewSize(); return [o.p[0], o.p[1] + h * .13 / dive.k]; }; // a little above the middle, clear of the card
-const diveBox = (...is) => { const {w, h} = viewSize(), k = dive.k, l = is.map(divePoint), m = 20 / k, x1 = Math.min(...l.map(p => p[0])) - w / 2 / k - m, x2 = Math.max(...l.map(p => p[0])) + w / 2 / k + m, y1 = Math.min(...l.map(p => p[1])) - h / 2 / k - m, y2 = Math.max(...l.map(p => p[1])) + h / 2 / k + m; return [x1, y1, (x2 - x1) * k, (y2 - y1) * k]; };
+const diveBox = (...is) => { const {w, h} = viewSize(), k = dive.k, l = is.map(divePoint), m = 20 / k, x1 = Math.min(...l.map(p => p[0])) - w / 2 / k - m, x2 = Math.max(...l.map(p => p[0])) + w / 2 / k + m, y1 = Math.min(...l.map(p => p[1])) - h / 2 / k - m, y2 = Math.max(...l.map(p => p[1])) + h / 2 / k + m; return [x1, y1, x2, y2]; };
 function diveSpot(){ const {w, h} = viewSize(); return {x: (w / 2 - cam.x) / cam.k, y: (h / 2 - cam.y) / cam.k, k: cam.k}; }
 function diveTo(i){ dive.i = clamp(i, 0, dive.stops.length - 1); dive.fly = true; dive.t = 0; dive.from = diveSpot(); dive.box = diveBox(dive.i); diveSay(); divePlay(true); }
 function diveText(o, kid){
@@ -61,7 +61,7 @@ function divePlay(on){
       const a = dive.from, [bx, by] = divePoint(dive.i), far = Math.hypot(bx - a.x, by - a.y) * K, u = reduced ? 1 : clamp(dive.t / clamp(900 + far * .7, 1300, 2600), 0, 1), e = u * u * (3 - 2 * u); let x, y, k;
       if (Math.abs(a.k / K - 1) > .01){ k = a.k * (K / a.k) ** e; const f = (1 / a.k - 1 / k) / (1 / a.k - 1 / K); x = a.x + (bx - a.x) * f; y = a.y + (by - a.y) * f; } // in or out: straight to the goal
       else { const v = 1 - e, m = (a.y + by) / 2; x = a.x * (v * v * v + 3 * v * v * e) + bx * (3 * v * e * e + e * e * e); y = a.y * v * v * v + 3 * m * v * v * e + 3 * m * v * e * e + by * e * e * e; k = K * (1 - .4 * clamp(far / w - .5, 0, 1) * Math.sin(Math.PI * u)); } // along the line
-      if (u >= 1){ dive.fly = false; dive.t = 0; x = bx; y = by; k = K; const next = dive.i + 1 < n ? diveBox(dive.i, dive.i + 1) : null, r = devicePixelRatio || 1; dive.wide = next && next[2] * next[3] * r * r < 26e6 && Math.max(next[2], next[3]) * r < 8000; dive.box = dive.wide ? next : diveBox(dive.i); }
+      if (u >= 1){ dive.fly = false; dive.t = 0; x = bx; y = by; k = K; const next = dive.i + 1 < n ? diveBox(dive.i, dive.i + 1) : null, r = K * (devicePixelRatio || 1); dive.wide = next && (next[2] - next[0]) * (next[3] - next[1]) * r * r < 26e6; dive.box = dive.wide ? next : diveBox(dive.i); }
       Object.assign(cam, {x: w / 2 - x * k, y: h / 2 - y * k, k}); flushCam(); if (diveEnd()){ divePlay(false); return; }
     } else if (dive.t > rest){ dive.i++; dive.fly = true; dive.t = 0; dive.from = diveSpot(); if (!dive.wide) dive.box = diveBox(dive.i); diveSay(); }
     dive.at = {...cam}; dive.raf = requestAnimationFrame(run);

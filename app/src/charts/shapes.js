@@ -136,32 +136,53 @@ function leafText(c, it, a, ink, muted, bg, z){
 }
 const glows = new Map();
 export function leafGlow(v){ const col = rc(v); let g = glows.get(col); if (g) return g; g = document.createElement('canvas'); g.width = g.height = 128; const c = g.getContext('2d'), r = c.createRadialGradient(64, 64, 0, 64, 64, 64), t = a => `color-mix(in srgb,${col} ${a}%,transparent)`; r.addColorStop(0, rc(t(100))); r.addColorStop(.35, rc(t(66))); r.addColorStop(.7, rc(t(18))); r.addColorStop(1, rc(t(0))); c.fillStyle = r; c.fillRect(0, 0, 128, 128); glows.set(col, g); return g; }
-/* Moving costs one picture: the tree is drawn once for the window and a margin around it, and while the camera moves that picture is moved and stretched.
-   Once it rests, it is drawn again as sharp as the screen. A small picture of the whole tree fills what the other does not reach. */
-export let leafPic = null, leafAll = null, leafRest = 0, leafTop = null;
-function leafShot(old, pl, z, r, x1, y1, w, h){ const cv = old?.cv || document.createElement('canvas'); cv.width = Math.ceil(w * r); cv.height = Math.ceil(h * r); const c = cv.getContext('2d', {willReadFrequently: true}); c.setTransform(z * r, 0, 0, z * r, -x1 * z * r, -y1 * z * r); SHAPES[pl.view].paint(c, pl, z, [x1, y1, x1 + w / z, y1 + h / z]); return {cv, z, r, x1, y1, w, h}; }
+/* The tree is painted once, in tiles, and while the camera moves they are moved and stretched. At rest, tiles as sharp as the screen are painted in turn, a few
+   milliseconds in each frame, those in sight first; until they are all there the old ones stay. A small picture of the whole tree fills what is missing. */
+const TILE = 512, spare = [];
+export let leafPic = null, leafAll = null, leafNext = null, leafRest = 0, leafTop = null, leafBusy = false;
+let leafSwap = 0;
+const tileSize = o => TILE / (o.z * o.r), tilesIn = (o, [x1, y1, x2, y2]) => { const u = tileSize(o), l = []; for (let j = Math.floor(y1 / u); j * u < y2; j++) for (let i = Math.floor(x1 / u); i * u < x2; i++) l.push([i, j]); return l; };
+const missing = (o, box) => tilesIn(o, box).filter(([i, j]) => !o.tiles.has(i + ',' + j));
+function paintTile(o, i, j){
+  const cv = spare.pop() || document.createElement('canvas'), u = tileSize(o), c = cv.getContext('2d', {willReadFrequently: true}), m = 40 / o.z; cv.width = cv.height = TILE;
+  c.setTransform(o.z * o.r, 0, 0, o.z * o.r, -i * TILE, -j * TILE); SHAPES[o.pl.view].paint(c, o.pl, o.z, [i * u - m, j * u - m, (i + 1) * u + m, (j + 1) * u + m]);
+  c.getImageData(0, 0, 1, 1); o.tiles.set(i + ',' + j, cv); // reading makes the browser paint now, within the time there is, and not when the tile is shown
+}
+const dropTiles = (o, keep = new Set()) => { for (const [k, cv] of o?.tiles || []) if (!keep.has(k)){ o.tiles.delete(k); if (spare.length < 60) spare.push(cv); } };
+// paints what is missing in a part of the tree, from the middle outwards, until the time is up; true once nothing is
+function paintTiles(o, box, until){
+  const l = missing(o, box), u = tileSize(o), x = (box[0] + box[2]) / 2 / u - .5, y = (box[1] + box[3]) / 2 / u - .5; l.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y));
+  while (l.length && performance.now() < until) paintTile(o, ...l.shift()); return !l.length;
+}
 export function drawLeaf(){
   const {w, h, r} = paintFrame(), pl = leafNow, k = cam.k; if (!pl) return; sizeMarks();
-  const look = [state.hl?.at, pl.key, prefs.lens, !!prefs.fanGrid, state.tt?.year, rc('var(--bg)'), r, w, h].join(), same = leafPic && leafPic.pl === pl && leafPic.hl === state.hl && leafPic.look === look, [vx1, vy1, vx2, vy2] = worldView(0);
-  const covers = o => vx1 >= o.x1 - .5 && vy1 >= o.y1 - .5 && vx2 <= o.x1 + o.w / o.z + .5 && vy2 <= o.y1 + o.h / o.z + .5, moving = !!camTo || !!pinch || performance.now() - leafRest < 110, zoomed = same && Math.abs(k / leafPic.z - 1) > 1e-6;
-  if (zoomed && !camTo && leafPic.goal !== k){ leafPic.goal = k; leafRest = performance.now(); setTimeout(applyCam, 120); }
-  const ready = dive.play && dive.box, wait = dive.play && same || same && zoomed && (moving || performance.now() - leafRest < 110) && leafPic.z / k < 4 && k / leafPic.z < 6;
-  if (ready){ leafPic = Object.assign(leafShot(leafPic, pl, dive.k, r, ...ready), {pl, look, hl: state.hl}); dive.box = null; if (!same) leafAll = null; }
-  else if (!same || (!wait && (zoomed || !covers(leafPic)))){
-    const m = clamp((Math.sqrt(26e6 / (w * h * r * r)) - 1) / 2, .05, .4); leafPic = Object.assign(leafShot(leafPic, pl, k, r, vx1 - w * m / k, vy1 - h * m / k, w * (1 + 2 * m), h * (1 + 2 * m)), {pl, look, hl: state.hl});
-    if (!same) leafAll = null;
+  const view = worldView(0), now = performance.now(), look = [state.hl?.at, pl.key, prefs.lens, !!prefs.fanGrid, state.tt?.year, rc('var(--bg)'), r].join(), fits = o => o && o.pl === pl && o.hl === state.hl && o.look === look, at = (o, z) => Math.abs(z / o.z - 1) < 1e-6;
+  if (leafPic && leafPic.pl !== pl){ dropTiles(leafPic); dropTiles(leafAll); leafPic = leafAll = null; } // another chart: nothing of the old one stays
+  const same = fits(leafPic), moving = !!camTo || !!pinch || now - leafRest < 110; if (same && !at(leafPic, k) && !camTo && leafPic.goal !== k){ leafPic.goal = k; leafRest = now; setTimeout(applyCam, 120); }
+  // how large to paint: as large as things are at rest, as they were while zooming, unless that is far off
+  const wait = same && (moving || now - leafRest < 110) && leafPic.z / k < 4 && k / leafPic.z < 6, z = dive.play ? dive.k : wait ? leafPic.z : k;
+  let to = same && at(leafPic, z) ? leafPic : fits(leafNext) && at(leafNext, z) ? leafNext : {pl, look, hl: state.hl, z, r, tiles: new Map()};
+  if (to !== leafNext && leafNext){ if (leafNext !== leafPic) dropTiles(leafNext); leafNext = null; }
+  if (to !== leafPic) if (leafPic) leafNext = to; else { leafPic = to; leafSwap = 0; }
+  // in flight nothing is painted but the next stretch, which is ordered in advance
+  const box = dive.play ? dive.box : view, late = to === leafNext && !same && now - leafSwap > 300; // a look that keeps changing is still shown now and then
+  let done = !box || paintTiles(to, box, late ? Infinity : now + (leafSwap ? moving ? 4 : 7 : 40));
+  if (done && dive.play) dive.box = null;
+  if (done && to === leafNext){ if (!same){ dropTiles(leafAll); leafAll = null; } dropTiles(leafPic); leafPic = to; leafNext = null; }
+  if (done && to === leafPic) leafSwap = now;
+  if (done && !(dive.play && dive.fly)){ // everything in sight is there: now the small picture, then a margin
+    const b = pl.bounds, all = [b.x1 - 100, b.y1 - 100, b.x2 + 100, b.y2 + 100], mx = w * .3 / k, my = h * .3 / k, rim = [view[0] - mx, view[1] - my, view[2] + mx, view[3] + my]; leafAll ??= {pl, z: Math.min(1, 1600 / Math.max(all[2] - all[0], all[3] - all[1])), r: 1, tiles: new Map()};
+    done = paintTiles(leafAll, all, now + 7) && (dive.play || moving || paintTiles(leafPic, rim, now + 7));
+    if (done && !dive.play && leafPic.tiles.size > 3 * tilesIn(leafPic, rim).length) dropTiles(leafPic, new Set(tilesIn(leafPic, rim).map(String)));
   }
+  leafBusy = !done; if (!done) applyCam();
   // a sharp picture lies on whole pixels; what is drawn over it moves along (snap), or lines and names would jump by a part of a pixel when pointed at
-  const snap = (o, v) => Math.abs(k / o.z - 1) < 1e-6 ? Math.round(v * r) / r - v : 0;
-  const put = o => {
-    const x = o.x1 * k + cam.x, y = o.y1 * k + cam.y;
-    if (Math.abs(k / o.z - 1) < 1e-6){ // pixel by pixel: with parts of a pixel the graphics card rounds block by block, and some of them jump
-      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(o.cv, Math.round(x * r), Math.round(y * r)); ctx.restore(); return;
-    }
-    const f = k / o.z; ctx.drawImage(o.cv, x, y, o.cv.width / o.r * f, o.cv.height / o.r * f);
+  const snap = v => at(leafPic, k) ? Math.round(v * r) / r - v : 0, dx = snap(cam.x), dy = snap(cam.y);
+  const put = (o, clear) => { // edges on whole pixels, so that tiles meet without a seam
+    const f = k * r / (o.z * o.r), X = i => Math.round(cam.x * r + i * TILE * f), Y = j => Math.round(cam.y * r + j * TILE * f), sharp = Math.abs(f - 1) < 1e-6, ox = Math.round(cam.x * r), oy = Math.round(cam.y * r); ctx.imageSmoothingEnabled = !sharp;
+    for (const [i, j] of tilesIn(o, view)){ const cv = o.tiles.get(i + ',' + j); if (!cv) continue; const [x, y, x2, y2] = sharp ? [ox + i * TILE, oy + j * TILE, ox + (i + 1) * TILE, oy + (j + 1) * TILE] : [X(i), Y(j), X(i + 1), Y(j + 1)]; if (clear) ctx.clearRect(x, y, x2 - x, y2 - y); ctx.drawImage(cv, x, y, x2 - x, y2 - y); }
   };
-  if (!covers(leafPic)){ if (!leafAll){ const b = pl.bounds, bw = b.x2 - b.x1 + 200, bh = b.y2 - b.y1 + 200, z = Math.min(1, 1600 / Math.max(bw, bh)); leafAll = leafShot(null, pl, z, 1, b.x1 - 100, b.y1 - 100, bw * z, bh * z); } put(leafAll); ctx.clearRect(leafPic.x1 * k + cam.x, leafPic.y1 * k + cam.y, leafPic.w * k / leafPic.z, leafPic.h * k / leafPic.z); }
-  put(leafPic); const dx = snap(leafPic, leafPic.x1 * k + cam.x), dy = snap(leafPic, leafPic.y1 * k + cam.y);
+  const gaps = missing(leafPic, view).length > 0; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); if (gaps && leafAll) put(leafAll); put(leafPic, gaps); ctx.restore();
   /* What lies on top is drawn without the graphics card and laid over as a finished picture. Drawing lines straight onto the canvas makes some cards (seen on AMD with Chromium) move everything in the box around them by a pixel. */
   const cv = leafTop ??= document.createElement('canvas'), c = cv._c ??= cv.getContext('2d', {willReadFrequently: true}); if (cv.width !== under.width || cv.height !== under.height){ cv.width = under.width; cv.height = under.height; } else { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); }
   c.setTransform(r, 0, 0, r, 0, 0); c.save(); c.translate(cam.x + dx, cam.y + dy); c.scale(k, k); c.lineCap = c.lineJoin = 'round'; c.textBaseline = 'alphabetic'; SHAPES[pl.view].over(c, pl, k); c.restore();
@@ -439,5 +460,5 @@ export const SHAPES = {leaf: {plan: leafPlan, paint: leafPaint, over: leafOver, 
 // other modules change these through here: imports are read-only
 export const setLeafNow = (v) => (leafNow = v);
 export const setLeafSel = (v) => (leafSel = v);
-export const setLeafPic = (v) => (leafPic = v);
+export const setLeafPic = (v) => (leafNext = leafPic = v);
 export const setLeafAll = (v) => (leafAll = v);

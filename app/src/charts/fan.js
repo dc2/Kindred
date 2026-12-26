@@ -240,6 +240,8 @@ export function cullFan(){
     if (on !== s.on){ s.on = on; s.el.style.display = on ? '' : 'none'; }
   }
 }
+// names too small to read are not painted: they cost more than all the rest. Looked at when the camera rests, not while it moves
+export function smallNames(all = false){ for (const s of fanSpots){ const small = !all && s.fs * cam.k < 3; if (small !== !!s.small){ s.small = small; s.el.classList.toggle('small', small); } } }
 // generations down to every descendant
 let descMemo = null;
 export function descDist(root){
@@ -255,11 +257,11 @@ export function renderFan(opts = {}){
   if (shaped()) return renderLeaf(opts);
   const {html, bounds, pids, spots, both} = fanSVG(state.root, fanDepth(), prefs.fanSpan, null, fanFitted(), fanDownDepth()); $('#spanSeg').hidden = both;
   fanLayer.innerHTML = html; fanPids = pids; marksAt = null;
-  spots.forEach((s, i) => { s.el = fanLayer.children[i + 1]; s.on = true; }); fanSpots = spots; // child 0 holds <defs> and whatever lies behind the people
+  spots.forEach((s, i) => { s.el = fanLayer.children[i + 1]; s.on = true; s.small = false; s.fs = Math.max(0, ...[...s.el.querySelectorAll('text')].map(x => parseFloat(x.style.fontSize))); }); fanSpots = spots; // child 0 holds <defs> and whatever lies behind the people
   setLastBounds(bounds);
   if (opts.initial || opts.refit || opts.reroot || opts.fit) animateCam(fitBounds(bounds, 1.2), opts.initial ? 0 : MOVE);
   renderLegend([...pids]);
-  markFan(); applyHL(); applyTT();
+  smallNames(); markFan(); applyHL(); applyTT();
 }
 // outline the selected ancestor and everyone between them and the centre
 export function markFan(n){

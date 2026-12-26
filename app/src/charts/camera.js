@@ -1,9 +1,9 @@
 import { D } from '../data/relations.js';
 import { $, clamp, ease, prefs, reduced, stage, state, world } from '../ui/dom.js';
-import { paintFrame } from './surface.js';
+import { under } from './surface.js';
 import { drawTree, lastBounds, placeRail, syncCards } from './tree.js';
 import { PED, drawPed } from './pedigree.js';
-import { cullFan, hideTip } from './fan.js';
+import { cullFan, hideTip, smallNames } from './fan.js';
 import { rememberSoon } from '../ui/steps.js';
 import { syncBars, updateAxis } from './timeline.js';
 import { drawMinimap } from './minimap.js';
@@ -21,15 +21,19 @@ export const kxOf = k => prefs.view === 'ped' ? clamp(k, .5, 1.3) : prefs.view =
 const kMin = () => prefs.view === 'ped' && lastBounds ? Math.min(.03, 500 / lastBounds.y2) : prefs.view === 'tree' && lastBounds ? Math.min(.03, 500 / (lastBounds.x2 - lastBounds.x1)) : .03;
 export const clampK = k => clamp(k, kMin(), prefs.view === 'film' ? 12 : 2.5);
 export function applyCam(){ if (!camDirty) camDirty = requestAnimationFrame(flushCam); }
+/* A frame may only move what is there. Anything written to the page beyond that makes the browser go through every layer of the chart again, which takes longer than the frame has. */
+const dots = $('#dots');
+let drawnK = 0, sharpen = 0, dotGap = 0, canvasOn = true;
 // one place draws everything that depends on the camera, at most once a frame
 export function flushCam(){
   cancelAnimationFrame(camDirty); camDirty = 0;
-  world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;
+  world.style.transform = `translate3d(${cam.x}px,${cam.y}px,0) scale(${cam.k})`; // a layer of its own: moving it paints nothing again
+  if (cam.k !== drawnK){ drawnK = cam.k; world.style.willChange = 'transform'; clearTimeout(sharpen); sharpen = setTimeout(() => { smallNames(); world.style.willChange = ''; }, 160); } // while zooming the finished picture is scaled, at rest it is drawn sharp
   let g = 24 * cam.k;
   while (g < 14) g *= 2; // keep the dot grid airy when zoomed far out
-  stage.style.backgroundSize = `${g}px ${g}px`;
-  stage.style.backgroundPosition = `${cam.x}px ${cam.y}px`;
-  if (!D || (prefs.view !== 'tree' && prefs.view !== 'ped' && prefs.view !== 'film' && !shaped())) paintFrame();
+  if (g !== dotGap){ dotGap = g; dots.style.backgroundSize = `${g}px ${g}px`; }
+  const off = v => ((v % g) + g) % g - g; dots.style.transform = `translate3d(${off(cam.x)}px,${off(cam.y)}px,0)`;
+  const canvas = !!D && prefs.view !== 'fan' && prefs.view !== 'time'; if (canvas !== canvasOn){ canvasOn = canvas; under.style.display = canvas ? '' : 'none'; }
   if (!D) return;
   if (prefs.view === 'tree'){ syncCards(); drawTree(); }
   else if (prefs.view === 'ped') drawPed();

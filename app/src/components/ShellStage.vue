@@ -10,6 +10,7 @@ const { t } = useI18n();
 
 <template>
   <section class="stage" id="stage" :aria-label="t('shell.stage')">
+    <div class="dots" id="dots"></div>
     <canvas id="under" aria-hidden="true"></canvas>
     <div class="world" id="world">
       <svg id="svg" aria-hidden="true"><g id="tlLayer"></g><g id="fanLayer"></g></svg>

@@ -94,9 +94,9 @@ a.btn{color:inherit;text-decoration:none}
 
 /* ---------- stage ---------- */
 .stage{position:relative;container:stage/inline-size;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
-  background-color:var(--bg);
-  background-image:radial-gradient(circle at 1px 1px,color-mix(in oklab,var(--ink) 14%,transparent) 1px,transparent 1.5px);
-  background-size:24px 24px}
+  background-color:var(--bg)}
+.dots{position:absolute;left:0;top:0;width:calc(100% + 120px);height:calc(100% + 120px);pointer-events:none;background:radial-gradient(circle at 1px 1px,color-mix(in oklab,var(--ink) 14%,transparent) 1px,transparent 1.5px) 0 0/24px 24px}
+:is([data-view=ped],[data-view=river],[data-view=sky],[data-view=film]) .dots{display:none}
 .stage.dragging{cursor:grabbing}
 .world{position:absolute;left:0;top:0;transform-origin:0 0}
 .world svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
@@ -145,6 +145,7 @@ a.btn{color:inherit;text-decoration:none}
 .fpl{stroke:var(--fanbase);stroke-width:1;pointer-events:none}.fpl.guess{fill-opacity:.45}
 .fseg text{font-family:var(--sans);font-weight:600;fill:var(--ink);pointer-events:none}
 .fseg.dk text{fill:#fff}
+.fseg.small text{display:none}
 .fseg text.y{opacity:.8}
 .fempty{fill:color-mix(in oklab,var(--ink) 3%,transparent);stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
 .fcenter circle{fill:var(--brand);stroke:var(--fanbase);stroke-width:3}
@@ -503,7 +504,6 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .genhead b{font-size:13px}.genhead span,.genhead i{font:400 11.5px/1.25 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
 .genhead i{grid-column:1/-1}
 [data-view=ped] .ctl-lens,[data-view=ped] .hlpill{top:52px}
-[data-view=ped] .stage{background-image:none}
 .place{margin:0;padding:0 22px 10px;font-size:13px;color:var(--muted)}
 .dlines{display:grid;gap:8px}
 .dlines button{display:grid;grid-template-columns:130px 1fr;gap:2px 14px;padding:11px 14px;border:1px solid var(--cardline);border-radius:12px;background:none;text-align:left;cursor:pointer}
