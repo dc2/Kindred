@@ -9,7 +9,7 @@ import json, os, re, sys
 
 src, page = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'data', 'atlas.txt')
 load = lambda n: json.load(open(os.path.join(src, n + '.json'), encoding='utf-8'))['features']
-Q = 100  # steps per degree; the reader in app/src/kindred.js uses the same number
+Q = 100  # steps per degree; the reader in app/src/pages/map.js uses the same number
 LANGS = ['en', 'de', 'fr', 'it', 'es', 'pt', 'nl', 'sv', 'pl', 'hu']
 
 def simplify(pts, tol):  # Douglas-Peucker

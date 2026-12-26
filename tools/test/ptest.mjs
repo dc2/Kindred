@@ -1,7 +1,5 @@
 import { readFileSync } from 'node:fs';
-const src = readFileSync(process.argv[2], 'utf8');
-const js = src.slice(src.indexOf("const ANSEL_SP"), src.indexOf("/* ---------- relations"));
-const api = new Function(js + '; return {decode, parseTree, buildData, parseDate, ageBetween};')();
+const api = await import('../../app/src/data/gedcom.js');
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 // dates
 const d = s => { const r = api.parseDate(s); return r && r.text + ' | ' + r.short; };
@@ -35,7 +33,7 @@ ok(g7 === g5 && g7 === '[["@P@","","","9 Feb 1763"]]', 'both forms give the same
 const gv = G(['2 ASSO @VOID@', '3 PHRASE Pat Oak', '3 ROLE GODP', '4 PHRASE avus', '2 ASSO @P@', '3 ROLE WITN'], ['1 ASSO @P@', '2 RELA Friend']);
 ok(gv === '[[null,"Pat Oak","avus","9 Feb 1763"]]', 'a bare name is matched to nobody, other roles are no godparents: ' + gv);
 // sample
-const sample = readFileSync(process.argv[3], 'utf8');
+const sample = readFileSync(process.argv[2], 'utf8');
 let t = performance.now(); const S = api.buildData(api.parseTree(sample));
 ok(S.people.size > 200, `sample ${S.people.size} people in ${(performance.now()-t).toFixed(1)} ms`);
 // big synthetic file
