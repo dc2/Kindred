@@ -1,3 +1,4 @@
+import { t } from '../i18n.js';
 import { isWeak, shaky } from '../data/weak.js';
 import { D, P, fatherOf, hasChildren, hasParents, lifespan, parentFamily, surnameOf } from '../data/relations.js';
 import { $, clamp, esc, f1, fanLayer, prefs, seeded, stage, state } from '../ui/dom.js';
@@ -307,13 +308,13 @@ function stemSVG(){
 export const RIVER = {bg: '#0b1218', ink: '#f1ead9', soft: '#a6b3bd', line: '#5f6b66', other: '#97a3b3', pat: '#fff4d2', sel: '#7dffc4', tones: ['#efcb72', '#e5805a', '#74b6e6', '#9ac78c', '#c39ae4', '#ea9dbb']}, RIVER_VARS = {'--bg': RIVER.bg, '--ink': RIVER.ink, '--muted': RIVER.soft, '--card': '#16212a', '--cardline': '#33434f', '--line': RIVER.line};
 /* How well the step from a person to the parents is sourced. 2: a source or a scan for the birth or christening; 1: only for something else about the person or the parents' family, or a birth source the file itself calls doubtful; 0: nothing.
    This says what the file cites, not what is true. */
-export const LINK_NAMES = ['No source yet', 'Partly sourced', 'Well sourced'], LINK_DASH = [[1, 5], [8, 6], []];
+const LINK_DASH = [[1, 5], [8, 6], []];
 export function linkGrade(p){
   const m = memo('linkGrade', () => new Map()); if (m.has(p.id)) return m.get(p.id); const cited = e => e.sources.length || e.docs.length, f = parentFamily(p);
   if (f && (isWeak(p, f.husb) || isWeak(p, f.wife))){ m.set(p.id, 0); return 0; }
   const g = p.events.some(e => ['BIRT', 'CHR', 'BAPM'].includes(e.tag) && cited(e) && !e.weak) ? 2 : p.sources.length || p.docs.length || p.events.some(cited) || f && (f.sources.length || f.events.some(e => e.sources.length)) ? 1 : 0; m.set(p.id, g); return g;
 }
-export const linkKey = p => hasParents(p) ? 'ln:' + linkGrade(p) : '', linkLegend = () => [2, 1, 0].map(g => ({key: 'ln:' + g, label: LINK_NAMES[g], title: ['No source for this person or the parents’ marriage', 'A source for something else, but none, or a doubtful one, for the birth or christening', 'A source or a scan for the birth or christening'][g], dash: LINK_DASH[g].join(' ')}));
+export const linkKey = p => hasParents(p) ? 'ln:' + linkGrade(p) : '', linkLegend = () => [2, 1, 0].map(g => ({key: 'ln:' + g, label: t(`chart.link.${g}`), title: t(`chart.linkHint.${g}`), dash: LINK_DASH[g].join(' ')}));
 /* At most six regions for everyone around one person, whatever is shown at the moment, so that colours stay. Countries first; where one holds nearly the whole family, its own regions or towns instead */
 /* Regions by nearness, for families from many villages: up to six centres, with the smallest circle that takes in nearly everyone whose place is on the map. Whoever lives far from all of them stays outside.
    Named after the place with the most people. A place known only by its area joins a group if nearly all known places of that area do. */
@@ -329,7 +330,7 @@ function nearRegions(ids){
   const gs = cs.map(c => ({c, spots: []})); all.forEach((o, i) => { let g = null, bd = R * 1.6; for (const x of gs){ const d = far.get(x.c)[i]; if (d < bd){ bd = d; g = x; } } if (g){ g.spots.push(o); o.g = g; } });
   for (const g of gs) g.l = g.spots.flatMap(o => o.ids);
   for (const a of areas.values()){ const c = new Map(); let t = 0; for (const o of all) if (o.key.endsWith(', ' + a.key)){ t += o.ids.length; if (o.g) c.set(o.g, (c.get(o.g) || 0) + o.ids.length); } for (const [g, k] of c) if (k >= t * .8) g.l.push(...a.ids); }
-  return gs.filter(g => g.l.length > 1).map(g => { const towns = new Map(); for (const o of g.spots) towns.set(o.town, (towns.get(o.town) || 0) + o.ids.length); const l = [...towns].sort((a, b) => b[1] - a[1]), t = l.reduce((a, x) => a + x[1], 0); return {name: l[0][1] < t * .85 ? `Around ${l[0][0]}` : l[0][0], l: g.l, title: l.slice(0, 5).map(([k, c]) => `${k} (${c})`).join(', ') + (l.length > 5 ? ` and ${l.length - 5} more` : '')}; });
+  return gs.filter(g => g.l.length > 1).map(g => { const towns = new Map(); for (const o of g.spots) towns.set(o.town, (towns.get(o.town) || 0) + o.ids.length); const l = [...towns].sort((a, b) => b[1] - a[1]), all = l.reduce((a, x) => a + x[1], 0), list = l.slice(0, 5).map(([k, c]) => `${k} (${c})`).join(', '); return {name: l[0][1] < all * .85 ? t('chart.around', {place: l[0][0]}) : l[0][0], l: g.l, title: l.length > 5 ? t('chart.andMore', {list, n: l.length - 5}) : list}; });
 }
 const riverRegions = root => memo('regions:' + root, () => {
   const ids = [...new Set([root, ...ancestorsDist(root).keys(), ...descDist(root).keys()])], at = new Map(ids.map(id => { const b = bestPlace(P(id)); return [id, b ? placeParts(b.key).reverse() : []]; })), known = ids.filter(id => at.get(id).length), least = Math.max(2, known.length * .06);
@@ -345,7 +346,7 @@ const riverRegions = root => memo('regions:' + root, () => {
   return {list, of, pat};
 });
 export const riverKey = p => { const r = riverRegions(state.root); return r.pat.has(p.id) ? 'rv:pat' : r.of.get(p.id)?.key || 'rv:other'; };
-export const riverLegend = () => [{key: 'rv:pat', label: 'Father’s line', color: RIVER.pat}, ...riverRegions(state.root).list, {key: 'rv:other', label: 'Elsewhere or unknown', color: RIVER.other}];
+export const riverLegend = () => [{key: 'rv:pat', label: t('chart.fatherLine'), color: RIVER.pat}, ...riverRegions(state.root).list, {key: 'rv:other', label: t('chart.elsewhere'), color: RIVER.other}];
 // places in a row, each as near as possible to where it wants to be, never closer than gap
 function spread(want, gap){ const b = []; want.forEach((w, i) => { let c = {s: w - i * gap, n: 1}; while (b.length && b.at(-1).s / b.at(-1).n > c.s / c.n){ const p = b.pop(); c = {s: c.s + p.s, n: c.n + p.n}; } b.push(c); }); const out = []; for (const c of b) for (let i = 0; i < c.n; i++) out.push(c.s / c.n + out.length * gap); return out; }
 function riverPlan(root, G, Gd){
@@ -421,7 +422,7 @@ function riverOver(ctx, pl, k){
   for (const it of new Set([hoverSlot?.it, state.hl?.gone ? null : leafSel])) for (const o of riverWays(it)) riverText(ctx, o, nodeAlpha(o.pid), RIVER.ink, k); if (!state.hl?.gone){ ctx.globalAlpha = 1; riverMe(ctx, pl); }
   for (const o of new Set([hoverSlot?.it, leafSel])) if (o){ ctx.globalAlpha = 1; const lost = state.hl?.gone && o.pid === state.hl.who; ctx.fillStyle = lost ? RIVER.bg : o === leafSel ? RIVER.sel : rc(riverFill(o)); ctx.strokeStyle = lost ? RIVER.sel : RIVER.bg; ctx.lineWidth = lost ? 4 / k : 2; ctx.beginPath(); ctx.arc(o.x, o.y, Math.max(o.r * 1.35, 4.5 / k), 0, 7); ctx.stroke(); ctx.fill(); riverText(ctx, o, 1, o === leafSel ? RIVER.sel : '#fff', k); }
   // the years stay at the right edge, also when that is out of sight
-  const x = Math.min(pl.X2 + 88, (stage.clientWidth - 14 - cam.x) / k); let last = -Infinity; ctx.globalAlpha = 1; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.font = `500 ${13 / k}px ${FF}`; for (const [yr, y] of pl.years){ if ((y - last) * k < 20) continue; last = y; ctx.strokeStyle = RIVER.bg; ctx.lineWidth = 5 / k; ctx.strokeText(`c. ${yr}`, x, y); ctx.fillStyle = '#cdbf9c'; ctx.fillText(`c. ${yr}`, x, y); }
+  const x = Math.min(pl.X2 + 88, (stage.clientWidth - 14 - cam.x) / k); let last = -Infinity; ctx.globalAlpha = 1; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.font = `500 ${13 / k}px ${FF}`; for (const [yr, y] of pl.years){ if ((y - last) * k < 20) continue; last = y; ctx.strokeStyle = RIVER.bg; ctx.lineWidth = 5 / k; ctx.strokeText(t('chart.about', {y: yr}), x, y); ctx.fillStyle = '#cdbf9c'; ctx.fillText(t('chart.about', {y: yr}), x, y); }
 }
 function streamSVG(){
   const pl = leafNow, on = state.hl?.gone ? new Set() : riverWays(leafSel), plain = !lens().keyOf, dot = (x, y, r, f, o = 1) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" style="fill:${f}"${o < 1 ? ` opacity="${o}"` : ''}/>`, halo = `paint-order:stroke;stroke:${RIVER.bg};stroke-linejoin:round`, fy = clamp(pl.big * .5, 13, 34), across = ys => ys.map(y => `M${f1(pl.X1)} ${f1(y)}H${f1(pl.X2)}`).join('');
@@ -429,7 +430,7 @@ function streamSVG(){
   return (plain ? `<defs>${pl.blobs.map(([,,,, col], i) => `<radialGradient id="rv${i}"><stop offset="0" stop-color="${col}" stop-opacity=".1"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`).join('')}</defs>${pl.blobs.map(([x, y, rx, ry], i) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="url(#rv${i})"/>`).join('')}` : '') +
     `<path d="${across(pl.years.map(y => y[1]))}" fill="none" style="stroke:${RIVER.line}" opacity=".5"/>${prefs.fanGrid ? `<path d="${across(pl.rows)}" fill="none" style="stroke:${RIVER.soft};stroke-width:16" opacity=".22"/>` : ''}` +
     pl.items.map(o => o.w.map(w => path(o, w)).join('')).join('') + pl.items.map(o => { const f = o === leafSel ? RIVER.sel : riverFill(o); return `<g opacity="${nodeAlpha(o.pid)}">${dot(o.x, o.y, o.r * 2, f, .2)}${dot(o.x, o.y, o.r, f)}<g text-anchor="middle" style="${halo};stroke-width:${f1(o.fs * .35)}px">${o.t.map(([t, fs, w], i) => `<text x="${f1(o.x)}" y="${f1(o.y + o.ty + i * o.fs * 1.12)}" style="font:${w} 10px var(--sans);font-size:${f1(fs)}px;fill:${w === 600 ? o === leafSel ? RIVER.sel : RIVER.ink : RIVER.soft}">${esc(t)}</text>`).join('')}</g></g>`; }).join('') +
-    (plain ? pl.names.map(n => `<text x="${f1(n.x)}" y="${f1(n.y + pl.big * .33)}" text-anchor="middle" style="font:600 10px var(--serif);font-size:${f1(pl.big)}px;fill:${n.color}">${esc(n.t)}</text>`).join('') : '') + pl.years.map(([yr, y]) => `<text x="${f1(pl.X2 + 88)}" y="${f1(y + fy * .35)}" text-anchor="end" style="font:500 10px var(--sans);font-size:${f1(fy)}px;fill:#cdbf9c;${halo};stroke-width:5px">c. ${yr}</text>`).join('') +
+    (plain ? pl.names.map(n => `<text x="${f1(n.x)}" y="${f1(n.y + pl.big * .33)}" text-anchor="middle" style="font:600 10px var(--serif);font-size:${f1(pl.big)}px;fill:${n.color}">${esc(n.t)}</text>`).join('') : '') + pl.years.map(([yr, y]) => `<text x="${f1(pl.X2 + 88)}" y="${f1(y + fy * .35)}" text-anchor="end" style="font:500 10px var(--sans);font-size:${f1(fy)}px;fill:#cdbf9c;${halo};stroke-width:5px">${t('chart.about', {y: yr})}</text>`).join('') +
     `<g opacity="${state.hl?.gone ? Math.max(.3, nodeAlpha(pl.root)) : 1}">` + dot(0, 0, 18, plain ? pl.tone : riverFill({pid: pl.root}), .25) + dot(0, 0, 8, plain ? pl.tone : riverFill({pid: pl.root})) + `<g text-anchor="middle" style="${halo};stroke-width:5px"><text y="30" style="font:600 17px var(--serif);fill:${RIVER.ink}">${esc(pl.nm)}</text><text y="45" style="font:500 12px var(--sans);fill:${RIVER.soft}">${esc(pl.life)}</text></g></g>`;
 }
 // plan: where everything is; paint: all of it but selection and pointer; over: those; svg: the same for exports

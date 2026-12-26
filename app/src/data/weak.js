@@ -6,6 +6,7 @@ import { renderPanel } from '../ui/panel.js';
 import { connected, memo, refreshPage } from '../pages/pages.js';
 import { setLensCache } from '../charts/lenses.js';
 import { cardEls } from '../charts/tree.js';
+import { dive, endDive } from '../charts/dive.js';
 import { withData } from '../pages/compare.js';
 
 /* =====================================================================
@@ -36,7 +37,7 @@ export function setWeak(on){
   redraw(); syncWeak();
 }
 export function rebuild(){ if (!D) return; setD(buildData(parseTree(state.text), prefs.weak)); redraw(); }
-function redraw(){ state.hl = null; state.hover = null; setLensCache(null); render({ anchor: state.root }); if (!shows(state.focus)) goTo(state.focus); renderPanel(); refreshPage(); }
+function redraw(){ if (dive.on) endDive(true); state.hl = null; state.hover = null; setLensCache(null); render({ anchor: state.root }); if (!shows(state.focus)) goTo(state.focus); renderPanel(); refreshPage(); }
 export function syncWeak(){ const b = $('#weakBtn'); b.hidden = !D?.weak; b.setAttribute('aria-pressed', !!prefs.weak); }
 
 export function init(){ $('#weakBtn').onclick = () => setWeak(!prefs.weak); }

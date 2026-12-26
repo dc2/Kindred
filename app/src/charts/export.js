@@ -1,5 +1,5 @@
 import ExportDialog from '../components/ExportDialog.vue';
-import { t } from '../i18n.js';
+import { dayMonth, t } from '../i18n.js';
 import { D, P, hasParents, initials, surnameOf } from '../data/relations.js';
 import { LAY } from './layout.js';
 import { clamp, esc, fanLayer, prefs, stage, state } from '../ui/dom.js';
@@ -10,7 +10,7 @@ import { pedSVG } from './pedigree.js';
 import { FF, fanDepth, fanDownDepth, fanSpots, fitFs, fitText, sizeMarks } from './fan.js';
 import { openDialog } from '../ui/dialogs.js';
 import { toast } from '../ui/files.js';
-import { LENS_NAMES, lens } from './lenses.js';
+import { lens } from './lenses.js';
 import { groundSVG, placesOn } from './places.js';
 import { syncBars, tlLayer, tlState } from './timeline.js';
 import { rc } from './minimap.js';
@@ -72,8 +72,9 @@ function exportSVG(){
       body += `<text x="${tlState.X(yr)}" y="20" text-anchor="middle" style="font:${yr % 50 ? 400 : 600} 12px var(--sans);fill:${yr % 50 ? 'var(--muted)' : 'var(--ink)'}">${yr}</text>`;
   }
   const root = P(state.root), L = lens();
-  const title = onFan() && fanDownDepth() ? `${root.name}’s ${fanDepth() && hasParents(root) ? 'ancestors and ' : ''}descendants` : onFan() || prefs.view === 'ped' ? `${root.name}’s ancestors` : prefs.view === 'time' ? `Lives in ${root.name}’s family` : `${root.name}’s family tree`;
-  const sub = [`${state.fileName}`, L.keyOf ? `coloured by ${LENS_NAMES[L.id].toLowerCase()}` : '', state.tt && prefs.view !== 'time' && prefs.view !== 'film' ? `as of ${state.tt.year}` : '', state.hl ? state.hl.label : '', `made with Kindred, ${new Date().toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'})}`].filter(Boolean).join(' · ');
+  const what = onFan() && fanDownDepth() ? fanDepth() && hasParents(root) ? 'both' : 'down' : onFan() || prefs.view === 'ped' ? 'up' : prefs.view === 'time' ? 'time' : 'tree', now = new Date();
+  const title = t(`chart.title.${what}`, {name: root.name});
+  const sub = [`${state.fileName}`, L.keyOf ? t(`chart.by.${L.id}`) : '', state.tt && prefs.view !== 'time' && prefs.view !== 'film' ? t('chart.asOf', {y: state.tt.year}) : '', state.hl ? state.hl.label : '', t('chart.made', {date: `${dayMonth(now.getDate(), now.getMonth() + 1)} ${now.getFullYear()}`})].filter(Boolean).join(' · ');
   const vars = EXPORT_VARS.map(v => `${v}:${lights && FILM_VARS[v] || prefs.view === 'sky' && SKY_VARS[v] || prefs.view === 'river' && RIVER_VARS[v] || rc(`var(${v})`)}`).join(';');
   const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n') + `\n:root{${vars}}`;
   const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${w} ${h}" width="${w}" height="${h}">` +
@@ -95,9 +96,9 @@ export async function download(blob, name){
     catch (e){
       const code = e && e.code;
       if (code === 'declined') return false;
-      if (code === 'rate_limited'){ toast('Another save is waiting for your answer — try again in a moment.'); return false; }
-      if (code === 'host_unavailable'){ toast('This app cannot save files — open Kindred in a browser to download.'); return false; }
-      toast('Could not save the file' + (e && e.message ? ': ' + e.message : '.')); return false;
+      if (code === 'rate_limited'){ toast(t('chart.save.waiting')); return false; }
+      if (code === 'host_unavailable'){ toast(t('chart.save.cannot')); return false; }
+      toast(e && e.message ? t('chart.save.failedWhy', {why: e.message}) : t('chart.save.failed')); return false;
     }
   }
   const a = document.createElement('a'), u = URL.createObjectURL(blob);

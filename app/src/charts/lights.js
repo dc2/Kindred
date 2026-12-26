@@ -1,3 +1,4 @@
+import { num, t } from '../i18n.js';
 import { shaky } from '../data/weak.js';
 import { D, F, P, childrenOf, fatherOf, lifespan, motherOf, siblingsOf, spouseIn } from '../data/relations.js';
 import { TREE_MAX, expansionTo, layoutTree } from './layout.js';
@@ -16,7 +17,7 @@ import { lifeRange } from './timeline.js';
 import { applyTT } from './timetravel.js';
 import { rc } from './minimap.js';
 import { homeSlots } from '../pages/lines.js';
-import { closePage, firstName, memo, placeParts, plural } from '../pages/pages.js';
+import { closePage, firstName, memo, placeParts } from '../pages/pages.js';
 
 /* =====================================================================
    Lights — the whole family as a night sky, and the film of how it came to be
@@ -49,9 +50,9 @@ export function filmData(){
     for (const f of D.families.values()){
       const a = seen.get(f.husb), b = seen.get(f.wife);
       for (const c of f.children){ const k = seen.get(c); if (k && (a || b)) kids.push({k, a: a || b, b: b || a}); }
-      if (a && b){ const y = f.marriage?.date?.y ?? null; weds.push({a, b, y: y ?? Math.min(Infinity, ...f.children.map(c => seen.get(c)?.s ?? Infinity))}); if (y && (a.anc || b.anc)) evs.push({y, t: `${P(f.husb).name} and ${P(f.wife).name} marry`}); }
+      if (a && b){ const y = f.marriage?.date?.y ?? null; weds.push({a, b, y: y ?? Math.min(Infinity, ...f.children.map(c => seen.get(c)?.s ?? Infinity))}); if (y && (a.anc || b.anc)) evs.push({y, t: t('chart.film.marry', {a: P(f.husb).name, b: P(f.wife).name})}); }
     }
-    for (const o of ps) if (o.anc && !lifeRange(P(o.pid)).estS){ const p = P(o.pid), pl = placeParts(p.birth?.place || '')[0]; evs.push({y: o.s, t: `${p.name} is born${pl ? ' in ' + pl : ''}`}); const em = p.events.find(e => e.tag === 'EMIG' && e.date?.y); if (em) evs.push({y: em.date.y, t: `${p.name} leaves ${placeParts(em.place || '')[0] || 'home'}`, big: true}); }
+    for (const o of ps) if (o.anc && !lifeRange(P(o.pid)).estS){ const p = P(o.pid), pl = placeParts(p.birth?.place || '')[0]; evs.push({y: o.s, t: t(pl ? 'chart.film.bornIn' : 'chart.film.born', {name: p.name, place: pl})}); const em = p.events.find(e => e.tag === 'EMIG' && e.date?.y); const from = placeParts(em?.place || '')[0]; if (em) evs.push({y: em.date.y, t: t(from ? 'chart.film.leaves' : 'chart.film.leavesHome', {name: p.name, place: from}), big: true}); }
     evs.sort((a, b) => a.y - b.y || !!b.big - !!a.big);
     return {ps, kids, weds, evs, by: seen, W: clamp(1400 * Math.sqrt(ps.length / 900), 420, 6000), H: ((ps.length ? NOW - ps[0].s : 100) + 10) * FILM_Y, y0: ps.length ? ps[0].s - 5 : NOW - 100, y1: NOW};
   });
@@ -76,7 +77,7 @@ export function fitFilm(){ const {w, h} = viewSize(), F0 = filmData(), k = Math.
 function filmFollow(){ const {w, h} = viewSize(), F0 = filmData(), k = (h - 210) / (FILM_SPAN * FILM_Y), px = Math.min(45, w * .06); return {x: px, y: h - 160 - (film.year - F0.y0) * FILM_Y * k, k, ax: (w - 2 * px) / F0.W / k}; }
 function filmState(){
   const F0 = filmData(), y = film.year;
-  $('#fmPlay').textContent = film.on ? 'Pause' : y == null || y >= F0.y1 ? 'Play' : 'Resume'; $('#fmAll').setAttribute('aria-pressed', y == null);
+  $('#fmPlay').textContent = t(`chart.${film.on ? 'pause' : y == null || y >= F0.y1 ? 'play' : 'resume'}`); $('#fmAll').setAttribute('aria-pressed', y == null);
 }
 export function filmYear(y){ stopCam(); film.year = y; film.follow = true; Object.assign(cam, filmFollow()); filmState(); applyCam(); }
 export function startFilm(){ if (prefs.view !== 'film' || state.page) prefs.view === 'film' ? closePage() : setView('film'); film.year = null; playFilm(true); }
@@ -171,8 +172,8 @@ export function drawFilm(){
   const Yr = all ? F0.y1 : Math.floor(yr), said = []; if (!all) for (let i = F0.evs.length - 1; i >= 0 && said.length < 3; i--){ const e = F0.evs[i]; if (e.y <= Yr && e.y > Yr - 12) said.push(e); }
   const left = D.people.size - F0.ps.length;
   const set = (id, t) => { const el = $(id); if (el._t !== t){ el._t = t; el.innerHTML = t; } };
-  set('#fmYear', all ? plural(F0.ps.length, 'life', 'lives') : String(Yr));
-  set('#fmAlive', all ? (F0.ps.length ? `${F0.ps[0].s} to today` : '') + (left ? ` · ${left.toLocaleString()} not shown (no dates or not related)` : '') : `${plural(alive, 'person', 'people')} living`);
+  set('#fmYear', all ? t('chart.film.lives', {n: num(F0.ps.length)}, F0.ps.length) : String(Yr));
+  set('#fmAlive', all ? (F0.ps.length ? t('chart.film.since', {y: F0.ps[0].s}) : '') + (left ? ` · ${t('chart.film.left', {n: num(left)})}` : '') : t('chart.film.living', {n: num(alive)}, alive));
   set('#fmSay', said.reverse().map(e => `<p><i>${e.y}</i> ${esc(e.t)}</p>`).join(''));
   $('#fmRange').value = Yr;
 }

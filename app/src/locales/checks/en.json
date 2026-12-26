@@ -37,5 +37,11 @@
     "afterMother": "Born after mother {name} died",
     "afterFather": "Born more than a year after father {name} died",
     "marriedAt": "Married at {n}"
-  }
+  },
+  "moved": "Born → died",
+  "bothPlaces": "{n} people with both places",
+  "elsewhere": "Other",
+  "dayOf": "{what} of {name}",
+  "today": "On this day, {day}",
+  "dayMonth": "{d} {m}"
 }

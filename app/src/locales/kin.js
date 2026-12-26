@@ -19,6 +19,9 @@ const en = {
     return `${hw}${ORD(c)} cousin${r ? ' ' + (r === 1 ? 'once' : r === 2 ? 'twice' : r + ' times') + ' removed' : ''}`;
   },
   ancestors: g => g === 1 ? 'Parents' : g === 2 ? 'Grandparents' : g === 3 ? 'Great-grandparents' : `${g - 2}× great-grandparents`,
+  descendants: g => g === 1 ? 'Children' : g === 2 ? 'Grandchildren' : g === 3 ? 'Great-grandchildren' : `${g - 2}× great-grandchildren`,
+  // g generations above (or below, less than 0) someone
+  generation: (g, name) => `${name}’s ${g ? (g > 0 ? en.ancestors(g) : en.descendants(-g)).toLowerCase() + (g < 0 ? '’s' : '’') + ' ' : ''}generation`,
   partner: (sex, former) => (former ? 'former ' : '') + by(sex, 'husband', 'wife', 'partner'),
   child: sex => by(sex, 'son', 'daughter', 'child'),
   parent: (sex, pedi) => (pedi ? pedi + ' ' : '') + en.blood(1, 0, sex), // pedi: adopted, foster… as the file says
@@ -51,6 +54,8 @@ const de = {
     return word + (half ? ' (halbbürtig)' : '');
   },
   ancestors: g => g === 1 ? 'Eltern' : ur(g - 2, 'Großeltern'),
+  descendants: g => g === 1 ? 'Kinder' : ur(g - 2, 'Enkel'),
+  generation: (g, name) => `Generation ${g ? `der ${g > 0 ? de.ancestors(g) : de.descendants(-g)} ` : ''}von ${name}`,
   partner: (sex, former) => (former ? by(sex, 'früherer ', 'frühere ', 'früherer ') : '') + by(sex, 'Ehemann', 'Ehefrau', 'Partner'),
   child: sex => by(sex, 'Sohn', 'Tochter', 'Kind'),
   parent: (sex, pedi) => { const w = de.blood(1, 0, sex), pre = {adopted: 'Adoptiv', foster: 'Pflege'}[pedi]; return pre ? pre + w.toLowerCase() : pedi ? `${w} (${pedi})` : w; },

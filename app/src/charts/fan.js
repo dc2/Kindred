@@ -1,3 +1,5 @@
+import { t } from '../i18n.js';
+import { bloodLabel } from '../locales/kin.js';
 import { shaky } from '../data/weak.js';
 import { D, F, P, childrenOf, hasChildren, hasParents, lifespan, spouseIn, surnameOf } from '../data/relations.js';
 import { $, clamp, esc, f1, fanLayer, prefs, state, tip } from '../ui/dom.js';
@@ -60,12 +62,8 @@ function fitGiven(t, font, max){
   return fitText(t, font, max);
 }
 export function relation(n){
-  const g = Math.floor(Math.log2(n) + 1e-9), male = n % 2 === 0;
-  const base = male ? 'father' : 'mother';
-  let label = g === 1 ? base : g === 2 ? 'grand' + base : g === 3 ? 'great-grand' + base : `${g - 2}× great-grand${base}`;
-  label = label[0].toUpperCase() + label.slice(1);
-  if (g >= 2) label += (Math.floor(n / 2 ** (g - 1)) & 1) ? ' · maternal' : ' · paternal';
-  return label;
+  const g = Math.floor(Math.log2(n) + 1e-9), kin = cap(bloodLabel(g, 0, n % 2 ? 'F' : 'M'));
+  return g < 2 ? kin : t(`chart.${Math.floor(n / 2 ** (g - 1)) & 1 ? 'maternal' : 'paternal'}`, {kin});
 }
 // Where every segment sits: {n, g, pid, t1, t2}, plus empty ones (pid null) beside a known person.
 // Even: every position gets the same angle. Fitted: angle follows how much ancestry is known, which
@@ -273,7 +271,7 @@ export function markFan(n){
   for (; n && n !== '1'; n = next(n), first = false) segs.get(n)?.classList.add(first ? 'sel' : 'lin');
 }
 
-export const descTip = id => { const p = P(id), mates = p.fams.map(f => spouseIn(F(f), id)).filter(Boolean).map(x => P(x).name); return cap(bloodKin(id, state.root)?.label || 'descendant') + (mates.length ? ` · with ${listJoin(mates.slice(0, 3))}` : ''); };
+export const descTip = id => { const p = P(id), mates = p.fams.map(f => spouseIn(F(f), id)).filter(Boolean).map(x => P(x).name); const kin = cap(bloodKin(id, state.root)?.label || t('chart.descendant')); return mates.length ? t('chart.withMates', {kin, names: listJoin(mates.slice(0, 3))}) : kin; };
 export function hideTip(){ tip.hidden = true; }
 
 // other modules change these through here: imports are read-only
@@ -293,7 +291,7 @@ export function init() {
   fanLayer.addEventListener('dblclick', e => { const g = e.target.closest('.fseg[data-pid]'); if (g && g.dataset.pid !== state.root) reroot(g.dataset.pid); });
   fanLayer.addEventListener('pointermove', e => {
     if (drag && dragDist > 4) return;
-    const g = e.target.closest('.fseg[data-pid]'), mt = e.target.closest('.mt'); if (mt){ const l = meetsOf(state.root).loops[mt.dataset.meetgo - 1]; showTip(e, `<b>${esc(meetTops(l))}</b><span>${l.tops.length > 1 ? 'the same couple' : 'the same person'}, reached by two lines that meet in ${esc(P(l.m.pid).name)}</span>`); return; }
+    const g = e.target.closest('.fseg[data-pid]'), mt = e.target.closest('.mt'); if (mt){ const l = meetsOf(state.root).loops[mt.dataset.meetgo - 1]; showTip(e, `<b>${esc(meetTops(l))}</b><span>${esc(t(l.tops.length > 1 ? 'chart.meetCouple' : 'chart.meetPerson', {name: P(l.m.pid).name}))}</span>`); return; }
     if (!g){ hideTip(); return; }
     showTip(e, personTip(P(g.dataset.pid), g.dataset.n[0] === 'd' ? descTip(g.dataset.pid) : +g.dataset.n > 1 ? relation(+g.dataset.n) : ''));
   });

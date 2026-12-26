@@ -6,7 +6,7 @@ import { pageEl, state } from '../ui/dom.js';
 
 // A long list that grows while scrolling. It remembers how far it had grown on this page, so that Back finds the same place at once.
 const { items } = defineProps({ items: Array });
-const { t } = useI18n();
+const { t, n: num } = useI18n();
 const STEP = 120, seen = grown, key = JSON.stringify(state.page), n = ref(seen.get(key) || STEP), end = useTemplateRef('end');
 const more = () => { n.value += STEP; seen.set(key, n.value); };
 const watcher = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) more(); }, { root: pageEl, rootMargin: '600px' });
@@ -17,5 +17,5 @@ onUnmounted(() => watcher.disconnect());
 
 <template>
   <template v-for="(x, i) in items.slice(0, n)" :key="i"><slot :item="x" :index="i"></slot></template>
-  <button v-if="items.length > n" ref="end" class="btn more-btn" @click="more">{{ t('common.more', { n: (items.length - n).toLocaleString() }) }}</button>
+  <button v-if="items.length > n" ref="end" class="btn more-btn" @click="more">{{ t('common.more', { n: num(items.length - n) }) }}</button>
 </template>

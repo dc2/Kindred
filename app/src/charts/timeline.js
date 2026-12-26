@@ -1,5 +1,6 @@
+import { num, t } from '../i18n.js';
 import { shaky } from '../data/weak.js';
-import { greats } from '../locales/kin.js';
+import { kin } from '../locales/kin.js';
 import { F, P, lifespan } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
 import { $, clamp, esc, prefs, savePrefs, stage, state, tip } from '../ui/dom.js';
@@ -18,14 +19,11 @@ import { scheduleMinimap } from './minimap.js';
    ===================================================================== */
 export const tlLayer = $('#tlLayer'), tlAxis = $('#tlAxis'), tlScrub = $('#tlScrub');
 const TLC = {yr: 10, row: 30, top: 40};
-export const ERAS = [[1914, 1918, 'First World War'], [1939, 1945, 'Second World War']];
+export const ERAS = [[1914, 1918, 'ww1'], [1939, 1945, 'ww2']];
 export let tlState = null;
 function genLabel(g){
-  const r = P(state.root), rn = r.given || r.name;
-  if (g === 0) return `${rn}’s generation`;
-  const n = Math.abs(g);
-  const base = g < 0 ? (n === 1 ? 'parents' : `${greats(n - 2)}grandparents`) : (n === 1 ? 'children' : `${greats(n - 2)}grandchildren`);
-  return base[0].toUpperCase() + base.slice(1);
+  const r = P(state.root);
+  return g === 0 ? kin().generation(0, r.given || r.name) : g < 0 ? kin().ancestors(-g) : kin().descendants(g);
 }
 export function lifeRange(p){
   const NOW = new Date().getFullYear();
@@ -79,7 +77,7 @@ export function renderTimeline(opts = {}){
   for (const [pid, g] of rowOf){ const r = lifeRange(P(pid)); if (r) items.push({p: P(pid), g, ...r}); else skipped++; }
   const grouped = prefs.tlGroup !== false;
   $('#tlGroup').setAttribute('aria-pressed', grouped);
-  $('#tlOut').textContent = `${items.length.toLocaleString()} lives${skipped ? ` · ${skipped} without dates` : ''}`;
+  $('#tlOut').textContent = t('chart.lives', {n: num(items.length)}) + (skipped ? ` · ${t('chart.undated', {n: num(skipped)})}` : '');
   if (!items.length){ tlLayer.innerHTML = ''; tlState = null; updateAxis(); renderLegend([]); return; }
   items.sort((a, b) => (grouped ? a.g - b.g : 0) || a.s - b.s || a.e - b.e);
   const y0 = Math.floor(Math.min(...items.map(i => i.s)) / 10) * 10 - 10, y1 = Math.ceil(Math.max(...items.map(i => i.e)) / 10) * 10 + 10;
@@ -98,7 +96,7 @@ export function renderTimeline(opts = {}){
   let grid = '';
   for (let yr = y0; yr <= y1; yr += 10) grid += `<line class="tg${yr % 50 === 0 ? ' mj' : ''}" x1="${X(yr)}" y1="0" x2="${X(yr)}" y2="${H}"/>`;
   let eras = '';
-  for (const [a, b, name] of ERAS) if (b >= y0 && a <= y1) eras += `<rect class="era" x="${X(a)}" y="0" width="${X(b + 1) - X(a)}" height="${H}"/><text class="era-t" transform="translate(${X(a) + 13},10) rotate(90)">${name}</text>`;
+  for (const [a, b, name] of ERAS) if (b >= y0 && a <= y1) eras += `<rect class="era" x="${X(a)}" y="0" width="${X(b + 1) - X(a)}" height="${H}"/><text class="era-t" transform="translate(${X(a) + 13},10) rotate(90)">${t(`chart.${name}`)}</text>`;
   eras += `<line class="now" x1="${X(NOW)}" y1="0" x2="${X(NOW)}" y2="${H}"/>`;
   const defs = `<defs><linearGradient id="tlgR" x1="0" x2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="tlgL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".28" stop-color="#fff"/></linearGradient>` +
     `<mask id="tlFadeR" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#tlgR)"/></mask><mask id="tlFadeL" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#tlgL)"/></mask></defs>`;
@@ -149,7 +147,7 @@ export function init() {
       tlLayer.classList.add('scrubbing');
       tlScrub.hidden = false;
       tlScrub.style.left = (cam.x + tlState.X(yr) * cam.k) + 'px';
-      tlScrub.textContent = `${yr} · ${n} alive`;
+      tlScrub.textContent = t('chart.aliveIn', {y: yr, n: num(n)});
       state.scrubYear = yr;
     });
   });
@@ -159,7 +157,7 @@ export function init() {
     const g = e.target.closest('.tlbar'); if (!g){ hideTip(); return; }
     const p = P(g.dataset.pid), yr = state.scrubYear, b = byYear(p);
     const age = yr && b && yr >= b ? yr - b : null;
-    tip.innerHTML = `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${age != null && lifeRange(p) && lifeRange(p).e >= yr ? `<span>In ${yr}: about ${age}</span>` : ''}${p.birth?.place ? `<span>${esc(p.birth.place)}</span>` : ''}`;
+    tip.innerHTML = `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${age != null && lifeRange(p) && lifeRange(p).e >= yr ? `<span>${t('chart.ageIn', {y: yr, n: age})}</span>` : ''}${p.birth?.place ? `<span>${esc(p.birth.place)}</span>` : ''}`;
     tip.hidden = false;
     tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + 'px';
     tip.style.top = Math.min(innerHeight - tip.offsetHeight - 8, e.clientY + 16) + 'px';

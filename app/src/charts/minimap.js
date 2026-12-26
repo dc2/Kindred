@@ -1,3 +1,4 @@
+import { t } from '../i18n.js';
 import { D, P } from '../data/relations.js';
 import { LAY } from './layout.js';
 import { $, clamp, prefs, savePrefs, state } from '../ui/dom.js';
@@ -80,7 +81,7 @@ function mmMove(e){
   Object.assign(cam, camFor((e.clientX - r.left - mmGeo.ox) / mmGeo.s, (e.clientY - r.top - mmGeo.oy) / mmGeo.t, cam.k)); applyCam();
 }
 
-export function toggleMinimap(){ prefs.minimap = prefs.minimap === false; savePrefs(); scheduleMinimap(); if (prefs.minimap && mm.hidden && D) toast('The minimap appears when the view does not fit on screen'); }
+export function toggleMinimap(){ prefs.minimap = prefs.minimap === false; savePrefs(); scheduleMinimap(); if (prefs.minimap && mm.hidden && D) toast(t('chart.minimap')); }
 
 export function init() {
   colProbe.style.display = 'none';

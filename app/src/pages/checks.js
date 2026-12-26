@@ -4,6 +4,7 @@ import { genName } from '../locales/kin.js';
 import ChecksDialog from '../components/ChecksDialog.vue';
 import { ageBetween, norm } from '../data/gedcom.js';
 import { D, F, P, hasParents, parentFamily } from '../data/relations.js';
+import { listJoin } from '../data/story.js';
 import { dlg, esc, state } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
 import { slotTree } from '../charts/slots.js';
@@ -89,7 +90,7 @@ export function migrationSVG(ppl){
     lt.set(a, (lt.get(a) || 0) + 1); rt.set(b, (rt.get(b) || 0) + 1);
   }
   const topL = [...lt].sort((x, y) => y[1] - x[1]).slice(0, 6).map(x => x[0]), topR = [...rt].sort((x, y) => y[1] - x[1]).slice(0, 6).map(x => x[0]);
-  const kl = c => topL.includes(c) ? c : 'Other', kr = c => topR.includes(c) ? c : 'Other';
+  const kl = c => topL.includes(c) ? c : '', kr = c => topR.includes(c) ? c : '', said = c => esc(c || t('checks.elsewhere')); // '' is everywhere else
   let total = 0;
   for (const p of ppl){
     const a = countryOf(p.birth?.place), b = countryOf(p.death?.place);
@@ -101,33 +102,33 @@ export function migrationSVG(ppl){
   const L = sum(0), R = sum(1), gap = 8, H = Math.max(180, Math.max(L.length, R.length) * 34), W = 600, x0 = 150, x1 = W - 150, nw = 10;
   const scale = (H - gap * (Math.max(L.length, R.length) - 1)) / total;
   const place = arr => { let y = 0; const m = new Map(); for (const [k, v] of arr){ m.set(k, {y, h: v * scale, off: 0}); y += v * scale + gap; } return m; };
-  const LP = place(L), RP = place(R), color = new Map(L.map(([k], i) => [k, k === 'Other' ? 'var(--u)' : catColor(i)]));
+  const LP = place(L), RP = place(R), color = new Map(L.map(([k], i) => [k, !k ? 'var(--u)' : catColor(i)]));
   let rib = '';
   const fl = [...flows].sort((a, b) => b[1] - a[1]);
   fl.forEach(([k, v], i) => {
-    const [a, b] = k.split('\u0000'), A = LP.get(a), B = RP.get(b), t = v * scale;
-    const ya = A.y + A.off, yb = B.y + B.off; A.off += t; B.off += t;
+    const [a, b] = k.split('\u0000'), A = LP.get(a), B = RP.get(b), w = v * scale;
+    const ya = A.y + A.off, yb = B.y + B.off; A.off += w; B.off += w;
     const mx = (x0 + nw + x1) / 2;
-    rib += `<path class="rib" style="fill:${color.get(a)};--i:${i}" d="M${x0 + nw},${ya}C${mx},${ya} ${mx},${yb} ${x1},${yb}V${yb + t}C${mx},${yb + t} ${mx},${ya + t} ${x0 + nw},${ya + t}Z"><title>${esc(a)} → ${esc(b)}: ${v}</title></path>`;
+    rib += `<path class="rib" style="fill:${color.get(a)};--i:${i}" d="M${x0 + nw},${ya}C${mx},${ya} ${mx},${yb} ${x1},${yb}V${yb + w}C${mx},${yb + w} ${mx},${ya + w} ${x0 + nw},${ya + w}Z"><title>${said(a)} → ${said(b)}: ${v}</title></path>`;
   });
   let nodes = '';
-  for (const [k, v] of L){ const n = LP.get(k); nodes += `<rect x="${x0}" y="${n.y}" width="${nw}" height="${Math.max(2, n.h)}" rx="3" style="fill:${color.get(k)}"/><text class="sk-l" x="${x0 - 8}" y="${n.y + n.h / 2 + 4}" text-anchor="end">${esc(k)} <tspan class="sk-n">${v}</tspan></text>`; }
-  for (const [k, v] of R){ const n = RP.get(k); nodes += `<rect x="${x1}" y="${n.y}" width="${nw}" height="${Math.max(2, n.h)}" rx="3" class="sk-r"/><text class="sk-l" x="${x1 + nw + 8}" y="${n.y + n.h / 2 + 4}">${esc(k)} <tspan class="sk-n">${v}</tspan></text>`; }
-  return `<h3>Born → died <span class="missing">· ${total} people with both places</span></h3><div class="scroll"><svg class="sankey" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rib}${nodes}</svg></div>`;
+  for (const [k, v] of L){ const n = LP.get(k); nodes += `<rect x="${x0}" y="${n.y}" width="${nw}" height="${Math.max(2, n.h)}" rx="3" style="fill:${color.get(k)}"/><text class="sk-l" x="${x0 - 8}" y="${n.y + n.h / 2 + 4}" text-anchor="end">${said(k)} <tspan class="sk-n">${v}</tspan></text>`; }
+  for (const [k, v] of R){ const n = RP.get(k); nodes += `<rect x="${x1}" y="${n.y}" width="${nw}" height="${Math.max(2, n.h)}" rx="3" class="sk-r"/><text class="sk-l" x="${x1 + nw + 8}" y="${n.y + n.h / 2 + 4}">${said(k)} <tspan class="sk-n">${v}</tspan></text>`; }
+  return `<h3>${t('checks.moved')} <span class="missing">· ${t('checks.bothPlaces', {n: num(total)})}</span></h3><div class="scroll"><svg class="sankey" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rib}${nodes}</svg></div>`;
 }
 export function onThisDay(who){
-  const t = new Date(), m = t.getMonth() + 1, d = t.getDate(), out = [];
+  const now = new Date(), m = now.getMonth() + 1, d = now.getDate(), out = [];
   for (const p of [...who].map(P)) for (const e of p.events){
     if (!['BIRT', 'DEAT', 'CHR', 'BAPM', 'BURI'].includes(e.tag) || !e.date || e.date.qual || e.date.m !== m || e.date.d !== d) continue;
-    out.push({y: e.date.y, p, what: `${e.label} of`});
+    out.push({y: e.date.y, p, text: t('checks.dayOf', {what: e.label, name: p.name})});
   }
   for (const f of D.families.values()){
     const md = f.marriage?.date;
-    if (md && !md.qual && md.m === m && md.d === d && (who.has(f.husb) || who.has(f.wife))){ const a = f.husb && P(f.husb), b = f.wife && P(f.wife); if (a || b) out.push({y: md.y, p: a || b, what: 'Marriage of', extra: a && b ? ` and ${b.name}` : ''}); }
+    if (md && !md.qual && md.m === m && md.d === d && (who.has(f.husb) || who.has(f.wife))){ const a = f.husb && P(f.husb), b = f.wife && P(f.wife); if (a || b) out.push({y: md.y, p: a || b, text: t('checks.dayOf', {what: f.marriage.label, name: listJoin([a, b].filter(Boolean).map(x => x.name))})}); }
   }
   out.sort((a, b) => a.y - b.y);
   if (!out.length) return '';
-  return `<h3>On this day, ${t.getDate()} ${words().months[m]}</h3><div class="otd">${out.slice(0, 10).map(o => `<button class="pr s-${o.p.sex}" data-go="${esc(o.p.id)}">${avatar(o.p, 'sm')}<span class="t"><span class="n">${o.y}</span><span class="y">${esc(o.what)} ${esc(o.p.name)}${esc(o.extra || '')}</span></span></button>`).join('')}</div>`;
+  return `<h3>${t('checks.today', {day: t('checks.dayMonth', {d, m: words().months[m]})})}</h3><div class="otd">${out.slice(0, 10).map(o => `<button class="pr s-${o.p.sex}" data-go="${esc(o.p.id)}">${avatar(o.p, 'sm')}<span class="t"><span class="n">${o.y}</span><span class="y">${esc(o.text)}</span></span></button>`).join('')}</div>`;
 }
 
 export function init() {

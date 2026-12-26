@@ -40,7 +40,7 @@ const placeTops = () => memo('tops:' + state.home, () => {
 });
 export const placeCol = p => { const b = bestPlace(p); return b ? placeTops().get(b.spot) || 'var(--u)' : null; };
 export const placeGroup = p => { const b = bestPlace(p); return !b ? 'pl:none' : placeTops().has(b.spot) ? 'pl:' + b.spot : 'pl:other'; };
-export const placeLegend = () => [...[...placeTops()].map(([k, color]) => ({key: 'pl:' + k, label: placeParts(k)[0], title: k, color})), {key: 'pl:other', label: 'Other places', color: 'var(--u)'}, {key: 'pl:none', label: 'No place known', color: null}];
+export const placeLegend = () => [...[...placeTops()].map(([k, color]) => ({key: 'pl:' + k, label: placeParts(k)[0], title: k, color})), {key: 'pl:other', label: t('chart.otherPlaces'), color: 'var(--u)'}, {key: 'pl:none', label: t('chart.noPlace'), color: null}];
 // Islands behind the tree: everyone on the ground of their place, joined along the lines while the family stays there. [colour, strong, cards, links]
 function placeGround(cards, links){
   const m = new Map(), get = p => { const b = p && bestPlace(p); if (!b) return null; const k = b.spot + (b.sure ? '|' : '~'); return m.get(k) || m.set(k, {col: placeCol(p), sure: b.sure, cards: [], links: []}).get(k); };

@@ -1,3 +1,4 @@
+import { t } from '../i18n.js';
 import { ageBetween } from '../data/gedcom.js';
 import { D, P, hasParents } from '../data/relations.js';
 import { $, esc, prefs, savePrefs, state } from '../ui/dom.js';
@@ -9,7 +10,6 @@ import { linkKey, linkLegend, riverKey, riverLegend } from './shapes.js';
 /* =====================================================================
    Colour lenses
    ===================================================================== */
-export const LENS_NAMES = {default: 'Family', century: 'Birth century', country: 'Birthplace', surname: 'Surname', lifespan: 'Lifespan', complete: 'Record completeness'};
 export const HUES = [150, 222, 38, 322, 268, 95, 8, 188, 290, 62];
 export const catColor = i => `oklch(0.64 0.13 ${HUES[i % HUES.length]})`;
 const rampColor = (t, a = 'var(--b2)', b = 'var(--b3)') => `color-mix(in oklab, ${a} ${Math.round((1 - t) * 100)}%, ${b})`;
@@ -29,18 +29,18 @@ export function lens(){
   const tops = fn => { const m = new Map(); for (const p of ppl){ const k = fn(p); if (k) m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]); };
   if (id === 'country' || id === 'surname'){
     const fn = id === 'country' ? (p => countryOf(p.birth?.place)) : (p => p.surname || null);
-    const t = tops(fn), idx = new Set(t);
-    legend = t.map((k, i) => ({key: k, label: k, color: catColor(i)})).concat([{key: '_other', label: 'Other', color: 'var(--u)'}, {key: '_none', label: 'Unknown', color: null}]);
+    const top = tops(fn), idx = new Set(top);
+    legend = top.map((k, i) => ({key: k, label: k, color: catColor(i)})).concat([{key: '_other', label: t('chart.other'), color: 'var(--u)'}, {key: '_none', label: t('chart.unknown'), color: null}]);
     keyOf = p => { const k = fn(p); return !k ? '_none' : idx.has(k) ? k : '_other'; };
   } else if (id === 'century'){
     const cs = [...new Set(ppl.map(byYear).filter(Boolean).map(y => Math.floor(y / 100) * 100))].sort((a, b) => a - b);
-    legend = cs.map((c, i) => ({key: String(c), label: `${c}s`, color: rampColor(cs.length > 1 ? i / (cs.length - 1) : 0)})).concat([{key: '_none', label: 'Unknown', color: null}]);
+    legend = cs.map((c, i) => ({key: String(c), label: t('chart.years', {y: c, z: c + 99}), color: rampColor(cs.length > 1 ? i / (cs.length - 1) : 0)})).concat([{key: '_none', label: t('chart.unknown'), color: null}]);
     keyOf = p => { const y = byYear(p); return y ? String(Math.floor(y / 100) * 100) : '_none'; };
   } else if (id === 'lifespan'){
-    legend = ['Under 20', '20–39', '40–59', '60–79', '80 and over'].map((l, i) => ({key: String(i), label: l, color: rampColor(i / 4)})).concat([{key: '_none', label: 'Unknown or living', color: null}]);
+    legend = [0, 1, 2, 3, 4].map(i => ({key: String(i), label: t(`chart.ages.${i}`), color: rampColor(i / 4)})).concat([{key: '_none', label: t('chart.noAge'), color: null}]);
     keyOf = p => { const a = ageBetween(p.birth?.date || p.birthAlt?.date, p.death?.date || p.deathAlt?.date); return a ? String(Math.min(4, Math.floor(a.y / 20))) : '_none'; };
   } else if (id === 'complete'){
-    legend = ['Sparse', 'Partial', 'Good', 'Complete'].map((l, i) => ({key: String(i), label: l, color: rampColor(i / 3, 'var(--b3)', 'var(--b1)')}));
+    legend = [0, 1, 2, 3].map(i => ({key: String(i), label: t(`chart.full.${i}`), color: rampColor(i / 3, 'var(--b3)', 'var(--b1)')}));
     keyOf = p => { const s = completeness(p); return String(s >= .999 ? 3 : s >= .7 ? 2 : s >= .4 ? 1 : 0); };
   }
   const byKey = new Map(legend.map(l => [l.key, l]));
@@ -56,8 +56,8 @@ export function renderLegend(pids){
   const list = (legend, keyOf) => { const counts = new Map();
   for (const id of pids){ const k = keyOf(P(id)); counts.set(k, (counts.get(k) || 0) + 1); }
   return legend.filter(l => counts.get(l.key)).map(l =>
-    `<button class="lg${state.hl && state.hl.lk === l.key ? ' on' : ''}" data-lk="${esc(l.key)}" title="${esc(l.title ? l.title + ': highlight these people' : 'Highlight these people')}">${l.dash != null ? `<svg viewBox="0 0 26 12" aria-hidden="true"><path d="M2 6h22" stroke-dasharray="${l.dash}"/></svg>` : `<i${l.color ? ` style="background:${l.color}"` : ' class="none"'}></i>`}<span>${esc(l.label)}</span><b>${counts.get(l.key)}</b></button>`).join(''); };
-  box.innerHTML = (L.keyOf ? list(L.legend, L.keyOf) : '') + (river ? `${L.keyOf ? '' : `<h4>Where they come from</h4>${list(riverLegend(), riverKey)}`}<h4>Sources for the parents</h4>${list(linkLegend(), linkKey)}` : '') + (on ? `<h4>Places</h4>${list(placeLegend(), placeGroup)}<p>Paler, with ~: no birthplace recorded, taken from another event or a relative</p>` : '');
+    `<button class="lg${state.hl && state.hl.lk === l.key ? ' on' : ''}" data-lk="${esc(l.key)}" title="${esc(l.title ? t('chart.lightWhat', {what: l.title}) : t('chart.light'))}">${l.dash != null ? `<svg viewBox="0 0 26 12" aria-hidden="true"><path d="M2 6h22" stroke-dasharray="${l.dash}"/></svg>` : `<i${l.color ? ` style="background:${l.color}"` : ' class="none"'}></i>`}<span>${esc(l.label)}</span><b>${counts.get(l.key)}</b></button>`).join(''); };
+  box.innerHTML = (L.keyOf ? list(L.legend, L.keyOf) : '') + (river ? `${L.keyOf ? '' : `<h4>${t('chart.from')}</h4>${list(riverLegend(), riverKey)}`}<h4>${t('chart.sources')}</h4>${list(linkLegend(), linkKey)}` : '') + (on ? `<h4>${t('chart.places')}</h4>${list(placeLegend(), placeGroup)}<p>${t('chart.placesHint')}</p>` : '');
   box.hidden = false;
 }
 
@@ -69,8 +69,8 @@ export function init() {
     const b = e.target.closest('.lg'); if (!b) return;
     const lk = b.dataset.lk, L = lens();
     if (state.hl && state.hl.lk === lk){ clearHL(); return; }
-    const [name, legend, keyOf] = lk.startsWith('pl:') ? ['Place', placeLegend(), placeGroup] : lk.startsWith('rv:') ? ['Region', riverLegend(), riverKey] : lk.startsWith('ln:') ? ['Parents', linkLegend(), linkKey] : [LENS_NAMES[L.id], L.legend, L.keyOf], item = legend.find(l => l.key === lk);
-    state.hl = {pids: new Set(legendPids.filter(id => keyOf(P(id)) === lk)), pairs: null, lk, label: `${name}: ${item ? item.label : ''}`};
+    const [name, legend, keyOf] = lk.startsWith('pl:') ? ['place', placeLegend(), placeGroup] : lk.startsWith('rv:') ? ['region', riverLegend(), riverKey] : lk.startsWith('ln:') ? ['parents', linkLegend(), linkKey] : [L.id, L.legend, L.keyOf], item = legend.find(l => l.key === lk);
+    state.hl = {pids: new Set(legendPids.filter(id => keyOf(P(id)) === lk)), pairs: null, lk, label: t('chart.group', {what: t(`chart.lens.${name}`), name: item ? item.label : ''})};
     applyHL();
   });
   $('#lensSel').addEventListener('change', e => {

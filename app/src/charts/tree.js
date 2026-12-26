@@ -1,5 +1,6 @@
+import { num, t } from '../i18n.js';
 import { isWeak, shaky } from '../data/weak.js';
-import { greats } from '../locales/kin.js';
+import { kin } from '../locales/kin.js';
 import { D, P, lifespan, shortPlace, surnameOf } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
 import { $, IC, cardsEl, clamp, esc, prefs, state } from '../ui/dom.js';
@@ -42,14 +43,15 @@ export function cardHTML(n, p){
   const meta = cardMeta(p);
   const gfs = fitFs(giv, 500, 14, 12, CARD_TXT), sfs = fitFs(sur, 700, 16, 12.5, CARD_TXT);
   const nm = esc(p.name), a = n.up ? reach(p.id) : null;
-  const less = (kind, cls, what) => `<button class="more less ${cls}" data-less="${kind}" title="Hide ${what}" aria-label="Hide ${what} of ${nm}">${IC.less}</button>`;
-  return (quick.isStar(p.id) ? `<span class="cstar" aria-label="Starred">${STAR_IC}</span>` : '') + `${avatar(p)}<div class="meta" title="${nm}">` +
+  const say = (what, kind) => esc(t(`chart.${what}Of.${kind}`, {name: p.name}));
+  const less = kind => `<button class="more less ${kind}" data-less="${kind}" title="${t(`chart.hide.${kind}`)}" aria-label="${say('hide', kind)}">${IC.less}</button>`;
+  return (quick.isStar(p.id) ? `<span class="cstar" aria-label="${t('chart.starred')}">${STAR_IC}</span>` : '') + `${avatar(p)}<div class="meta" title="${nm}">` +
     (giv ? `<div class="gv" style="font-size:${gfs}px">${esc(giv)}</div>` : '') +
     (sur ? `<div class="nm" style="font-size:${sfs}px">${esc(sur)}</div>` : '') +
     `<div class="yr">${esc(meta) || '&nbsp;'}</div></div>` +
-    (n.up ? `<button class="more up" data-exp="up" title="Show ancestors: ${a.n} over ${a.g} generation${a.g > 1 ? 's' : ''} (Shift-click for all)" aria-label="Show ancestors of ${nm}">${IC.up}${a.n > 2 ? a.n : ''}</button>` : n.upOpen ? less('up', 'up', 'ancestors') : '') +
-    (n.down ? `<button class="more down" data-exp="down" title="Show descendants (Shift-click for all)" aria-label="Show descendants of ${nm}">${IC.down}</button>` : n.downOpen ? less('down', 'down', 'descendants') : '') +
-    (n.sib ? `<button class="more sib" data-exp="sib" title="Show ${n.sib} sibling${n.sib > 1 ? 's' : ''}" aria-label="Show siblings of ${nm}">+${n.sib}</button>` : n.sibOpen ? less('sib', 'sib', 'siblings') : '');
+    (n.up ? `<button class="more up" data-exp="up" title="${t('chart.show.up', {n: num(a.n), g: a.g}, a.g)}" aria-label="${say('show', 'up')}">${IC.up}${a.n > 2 ? a.n : ''}</button>` : n.upOpen ? less('up') : '') +
+    (n.down ? `<button class="more down" data-exp="down" title="${t('chart.show.down')}" aria-label="${say('show', 'down')}">${IC.down}</button>` : n.downOpen ? less('down') : '') +
+    (n.sib ? `<button class="more sib" data-exp="sib" title="${t('chart.show.sib', {n: n.sib}, n.sib)}" aria-label="${say('show', 'sib')}">+${n.sib}</button>` : n.sibOpen ? less('sib') : '');
 }
 // everything about a card that changes without a new layout: selection, highlight, lens, year
 function decorate(c){
@@ -63,7 +65,7 @@ function decorate(c){
   if (state.hl && state.hl.pids.has(c.pid)) cls += ' hl';
   if (state.hover && state.hover.pids.has(c.pid)) cls += ' lin';
   delete el.dataset.age;
-  if (state.tt){ const st = ttState(c.pid), r = lifeRange(p); cls += ' tt-' + st; if (st === 'alive' && !r.estS) el.dataset.age = state.tt.year - r.s; }
+  if (state.tt){ const st = ttState(c.pid), r = lifeRange(p); cls += ' tt-' + st; if (st === 'alive' && !r.estS) el.dataset.age = t('chart.age', {n: state.tt.year - r.s}); }
   if (c.fresh){ cls += ' fresh'; }
   el.className = cls;
   if (lc) el.style.setProperty('--lc', lc); else el.style.removeProperty('--lc');
@@ -264,9 +266,7 @@ export const rail = $('#rail'), genHead = $('#genHead');
 export let railRows = [];
 export const genTag = g => g >= 1 ? 'G' + g : '+' + (1 - g);
 export function genText(g){ // relative to the home person, who is generation 1
-  const hp = P(state.home), n = Math.abs(g - 1), hn = `${hp.given || hp.name}’s`;
-  if (!n) return `${hn} generation`;
-  return `${hn} ${g > 1 ? (n === 1 ? 'parents' : greats(n - 2) + 'grandparents') : (n === 1 ? 'children' : greats(n - 2) + 'grandchildren')}’ generation`.replace('children’', 'children’s');
+  const hp = P(state.home); return kin().generation(g - 1, hp.given || hp.name);
 }
 // generation of anyone, counted from the home person
 export function genOf(pid){
@@ -279,7 +279,7 @@ export const yearSpan = pids => { let a = Infinity, b = -Infinity; for (const id
 export function buildRail(){
   const base = genOf(state.root);
   railRows = [...treeRows].sort((a, b) => a[0] - b[0]).map(([r, cs]) => ({r, g: base - r, n: cs.length, yrs: yearSpan(cs.map(c => c.pid))}));
-  rail.innerHTML = railRows.map(o => `<button data-row="${o.r}" title="${esc(genText(o.g))} · ${o.n.toLocaleString()} shown${o.yrs ? ' · born ' + o.yrs : ''}"><b>${genTag(o.g)}</b><span>${o.yrs}</span></button>`).join('');
+  rail.innerHTML = railRows.map(o => `<button data-row="${o.r}" title="${esc([genText(o.g), t('chart.shown', {n: num(o.n)}), o.yrs && t('chart.born', {years: o.yrs})].filter(Boolean).join(' · '))}"><b>${genTag(o.g)}</b><span>${o.yrs}</span></button>`).join('');
   railRows.forEach((o, i) => { o.el = rail.children[i]; });
 }
 export function placeRail(){

@@ -23,7 +23,7 @@ import { hub, memo, refreshPage } from './pages.js';
 export function setHome(pid){
   state.home = pid; ls.set('kindred.home.' + state.fileKey, pid);
   buildRail(); if (prefs.view === 'ped') renderPed(); renderPanel(); refreshPage(); drawTrail(); applyCam();
-  toast(`${P(pid).name} is now the home person — Overview returns here`);
+  toast(t('lines.home', {name: P(pid).name}));
 }
 // every ancestor of the home person: their numbers and how much of the ancestry they make up
 export const homeSlots = (id = hub()) => memo('slots:' + id, () => {

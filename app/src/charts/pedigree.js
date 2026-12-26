@@ -1,3 +1,4 @@
+import { num, t } from '../i18n.js';
 import { shaky } from '../data/weak.js';
 import { P, lifespan } from '../data/relations.js';
 import { $, esc, prefs, state } from '../ui/dom.js';
@@ -30,8 +31,8 @@ export function renderPed(opts = {}){
   pedState = {top, gens, times, pids: new Set(times.keys())};
   setLastBounds({x1: 0, y1: 0, x2: gens.length * PED.col, y2: top.rows * PED.row});
   const base = genOf(state.root);
-  genHead.innerHTML = gens.map((gen, g) => { const yrs = yearSpan(gen.map(s => s.pid)); return `<button data-g="${g}" title="${esc(genText(base + g))} · ${gen.length.toLocaleString()} of ${(2 ** g).toLocaleString()} known${yrs ? ' · born ' + yrs : ''}"><b>${genTag(base + g)}</b><span>${gen.length.toLocaleString()} of ${(2 ** g).toLocaleString()}</span><i>${yrs}</i></button>`; }).join('');
-  $('#pedOut').textContent = `${(pedState.pids.size - 1).toLocaleString()} ancestors · ${gens.length} generations`;
+  genHead.innerHTML = gens.map((gen, g) => { const yrs = yearSpan(gen.map(s => s.pid)); return `<button data-g="${g}" title="${esc([genText(base + g), t('chart.known', {n: num(gen.length), max: num(2 ** g)}), yrs && t('chart.born', {years: yrs})].filter(Boolean).join(' · '))}"><b>${genTag(base + g)}</b><span>${t('chart.of', {n: num(gen.length), max: num(2 ** g)})}</span><i>${yrs}</i></button>`; }).join('');
+  $('#pedOut').textContent = `${t('chart.ancestors', {n: num(pedState.pids.size - 1)}, pedState.pids.size - 1)} · ${t('chart.generations', {n: gens.length}, gens.length)}`;
   setHoverSlot(null);
   renderLegend([...pedState.pids]);
   applyHL(); applyTT();
@@ -70,7 +71,7 @@ export function drawPed(){
     if (s.fa) stack.push(s.fa); if (s.mo) stack.push(s.mo);
     if (!s.fa !== !s.mo && rh > 11){
       const uy = Y(s.fa ? s.y + s.rows - 1 : s.y), ux = X(s.g + 1);
-      if (ux < w && uy < h && uy + rh > 0){ ctx.globalAlpha = state.hl ? .3 : .75; ctx.fillStyle = muted; ctx.font = `italic 400 12px ${FF}`; ctx.fillText(s.fa ? 'mother unknown' : 'father unknown', ux + 10, uy + rh / 2); }
+      if (ux < w && uy < h && uy + rh > 0){ ctx.globalAlpha = state.hl ? .3 : .75; ctx.fillStyle = muted; ctx.font = `italic 400 12px ${FF}`; ctx.fillText(t(s.fa ? 'chart.motherUnknown' : 'chart.fatherUnknown'), ux + 10, uy + rh / 2); }
     }
     if (x1 + cw < 0) continue;
     const p = P(s.pid), sel = s.pid === state.focus, gap = bh > 5 ? 1 : 0;
@@ -120,7 +121,7 @@ export function pedSVG(){
   const {gens, times} = pedState, base = genOf(state.root); let out = '';
   gens.forEach((gen, g) => {
     const x = g * PED.col;
-    out += `<text x="${x + 10}" y="-10" style="font:600 13px var(--sans);fill:var(--ink)">${genTag(base + g)} <tspan style="font-weight:400;fill:var(--muted)">${gen.length} of ${2 ** g}</tspan></text>`;
+    out += `<text x="${x + 10}" y="-10" style="font:600 13px var(--sans);fill:var(--ink)">${genTag(base + g)} <tspan style="font-weight:400;fill:var(--muted)">${t('chart.of', {n: num(gen.length), max: num(2 ** g)})}</tspan></text>`;
     for (const s of gen){
       const p = P(s.pid), y = s.y * PED.row, bh = s.rows * PED.row, sel = s.pid === state.focus;
       out += `<g opacity="${nodeAlpha(s.pid)}"><rect x="${x + 1}" y="${y + 1}" width="${PED.col - 2}" height="${bh - 2}" rx="5" style="fill:${sel ? 'var(--brand)' : pedFill(s)}"${shaky(s.pid) ? ' stroke="#888" stroke-dasharray="5 4"' : ''}/><text x="${x + 10}" y="${y + bh / 2 + 4}" style="font:600 12px var(--sans);fill:${sel ? '#fff' : 'var(--ink)'}">${times.get(s.pid) > 1 ? '↺ ' : ''}${esc(fitName(p, `600 12px ${FF}`, PED.col - 62))}${byYear(p) ? ` <tspan style="font-weight:400;fill:${sel ? '#fff' : 'var(--muted)'}">${byYear(p)}</tspan>` : ''}</text></g>`;

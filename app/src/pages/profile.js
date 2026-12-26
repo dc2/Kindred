@@ -1,4 +1,4 @@
-import { dayMonth, num } from '../i18n.js';
+import { dayMonth, num, t } from '../i18n.js';
 import { bloodLabel, kin } from '../locales/kin.js';
 import { ageBetween, norm } from '../data/gedcom.js';
 import { D, F, P, childrenOf, fatherOf, lifespan, motherOf, siblingsOf, spouseIn } from '../data/relations.js';
@@ -6,7 +6,6 @@ import { esc, prefs } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
 import { reach } from '../charts/tree.js';
 import { lifeItems } from '../ui/panel.js';
-import { VIEW_NAMES } from '../ui/navigation.js';
 import { ancestorsDist } from '../data/kinship.js';
 import { lifeRange } from '../charts/timeline.js';
 import { cap } from '../data/story.js';
@@ -61,4 +60,4 @@ export function factsOf(p){
 export const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
 export const TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.6-3.5 3-5 6-5s5.4 1.5 6 5M16 5a3.5 3.5 0 0 1 0 6M18 14.500c1.6.7 2.6 2.2 3 4.5"/></svg>';
 const XIC = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-export const closeBtn = () => `<button class="btn icon" data-close title="Back to the ${VIEW_NAMES[prefs.view]} (Esc)" aria-label="Close this page">${XIC}</button>`;
+export const closeBtn = () => `<button class="btn icon" data-close title="${t(`view.back.${prefs.view}`)}" aria-label="${t('pageBar.close')}">${XIC}</button>`;

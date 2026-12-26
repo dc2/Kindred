@@ -14,5 +14,6 @@
   "oldest": "Longest life",
   "oldestNote": "reached {n}",
   "children": "Most children",
-  "childrenNote": "{n} child | {n} children"
+  "childrenNote": "{n} child | {n} children",
+  "home": "{name} is now the home person — Overview returns here"
 }

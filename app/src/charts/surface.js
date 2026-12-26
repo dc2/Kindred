@@ -11,7 +11,7 @@ import { reroot, select } from '../ui/navigation.js';
 import { bestPlace } from './places.js';
 import { lifeRange } from './timeline.js';
 import { hitFilm } from './lights.js';
-import { LINK_NAMES, hitLeaf, linkGrade, markLeaf } from './shapes.js';
+import { hitLeaf, linkGrade, markLeaf } from './shapes.js';
 import { goneAlpha } from './butterfly.js';
 
 /* ---------- drawing surface under the cards ---------- */
@@ -79,7 +79,7 @@ export function init() {
     stage.style.cursor = hit ? 'pointer' : '';
     if ((prefs.view === 'ped' || shaped()) && hoverSlot !== hit){ hoverSlot = hit; applyCam(); }
     if (!hit){ if (!e.target.closest('.rail,.genhead')) hideTip(); return; }
-    showTip(e, personTip(P(hit.pid), String(hit.n)[0] === 'd' ? descTip(hit.pid) : hit.n > 1 ? relation(hit.n) : '') + (prefs.view === 'river' && hasParents(P(hit.pid)) ? `<span>Parents: ${LINK_NAMES[linkGrade(P(hit.pid))].toLowerCase()}</span>` : ''));
+    showTip(e, personTip(P(hit.pid), String(hit.n)[0] === 'd' ? descTip(hit.pid) : hit.n > 1 ? relation(hit.n) : '') + (prefs.view === 'river' && hasParents(P(hit.pid)) ? `<span>${t(`chart.linkTip.${linkGrade(P(hit.pid))}`)}</span>` : ''));
   });
   stage.addEventListener('pointerleave', () => { stage.style.cursor = ''; hideTip(); if (hoverSlot){ hoverSlot = null; applyCam(); } });
 }

@@ -1,3 +1,4 @@
+import { num, t } from '../i18n.js';
 import { D, P } from '../data/relations.js';
 import { $, clamp, prefs, stage, state } from '../ui/dom.js';
 import { applyCam, onFan } from './camera.js';
@@ -43,15 +44,15 @@ export function applyTT(){
   for (const pid of pids) if (ttState(pid) === 'alive') alive++;
   const era = ERAS.find(([a, b]) => y >= a && y <= b);
   $('#ttYear').textContent = y;
-  $('#ttOut').textContent = `${alive} alive${era ? ' · ' + era[2] : ''}`;
+  $('#ttOut').textContent = t('chart.alive', {n: num(alive)}) + (era ? ` · ${t(`chart.${era[2]}`)}` : '');
   ttRange.value = y;
   ttRange.style.setProperty('--p', ((y - ttRange.min) / (ttRange.max - ttRange.min) * 100).toFixed(2) + '%');
 }
-function stopTT(){ cancelAnimationFrame(ttRaf); ttRaf = 0; ttPlay.classList.remove('on'); ttPlay.setAttribute('aria-label', 'Play'); }
+function stopTT(){ cancelAnimationFrame(ttRaf); ttRaf = 0; ttPlay.classList.remove('on'); ttPlay.setAttribute('aria-label', t('chart.play')); }
 function playTT(){
   if (ttRaf){ stopTT(); return; }
   if (+ttRange.value >= +ttRange.max) state.tt.year = +ttRange.min;
-  ttPlay.classList.add('on'); ttPlay.setAttribute('aria-label', 'Pause');
+  ttPlay.classList.add('on'); ttPlay.setAttribute('aria-label', t('chart.pause'));
   let last = performance.now(), acc = 0;
   const step = now => {
     acc += (now - last) / 1000 * 9; last = now; // nine years a second
