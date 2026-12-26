@@ -8,7 +8,7 @@ import { personTip, showTip } from './surface.js';
 import { genOf, genTag, reach, setLastBounds, worldView, yearSpan } from './tree.js';
 import { branchOf, slotTree } from './slots.js';
 import { setPanel } from '../ui/panel.js';
-import { reroot, select } from '../ui/navigation.js';
+import { select } from '../ui/navigation.js';
 import { ancestorsDist, bloodKin } from '../data/kinship.js';
 import { applyHL } from './highlights.js';
 import { lens, renderLegend } from './lenses.js';
@@ -293,7 +293,6 @@ export function init() {
     if (g.dataset.pid === state.focus){ setPanel(true); return; }
     select(g.dataset.pid, {slot: g.dataset.n});
   });
-  fanLayer.addEventListener('dblclick', e => { const g = e.target.closest('.fseg[data-pid]'); if (g && g.dataset.pid !== state.root) reroot(g.dataset.pid); });
   fanLayer.addEventListener('pointermove', e => {
     if (drag && dragDist > 4) return;
     const g = e.target.closest('.fseg[data-pid]'), mt = e.target.closest('.mt'); if (mt){ const l = meetsOf(state.root).loops[mt.dataset.meetgo - 1]; showTip(e, `<b>${esc(meetTops(l))}</b><span>${esc(t(l.tops.length > 1 ? 'chart.meetCouple' : 'chart.meetPerson', {name: P(l.m.pid).name}))}</span>`); return; }

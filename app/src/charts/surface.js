@@ -7,7 +7,7 @@ import { FAR, hitFar } from './tree.js';
 import { hitPed, pedState } from './pedigree.js';
 import { descTip, hideTip, relation } from './fan.js';
 import { setPanel } from '../ui/panel.js';
-import { reroot, select } from '../ui/navigation.js';
+import { select } from '../ui/navigation.js';
 import { bestPlace } from './places.js';
 import { lifeRange } from './timeline.js';
 import { hitFilm } from './lights.js';
@@ -42,7 +42,8 @@ export function hitAt(e){
   const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
   return prefs.view === 'ped' ? hitPed(x, y) : shaped() ? hitLeaf(x, y) : prefs.view === 'film' ? hitFilm(x, y) : prefs.view === 'tree' && cam.k < FAR ? hitFar(x, y) : null;
 }
-let farClick = 0;
+let probe = null;
+export function onLine(path, x, y, pad){ probe ??= document.createElement('canvas').getContext('2d'); probe.lineWidth = 2 * pad; return probe.isPointInStroke(path, x, y); }
 
 export let hoverSlot = null;
 
@@ -61,15 +62,12 @@ export function init() {
     if (dragDist > 5) return;
     const hit = hitAt(e); if (!hit) return;
     hideTip();
-    if (prefs.view === 'tree') farClick = performance.now();
     if (prefs.view === 'ped'){ if (hit.pid === state.focus) setPanel(true); pedState.selFor = hit.pid; pedState.sel = hit.slot; applyCam(); }
     if (shaped() && hit.pid === state.focus){ markLeaf(hit.n); setPanel(true); return; }
     select(hit.pid, {key: hit.key, slot: shaped() ? hit.n : undefined});
   });
   stage.addEventListener('dblclick', e => {
-    if (e.target.closest('.card,.fseg,.ctl,.welcome,.rail,.genhead') || performance.now() - farClick < 700) return;
-    const hit = hitAt(e);
-    if (hit){ if (hit.pid !== state.root) reroot(hit.pid); return; }
+    if (e.target.closest('.card,.fseg,.ctl,.welcome,.rail,.genhead') || hitAt(e)) return;
     const r = stage.getBoundingClientRect();
     animateCam(zoomedAt(e.clientX - r.left, e.clientY - r.top, cam.k * 1.6));
   });

@@ -21,7 +21,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await ev(`globalThis.mo = pedState.top.mo.mo; 0`);
   const spot = `[cam.x + (mo.g + .5) * PED.col * kxOf(cam.k), cam.y + (mo.y + mo.rows / 2) * PED.row * cam.k]`;
   await click(...await at(spot)); await sleep(300); await check('click in the pedigree selects', `state.focus === mo.pid && state.root === state.home`);
-  await click(...await at(spot), 2); await sleep(400); await check('double-click starts from them', `state.root === mo.pid`);
+  await click(...await at(spot), 2); await sleep(400); await check('double-click on someone selected opens the profile', `state.page?.k === 'person' && state.page.id === mo.pid`); await ev(`closePage(); reroot(mo.pid)`);
   await ev(`setView('fan')`); await sleep(400);
   const f = await ev(`(()=>{ const r = fanLayer.querySelector('[data-n="2"] path.f').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
   await click(...f); await sleep(300); await check('click in the fan keeps the centre', `state.focus !== state.root && state.root === mo.pid`);

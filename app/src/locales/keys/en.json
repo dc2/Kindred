@@ -1,6 +1,6 @@
 {
   "title": "Keyboard shortcuts",
-  "hint": "Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it), and double-click to start from someone. Right-click anything for what you can do with it; Shift and right-click opens the browser’s own menu. The trail at the top leads back to the home person from anywhere.",
+  "hint": "Drag to pan, scroll or pinch to zoom. Click a person to see their details, use the arrows and +n on a card to open ancestors, descendants and siblings (Shift-click opens the whole branch, − closes it). A double click selects, and on someone already selected it opens the profile; on a line it takes the person the line leads to. Enter starts from the selected person. Right-click anything for what you can do with it; Shift and right-click opens the browser’s own menu. The trail at the top leads back to the home person from anywhere.",
   "names": {
     "Backspace": "Backspace",
     "Enter": "Enter",

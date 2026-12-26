@@ -4,7 +4,7 @@ import { D, F, P, childrenOf, fatherOf, lifespan, motherOf, siblingsOf, spouseIn
 import { TREE_MAX, expansionTo, layoutTree } from './layout.js';
 import { $, clamp, esc, prefs, reduced, savePrefs, state } from '../ui/dom.js';
 import { animateCam, applyCam, cam, camFor, flushCam, kxOf, stopCam, viewSize } from './camera.js';
-import { ctx, paintFrame } from './surface.js';
+import { ctx, onLine, paintFrame } from './surface.js';
 import { setLastBounds } from './tree.js';
 import { branchOf } from './slots.js';
 import { FF, hideTip } from './fan.js';
@@ -110,6 +110,12 @@ export function hitFilm(mx, my){
   const F0 = filmData(), kx = F0.W * kxOf(cam.k), yr = film.year ?? Infinity; let best = null, bd = 14;
   for (const o of F0.ps){ if (o.s > yr) break; const dy = cam.y + (o.s - F0.y0) * FILM_Y * cam.k - my; if (Math.abs(dy) > 14) continue; const d = Math.hypot(cam.x + o.x * kx - mx, dy); if (d < bd){ bd = d; best = o; } }
   return best && {pid: best.pid};
+}
+export function hitFilmLine(mx, my){ // the child a thread leads to, or the nearer one of a couple
+  const F0 = filmData(), kx = F0.W * kxOf(cam.k), yr = film.year ?? Infinity, X = o => cam.x + o.x * kx, Y = o => cam.y + (o.s - F0.y0) * FILM_Y * cam.k, at = (p, q, draw) => { const [x1, y1, x2, y2] = [X(p), Y(p), X(q), Y(q)]; if (mx < Math.min(x1, x2) - 6 || mx > Math.max(x1, x2) + 6 || my < Math.min(y1, y2) - 6 || my > Math.max(y1, y2) + 6) return false; const c = new Path2D(), m = (y1 + y2) / 2; c.moveTo(x1, y1); draw ? c.lineTo(x2, y2) : c.bezierCurveTo(x1, m, x2, m, x2, y2); return onLine(c, mx, my, 5); };
+  for (const {k, a, b} of F0.kids) if (k.s <= yr && (at(a, k) || b !== a && at(b, k))) return k.pid;
+  for (const {a, b, y} of F0.weds) if (y <= yr && a.s <= yr && b.s <= yr && at(a, b, true)) return Math.abs(X(a) - mx) < Math.abs(X(b) - mx) ? a.pid : b.pid;
+  return null;
 }
 const filmGlow = new Map();
 function glowOf(col){ // one soft light per colour, drawn once

@@ -5,12 +5,12 @@ import { D, P, lifespan, shortPlace, surnameOf } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
 import { $, IC, cardsEl, clamp, esc, prefs, state } from '../ui/dom.js';
 import { animateCam, cam, camFor, dragDist, fitBounds, flushCam, kxOf, stopCam, viewSize } from './camera.js';
-import { ctx, nodeAlpha, paintFrame, sexVar, ttState } from './surface.js';
+import { ctx, nodeAlpha, onLine, paintFrame, sexVar, ttState } from './surface.js';
 import { avatar } from '../ui/photos.js';
 import { PED, pedState } from './pedigree.js';
 import { FF, fitFs, fitText } from './fan.js';
 import { setPanel } from '../ui/panel.js';
-import { collapse, expand, reroot, select } from '../ui/navigation.js';
+import { collapse, expand, select } from '../ui/navigation.js';
 import { ancestorsDist, kinship, stepWord } from '../data/kinship.js';
 import { applyHL } from './highlights.js';
 import { byYear, lens, renderLegend } from './lenses.js';
@@ -198,6 +198,18 @@ export function traceLink(l, pen){
     for (const k of l.kids){ const c = at(k); if (c) elbow(pen, ox, oy, c.x, c.y - H2, c.y - H2 - GY / 2 + (l.lane || 0)); }
   }
 }
+// whose line lies at a point of the screen: the child it leads to, or the nearer one of a couple
+export function hitTreeLine(px, py){
+  const x = (px - cam.x) / cam.k, y = (py - cam.y) / cam.k, pad = 6 / cam.k; let best = null, bd = Infinity;
+  for (const l of treeLinks){
+    if (x < l.box[0] - pad || x > l.box[2] + pad || y < l.box[1] - pad || y > l.box[3] + pad) continue;
+    for (const k of l.kids || [l.a, l.b]){
+      const c = k && cardEls.get(k), d = c && Math.abs(c.x - x); if (!c || d >= bd) continue;
+      const path = new Path2D(); traceLink(l.kind === 'fam' ? {...l, kids: [k]} : l, path); if (onLine(path, x, y, pad)){ bd = d; best = c.pid; }
+    }
+  }
+  return best;
+}
 export function tracePair([u, v], pen){
   const {W, H, GY, CG} = LAY, W2 = W / 2, H2 = H / 2, a = cardEls.get(u), b = cardEls.get(v);
   if (!a || !b) return;
@@ -315,10 +327,6 @@ export function init() {
     if (l){ collapse(el.dataset.pid, l.dataset.less, el.dataset.key); return; }
     if (el.dataset.pid === state.focus){ setPanel(true); return; }
     select(el.dataset.pid, {key: el.dataset.key});
-  });
-  cardsEl.addEventListener('dblclick', e => {
-    const el = e.target.closest('.card');
-    if (el && !e.target.closest('.more') && el.dataset.pid !== state.root) reroot(el.dataset.pid);
   });
   rail.addEventListener('click', e => {
     const b = e.target.closest('[data-row]'); if (!b || dragDist > 5) return;
