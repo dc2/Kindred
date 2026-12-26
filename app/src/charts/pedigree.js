@@ -13,6 +13,7 @@ import { applyTT } from './timetravel.js';
 import { rc } from './minimap.js';
 import { quick } from '../ui/quick.js';
 import { drawPedMeets, meetSVG, pedMeets } from '../pages/meet.js';
+import { LINK_DASH, bare, linkGrade, proofOn } from './proof.js';
 
 /* ---------- pedigree view ---------- */
 // Ancestors in columns, one per generation. Each person is as tall as their known ancestry, and their
@@ -55,7 +56,7 @@ export function drawPed(){
   const {w, h} = paintFrame(); if (!pedState) return;
   const k = cam.k, kx = kxOf(k), cw = PED.col * kx, rh = PED.row * k, X = g => cam.x + g * cw, Y = r => cam.y + r * rh;
   const ink = rc('var(--ink)'), muted = rc('var(--muted)'), line = new Set();
-  const outline = [];
+  const outline = [], steps = [];
   if (pedState.selFor !== state.focus){ pedState.selFor = state.focus; pedState.sel = slotOf(state.focus); }
   for (let s = pedState.sel; s; s = s.kid) line.add(s);
   const hov = new Set(); for (let s = hoverSlot && hoverSlot.slot; s; s = s.kid) hov.add(s);
@@ -69,6 +70,7 @@ export function drawPed(){
       ctx.globalAlpha = .8; ctx.fillStyle = rc(fill); ctx.fillRect(x1, y1, X(s.deep + 1) - x1, Math.max(.6, bh)); continue;
     }
     if (s.fa) stack.push(s.fa); if (s.mo) stack.push(s.mo);
+    if (proofOn() && (s.fa || s.mo) && bh > 5 && X(s.g + 1) > 0) steps.push([X(s.g + 1), y1, y2, linkGrade(P(s.pid))]);
     if (!s.fa !== !s.mo && rh > 11){
       const uy = Y(s.fa ? s.y + s.rows - 1 : s.y), ux = X(s.g + 1);
       if (ux < w && uy < h && uy + rh > 0){ ctx.globalAlpha = state.hl ? .3 : .75; ctx.fillStyle = muted; ctx.font = `italic 400 12px ${FF}`; ctx.fillText(t(s.fa ? 'chart.motherUnknown' : 'chart.fatherUnknown'), ux + 10, uy + rh / 2); }
@@ -78,7 +80,7 @@ export function drawPed(){
     ctx.globalAlpha = sel ? 1 : nodeAlpha(s.pid);
     ctx.fillStyle = rc(sel ? 'var(--brand)' : fill);
     ctx.beginPath(); ctx.roundRect(x1 + 1, y1 + gap, cw - 2, Math.max(.8, bh - 2 * gap), Math.min(6, bh / 4)); ctx.fill();
-    if (bh > 5 && shaky(s.pid)){ ctx.globalAlpha = .9; ctx.strokeStyle = muted; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = sel ? 1 : nodeAlpha(s.pid); }
+    if (bh > 5 && (shaky(s.pid) || bare(s.pid))){ ctx.globalAlpha = .9; ctx.strokeStyle = muted; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = sel ? 1 : nodeAlpha(s.pid); }
     if (line.has(s) || hov.has(s)) outline.push([x1, y1, bh, gap]);
     if (bh < 11.5) continue;
     // the label sits in the middle of whatever part of the block is visible
@@ -97,6 +99,7 @@ export function drawPed(){
     ctx.fillStyle = sel ? '#fff' : ink; ctx.font = `600 ${tall ? 13 : 12}px ${FF}`; ctx.fillText(s.t[0], tx, tall ? cy - 8 : cy + .5);
     if (s.t[1]){ ctx.fillStyle = sel ? 'rgb(255 255 255 / .8)' : muted; ctx.font = `400 ${tall ? 12 : 11.5}px ${FF}`; tall ? ctx.fillText(s.t[1], tx, cy + 9) : ctx.fillText(s.t[1], tx + s.nw + 6, cy + .5); }
   }
+  if (steps.length){ ctx.globalAlpha = state.hl ? .4 : 1; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineWidth = 2; for (const [x, a, b, g] of steps){ const m = Math.min(5, (b - a) / 6); ctx.setLineDash(LINK_DASH[g]); ctx.beginPath(); ctx.moveTo(x, a + m); ctx.lineTo(x, b - m); ctx.stroke(); } ctx.setLineDash([]); ctx.lineCap = 'butt'; }
   drawPedMeets(X, Y, w, h);
   ctx.globalAlpha = 1; ctx.strokeStyle = rc('var(--brand-ink)'); ctx.lineWidth = 2;
   for (const [x, y, bh, gap] of outline){ ctx.beginPath(); ctx.roundRect(x + 2, y + gap + 1, cw - 4, Math.max(1, bh - 2 * gap - 2), Math.min(5, bh / 4)); ctx.stroke(); }
@@ -124,9 +127,10 @@ export function pedSVG(){
     out += `<text x="${x + 10}" y="-10" style="font:600 13px var(--sans);fill:var(--ink)">${genTag(base + g)} <tspan style="font-weight:400;fill:var(--muted)">${t('chart.of', {n: num(gen.length), max: num(2 ** g)})}</tspan></text>`;
     for (const s of gen){
       const p = P(s.pid), y = s.y * PED.row, bh = s.rows * PED.row, sel = s.pid === state.focus;
-      out += `<g opacity="${nodeAlpha(s.pid)}"><rect x="${x + 1}" y="${y + 1}" width="${PED.col - 2}" height="${bh - 2}" rx="5" style="fill:${sel ? 'var(--brand)' : pedFill(s)}"${shaky(s.pid) ? ' stroke="#888" stroke-dasharray="5 4"' : ''}/><text x="${x + 10}" y="${y + bh / 2 + 4}" style="font:600 12px var(--sans);fill:${sel ? '#fff' : 'var(--ink)'}">${times.get(s.pid) > 1 ? '↺ ' : ''}${esc(fitName(p, `600 12px ${FF}`, PED.col - 62))}${byYear(p) ? ` <tspan style="font-weight:400;fill:${sel ? '#fff' : 'var(--muted)'}">${byYear(p)}</tspan>` : ''}</text></g>`;
+      out += `<g opacity="${nodeAlpha(s.pid)}"><rect x="${x + 1}" y="${y + 1}" width="${PED.col - 2}" height="${bh - 2}" rx="5" style="fill:${sel ? 'var(--brand)' : pedFill(s)}"${shaky(s.pid) || bare(s.pid) ? ' stroke="#888" stroke-dasharray="5 4"' : ''}/><text x="${x + 10}" y="${y + bh / 2 + 4}" style="font:600 12px var(--sans);fill:${sel ? '#fff' : 'var(--ink)'}">${times.get(s.pid) > 1 ? '↺ ' : ''}${esc(fitName(p, `600 12px ${FF}`, PED.col - 62))}${byYear(p) ? ` <tspan style="font-weight:400;fill:${sel ? '#fff' : 'var(--muted)'}">${byYear(p)}</tspan>` : ''}</text></g>`;
     }
   });
+  if (proofOn()) for (const s of gens.flat()) if (s.fa || s.mo) out += `<path d="M${(s.g + 1) * PED.col} ${s.y * PED.row + 4}V${(s.y + s.rows) * PED.row - 4}" style="stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:${LINK_DASH[linkGrade(P(s.pid))].join(' ') || 'none'}"/>`;
   return out + meetSVG(pedMeets(g => g * PED.col, r => r * PED.row), p => p, .9);
 }
 

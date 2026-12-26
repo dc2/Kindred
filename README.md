@@ -70,6 +70,8 @@ Every person has a **profile** with a life story written from the records, a fam
 
 ![A day in their life](docs/day.png)
 
+**Sources as lines.** Press **Sources** in the tree, the fan chart or the pedigree: a solid line where the step to the parents has a source for the birth or christening, dashed where only something else is sourced, dotted where nothing is. Whoever hangs on a dotted line has a dashed edge.
+
 **Open questions.** For every ancestor whose parents, birth or death are missing: what the file already hints at, couples who were in the right place at the right time, and which of your sources to try next. Save it all as a research list.
 
 **Family calendar.** Birthdays, weddings and remembrance days month by month, for everyone, living people or your ancestors. Save them as an `.ics` file for your calendar app.
@@ -111,7 +113,7 @@ Every person has a **profile** with a life story written from the records, a fam
 - **Family book.** Your ancestors told chapter by chapter, with an index of names, to print, save as PDF or download as a web page. Living people are left out unless you choose otherwise.
 - **Share safely.** Save a copy of your GEDCOM file without the details of living people. Read the copy through before you pass it on.
 - **Picks up where you left off.** Tree depth, open branches, the place you were looking at and each view's settings are remembered, also in a newer copy of the same file.
-- **How are they related?** Pick two people to see the relationship and the path between them, including in-laws and step-family.
+- **How are they related?** Pick two people to see the relationship and the path between them, including in-laws and step-family. Every step shows how well your file sources it, and the weakest one is named.
 - **Direct lines and ancestor list.** Follow the father's, mother's or longest line, and save numbered ancestors as CSV.
 - **Colour by** birth century, birthplace, surname, lifespan or completeness of the record.
 - **Places** in the tree and the fan chart: whoever belongs to the same place stands on the same ground, so you see where a line stayed and where it moved on. Without a recorded birthplace Kindred takes the best hint, from another event or a close relative, and marks it.

@@ -17,13 +17,14 @@ import { withData } from '../pages/compare.js';
 export const isWeak = (p, parentId) => p.maybe.some(m => m.id === parentId);
 export const weakPair = (a, b) => isWeak(P(a), b) || isWeak(P(b), a);
 const parentIds = p => { const f = parentFamily(p); return f ? [f.husb, f.wife].filter(Boolean) : []; };
-// who is there without any uncertain step from the root: the direct line, and everyone related at all
-const firm = () => memo('firm:' + state.root, () => {
+// who is reached from the root when only steps count for which ok(child, parentId) is true: the direct line, and everyone related at all
+export const reachedBy = ok => {
   const walk = next => { const seen = new Set([state.root]); for (const id of seen) for (const x of next(P(id))) seen.add(x); return seen; };
-  const up = p => parentIds(p).filter(id => !isWeak(p, id)), down = p => childrenOf(p).filter(c => !isWeak(c, p.id)).map(c => c.id), all = [walk(parentIds), walk(p => childrenOf(p).map(c => c.id))];
-  return { line: new Set([...walk(up), ...walk(down)]), any: walk(p => [...up(p), ...down(p), ...p.fams.map(f => spouseIn(F(f), p.id)).filter(Boolean), ...up(p).length || !p.maybe.length ? siblingsOf(p).filter(s => !s.maybe.length || up(s).length).map(s => s.id) : []]), direct: new Set([...all[0], ...all[1]]) };
-});
-export const shaky = pid => { if (!D.weak) return false; const f = firm(); return f.direct.has(pid) ? !f.line.has(pid) : !f.any.has(pid) && connected(state.root).has(pid); };
+  const up = p => parentIds(p).filter(id => ok(p, id)), tied = p => up(p).length || !parentIds(p).length, down = p => childrenOf(p).filter(c => ok(c, p.id)).map(c => c.id), all = [walk(parentIds), walk(p => childrenOf(p).map(c => c.id))];
+  return { line: new Set([...walk(up), ...walk(down)]), any: walk(p => [...up(p), ...down(p), ...p.fams.map(f => spouseIn(F(f), p.id)).filter(Boolean), ...tied(p) ? siblingsOf(p).filter(tied).map(s => s.id) : []]), direct: new Set([...all[0], ...all[1]]) };
+};
+export const hangs = (f, pid) => f.direct.has(pid) ? !f.line.has(pid) : !f.any.has(pid) && connected(state.root).has(pid); // not reached, though related
+export const shaky = pid => !!D.weak && hangs(memo('firm:' + state.root, () => reachedBy((p, id) => !isWeak(p, id))), pid);
 
 let plain = null;
 export const plainData = () => { if (!prefs.weak || !D.weak) return D; if (plain?.of !== D) plain = { of: D, data: buildData(parseTree(state.text)) }; return plain.data; };

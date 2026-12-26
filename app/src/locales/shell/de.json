@@ -49,6 +49,8 @@
   "weak": "Unsichere",
   "placesTip": "Zeigen, wohin alle gehören: wer einen Ort teilt und wo eine Linie weitergezogen ist",
   "places": "Orte",
+  "proofTip": "Zeigen, wie gut die Datei jeden Schritt zu den Eltern belegt; gestrichelter Rand: nur über einen Schritt ohne Quelle erreicht",
+  "proof": "Belege",
   "clearTip": "Hervorhebung aufheben (Esc)",
   "clear": "Hervorhebung aufheben",
   "playYears": "Durch die Jahre abspielen",

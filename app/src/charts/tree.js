@@ -19,6 +19,7 @@ import { lifeRange } from './timeline.js';
 import { applyTT } from './timetravel.js';
 import { rc } from './minimap.js';
 import { STAR_IC, quick } from '../ui/quick.js';
+import { LINK_DASH, bare, linkGrade, proofOn } from './proof.js';
 
 /* ---------- tree view ---------- */
 // cardEls holds everyone placed in the tree (key -> {n, pid, x, y, el}); el exists only while the
@@ -60,7 +61,7 @@ function decorate(c){
   if (c.pid === state.focus) cls += ' sel';
   if (c.pid === state.root) cls += ' root';
   if (c.n.dup) cls += ' dup';
-  if (shaky(c.pid)) cls += ' weak';
+  if (shaky(c.pid)) cls += ' weak'; else if (bare(c.pid)) cls += ' bare';
   if (lc) cls += ' lensed';
   if (state.hl && state.hl.pids.has(c.pid)) cls += ' hl';
   if (state.hover && state.hover.pids.has(c.pid)) cls += ' lin';
@@ -103,7 +104,7 @@ export function dropCards(){ cardsEl.textContent = ''; for (const c of live.valu
 export function renderTree(opts = {}){
   const {W, H} = LAY;
   const L = layoutTree(state.root, state.exp), old = cardEls;
-  lastNodes = L.nodes; treeLinks = L.links.flatMap(splitWeak); state.hover = null;
+  lastNodes = L.nodes; treeLinks = L.links.flatMap(splitLinks); state.hover = null;
   dropCards();
   cardEls = new Map(); treeRows = new Map();
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
@@ -160,9 +161,11 @@ export function ensureVisible(b, anchor){
 
 // Lines are described once and traced either onto the canvas or into an SVG path string.
 export const svgPen = () => ({d: '', moveTo(x, y){ this.d += `M${x},${y}`; }, lineTo(x, y){ this.d += `L${x},${y}`; }, quadraticCurveTo(a, b, x, y){ this.d += `Q${a},${b} ${x},${y}`; }, bezierCurveTo(a, b, c, d, x, y){ this.d += `C${a},${b} ${c},${d} ${x},${y}`; }});
-// children who are uncertain hang on a line of their own
-function splitWeak(l){
-  if (l.kind !== 'fam' || !D.weak) return [l];
+// children who are uncertain hang on a line of their own, with the Sources layer everyone on one as good as it is sourced
+function splitLinks(l){
+  if (l.kind !== 'fam') return [l];
+  if (proofOn()){ const of = [[], [], []]; for (const k of l.kids) of[linkGrade(P(lastNodes.find(n => n.key === k).pid))].push(k); return of.map((kids, grade) => ({...l, kids, grade})).filter(x => x.kids.length); }
+  if (!D.weak) return [l];
   const pid = k => lastNodes.find(n => n.key === k)?.pid, up = [l.a, l.b].filter(Boolean).map(pid), soft = l.kids.filter(k => { const c = P(pid(k)); return up.some(id => isWeak(c, id)); });
   return !soft.length ? [l] : soft.length === l.kids.length ? [{...l, weak: true}] : [{...l, kids: l.kids.filter(k => !soft.includes(k))}, {...l, kids: soft, weak: true}];
 }
@@ -210,9 +213,9 @@ export function drawTree(){
   ctx.lineCap = ctx.lineJoin = 'round';
   const seen = treeLinks.filter(l => l.box[0] <= vx2 && l.box[2] >= vx1 && l.box[1] <= vy2 && l.box[3] >= vy1);
   if (placesOn()) paintGround(cardsIn(...worldView(20)), seen);
-  ctx.strokeStyle = rc('var(--line)'); ctx.globalAlpha = state.hl ? .3 : 1;
-  for (const [is, wd, dash] of [[l => !l.div && !l.weak, 2, []], [l => l.div, 2.5, [2, 6]], [l => l.weak, 2.5, WEAK_DASH]]){
-    ctx.lineWidth = Math.max(wd, .9 / k); ctx.setLineDash(dash);
+  ctx.strokeStyle = rc(proofOn() ? 'var(--muted)' : 'var(--line)'); ctx.globalAlpha = state.hl ? .3 : 1; const far = Math.max(1, .6 / k);
+  for (const [is, wd, dash] of [[l => !l.div && !l.weak && !(l.grade < 2), 2, []], [l => l.div, 2.5, [2, 6]], [l => l.weak, 2.5, WEAK_DASH], [l => l.grade === 1, 2, LINK_DASH[1]], [l => l.grade === 0, 2.5, LINK_DASH[0]]]){
+    ctx.lineWidth = Math.max(wd, .9 / k); ctx.setLineDash(dash.map(v => v * far));
     ctx.beginPath(); for (const l of seen) if (is(l)) traceLink(l, ctx); ctx.stroke();
   }
   ctx.setLineDash([]);

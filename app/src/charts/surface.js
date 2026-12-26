@@ -11,7 +11,8 @@ import { reroot, select } from '../ui/navigation.js';
 import { bestPlace } from './places.js';
 import { lifeRange } from './timeline.js';
 import { hitFilm } from './lights.js';
-import { hitLeaf, linkGrade, markLeaf } from './shapes.js';
+import { linkGrade, proofOn } from './proof.js';
+import { hitLeaf, markLeaf } from './shapes.js';
 
 /* ---------- drawing surface under the cards ---------- */
 export const under = $('#under'), ctx = under.getContext('2d');
@@ -45,7 +46,7 @@ let farClick = 0;
 
 export let hoverSlot = null;
 
-export const personTip = (p, rel) => `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${rel ? `<span>${esc(rel)}</span>` : ''}${(b => b ? `<span>${esc(b.how)}</span>` : '')(bestPlace(p))}${shaky(p.id) ? `<span>${esc(t('weak.tip'))}</span>` : ''}`;
+export const personTip = (p, rel) => `<b>${esc(p.name)}</b><span>${esc(lifespan(p))}</span>${rel ? `<span>${esc(rel)}</span>` : ''}${(b => b ? `<span>${esc(b.how)}</span>` : '')(bestPlace(p))}${shaky(p.id) ? `<span>${esc(t('weak.tip'))}</span>` : ''}${(proofOn() || prefs.view === 'river') && hasParents(p) ? `<span>${t(`chart.linkTip.${linkGrade(p)}`)}</span>` : ''}`;
 export function showTip(e, html){
   tip.innerHTML = html; tip.hidden = false;
   tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + 'px';
@@ -78,7 +79,7 @@ export function init() {
     stage.style.cursor = hit ? 'pointer' : '';
     if ((prefs.view === 'ped' || shaped()) && hoverSlot !== hit){ hoverSlot = hit; applyCam(); }
     if (!hit){ if (!e.target.closest('.rail,.genhead')) hideTip(); return; }
-    showTip(e, personTip(P(hit.pid), String(hit.n)[0] === 'd' ? descTip(hit.pid) : hit.n > 1 ? relation(hit.n) : '') + (prefs.view === 'river' && hasParents(P(hit.pid)) ? `<span>${t(`chart.linkTip.${linkGrade(P(hit.pid))}`)}</span>` : ''));
+    showTip(e, personTip(P(hit.pid), String(hit.n)[0] === 'd' ? descTip(hit.pid) : hit.n > 1 ? relation(hit.n) : ''));
   });
   stage.addEventListener('pointerleave', () => { stage.style.cursor = ''; hideTip(); if (hoverSlot){ hoverSlot = null; applyCam(); } });
 }

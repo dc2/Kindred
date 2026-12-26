@@ -49,6 +49,8 @@
   "weak": "Uncertain",
   "placesTip": "Show where everyone belongs: who shares a place, and where a line moved on",
   "places": "Places",
+  "proofTip": "Draw each step to the parents as well as the file sources it; a dashed edge: reached only by a step without a source",
+  "proof": "Sources",
   "clearTip": "Clear highlight (Esc)",
   "clear": "Clear highlight",
   "playYears": "Play through the years",

@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
-import { isWeak, shaky } from '../data/weak.js';
-import { D, P, fatherOf, hasChildren, hasParents, lifespan, parentFamily, surnameOf } from '../data/relations.js';
+import { shaky } from '../data/weak.js';
+import { D, P, fatherOf, hasChildren, hasParents, lifespan, surnameOf } from '../data/relations.js';
 import { $, clamp, esc, f1, fanLayer, prefs, seeded, stage, state } from '../ui/dom.js';
 import { MOVE, animateCam, applyCam, cam, camTo, fitBounds, pinch } from './camera.js';
 import { ctx, hoverSlot, nodeAlpha, paintFrame, setHoverSlot, under } from './surface.js';
@@ -21,6 +21,7 @@ import { firstName, memo, placeParts } from '../pages/pages.js';
 import { placeFix } from '../pages/map.js';
 import { RING, RING_WOODS, SKY, posterSlots, ringArc, ringLines, ringName, ringPiece, starDrift, starSize, textW } from '../pages/poster.js';
 import { dive } from './dive.js';
+import { LINK_DASH, linkGrade } from './proof.js';
 
 /* =====================================================================
    The tree in other shapes: the pictures of the poster to walk around in (SHAPES). Botanical tree, night sky and tree rings share everything here:
@@ -327,15 +328,6 @@ function stemSVG(){
 /* River: everyone once, a row for every generation at the years it was born, the past above. Lines that share ancestors run together there.
    Colours are the regions people come from, the father's line is the bright thread, and a line is broken where sources for that parent are missing (linkGrade). Dark in both themes, like the sky. */
 export const RIVER = {bg: '#0b1218', ink: '#f1ead9', soft: '#a6b3bd', line: '#5f6b66', other: '#97a3b3', pat: '#fff4d2', sel: '#7dffc4', tones: ['#efcb72', '#e5805a', '#74b6e6', '#9ac78c', '#c39ae4', '#ea9dbb']}, RIVER_VARS = {'--bg': RIVER.bg, '--ink': RIVER.ink, '--muted': RIVER.soft, '--card': '#16212a', '--cardline': '#33434f', '--line': RIVER.line};
-/* How well the step from a person to the parents is sourced. 2: a source or a scan for the birth or christening; 1: only for something else about the person or the parents' family, or a birth source the file itself calls doubtful; 0: nothing.
-   This says what the file cites, not what is true. */
-const LINK_DASH = [[1, 5], [8, 6], []];
-export function linkGrade(p){
-  const m = memo('linkGrade', () => new Map()); if (m.has(p.id)) return m.get(p.id); const cited = e => e.sources.length || e.docs.length, f = parentFamily(p);
-  if (f && (isWeak(p, f.husb) || isWeak(p, f.wife))){ m.set(p.id, 0); return 0; }
-  const g = p.events.some(e => ['BIRT', 'CHR', 'BAPM'].includes(e.tag) && cited(e) && !e.weak) ? 2 : p.sources.length || p.docs.length || p.events.some(cited) || f && (f.sources.length || f.events.some(e => e.sources.length)) ? 1 : 0; m.set(p.id, g); return g;
-}
-export const linkKey = p => hasParents(p) ? 'ln:' + linkGrade(p) : '', linkLegend = () => [2, 1, 0].map(g => ({key: 'ln:' + g, label: t(`chart.link.${g}`), title: t(`chart.linkHint.${g}`), dash: LINK_DASH[g].join(' ')}));
 /* At most six regions for everyone around one person, whatever is shown at the moment, so that colours stay. Countries first; where one holds nearly the whole family, its own regions or towns instead */
 /* Regions by nearness, for families from many villages: up to six centres, with the smallest circle that takes in nearly everyone whose place is on the map. Whoever lives far from all of them stays outside.
    Named after the place with the most people. A place known only by its area joins a group if nearly all known places of that area do. */

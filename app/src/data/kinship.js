@@ -3,6 +3,7 @@ import { D, F, P, lifespan, parentFamily, spouseIn } from './relations.js';
 import { bloodLabel, kin } from '../locales/kin.js';
 import { clamp, esc } from '../ui/dom.js';
 import { FF, fitText } from '../charts/fan.js';
+import { pathSteps } from '../charts/proof.js';
 
 /* =====================================================================
    Kinship — how is X related to R?
@@ -96,7 +97,7 @@ export function pathDiagram(path, room = 660){ // room: the width there is
   const minL = Math.min(...lv), maxL = Math.max(...lv);
   const W = xs[xs.length - 1] + NW + 8, H = (maxL - minL) * SY + NH + 8;
   const pos = path.map((id, i) => ({x: 4 + xs[i], y: 4 + (lv[i] - minL) * SY}));
-  let edges = '', nodes = '';
+  let edges = '', nodes = ''; const steps = pathSteps(path);
   for (let i = 0; i < path.length - 1; i++){
     const a = pos[i], b = pos[i + 1];
     let d, lx, ly, anc = 'middle';
@@ -111,7 +112,7 @@ export function pathDiagram(path, room = 660){ // room: the width there is
       const up = dls[i] < 0;
       lx = (x1 + x2) / 2 + (up ? -10 : 10); ly = my - 2; anc = up ? 'end' : 'start';
     }
-    edges += `<path class="kd-e" style="--i:${i}" d="${d}"/><text class="kd-w" style="--i:${i}" x="${lx}" y="${ly}" text-anchor="${anc}">${esc(words[i])}</text>`;
+    edges += `<path class="kd-e g${steps[i].grade}" style="--i:${i}" d="${d}"/><text class="kd-w" style="--i:${i}" x="${lx}" y="${ly}" text-anchor="${anc}">${esc(words[i])}</text>`;
   }
   path.forEach((id, i) => {
     const p = P(id), {x, y} = pos[i], end = i === 0 || i === path.length - 1;

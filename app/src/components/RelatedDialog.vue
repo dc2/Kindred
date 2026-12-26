@@ -1,9 +1,10 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { linkLegend, pathSteps } from '../charts/proof.js';
 import { showPath } from '../charts/highlights.js';
 import { ancestorsDist, kinship, pathDiagram } from '../data/kinship.js';
-import { F, P, spouseIn } from '../data/relations.js';
+import { F, P, lifespan, spouseIn } from '../data/relations.js';
 import { dlg } from '../ui/dom.js';
 import { relNow, relPair } from '../ui/related.js';
 import RelatedPicker from './RelatedPicker.vue';
@@ -19,8 +20,15 @@ const common = computed(() => {
   const partner = path.length > 2 && who.fams.map((id) => spouseIn(F(id), ca)).find((id) => id && up.every((m) => m.has(id)));
   return { who, partner: partner && P(partner), a, b };
 });
+const years = (s) => !s.couple && lifespan(P(s.who[0])) ? ` (${lifespan(P(s.who[0]))})` : ''; // names repeat within a family
 const diagram = computed(() => (room.value && k.value.path?.length > 1 ? pathDiagram(k.value.path, room.value) : ''));
 
+// what the whole relationship hangs on: the steps the file sources worst
+const proof = computed(() => {
+  if (!(k.value.path?.length > 1)) return null;
+  const steps = pathSteps(k.value.path), low = Math.min(...steps.map((s) => s.grade)), weak = steps.filter((s) => s.grade === low);
+  return { low, weak: weak.slice(0, 4), more: weak.length - 4, one: weak.length === 1, wed: weak.every((s) => s.couple), key: linkLegend().map((l, i) => ({ ...l, n: steps.filter((s) => s.grade === 2 - i).length })) };
+});
 onMounted(() => nextTick(() => { room.value = out.value.clientWidth - 20; })); // the dialog has no width before it opens
 
 function pick(pair) { Object.assign(relPair, pair); relNow(); }
@@ -53,6 +61,20 @@ function show() {
       <template #nameB>{{ first(B) }}</template>
     </i18n-t>
     <template v-if="diagram">
+      <section class="weakest">
+        <div class="key"><span v-for="l in proof.key" :key="l.key" :title="l.title"><svg viewBox="0 0 26 12" aria-hidden="true"><path d="M2 6h22" :stroke-dasharray="l.dash" /></svg> {{ l.label }}: {{ l.n }}</span></div>
+        <p v-if="proof.low === 2">{{ t('related.allGood') }}</p>
+        <template v-else>
+          <i18n-t :keypath="proof.one ? 'related.weakest' : 'related.weakestMore'" tag="p" scope="global">
+            <template #who><template v-for="(s, i) in proof.weak" :key="i">{{ i ? ', ' : '' }}<i18n-t :keypath="s.couple ? 'related.wedding' : 'related.toParents'" scope="global">
+              <template #name><button class="link" :data-profile="s.who[0]">{{ P(s.who[0]).name }}</button>{{ years(s) }}</template>
+              <template v-if="s.couple" #other><button class="link" :data-profile="s.who[1]">{{ P(s.who[1]).name }}</button></template>
+            </i18n-t></template><template v-if="proof.more > 0">, {{ t('related.andMore', { n: proof.more }) }}</template></template>
+            <template #grade>{{ t(`chart.link.${proof.low}`) }}</template>
+          </i18n-t>
+          <p class="missing">{{ t(proof.one ? 'related.asCertain' : 'related.asCertainMore', { help: t(`related.${proof.wed ? 'helpWed' : 'help'}.${proof.low}`) }) }}</p>
+        </template>
+      </section>
       <div v-html="diagram"></div>
       <div class="acts2"><button class="btn primary" data-showpath @click="show">{{ t('related.show') }}</button></div>
     </template>

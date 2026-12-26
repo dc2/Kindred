@@ -1,0 +1,30 @@
+// How well the steps are sourced: the Sources layer in tree, fan and pedigree, and the weakest step between two people.
+import { both } from '../both.mjs';
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`setPanel(false)`); await sleep(200);
+  const spots = () => ev(`JSON.stringify([...cardEls.values()].map(c => [c.x, c.y]).concat([[cam.x, cam.y, cam.k]], ['#lensSel', '#placesBtn', '#proofBtn', '#genTree'].map(s => (r => [r.x, r.y, r.width, r.height])($(s).getBoundingClientRect()))))`);
+  const a = await spots(); await ev(`$('#proofBtn').click()`); await sleep(300); const b = await spots(); console.log(a === b ? 'ok  ' : 'FAIL', 'switching it moves nothing'); await shot('1-tree');
+  await check('every child hangs on a line of its own grade', `(l => l.length > 3 && l.every(x => x.kids.every(k => linkGrade(P(cardEls.get(k).pid)) === x.grade)) || l.length)(treeLinks.filter(l => l.kind === 'fam'))`);
+  await check('the legend counts everyone with parents', `[...document.querySelectorAll('#legend .lg b')].reduce((s, b) => s + +b.textContent, 0) === legendPids.filter(id => hasParents(P(id))).length`);
+  await ev(`setDepth('all', 0); for (const b of document.querySelectorAll('#genTree [data-depth=all]')) b.click()`); await sleep(500); await ev(`fitView()`); await sleep(400); await shot('2-far');
+  await check('a dashed edge: only behind a step without a source', `[...ancestorsDist(state.root).keys()].every(id => { const way = [[state.root]]; let ok = id === state.root; for (const w of way){ const x = w.at(-1); if (x === id){ ok = true; break; } if (linkGrade(P(x)) > 0 || livingPeople().has(x)) for (const p of [fatherOf(P(x)), motherOf(P(x))]) if (p) way.push([p.id]); if (way.length > 60000) break; } return bare(id) === !ok; })`);
+  await check('there are some and not all', `(n => n > 0 && n < cardEls.size || n)([...cardEls.values()].filter(c => bare(c.pid)).length)`);
+  await check('the image has the lines', `/class="ln fam g0"/.test(exportSVG().text) && /class="ln fam g2"/.test(exportSVG().text)`);
+  await ev(`setView('fan')`); await sleep(500); await shot('3-fan'); await check('the fan has a line for everyone but the middle', `fanLayer.querySelectorAll('.fln').length === fanLayer.querySelectorAll('.fseg:not(.fcenter)').length && fanLayer.querySelectorAll('.fseg.bare').length > 0`);
+  await ev(`setView('ped')`); await sleep(400); await shot('4-ped'); await check('the pedigree image too', `exportSVG().text.includes('stroke-dasharray:1 5')`);
+  await ev(`setView('river')`); await sleep(300); await check('the river always has them', `$('#proofBtn').hidden && !!$('#legend h4')`); await ev(`setView('tree'); $('#proofBtn').click()`); await sleep(300); await check('off again', `!treeLinks.some(l => l.grade != null) && $('#legend').hidden && !document.querySelector('.card.bare')`);
+  // the weakest step
+  await ev(`globalThis.far = d => [...ancestorsDist(state.home)].filter(([, v]) => v.d === d).map(x => x[0]); globalThis.show = b => { dlg.open && dlg.close(); openRelate(state.home, b); }`);
+  await check('steps of a way are those to the parents', `far(6).every(id => { const p = kinship(id, state.home).path, s = pathSteps(p); return s.length === p.length - 1 && s.every((x, i) => x.grade === linkGrade(P(x.who[0]))); })`);
+  await ev(`globalThis.show(far(8).find(id => pathSteps(kinship(id, state.home).path).filter(s => s.grade === 0).length === 1) || far(8)[0])`); await sleep(400); await shot('5-weakest');
+  await check('names it', `(p => $('.weakest .link').textContent === P(p.filter((s, i, l) => s.grade === Math.min(...l.map(x => x.grade)))[0].who[0]).name)(pathSteps(kinship(relPair.b, relPair.a).path))`);
+  const I = (id, sex, ...x) => [`0 @${id}@ INDI`, `1 NAME ${id} /T/`, `1 SEX ${sex}`, ...x], src = ['1 BIRT', '2 DATE 1900', '2 SOUR Book'];
+  const ged = ['0 HEAD', ...I('A', 'M', ...src, '1 FAMC @F1@'), ...I('B', 'M', '1 FAMS @F1@', '1 FAMC @F2@'), ...I('C', 'F', '1 FAMS @F1@'), ...I('E', 'M', '1 FAMS @F2@', ...src), '0 @F1@ FAM', '1 HUSB @B@', '1 WIFE @C@', '1 CHIL @A@', '1 MARR', '2 DATE 1899', '2 SOUR Book', '0 @F2@ FAM', '1 HUSB @E@', '1 CHIL @B@', '0 TRLR'].join('\n');
+  await ev(`loadText(${JSON.stringify(ged)}, 'p.ged', {save: false})`); await sleep(400);
+  await check('by hand', `[['@A@', '@E@'], ['@B@', '@C@'], ['@C@', '@E@']].map(([a, b]) => pathSteps(kinship(b, a).path).map(s => s.grade).join()).join(' ')  === '2,0 2 2,0'`);
+  await ev(`openRelate('@B@', '@C@')`); await sleep(200); await check('all sourced', `$('.weakest p').textContent.startsWith('Every step cites')`); await ev(`dlg.close(); act('sample')`); await sleep(700);
+  await both({ev, shot, sleep}, {related: `openRelate(state.home, [...ancestorsDist(state.home)].find(([, v]) => v.d === 7)[0])`}, `$('#dlg')`);
+  await both({ev, shot, sleep}, {layer: `prefs.proof = true; setView('tree'); render()`}, `$('#lensBox')`);
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await sleep(200); await ev(`openRelate(state.home, [...ancestorsDist(state.home)].find(([, v]) => v.d === 7)[0])`); await sleep(400); await shot('6-phone');
+};

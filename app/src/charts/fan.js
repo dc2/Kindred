@@ -18,6 +18,7 @@ import { applyTT } from './timetravel.js';
 import { memo } from '../pages/pages.js';
 import { fanMeets, meetTops, meetsOf } from '../pages/meet.js';
 import { markLeaf, renderLeaf } from './shapes.js';
+import { bare, linkGrade, proofOn } from './proof.js';
 
 /* ---------- fan view ---------- */
 export const mctx = document.createElement('canvas').getContext('2d');
@@ -119,6 +120,8 @@ export function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
   const upper = fanSegs(focus, G, a0, span, fitted, deco), lower = share ? placeDesc(desc, dspan) : []; if (!deco) fanUpOf = new Map(lower.map(s => [s.n, s.up.n || '1']));
   const R = [62]; for (let g = 1; g <= Math.max(G, Gd); g++) R[g] = R[g - 1] + fanW(g);
   const towns = !deco && placesOn(); let defs = '', out = ''; const spots = [], pids = new Set(focus ? [focus] : []), L = deco ? null : lens();
+  // the line between someone and their parents lies along the ring between them
+  const proof = !deco && proofOn(), slots = proof && new Map(upper.map(s => [s.n, s.pid])), step = s => { const kid = s.down ? s.pid : slots.get(s.n >> 1) || focus, r = R[s.g - 1] + 2, m = Math.min((s.t2 - s.t1) * .12, 4 / r); return `<path class="fln g${linkGrade(P(kid))}" d="M${polar(r, s.t1 + m)}A${r} ${r} 0 ${s.t2 - s.t1 - 2 * m > Math.PI ? 1 : 0} 1 ${polar(r, s.t2 - m)}"/>`; };
   for (const s of [...upper, ...lower]){
     const {n, g, pid, t1, t2} = s, r1 = R[g - 1], r2 = R[g], rm = (r1 + r2) / 2, da = t2 - t1;
     if (da * r2 < 1.6) continue; // too thin to see or click
@@ -167,7 +170,7 @@ export function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
     }
     // a tick on the outer rim: this line goes further back than the chart shows
     const more = (s.down ? g === Gd && hasChildren(p) : g === G && hasParents(p)) ? `<path class="fmore" d="${ringPath(r2 + 3, r2 + 7, t1 + Math.min(da * .2, 3 / r2), t2 - Math.min(da * .2, 3 / r2))}"/>` : '';
-    out += `<g class="fseg${dark ? ' dk' : ''}${shaky(pid) ? ' weak' : ''}" data-pid="${esc(pid)}" data-n="${n}"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="${fill}"/>${town ? `<path class="fpl${town[0] === '~' ? ' guess' : ''}" d="${ringPath(r2 - 8, r2 - 1, t1 + Math.min(da / 4, 1 / r2), t2 - Math.min(da / 4, 1 / r2))}" style="fill:${placeCol(p)}"/>` : ''}${label}${more}</g>`;
+    out += `<g class="fseg${dark ? ' dk' : ''}${shaky(pid) ? ' weak' : bare(pid) ? ' bare' : ''}" data-pid="${esc(pid)}" data-n="${n}"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="${fill}"/>${town ? `<path class="fpl${town[0] === '~' ? ' guess' : ''}" d="${ringPath(r2 - 8, r2 - 1, t1 + Math.min(da / 4, 1 / r2), t2 - Math.min(da / 4, 1 / r2))}" style="fill:${placeCol(p)}"/>` : ''}${proof ? step(s) : ''}${label}${more}</g>`;
   }
   if (deco) out += `<g class="fcenter"><circle r="${R[0]}"/></g>`;
   else {

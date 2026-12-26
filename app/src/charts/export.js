@@ -18,6 +18,7 @@ import { FILM_VARS, filmSVG } from './lights.js';
 import { SKY_VARS } from '../pages/poster.js';
 import { RIVER_VARS, SHAPES } from './shapes.js';
 import { crestMini } from '../pages/crest.js';
+import { bare } from './proof.js';
 
 /* =====================================================================
    Export — the current view as SVG or PNG
@@ -42,7 +43,7 @@ function exportCards(){
     let ty = y + (H - lines.reduce((s, l) => s + l[3], 0)) / 2, texts = '';
     for (const [t, font, col, lh] of lines){ ty += lh; texts += `<text x="${x + 60}" y="${(ty - lh * .25).toFixed(1)}" style="font:${font};fill:${col}">${esc(t)}</text>`; }
     out.push(`<g class="s-${p.sex}" opacity="${op}">` +
-      `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="14" style="fill:${fill};stroke:${sel ? 'none' : strong ? 'var(--brand-ink)' : 'var(--cardline)'};stroke-width:${strong ? 2 : 1}${c.n.dup ? ';stroke-dasharray:4 3' : ''}"/>` +
+      `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="14" style="fill:${fill};stroke:${sel ? 'none' : strong ? 'var(--brand-ink)' : 'var(--cardline)'};stroke-width:${strong ? 2 : 1}${c.n.dup ? ';stroke-dasharray:4 3' : bare(c.pid) ? ';stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5' : ''}"/>` +
       (lc && !sel ? `<rect x="${x - .5}" y="${y + 12}" width="5" height="${H - 24}" rx="2" style="fill:${lc}"/>` : '') +
       `<circle cx="${x + 30}" cy="${y + H / 2}" r="20" style="fill:${sel ? 'rgb(255 255 255 / .15)' : 'color-mix(in oklab,var(--c) 16%,var(--card))'};stroke:${sel ? 'rgb(255 255 255 / .5)' : 'color-mix(in oklab,var(--c) 45%,transparent)'};stroke-width:1.5"/>` +
       (prefs.crests ? `<g clip-path="url(#crRound)">${crestMini(p).replace('<svg class="cr"', `<svg x="${x + 10}" y="${y + H / 2 - 20}" width="40" height="40"`)}</g>` : `<text x="${x + 30}" y="${y + H / 2 + 5}" text-anchor="middle" style="font:600 15px var(--serif);fill:${sel ? '#fff' : 'var(--c)'}">${esc(initials(p).toUpperCase())}</text>`) +
@@ -59,7 +60,7 @@ function exportSVG(){
   let body = '';
   if (prefs.view === 'tree'){
     const path = (cls, draw) => { const pen = svgPen(); draw(pen); return pen.d ? `<path class="${cls}" d="${pen.d}"/>` : ''; };
-    body = (placesOn() ? groundSVG() : '') + `<g${state.hl ? ' opacity=".3"' : ''}>${treeLinks.map(l => path(`ln ${l.kind}${l.div ? ' div' : l.weak ? ' weak' : ''}`, pen => traceLink(l, pen))).join('')}</g>` +
+    body = (placesOn() ? groundSVG() : '') + `<g${state.hl ? ' opacity=".3"' : ''}>${treeLinks.map(l => path(`ln ${l.kind}${l.div ? ' div' : l.weak ? ' weak' : l.grade != null ? ` g${l.grade}` : ''}`, pen => traceLink(l, pen))).join('')}</g>` +
       (state.hl && state.hl.pairs ? path('hlln', pen => state.hl.pairs.forEach(x => tracePair(x, pen))) : '') + exportCards();
   } else if (prefs.view === 'ped'){
     body = pedSVG();

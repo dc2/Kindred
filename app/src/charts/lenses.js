@@ -5,7 +5,8 @@ import { $, esc, prefs, savePrefs, state } from '../ui/dom.js';
 import { render } from '../ui/navigation.js';
 import { applyHL, clearHL } from './highlights.js';
 import { placeGroup, placeLegend, placesOn } from './places.js';
-import { linkKey, linkLegend, riverKey, riverLegend } from './shapes.js';
+import { linkKey, linkLegend, proofOn } from './proof.js';
+import { riverKey, riverLegend } from './shapes.js';
 
 /* =====================================================================
    Colour lenses
@@ -52,12 +53,13 @@ export function renderLegend(pids){
   legendPids = pids;
   const L = lens(), box = $('#legend');
   const pb = $('#placesBtn'), on = placesOn(); pb.hidden = prefs.view !== 'tree' && prefs.view !== 'fan'; pb.setAttribute('aria-pressed', on);
-  const river = prefs.view === 'river'; if (!L.keyOf && !on && !river){ box.hidden = true; return; }
+  const fb = $('#proofBtn'), proof = proofOn(); fb.hidden = !['tree', 'fan', 'ped'].includes(prefs.view); fb.setAttribute('aria-pressed', proof);
+  const river = prefs.view === 'river'; if (!L.keyOf && !on && !river && !proof){ box.hidden = true; return; }
   const list = (legend, keyOf) => { const counts = new Map();
   for (const id of pids){ const k = keyOf(P(id)); counts.set(k, (counts.get(k) || 0) + 1); }
   return legend.filter(l => counts.get(l.key)).map(l =>
     `<button class="lg${state.hl && state.hl.lk === l.key ? ' on' : ''}" data-lk="${esc(l.key)}" title="${esc(l.title ? t('chart.lightWhat', {what: l.title}) : t('chart.light'))}">${l.dash != null ? `<svg viewBox="0 0 26 12" aria-hidden="true"><path d="M2 6h22" stroke-dasharray="${l.dash}"/></svg>` : `<i${l.color ? ` style="background:${l.color}"` : ' class="none"'}></i>`}<span>${esc(l.label)}</span><b>${counts.get(l.key)}</b></button>`).join(''); };
-  box.innerHTML = (L.keyOf ? list(L.legend, L.keyOf) : '') + (river ? `${L.keyOf ? '' : `<h4>${t('chart.from')}</h4>${list(riverLegend(), riverKey)}`}<h4>${t('chart.sources')}</h4>${list(linkLegend(), linkKey)}` : '') + (on ? `<h4>${t('chart.places')}</h4>${list(placeLegend(), placeGroup)}<p>${t('chart.placesHint')}</p>` : '');
+  box.innerHTML = (L.keyOf ? list(L.legend, L.keyOf) : '') + (river ? `${L.keyOf ? '' : `<h4>${t('chart.from')}</h4>${list(riverLegend(), riverKey)}`}` : '') + (river || proof ? `<h4>${t('chart.sources')}</h4>${list(linkLegend(), linkKey)}` : '') + (on ? `<h4>${t('chart.places')}</h4>${list(placeLegend(), placeGroup)}<p>${t('chart.placesHint')}</p>` : '');
   box.hidden = false;
 }
 
