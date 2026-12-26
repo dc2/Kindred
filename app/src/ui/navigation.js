@@ -175,7 +175,7 @@ export function render(opts = {}){
   else {
     renderFan(opts);
     const d = fanDepth(), max = Math.max(1, Math.min(FAN_MAX, reach(state.root).g));
-    $('#fanOut').textContent = `${d}/${max}`; $('#fanFit').setAttribute('aria-pressed', fanFitted()); $('#fanGrid').setAttribute('aria-pressed', !!prefs.fanGrid);
+    $('#fanOut').textContent = `${d}/${max}`; $('#fanFit').setAttribute('aria-pressed', fanFitted()); $('#fanGrid').setAttribute('aria-pressed', !!prefs.fanGrid); $('#fanSibs').setAttribute('aria-pressed', !!prefs.fanSibs);
     const dd = fanDownDepth(), dm = fanDownMax(); $('#fanDownBox').hidden = !dm; $('#fanDownOut').textContent = `${dd}/${dm}`;
     for (const b of document.querySelectorAll('[data-step]')){ const [k, x] = b.dataset.step.split(':'), up = k === 'fanGens', v = (up ? d : dd) + +x; b.disabled = v < (up ? dd ? 0 : 1 : d ? 0 : 1) || v > (up ? max : dm); }
   }
@@ -228,6 +228,7 @@ export function init() {
   for (const b of document.querySelectorAll('[data-shape]')) b.onclick = () => { prefs.shape = prefs.view === b.dataset.shape ? 'tree' : b.dataset.shape; setView(prefs.shape); };
   for (const b of document.querySelectorAll('[data-step]')) b.onclick = () => { const [k, x] = b.dataset.step.split(':'); if (k === 'fanGens') prefs.fanGens = clamp(fanDepth() + +x, 0, FAN_MAX); else { const v = clamp(fanDownDepth() + +x, 0, FAN_MAX); prefs.fanDown = v >= fanDownMax() ? 99 : v; } savePrefs(); render({refit: true}); };
   for (const b of document.querySelectorAll('[data-both]')) b.onclick = () => bothWays();
+  $('#fanSibs').onclick = () => { prefs.fanSibs = !prefs.fanSibs; savePrefs(); render(); };
   $('#fanGrid').onclick = () => { prefs.fanGrid = !prefs.fanGrid; savePrefs(); render(); };
   $('#fanFit').onclick = () => { prefs.fanFit = !fanFitted(); savePrefs(); render({refit: true}); };
   $('#resetBtn').onclick = () => resetTree();

@@ -77,6 +77,8 @@
   "list": "List",
   "diveTip": "Fly up the river, from ancestor to ancestor: to the selected one, or as far as it goes",
   "dive": "Dive",
+  "sibs": "Siblings",
+  "sibsTip": "Brothers and sisters of every ancestor, paler, in the room beside them; nothing else moves",
   "gridTip": "Rings all the way round, with the number and years of each generation",
   "fitTip": "Give well-researched lines more room, so far generations stay readable",
   "fit": "Fit to known",

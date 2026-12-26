@@ -23,7 +23,7 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 | View | What it is good for |
 | --- | --- |
 | **Tree** | Ancestors, descendants, siblings and partners on one canvas. Open branches as you go. Four switches turn it into pictures to explore like any other view: **Botanical** (ancestors as leaves, descendants as roots), **Night sky** (everyone a star, the longer the life the larger), **Tree rings** (every piece ends in the year someone was born) and **River** (every line flows down through the years, coloured by region; dashed or dotted where the file cites no source for a birth). |
-| **Fan chart** | Up to 20 generations in rings: ancestors above, coloured by grandparent line, and descendants below. **Generations** puts numbered bands with their birth years behind it. |
+| **Fan chart** | Up to 20 generations in rings: ancestors above, coloured by grandparent line, and descendants below. **Generations** puts numbered bands with their birth years behind it. **Siblings** adds the brothers and sisters of every ancestor, paler, beside them. |
 | **Timeline** | Everyone's life as a bar, so you can see who lived at the same time. |
 | **Pedigree** | One column per generation, for following long lines far back. |
 | **Lights** | Everyone as a light in the night sky, placed by birth year. Press play to watch the family grow. |

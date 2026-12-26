@@ -79,6 +79,7 @@ const { t } = useI18n();
       <button class="tog fanonly" data-meets hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3C3 8 3 16 12 21M12 3c9 5 9 13 0 18" /></svg><span class="lf">{{ t('shell.meets') }}</span> <i></i></button>
       <button class="tog riveronly" data-act="dive" :title="t('shell.diveTip')">{{ t('shell.dive') }}</button>
       <button class="tog" id="fanGrid" :title="t('shell.gridTip')">{{ t('shell.generations') }}</button>
+      <button class="tog fanonly" id="fanSibs" :title="t('shell.sibsTip')">{{ t('shell.sibs') }}</button>
       <button class="tog fanonly" id="fanFit" :title="t('shell.fitTip')">{{ t('shell.fit') }}</button>
       <div class="seg fanonly" id="spanSeg"><button data-span="180">{{ t('shell.half') }}</button><button data-span="270">¾</button><button data-span="360">{{ t('shell.full') }}</button></div>
     </div>

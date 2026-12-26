@@ -77,6 +77,8 @@
   "list": "Liste",
   "diveTip": "Den Fluss hinauffliegen, von Vorfahr zu Vorfahr: bis zur ausgewählten Person oder so weit es geht",
   "dive": "Tauchgang",
+  "sibs": "Geschwister",
+  "sibsTip": "Geschwister jedes Vorfahren, blasser, im Feld neben ihm; sonst verschiebt sich nichts",
   "gridTip": "Ringe rundherum, mit Nummer und Jahren jeder Generation",
   "fitTip": "Gut erforschten Linien mehr Platz geben, damit ferne Generationen lesbar bleiben",
   "fit": "Nach Wissensstand",

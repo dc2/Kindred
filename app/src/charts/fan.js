@@ -1,7 +1,7 @@
 import { t } from '../i18n.js';
 import { bloodLabel } from '../locales/kin.js';
 import { shaky } from '../data/weak.js';
-import { D, F, P, childrenOf, hasChildren, hasParents, lifespan, spouseIn, surnameOf } from '../data/relations.js';
+import { D, F, P, childrenOf, hasChildren, hasParents, lifespan, siblingsOf, spouseIn, surnameOf } from '../data/relations.js';
 import { $, clamp, esc, f1, fanLayer, prefs, state, tip } from '../ui/dom.js';
 import { MOVE, animateCam, cam, drag, dragDist, fitBounds, shaped } from './camera.js';
 import { personTip, showTip } from './surface.js';
@@ -9,7 +9,7 @@ import { genOf, genTag, reach, setLastBounds, worldView, yearSpan } from './tree
 import { branchOf, slotTree } from './slots.js';
 import { setPanel } from '../ui/panel.js';
 import { select } from '../ui/navigation.js';
-import { ancestorsDist, bloodKin } from '../data/kinship.js';
+import { ancestorsDist, bloodKin, kinship } from '../data/kinship.js';
 import { applyHL } from './highlights.js';
 import { lens, renderLegend } from './lenses.js';
 import { placeCol, placesOn, townText } from './places.js';
@@ -114,10 +114,19 @@ export function fanShare(root, G, down){
   const up = G ? slotTree(root, G).gens.flat().filter(s => !s.fa && !s.mo).length : 0, w = down.top.w, none = !G || !hasParents(P(root));
   const d = G ? clamp(344 * w / (w + (none ? 0 : up)), 64, none ? 254 : 230) : 344; return {up: G ? 344 - d : 0, down: d};
 }
+/* Brothers and sisters of the ancestors, inside the room of the ancestor: father's side to the left of him, mother's to the right of her, so nothing else moves. Their parents above span them all.
+   n: 's5_0', of: the ancestor's segment */
+function withSiblings(segs){
+  return segs.flatMap(s => {
+    const l = s.pid ? siblingsOf(P(s.pid)) : []; if (!l.length) return [s];
+    const da = s.t2 - s.t1, own = Math.max(.42, 1.6 / (1.6 + l.length)) * da, w = (da - own) / l.length, left = s.n % 2 === 0, from = left ? s.t1 : s.t1 + own; if (left) s.t1 = s.t2 - own; else s.t2 = s.t1 + own;
+    return [s, ...l.map((p, i) => ({n: `s${s.n}_${i}`, g: s.g, pid: p.id, of: s, t1: from + i * w, t2: from + (i + 1) * w}))];
+  });
+}
 export function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
   const desc = Gd ? descSegs(focus, Gd) : null, share = desc && desc.all.length ? fanShare(focus, G, desc) : null; if (share) spanDeg = share.up;
   const span = spanDeg * Math.PI / 180, a0 = -span / 2, dspan = share ? share.down * Math.PI / 180 : 0;
-  const upper = fanSegs(focus, G, a0, span, fitted, deco), lower = share ? placeDesc(desc, dspan) : []; if (!deco) fanUpOf = new Map(lower.map(s => [s.n, s.up.n || '1']));
+  const segs = fanSegs(focus, G, a0, span, fitted, deco), upper = !deco && prefs.fanSibs ? withSiblings(segs) : segs, lower = share ? placeDesc(desc, dspan) : []; if (!deco) fanUpOf = new Map(lower.map(s => [s.n, s.up.n || '1']));
   const R = [62]; for (let g = 1; g <= Math.max(G, Gd); g++) R[g] = R[g - 1] + fanW(g);
   const towns = !deco && placesOn(); let defs = '', out = ''; const spots = [], pids = new Set(focus ? [focus] : []), L = deco ? null : lens();
   // the line between someone and their parents lies along the ring between them
@@ -127,11 +136,11 @@ export function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
     if (da * r2 < 1.6) continue; // too thin to see or click
     spots.push([rm * Math.sin((t1 + t2) / 2), -rm * Math.cos((t1 + t2) / 2), Math.max(r2 - r1, Math.min(da, Math.PI) * r2) / 2 + 12]);
     if (!pid){ out += `<path class="fempty" d="${ringPath(r1, r2, t1, t2)}"/>`; continue; }
-    const branch = deco ? (g === 1 ? (n === 2 ? 1 : 3) : (n >> (g - 2)) - 3) : s.down ? s.col : branchOf(s);
-    const pct = Math.max(18, 100 - (g - 1) * 12), dark = pct >= 64;
+    const branch = deco ? (g === 1 ? (n === 2 ? 1 : 3) : (n >> (g - 2)) - 3) : s.down ? s.col : branchOf(s.of || s);
+    const pct = s.of ? 16 : Math.max(18, 100 - (g - 1) * 12), dark = pct >= 64;
     if (deco){ out += `<g class="fseg"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="fill:color-mix(in oklab,var(--b${branch}) ${pct}%,var(--fanbase))"/></g>`; continue; }
     const p = P(pid), lc = L.color(p);
-    const fill = lc ? `fill:color-mix(in oklab,${lc} ${Math.max(30, pct)}%,var(--fanbase))` : L.keyOf ? `fill:color-mix(in oklab,var(--u) 22%,var(--fanbase))` : `fill:color-mix(in oklab,var(--${branch ? 'b' + branch : 'line'}) ${pct}%,var(--fanbase))`;
+    const fill = lc ? `fill:color-mix(in oklab,${lc} ${s.of ? 22 : Math.max(30, pct)}%,var(--fanbase))` : L.keyOf ? `fill:color-mix(in oklab,var(--u) 22%,var(--fanbase))` : `fill:color-mix(in oklab,var(--${branch ? 'b' + branch : 'line'}) ${pct}%,var(--fanbase))`;
     let label = ''; pids.add(pid);
     const tm = (t1 + t2) / 2, yrs = lifespan(p), sur = surnameOf(p), giv = p.given || (sur ? '' : p.name), town = towns ? townText(p) : '';
     if (g <= 3 && da * rm > 74){
@@ -169,8 +178,8 @@ export function fanSVG(focus, G, spanDeg, deco, fitted, Gd = 0){
       }).join('');
     }
     // a tick on the outer rim: this line goes further back than the chart shows
-    const more = (s.down ? g === Gd && hasChildren(p) : g === G && hasParents(p)) ? `<path class="fmore" d="${ringPath(r2 + 3, r2 + 7, t1 + Math.min(da * .2, 3 / r2), t2 - Math.min(da * .2, 3 / r2))}"/>` : '';
-    out += `<g class="fseg${dark ? ' dk' : ''}${shaky(pid) ? ' weak' : bare(pid) ? ' bare' : ''}" data-pid="${esc(pid)}" data-n="${n}"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="${fill}"/>${town ? `<path class="fpl${town[0] === '~' ? ' guess' : ''}" d="${ringPath(r2 - 8, r2 - 1, t1 + Math.min(da / 4, 1 / r2), t2 - Math.min(da / 4, 1 / r2))}" style="fill:${placeCol(p)}"/>` : ''}${proof ? step(s) : ''}${label}${more}</g>`;
+    const more = !s.of && (s.down ? g === Gd && hasChildren(p) : g === G && hasParents(p)) ? `<path class="fmore" d="${ringPath(r2 + 3, r2 + 7, t1 + Math.min(da * .2, 3 / r2), t2 - Math.min(da * .2, 3 / r2))}"/>` : '';
+    out += `<g class="fseg${dark ? ' dk' : ''}${s.of ? ' sib' : shaky(pid) ? ' weak' : bare(pid) ? ' bare' : ''}" data-pid="${esc(pid)}" data-n="${n}"><path class="f" d="${ringPath(r1, r2, t1, t2)}" style="${fill}"/>${town ? `<path class="fpl${town[0] === '~' ? ' guess' : ''}" d="${ringPath(r2 - 8, r2 - 1, t1 + Math.min(da / 4, 1 / r2), t2 - Math.min(da / 4, 1 / r2))}" style="fill:${placeCol(p)}"/>` : ''}${proof && !s.of ? step(s) : ''}${label}${more}</g>`;
   }
   if (deco) out += `<g class="fcenter"><circle r="${R[0]}"/></g>`;
   else {
@@ -269,7 +278,7 @@ export function renderFan(opts = {}){
 // outline the selected ancestor and everyone between them and the centre
 export function markFan(n){
   if (shaped()) return markLeaf(n);
-  const segs = new Map([...fanLayer.querySelectorAll('.fseg[data-pid]')].map(g => [g.dataset.n, g])), of = id => { for (const [k, g] of segs) if (g.dataset.pid === id) return k; }, next = k => k[0] === 'd' ? fanUpOf.get(k) : k === '1' ? null : String(k >> 1);
+  const segs = new Map([...fanLayer.querySelectorAll('.fseg[data-pid]')].map(g => [g.dataset.n, g])), of = id => { for (const [k, g] of segs) if (g.dataset.pid === id) return k; }, next = k => k[0] === 'd' ? fanUpOf.get(k) : k[0] === 's' ? k.slice(1).split('_')[0] : k === '1' ? null : String(k >> 1);
   for (const g of segs.values()) g.classList.remove('sel', 'lin');
   n = n ? String(n) : of(state.focus); let first = true;
   if (n === '1' && state.home !== state.root){ n = of(state.home); first = false; } // from an ancestor in the middle: the way down to the home person
@@ -297,6 +306,6 @@ export function init() {
     if (drag && dragDist > 4) return;
     const g = e.target.closest('.fseg[data-pid]'), mt = e.target.closest('.mt'); if (mt){ const l = meetsOf(state.root).loops[mt.dataset.meetgo - 1]; showTip(e, `<b>${esc(meetTops(l))}</b><span>${esc(t(l.tops.length > 1 ? 'chart.meetCouple' : 'chart.meetPerson', {name: P(l.m.pid).name}))}</span>`); return; }
     if (!g){ hideTip(); return; }
-    showTip(e, personTip(P(g.dataset.pid), g.dataset.n[0] === 'd' ? descTip(g.dataset.pid) : +g.dataset.n > 1 ? relation(+g.dataset.n) : ''));
+    showTip(e, personTip(P(g.dataset.pid), g.dataset.n[0] === 'd' ? descTip(g.dataset.pid) : g.dataset.n[0] === 's' ? cap(kinship(g.dataset.pid, state.root)?.label || '') : +g.dataset.n > 1 ? relation(+g.dataset.n) : ''));
   });
 }
