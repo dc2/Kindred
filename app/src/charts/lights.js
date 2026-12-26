@@ -18,6 +18,7 @@ import { applyTT } from './timetravel.js';
 import { rc } from './minimap.js';
 import { homeSlots } from '../pages/lines.js';
 import { closePage, firstName, memo, placeParts } from '../pages/pages.js';
+import { setHillYear, setHills } from '../ui/hills.js';
 
 /* =====================================================================
    Lights — the whole family as a night sky, and the film of how it came to be
@@ -67,7 +68,7 @@ export function renderFilm(opts = {}){
   if (film.D !== D){ film.D = D; film.year = viewMem.year ?? null; }
   film.rate = [.5, 1, 2, 4].includes(prefs.filmRate) ? prefs.filmRate : 1;
   const F0 = filmData(); setLastBounds({x1: 0, y1: 0, x2: F0.W, y2: F0.H});
-  $('#fmRange').min = F0.y0; $('#fmRange').max = F0.y1; $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×';
+  $('#fmRange').min = F0.y0; $('#fmRange').max = F0.y1; setHills($('#fmRange'), F0.by.keys()); $('#fmRate').textContent = (film.rate === .5 ? '½' : film.rate) + '×';
   renderLegend([...F0.by.keys()]); applyHL(); applyTT(); filmState();
   if (opts.fit) animateCam(fitFilm()); else if (opts.initial || opts.reroot || opts.refit) animateCam(film.year == null ? fitFilm() : filmFollow(), 0);
   flushCam();
@@ -175,7 +176,7 @@ export function drawFilm(){
   set('#fmYear', all ? t('chart.film.lives', {n: num(F0.ps.length)}, F0.ps.length) : String(Yr));
   set('#fmAlive', all ? (F0.ps.length ? t('chart.film.since', {y: F0.ps[0].s}) : '') + (left ? ` · ${t('chart.film.left', {n: num(left)})}` : '') : t('chart.film.living', {n: num(alive)}, alive));
   set('#fmSay', said.reverse().map(e => `<p><i>${e.y}</i> ${esc(e.t)}</p>`).join(''));
-  $('#fmRange').value = Yr;
+  $('#fmRange').value = Yr; setHillYear($('#fmRange'));
 }
 export function filmSVG(){ // what the view shows, at any size
   const F0 = filmData(), yr = film.year ?? Infinity, all = film.year == null, H = F0.H, W = Math.max(F0.W, H * 1.4), n = v => +v.toFixed(1), X = o => o.x * W, Y = y => (y - F0.y0) * FILM_Y, ids = new Map();

@@ -40,7 +40,7 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 
 **Look both ways.** Select anyone and press **Both ways** (`V`): they move to the middle, with all their ancestors on one side and all their descendants on the other, in the tree and in the fan chart. Start from your earliest ancestor to see everyone who came from them; the way down to you is outlined in the fan.
 
-**Watch the family film.** In Lights, press play: people light up when they are born, couples are joined when they marry, and lights go out at death, while the years pass by. Drag the slider to any year, or zoom in until every light has a name.
+**Watch the family film.** In Lights, press play: people light up when they are born, couples are joined when they marry, and lights go out at death, while the years pass by. Drag the slider to any year, or zoom in until every light has a name. The hills behind the slider, here as on the map and in time travel, show how many were alive in each year.
 
 ![Lights, with the family in 1880](docs/lights.png)
 

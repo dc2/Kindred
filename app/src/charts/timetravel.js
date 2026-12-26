@@ -8,6 +8,7 @@ import { pedState } from './pedigree.js';
 import { fanPids } from './fan.js';
 import { relink, step } from '../ui/steps.js';
 import { ERAS, lifeRange } from './timeline.js';
+import { setHillYear, setHills } from '../ui/hills.js';
 
 /* =====================================================================
    Time travel — who was alive in a given year
@@ -46,7 +47,7 @@ export function applyTT(){
   $('#ttYear').textContent = y;
   $('#ttOut').textContent = t('chart.alive', {n: num(alive)}) + (era ? ` · ${t(`chart.${era[2]}`)}` : '');
   ttRange.value = y;
-  ttRange.style.setProperty('--p', ((y - ttRange.min) / (ttRange.max - ttRange.min) * 100).toFixed(2) + '%');
+  setHills(ttRange, pids); setHillYear(ttRange);
 }
 function stopTT(){ cancelAnimationFrame(ttRaf); ttRaf = 0; ttPlay.classList.remove('on'); ttPlay.setAttribute('aria-label', t('chart.play')); }
 function playTT(){

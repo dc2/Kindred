@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import DepthStepper from './DepthStepper.vue';
 import ShapeButtons from './ShapeButtons.vue';
 import ShellWelcome from './ShellWelcome.vue';
+import YearHills from './YearHills.vue';
 
 // The charts and what lies over them. Counts, legends and the words on #fmPlay come from the chart modules.
 const { t } = useI18n();
@@ -35,7 +36,7 @@ const { t } = useI18n();
     <div class="ctl ctl-tt" id="ttBar" hidden>
       <button id="ttPlay" class="tt-play" :title="t('shell.playYears')"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1" /><rect x="13.5" y="5" width="4" height="14" rx="1" /></svg></button>
       <div class="tt-read"><b id="ttYear"></b><span id="ttOut"></span></div>
-      <input type="range" id="ttRange" step="1" :aria-label="t('shell.year')">
+      <YearHills><input type="range" id="ttRange" step="1" :aria-label="t('shell.year')"></YearHills>
       <button id="ttClose" :aria-label="t('shell.ttStop')" :title="t('shell.ttStopTip')"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
     </div>
     <div class="ctl ctl-gen" id="genTime" hidden>
@@ -58,7 +59,7 @@ const { t } = useI18n();
     <div id="filmHud" hidden><b id="fmYear"></b><span id="fmAlive"></span><div id="fmSay" aria-hidden="true"></div></div>
     <div class="ctl ctl-gen" id="genFilm" hidden>
       <button class="tog" id="fmPlay" :title="t('shell.filmTip')"></button>
-      <input type="range" id="fmRange" step="1" :aria-label="t('shell.year')">
+      <YearHills><input type="range" id="fmRange" step="1" :aria-label="t('shell.year')"></YearHills>
       <button class="tog" id="fmRate" :title="t('shell.speed')"></button>
       <button class="tog" id="fmAll" aria-pressed="true" :title="t('shell.everyoneTip')">{{ t('shell.everyone') }}</button>
     </div>
