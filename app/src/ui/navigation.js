@@ -137,7 +137,7 @@ function treeDepth(root){
   while (gen.length){ const next = []; for (const id of gen) for (const c of childrenOf(P(id))) if (!seen.has(c.id)){ seen.add(c.id); next.push(c.id); } if (next.length) down++; gen = next; }
   return depthMemo = {root, D, up: reach(root).g, down};
 }
-function openDepth(){ let up = 0, down = 0; for (const r of treeRows.keys()){ up = Math.max(up, -r); down = Math.max(down, r); } return {up, down}; }
+function openDepth(){ let up = 0, down = 0; for (const r of prefs.view === 'time' ? (tlState?.items || []).map(it => it.g) : treeRows.keys()){ up = Math.max(up, -r); down = Math.max(down, r); } return {up, down}; }
 function setDepth(kind, d){ // d: -1, +1 or 'all'
   const have = treeDepth(state.root), now = openDepth(), want = {up: now.up, down: now.down};
   if (kind === 'all') want.up = want.down = Infinity; else want[kind] = clamp(now[kind] + d, 0, have[kind]);
@@ -151,8 +151,7 @@ function setDepth(kind, d){ // d: -1, +1 or 'all'
   });
 }
 function showDepth(){
-  const have = treeDepth(state.root);
-  const now = prefs.view === 'tree' ? openDepth() : (() => { let up = 0, down = 0; for (const it of tlState?.items || []){ up = Math.max(up, -it.g); down = Math.max(down, it.g); } return {up, down}; })();
+  const have = treeDepth(state.root), now = openDepth();
   for (const o of document.querySelectorAll('[data-depth-out]')){ const k = o.dataset.depthOut; o.textContent = `${Math.min(now[k], have[k])}/${have[k]}`; }
   for (const b of document.querySelectorAll('[data-depth]')){
     const [k, d] = b.dataset.depth.split(':');
