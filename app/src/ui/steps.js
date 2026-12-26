@@ -7,7 +7,8 @@ import { genTag } from '../charts/tree.js';
 import { hideTip } from '../charts/fan.js';
 import { renderPanel } from './panel.js';
 import { clearLayers, goTo, render, reroot, setView } from './navigation.js';
-import { ST_SECS, showKeys } from './dialogs.js';
+import { showKeys } from './dialogs.js';
+import { ST_SECS } from '../pages/stats.js';
 import { kinship, stepWord } from '../data/kinship.js';
 import { openRelate } from './related.js';
 import { lifeRange } from '../charts/timeline.js';
@@ -80,7 +81,7 @@ export function readLink(h){ // the other way round; null if it means nothing in
   }
   if (h === 'browse') return page('browse', {tab: 'start', key: null}); if (Object.hasOwn(PAGE_TABS, h) && h !== 'start') return page('browse', {tab: h, key: null});
   if (m = /^(places|surnames|sources)-([a-z0-9]+)$/.exec(h)){ const key = uncode(LISTS[m[1]](), m[2]); return page('browse', {tab: m[1], key: key ?? null}); }
-  if (m = new RegExp(`^stats(?:-([1-4]|all))?(?:-(${Object.keys(ST_SECS).join('|')}))?(-wide)?(?:-from-(.+))?$`).exec(h)) return page('stats', {tab: m[1] === 'all' ? 'all' : +m[1] || 0, key: m[2] || 'overview', id: id(m[4]) || state.home, wide: !!m[3]});
+  if (m = new RegExp(`^stats(?:-([1-4]|all))?(?:-(${ST_SECS.join('|')}))?(-wide)?(?:-from-(.+))?$`).exec(h)) return page('stats', {tab: m[1] === 'all' ? 'all' : +m[1] || 0, key: m[2] || 'overview', id: id(m[4]) || state.home, wide: !!m[3]});
   if (['checks', 'keys', 'share', 'export'].includes(h)) return {dlg: h};
   if ((m = /^(lines|list)-(.+)$/.exec(h)) && id(m[2])) return {dlg: m[1], root: id(m[2])};
   if ((m = /^doc-(.+)-([a-z0-9]+)$/.exec(h)) && id(m[1]) && docsOf(P(id(m[1]))).some(x => code(x.file) === m[2])) return {dlg: `doc\n${id(m[1])}\n${m[2]}`};

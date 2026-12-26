@@ -29,10 +29,10 @@
   "relation": "Beziehung",
   "rel": {
     "any": "Jede Beziehung",
-    "anc": "Vorfahren der Ausgangsperson",
-    "desc": "Nachkommen der Ausgangsperson",
-    "blood": "Blutsverwandte der Ausgangsperson",
-    "none": "Nicht mit der Ausgangsperson verbunden"
+    "anc": "Vorfahren der Hauptperson",
+    "desc": "Nachkommen der Hauptperson",
+    "blood": "Blutsverwandte der Hauptperson",
+    "none": "Nicht mit der Hauptperson verbunden"
   },
   "highlight": "In der Ansicht hervorheben",
   "csv": "Liste als CSV speichern",

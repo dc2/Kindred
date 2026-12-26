@@ -4,7 +4,7 @@ import { D, P } from '../data/relations.js';
 import { $, clamp, prefs, reduced, state } from '../ui/dom.js';
 import { branchOf } from '../charts/slots.js';
 import { code, step } from '../ui/steps.js';
-import { kmApart } from '../ui/dialogs.js';
+import { kmApart } from './stats.js';
 import { toast } from '../ui/files.js';
 import { byYear } from '../charts/lenses.js';
 import { homeSlots } from './lines.js';

@@ -7,7 +7,7 @@ import { MOVE } from '../charts/camera.js';
 import { onPixels } from '../charts/surface.js';
 import { branchOf } from '../charts/slots.js';
 import { rememberSoon, step, viewMem } from '../ui/steps.js';
-import { showStats } from '../ui/dialogs.js';
+import { showStats } from './stats.js';
 import { toast } from '../ui/files.js';
 import { listJoin } from '../data/story.js';
 import { rc } from '../charts/minimap.js';

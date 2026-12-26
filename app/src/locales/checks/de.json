@@ -37,11 +37,5 @@
     "afterMother": "Nach dem Tod der Mutter {name} geboren",
     "afterFather": "Mehr als ein Jahr nach dem Tod des Vaters {name} geboren",
     "marriedAt": "Mit {n} Jahren verheiratet"
-  },
-  "moved": "Geboren → gestorben",
-  "bothPlaces": "{n} Personen mit beiden Orten",
-  "elsewhere": "Andere",
-  "dayOf": "{what} von {name}",
-  "today": "An diesem Tag, {day}",
-  "dayMonth": "{d}. {m}"
+  }
 }

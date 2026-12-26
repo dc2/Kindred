@@ -5,7 +5,9 @@ import GodNetPage from '../components/GodNetPage.vue';
 import MapPage from '../components/MapPage.vue';
 import MigrationPage from '../components/MigrationPage.vue';
 import PosterPage from '../components/PosterPage.vue';
+import MeetPage from '../components/MeetPage.vue';
 import ProfilePage from '../components/ProfilePage.vue';
+import StatsPage from '../components/StatsPage.vue';
 import { withPlain } from '../data/weak.js';
 import { i18n, t } from '../i18n.js';
 import { D, F, P, childrenOf, spouseIn } from '../data/relations.js';
@@ -14,7 +16,6 @@ import { branchOf, slotTree } from '../charts/slots.js';
 import { descDist, hideTip, ringPath } from '../charts/fan.js';
 import { goBack, step } from '../ui/steps.js';
 import { goTo, markViews } from '../ui/navigation.js';
-import { statsHTML } from '../ui/dialogs.js';
 import { ancestorsDist } from '../data/kinship.js';
 import { chainHTML } from './chain.js';
 import { bookHTML } from './book.js';
@@ -24,7 +25,6 @@ import { cluesHTML } from './questions.js';
 import { calHTML } from './calendar.js';
 import { dnaHTML } from './dna.js';
 import { notesHTML } from './notebook.js';
-import { meetHTML } from './meet.js';
 
 /* =====================================================================
    Pages — a profile for everyone, and lists to browse the file by
@@ -60,11 +60,11 @@ export function syncPage(scroll = 0){
 }
 export function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
 export const BACK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-const PAGES = {browse: g => [BrowsePage, {tab: g.tab, at: g.key}], person: g => [ProfilePage, {pid: g.id}], god: g => [GodNetPage, {pid: g.id, sur: g.key}], compare: g => [ComparePage, {tab: g.tab}], poster: g => [PosterPage, {pid: g.id}], map: g => g.film ? [MigrationPage] : [MapPage, {at: g.key}]}; // the pages that are Vue components; the others still are HTML
+const PAGES = {meet: () => [MeetPage], stats: g => [StatsPage, {tab: g.tab, sec: g.key}], browse: g => [BrowsePage, {tab: g.tab, at: g.key}], person: g => [ProfilePage, {pid: g.id}], god: g => [GodNetPage, {pid: g.id, sur: g.key}], compare: g => [ComparePage, {tab: g.tab}], poster: g => [PosterPage, {pid: g.id}], map: g => g.film ? [MigrationPage] : [MapPage, {at: g.key}]}; // the pages that are Vue components; the others still are HTML
 export const grown = new Map(); // how many rows a long list had, per page (LongList)
 let pageApp = null;
 function clearPage(){ pageApp?.unmount(); pageApp = null; pageEl.innerHTML = ''; }
-function drawPage(){ const g = state.page; clearPage(); const page = PAGES[g.tab === 'map' ? 'map' : g.k]; if (page){ pageApp = createApp(...page(g)).use(i18n); pageApp.mount(pageEl); return; } pageEl.innerHTML = g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? withPlain(() => bookHTML(g.id)) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : g.k === 'meet' ? meetHTML() : statsHTML(g.tab, g.key); pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (prefs.weak && D.weak && ['stats', 'dna', 'meet', 'chain', 'clues'].includes(g.k)) pageEl.querySelector('.wrap.body')?.insertAdjacentHTML('afterbegin', `<p class="hint weak-n">${t('weak.page')}</p>`); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
+function drawPage(){ const g = state.page; clearPage(); const page = PAGES[g.tab === 'map' ? 'map' : g.k]; if (page){ pageApp = createApp(...page(g)).use(i18n); pageApp.mount(pageEl); return; } pageEl.innerHTML = g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? withPlain(() => bookHTML(g.id)) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : notesHTML(); pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (prefs.weak && D.weak && ['dna', 'chain', 'clues'].includes(g.k)) pageEl.querySelector('.wrap.body')?.insertAdjacentHTML('afterbegin', `<p class="hint weak-n">${t('weak.page')}</p>`); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
 export function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 export function openBrowse(tab = 'start', key = null, from = countFrom()){ if (D) step(() => { state.page = {k: 'browse', tab, key, ...tab === 'map' && !mapPerson(key) ? from : {}}; }); }
 

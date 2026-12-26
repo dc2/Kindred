@@ -9,7 +9,7 @@ import { cardEls } from '../charts/tree.js';
 import { branchOf } from '../charts/slots.js';
 import { step } from '../ui/steps.js';
 import { copyExp, render, shows } from '../ui/navigation.js';
-import { showIn } from '../ui/dialogs.js';
+import { showIn } from './stats.js';
 import { toast } from '../ui/files.js';
 import { ancestorsDist, kinship } from '../data/kinship.js';
 import { applyHL, fitPids, openPath } from '../charts/highlights.js';

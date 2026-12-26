@@ -81,7 +81,7 @@
   "show": "Zeigen",
   "only": {
     "all": "Alle",
-    "anc": "Vorfahren der Ausgangsperson",
+    "anc": "Vorfahren der Hauptperson",
     "star": "Gemerkte",
     "living": "Vielleicht noch lebend",
     "nodates": "Ohne jedes Datum"
@@ -123,18 +123,12 @@
     "person": "Zur Person",
     "god": "Pate oder Patin"
   },
-  "branches": "Zweige im Stammbaum von {name}",
   "role": {
     "1": "Vater des Vaters",
     "2": "Mutter des Vaters",
     "3": "Vater der Mutter",
     "4": "Mutter der Mutter"
   },
-  "inTree": "Im Baum zeigen",
-  "allInTree": "Alle im Baum zeigen",
-  "ancestors": "{n} direkter Vorfahr. | {n} direkte Vorfahren.",
-  "ancestorsAnd": "{n} direkter Vorfahr, {other} nicht blutsverwandt. | {n} direkte Vorfahren, {other} nicht blutsverwandt.",
-  "noBlood": "Hier ist niemand blutsverwandt.",
   "lit": "{where}: {people}",
   "litBranch": "{branch}, {where}: {people}",
   "nearby": "{name} und {n} Ort in der Nähe | {name} und {n} Orte in der Nähe",

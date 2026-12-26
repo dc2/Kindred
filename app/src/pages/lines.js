@@ -31,7 +31,7 @@ export const homeSlots = (id = hub()) => memo('slots:' + id, () => {
   for (const gen of gens) for (const s of gen){ const o = by.get(s.pid); if (o){ o.share += 2 ** -s.g; o.slots.push(s); } else by.set(s.pid, {share: 2 ** -s.g, slots: [s]}); }
   return {gens, by};
 });
-export const pct = v => v >= .01 ? `${+(v * 100).toFixed(1)}%` : `${+(v * 100).toPrecision(1)}%`;
+export const pct = v => num(v, {style: 'percent', ...v >= .01 ? {maximumFractionDigits: 1} : {maximumSignificantDigits: 1}});
 export function placeLine(pid){ // "Generation 9 · ancestor no. 312 · about 0.4% of Maja's ancestry"
   const g = genOf(pid), o = homeSlots(state.home).by.get(pid), hp = P(state.home), name = hp.given || hp.name, bits = [g >= 1 ? t('place.generation', {n: g}) : t('place.after', {n: 1 - g, name}, 1 - g)];
   if (o && pid !== state.home){ bits.push(t('place.no', {n: num(o.slots[0].n)}), t('place.share', {share: pct(o.share), name})); if (o.slots.length > 1) bits.push(t('place.times', {n: o.slots.length})); }

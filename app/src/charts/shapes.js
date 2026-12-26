@@ -9,7 +9,7 @@ import { branchOf, slotTree } from './slots.js';
 import {
   FF, descDist, descSegs, fanDepth, fanDownDepth, fanPids, fanShare, fitText, genMark, setFanPids, setFanSpots, setFanUpOf, setMarksAt, sizeMarks,
 } from './fan.js';
-import { kmApart } from '../ui/dialogs.js';
+import { kmApart } from '../pages/stats.js';
 import { ancestorsDist } from '../data/kinship.js';
 import { applyHL } from './highlights.js';
 import { byYear, lens, renderLegend } from './lenses.js';
