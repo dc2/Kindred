@@ -1,16 +1,16 @@
-import { D, F, P, childrenOf, fatherOf, lifespan, motherOf, siblingsOf, spouseIn } from '../data/relations.js';
-import { esc, state } from '../ui/dom.js';
+import { num, t } from '../i18n.js';
+import { D, F, P, childrenOf, fatherOf, motherOf, siblingsOf, spouseIn } from '../data/relations.js';
+import { state } from '../ui/dom.js';
 import { step } from '../ui/steps.js';
 import { ancestorsDist, kinship } from '../data/kinship.js';
 import { lifeRange } from '../charts/timeline.js';
-import { cap, numw, plink } from '../data/story.js';
-import { firstName, memo, plural } from './pages.js';
-import { closeBtn, fcard } from './profile.js';
+import { cap } from '../data/story.js';
+import { firstName, memo } from './pages.js';
 
 /* =====================================================================
    Chain of hands — from the home person back through people who could have known each other
    ===================================================================== */
-const KNOWN_AGE = 5; // old enough to remember someone
+export const KNOWN_AGE = 5; // old enough to remember someone
 // close relatives: these can be expected to have met if they lived at the same time
 function closeKin(p){
   const out = new Set(), add = x => { if (x && x.id !== p.id) out.add(x.id); }, par = x => [fatherOf(x), motherOf(x)].filter(Boolean);
@@ -48,27 +48,17 @@ export const handSteps = () => memo('steps:' + state.home, () => {
   let low = Infinity; return best.filter(b => b && b.y < low && (low = b.y));
 });
 export function openChain(pid){ if (D) step(() => { state.page = {k: 'chain', id: pid || handSteps().at(-1)?.id || chainStart()}; }); }
-const CHAIN_WHAT = 'How few people stand between you and the distant past? Someone you knew had once met someone much older, who had met someone older still. This page finds the shortest such line in your family.';
-export function chainHTML(id){
-  const m = handsFromHome(), hp = P(chainStart()), me = P(state.home), hn = esc(firstName(hp)), steps = handSteps(), t = P(id);
-  const top = body => `<nav class="pnav top"><div class="wrap"><div class="chips"><b class="pt">Chain of hands</b></div>${closeBtn()}</div></nav><div class="wrap body">${body}</div>`;
-  if (!steps.length) return top(`<h1>No chain yet</h1><p class="lead">${CHAIN_WHAT} For that the file must say when they lived: here the years are missing for ${plink(me)} and for close relatives. Choose another home person, or add the years to the file.</p>`);
-  const path = []; for (let x = m.has(id) ? id : null; x; x = m.get(x).prev) path.unshift(x);
-  const ladder = `<h3>How far back can hands reach?</h3><div class="steps">${steps.map(s => `<button data-chain="${esc(s.id)}" aria-current="${s.id === id}"><b>${s.y}</b><span>${plural(s.d, 'handshake')}</span><small>${esc(P(s.id).name)}</small></button>`).join('')}</div>`;
-  if (path.length < 2) return top(`<h1>${id === hp.id ? `It starts with ${hn}` : `No chain to ${esc(t.name)}`}</h1><p class="lead">${id === hp.id ? 'Pick a year below.' : `The dates in the file do not link ${hn} to ${esc(firstName(t))} through relatives who lived at the same time.`}</p>${ladder}`);
-  const ps = path.map(P), rs = ps.map(sureLife), a = Math.min(...rs.map(r => r.s)), b = Math.max(...rs.map(r => r.e)), X = y => ((y - a) / Math.max(1, b - a) * 100).toFixed(2), n = path.length - 1;
-  const st = b - a > 260 ? 100 : b - a > 110 ? 50 : 20, ticks = []; for (let y = Math.ceil(a / st) * st; y <= b; y += st) ticks.push(y);
-  const say = `${esc(firstName(ps[0]))} could have met ${plink(ps[1])}${n > 1 ? `, who could have met ${plink(ps[2])}` : ''}${n > 3 ? `, then ${ps.slice(3, -1).map(plink).join(', then ')}` : ''}${n > 2 ? ` and finally ${plink(ps[n])}` : ''}.`;
-  const rows = ps.map((p, i) => {
-    const r = rs[i], q = ps[i + 1], o = rs[i + 1]; let note = '', band = '';
-    if (q){
-      const s = Math.max(r.s, o.s), e = Math.min(r.e, o.e), young = r.s > o.s ? [p, r] : [q, o], old = r.s > o.s ? [q, o] : [p, r], rel = kinship(q.id, p.id).label;
-      band = `<s style="left:${X(s)}%;width:${X(a + e - s)}%"></s>`;
-      note = `<p class="ch-n"><b>${esc(cap(rel))}.</b> ${old[1].open && young[1].open ? `${plural(e - s, 'year')} of life in common so far.` : old[1].e <= young[1].e ? `${esc(firstName(young[0]))} was about ${old[1].e - young[1].s} when ${esc(firstName(old[0]))} died in ${old[1].e}.` : `${plural(e - s, 'year')} of life in common.`}</p>`;
-    }
-    return `<li class="s-${p.sex}">${fcard(p, i ? '' : hp === me ? 'Home person' : cap(kinship(hp.id, me.id).label), i ? '' : 'self')}<div class="ch-t">${band}<u style="left:${X(r.s)}%;width:${Math.max(.6, (r.e - r.s) / Math.max(1, b - a) * 100).toFixed(2)}%"></u></div>${note}</li>`;
-  }).join('');
-  return top(`<h1>${plural(n, 'handshake')} to ${Math.min(rs[n].s, a)}</h1><p class="lead">${CHAIN_WHAT}</p><p class="lead">From ${plink(hp)} to ${plink(t)}, ${esc(lifespan(t))}. ${hp === me ? '' : `The chain starts with ${esc(kinship(hp.id, me.id).text)}, because the file has no dates for ${esc(firstName(me))}. `}Each pair are close relatives whose lives overlapped by at least ${numw(KNOWN_AGE)} years, so they could have met; the file cannot say whether they did.</p>
-    <div class="prose"><p>${say}</p></div>
-    <div class="ch-ax"><div class="ch-t">${ticks.map(y => `<i style="left:${X(y)}%">${y}</i>`).join('')}</div></div><ol class="ch">${rows}</ol>${ladder}<p class="hint">Any profile has a button to show the chain to that person.</p>`);
+// the chain from there to someone, on one time scale; path is empty when the dates do not lead there
+export function chainOf(id){
+  const m = handsFromHome(), path = []; for (let x = m.has(id) ? id : null; x; x = m.get(x).prev) path.unshift(P(x));
+  if (path.length < 2) return {path, links: [], ticks: []};
+  const rs = path.map(sureLife), a = Math.min(...rs.map(r => r.s)), b = Math.max(...rs.map(r => r.e)), w = Math.max(1, b - a), X = y => `${((y - a) / w * 100).toFixed(2)}%`;
+  const st = b - a > 260 ? 100 : b - a > 110 ? 50 : 20, ticks = []; for (let y = Math.ceil(a / st) * st; y <= b; y += st) ticks.push({y, left: X(y)});
+  const links = path.map((p, i) => {
+    const r = rs[i], life = {left: X(r.s), width: `${Math.max(.6, (r.e - r.s) / w * 100).toFixed(2)}%`}, q = path[i + 1], o = rs[i + 1]; if (!q) return {p, life};
+    const s = Math.max(r.s, o.s), e = Math.min(r.e, o.e), [young, old] = r.s > o.s ? [[p, r], [q, o]] : [[q, o], [p, r]], both = old[1].open && young[1].open;
+    const note = both || old[1].e > young[1].e ? t(both ? 'chain.sharedSoFar' : 'chain.shared', {n: num(e - s)}, e - s) : t('chain.when', {young: firstName(young[0]), n: old[1].e - young[1].s, old: firstName(old[0]), year: old[1].e}, old[1].e - young[1].s);
+    return {p, life, band: {left: X(s), width: X(a + e - s)}, rel: cap(kinship(q.id, p.id).label), note};
+  });
+  return {path, links, ticks, from: a};
 }

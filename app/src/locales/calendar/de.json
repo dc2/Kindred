@@ -1,0 +1,44 @@
+{
+  "title": "Familienkalender",
+  "previous": "Voriger Monat",
+  "next": "Nächster Monat",
+  "month": "Monat",
+  "whose": "Wessen Tage",
+  "today": "heute",
+  "round": "runde Zahl",
+  "leapDay": ", am 29. Februar",
+  "day": "{day}: {n} Eintrag | {day}: {n} Einträge",
+  "none": "Keine Tage im {month} für diese Auswahl.",
+  "hint": "Hier stehen nur Daten, die auf den Tag genau erfasst sind, so wie in der Datei; Daten im alten Kalender werden nicht umgerechnet.",
+  "save": "{n} Termin für eine Kalender-App speichern | {n} Termine für eine Kalender-App speichern",
+  "saved": "{n} Termin gespeichert. Zum Übernehmen die Datei mit der Kalender-App öffnen. | {n} Termine gespeichert. Zum Übernehmen die Datei mit der Kalender-App öffnen.",
+  "fileName": "Familientage",
+  "kind": {
+    "BIRT": "Geburtstage",
+    "MARR": "Hochzeiten",
+    "DEAT": "Gedenktage"
+  },
+  "who": {
+    "all": "Alle",
+    "living": "Lebende",
+    "anc": "Vorfahren der Hauptperson"
+  },
+  "what": {
+    "turns": "wird {n}",
+    "born": "geboren",
+    "bornAgo": "vor {n} Jahr geboren | vor {n} Jahren geboren",
+    "married": "{n} Jahr verheiratet | {n} Jahre verheiratet",
+    "marriedAgo": "Heirat vor {n} Jahr | Heirat vor {n} Jahren",
+    "diedAgo": "vor {n} Jahr gestorben | vor {n} Jahren gestorben"
+  },
+  "summary": {
+    "BIRT": "Geburtstag",
+    "MARR": "Hochzeitstag",
+    "DEAT": "Zum Gedenken"
+  },
+  "event": {
+    "BIRT": "Geboren: {date}",
+    "MARR": "Heirat: {date}",
+    "DEAT": "Gestorben: {date}"
+  }
+}

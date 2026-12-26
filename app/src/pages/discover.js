@@ -16,7 +16,7 @@ import { byYear } from '../charts/lenses.js';
 import { cap } from '../data/story.js';
 import { quick } from '../ui/quick.js';
 import { setHome } from './lines.js';
-import { allEvents, birthOf, closePage, deathOf, firstName, memo, moreRows, openBrowse, openProfile, placeIndex, refreshPage, surnameIndex } from './pages.js';
+import { allEvents, birthOf, closePage, deathOf, firstName, memo, openBrowse, openProfile, placeIndex, refreshPage, surnameIndex } from './pages.js';
 import { PIN, TAG } from './profile.js';
 import { peopleText } from './browse.js';
 import { openChain } from './chain.js';
@@ -95,7 +95,6 @@ export function init() {
     else if (d.conn != null){ const k = kinship(pid, state.home); if (k?.path) showPath(k.path, t('common.nameIs', {name: firstName(P(pid)), kin: k.text})); }
     else if (d.sethome != null) setHome(pid);
     else if (d.meet != null){ meetAt++; refreshPage(); }
-    else if (d.more != null) moreRows();
     else if (d.copy != null) navigator.clipboard.writeText([P(pid).name, ...[...pageEl.querySelectorAll('#sec-story .prose p')].map(x => x.textContent)].join('\n\n')).then(() => toast(t('browse.copied')), () => toast(t('browse.noCopy')));
   });
   for (const el of [panel, pageEl]){

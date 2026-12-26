@@ -1,0 +1,44 @@
+{
+  "title": "Family calendar",
+  "previous": "Previous month",
+  "next": "Next month",
+  "month": "Month",
+  "whose": "Whose dates",
+  "today": "today",
+  "round": "round number",
+  "leapDay": ", on 29 February",
+  "day": "{day}: {n} date | {day}: {n} dates",
+  "none": "No dates in {month} for this choice.",
+  "hint": "Only dates recorded to the day are here, as written in the file; dates in the old calendar are not converted.",
+  "save": "Save {n} date for a calendar app | Save {n} dates for a calendar app",
+  "saved": "Saved {n} date. Open the file with your calendar app to add them. | Saved {n} dates. Open the file with your calendar app to add them.",
+  "fileName": "Family dates",
+  "kind": {
+    "BIRT": "Birthdays",
+    "MARR": "Weddings",
+    "DEAT": "Remembrance days"
+  },
+  "who": {
+    "all": "Everyone",
+    "living": "Living people",
+    "anc": "Ancestors of the home person"
+  },
+  "what": {
+    "turns": "turns {n}",
+    "born": "born",
+    "bornAgo": "born {n} year ago | born {n} years ago",
+    "married": "{n} year married | {n} years married",
+    "marriedAgo": "married {n} year ago | married {n} years ago",
+    "diedAgo": "died {n} year ago | died {n} years ago"
+  },
+  "summary": {
+    "BIRT": "Birthday",
+    "MARR": "Wedding day",
+    "DEAT": "In memory"
+  },
+  "event": {
+    "BIRT": "Born {date}",
+    "MARR": "Married {date}",
+    "DEAT": "Died {date}"
+  }
+}

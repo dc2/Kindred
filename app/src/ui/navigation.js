@@ -207,7 +207,7 @@ export function setView(v){
 export const markViews = () => { for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-selected', b.dataset.view ? !state.page && b.dataset.view === (shaped() ? 'tree' : prefs.view) : !!D && mapOn()); };
 
 // the tree comes back in the shape last chosen; whatever opens the tree to show something on it calls setView('tree') for the cards
-export const openTree = () => setView(shaped(prefs.shape) ? prefs.shape : 'tree');
+export const openTree = () => setView(prefs.shape && shaped(prefs.shape) ? prefs.shape : 'tree');
 
 // the selected person in the middle, with ancestors on one side and descendants on the other
 export function bothWays(pid = state.focus){

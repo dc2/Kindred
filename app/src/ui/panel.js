@@ -2,9 +2,8 @@ import { createApp } from 'vue';
 import PersonPanel from '../components/PersonPanel.vue';
 import { i18n, t } from '../i18n.js';
 import { ageBetween } from '../data/gedcom.js';
-import { D, F, P, fatherOf, lifespan, motherOf, shortPlace, spouseIn } from '../data/relations.js';
+import { D, F, P, fatherOf, motherOf, shortPlace, spouseIn } from '../data/relations.js';
 import { $, app, esc, panel, panelBody, prefs, savePrefs, state } from './dom.js';
-import { avatar } from './photos.js';
 import { goTo, reroot } from './navigation.js';
 import { kinship } from '../data/kinship.js';
 import { openRelate } from './related.js';
@@ -14,7 +13,6 @@ import { setHome } from '../pages/lines.js';
 import { placeKey } from '../pages/pages.js';
 
 /* ---------- details panel ---------- */
-export const rowHTML = (p, rel) => `<button class="pr s-${p.sex}" data-go="${esc(p.id)}">${avatar(p, 'sm')}<span class="t"><span class="n">${esc(p.name)}</span><span class="y">${esc(lifespan(p))}</span></span>${rel ? `<span class="rel">${esc(rel)}</span>` : ''}</button>`;
 // everything that happened in someone's life, in order, including births and deaths around them
 export function lifeItems(p){
   const bd = p.birth?.date || p.birthAlt?.date, dd = p.death?.date || p.deathAlt?.date;
@@ -42,7 +40,7 @@ export function lifeItems(p){
   return items;
 }
 export const srcsOf = p => [...new Set([...p.sources, ...p.gods.flatMap(g => g.sources), ...p.events.flatMap(e => e.sources), ...p.fams.flatMap(id => F(id).events.flatMap(e => e.sources))])];
-export const placeBtn = pl => `<button class="plc" data-place="${esc(placeKey(pl))}" title="Everyone in ${esc(shortPlace(pl))}">${esc(pl)}</button>`;
+export const placeBtn = pl => `<button class="plc" data-place="${esc(placeKey(pl))}" title="${esc(t('common.everyoneIn', {place: shortPlace(pl)}))}">${esc(pl)}</button>`;
 export const srcBtn = s => `<button class="plc" data-src="${esc(D.cites.get(s)?.id || s)}" title="${esc(s)}">${esc(s)}</button>`;
 export function weddingText(f){
   const m = f.marriage, date = m?.date?.text, place = shortPlace(m?.place);

@@ -25,6 +25,8 @@ const en = {
   generation: (g, name) => `${name}’s ${g ? (g > 0 ? en.ancestors(g) : en.descendants(-g)).toLowerCase() + (g < 0 ? '’s' : '’') + ' ' : ''}generation`,
   ancestorOf: (g, sex, name) => `${en.ancestors(g).toLowerCase().replace(/s$/, '')} of ${name}`,
   partner: (sex, former) => (former ? 'former ' : '') + by(sex, 'husband', 'wife', 'partner'),
+  futurePartner: sex => `future ${en.partner(sex)}`,
+  theirPartner: (whose, sex) => `${by(whose, 'his', 'her', 'the')} ${en.partner(sex)}`,
   child: sex => by(sex, 'son', 'daughter', 'child'),
   parent: (sex, pedi) => (pedi ? pedi + ' ' : '') + en.blood(1, 0, sex), // pedi: adopted, foster… as the file says
   parentInLaw: sex => by(sex, 'father', 'mother', 'parent') + '-in-law',
@@ -61,6 +63,8 @@ const de = {
   generation: (g, name) => `Generation ${g ? `der ${g > 0 ? de.ancestors(g) : de.descendants(-g)} ` : ''}von ${name}`,
   ancestorOf: (g, sex, name) => `${de.blood(g, 0, sex)} von ${name}`,
   partner: (sex, former) => (former ? by(sex, 'früherer ', 'frühere ', 'früherer ') : '') + by(sex, 'Ehemann', 'Ehefrau', 'Partner'),
+  futurePartner: sex => `${by(sex, 'zukünftiger', 'zukünftige', 'zukünftiger')} ${de.partner(sex)}`,
+  theirPartner: (whose, sex) => `${sex === 'F' ? by(whose, 'seine', 'ihre', 'die') : by(whose, 'sein', 'ihr', 'der')} ${de.partner(sex)}`,
   child: sex => by(sex, 'Sohn', 'Tochter', 'Kind'),
   parent: (sex, pedi) => { const w = de.blood(1, 0, sex), pre = {adopted: 'Adoptiv', foster: 'Pflege'}[pedi]; return pre ? pre + w.toLowerCase() : pedi ? `${w} (${pedi})` : w; },
   parentInLaw: sex => by(sex, 'Schwiegervater', 'Schwiegermutter', 'Schwiegerelternteil'),

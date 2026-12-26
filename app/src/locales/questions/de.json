@@ -1,0 +1,76 @@
+{
+  "title": "Offene Fragen",
+  "lead": "Was über die Vorfahren von {name} noch fehlt, worauf diese Datei schon hinweist und wo die Suche weitergehen kann.",
+  "couples": "Für {n} Person enthält die Datei Paare, die zur richtigen Zeit am richtigen Ort waren. Sie steht zuerst. Das sind Vorschläge zum Prüfen, keine Ergebnisse: Namen und Orte wiederholen sich. | Für {n} Personen enthält die Datei Paare, die zur richtigen Zeit am richtigen Ort waren. Sie stehen zuerst. Das sind Vorschläge zum Prüfen, keine Ergebnisse: Namen und Orte wiederholen sich.",
+  "csv": "Als Suchliste speichern (CSV)",
+  "csvName": "Offene Fragen",
+  "saved": "{n} Frage gespeichert | {n} Fragen gespeichert",
+  "checks": "Prüfhinweise",
+  "none": "Hier ist nichts offen.",
+  "note": "Notiz schreiben",
+  "tells": "Was die Datei verrät",
+  "check": "Zum Prüfen",
+  "where": "Wo suchen",
+  "around": " in und um {place}",
+  "ofYear": " von {year}",
+  "tab": {
+    "parents": "Fehlende Eltern",
+    "death": "Tod unbekannt",
+    "birth": "Geburt unbekannt"
+  },
+  "col": {
+    "question": "Frage",
+    "person": "Name",
+    "life": "Lebensdaten",
+    "relation": "Verwandtschaft",
+    "tells": "Was die Datei verrät",
+    "check": "Zum Prüfen",
+    "look": "Wo suchen"
+  },
+  "q": {
+    "parents": "Wer waren die Eltern von {name}?",
+    "father": "Wer war der Vater von {name}?",
+    "mother": "Wer war die Mutter von {name}?",
+    "death": "Wann starb {name}?",
+    "birth": "Wann wurde {name} geboren?"
+  },
+  "ages": {
+    "parents": "Vater vermutlich {father} geboren, Mutter vermutlich {mother}, nach dem üblichen Alter von Eltern.",
+    "father": "Vater vermutlich {father} geboren, nach dem üblichen Alter von Eltern.",
+    "mother": "Mutter vermutlich {mother} geboren, nach dem üblichen Alter von Eltern."
+  },
+  "clue": {
+    "bornIn": "{name} wurde in {place} geboren, also war die Familie {year} dort.",
+    "bornThen": "{name} wurde in {place} geboren, also war die Familie damals dort.",
+    "patronym": "Der Nachname {surname} ist vielleicht ein Patronym: nach einem Vater namens {name} suchen.",
+    "firstBoth": "Der erste bekannte Sohn heißt {son}, die erste bekannte Tochter {daughter}. Erste Kinder wurden oft nach Großeltern benannt.",
+    "firstSon": "Der erste bekannte Sohn heißt {son}. Erste Kinder wurden oft nach Großeltern benannt.",
+    "firstDaughter": "Die erste bekannte Tochter heißt {daughter}. Erste Kinder wurden oft nach Großeltern benannt.",
+    "seen": "Letzte Spur {year}: {what}{at}.",
+    "seenAged": "Letzte Spur {year}, im Alter von etwa {n} Jahr: {what}{at}. | Letzte Spur {year}, im Alter von etwa {n} Jahren: {what}{at}.",
+    "partner": "{partner}, {rel}, starb {year}; der Eintrag verrät vielleicht, ob {name} noch lebte.",
+    "married": "Heirat {year}.",
+    "children": "Kinder geboren {years}.",
+    "siblings": "Geschwister geboren {years}.",
+    "died": "Gestorben {year}.",
+    "bornAbout": "Vermutlich um {year} geboren.",
+    "bornBetween": "Vermutlich {years} geboren."
+  },
+  "look": {
+    "again": "Die Geburt oder Taufe noch einmal nachlesen in {source}.",
+    "also": "Auch hier suchen: {source}.",
+    "others": "Andere Einträge von dort stammen aus {source}.",
+    "there": "Einträge von dort stammen aus {source}.",
+    "birth": "Nach dem Geburts- oder Taufeintrag{of}{at} suchen; er nennt meist die Eltern.",
+    "marriage": "Auch der Heiratseintrag von {year}{at} nennt vielleicht die Eltern.",
+    "death": "Sterbefälle und Begräbnisse {years}{around} durchsuchen.",
+    "birthThen": "Nach einer Geburt oder Taufe{years}{around} suchen."
+  },
+  "why": {
+    "surname": "gleicher Nachname",
+    "patronym": "der Nachname könnte auf einen Vater namens {name} hinweisen",
+    "near": "ein Kind, das innerhalb von 12 Jahren in {place} geboren wurde | {n} Kinder, die innerhalb von 12 Jahren in {place} geboren wurden",
+    "taken": "hat aber schon ein Kind namens {name}",
+    "named": "{name} nannte ein Kind {names}"
+  }
+}

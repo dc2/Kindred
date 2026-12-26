@@ -1,0 +1,70 @@
+{
+  "title": "A day in their life",
+  "noDates": "No dates are recorded for {name}",
+  "year": "Year",
+  "known": "or a day the file knows about:",
+  "same": "That day",
+  "expected": "On the way",
+  "expecting": "{mother} was expecting {child}, {when}.",
+  "family": "The closest family",
+  "wedding": "married that day",
+  "old": "{n} year old | {n} years old",
+  "stranger": "Not related in this file",
+  "alsoIn": "Also in {place}",
+  "folk": "{n} other person whose last recorded place by then was the same. The file cannot say whether they knew each other. | {n} other people whose last recorded place by then was the same. The file cannot say whether they knew each other.",
+  "more": "and {n} more",
+  "rest": "The rest of {year}",
+  "inYear": "In {year}",
+  "moreEvents": "and {n} more event in the file | and {n} more events in the file",
+  "dinner": "If they had all come to dinner",
+  "guests": "{n} relative was alive {when}, in-laws included. | {n} relatives were alive {when}, in-laws included.",
+  "guestsGens": "{n} relative was alive {when}, in-laws included, among them {g} generations from grandparents to grandchildren. | {n} relatives were alive {when}, in-laws included, among them {g} generations from grandparents to grandchildren.",
+  "order": "Closest first, with ages. People without a recorded death count for 60 years after their birth.",
+  "group": {
+    "grandparents": "Grandparents",
+    "parents": "Parents",
+    "siblings": "Brothers and sisters",
+    "partners": "Partner | Partners",
+    "children": "Children",
+    "grandchildren": "Grandchildren"
+  },
+  "later": {
+    "more": "{n} more born later",
+    "children": "{n} child born later | {n} children born later",
+    "grandchildren": "{n} grandchild born later | {n} grandchildren born later"
+  },
+  "on": {
+    "noDates": "no dates",
+    "bornMonth": "born later that month",
+    "bornMonths": "born {n} month later | born {n} months later",
+    "bornYear": "born later that year",
+    "bornYears": "born {n} year later | born {n} years later",
+    "bornAboutYears": "born about {n} year later | born about {n} years later",
+    "bornLater": "born later",
+    "diedYear": "had died earlier that year",
+    "diedYears": "had died {n} year before | had died {n} years before",
+    "diedAboutYears": "had died about {n} year before | had died about {n} years before",
+    "noDeath": "no death recorded",
+    "diedDay": "died that day",
+    "bornDay": "born that day",
+    "baby": "under a year old",
+    "about": "about {n}",
+    "alive": "alive"
+  },
+  "lead": {
+    "unborn": "{name} was {how}.",
+    "dead": "{name} {how}.",
+    "unk": "{name} {how}.",
+    "bornDay": "{name} was born that day.",
+    "diedDay": "{name} was {n} year old and died that day. | {name} was {n} years old and died that day.",
+    "died": "{name} died that day.",
+    "baby": "{name} was under a year old.",
+    "age": "{name} was {n} year old. | {name} was {n} years old.",
+    "alive": "{name} was alive."
+  },
+  "last": {
+    "place": "The last place recorded by then is {place}.",
+    "work": "The work recorded is {job}.",
+    "both": "The last place recorded by then is {place}; the work recorded is {job}."
+  }
+}

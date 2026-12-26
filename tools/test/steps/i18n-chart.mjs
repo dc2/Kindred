@@ -11,24 +11,23 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
       const x = document.createElement('div'); x.innerHTML = exportSVG().text.replace(/<style>[\\s\\S]*?<\\/style>/, ''); box.append(x); add(exportSVG().name.replaceAll('-', ' ')); return box; };
     globalThis.show = (view, lens = 'default', more = '') => { state.page = null; state.hl = null; if (dive.on) endDive(true); state.focus = state.root = state.home; prefs.lens = lens; prefs.places = false; prefs.fanGrid = true; prefs.fanGens = 5; state.tt = null; hideTip(); setView(view); render({refit: true}); if (more) eval(more); };
     globalThis.tipOf = id => showTip({clientX: 400, clientY: 300}, personTip(P(id), id === state.root ? '' : relation(5)) + '<span>' + descTip(id) + '</span>'); setPanel(false); 0`);
-  const open = {}; for (const v of ['tree', 'leaf', 'sky', 'rings', 'river', 'fan', 'time', 'ped', 'film']) open[v] = `show('${v}')`;
-  for (const l of ['century', 'country', 'surname', 'lifespan', 'complete']) open[`lens-${l}`] = `show('fan', '${l}')`;
-  Object.assign(open, {'places-tree': `show('tree'); $('#placesBtn').click()`, 'places-fan': `show('fan'); $('#placesBtn').click()`, group: `show('river'); $('#legend [data-lk="ln:1"], #legend .lg').click()`, 'group-lens': `show('fan', 'lifespan'); $('#legend .lg').click()`,
-    year: `show('tree'); state.tt = {year: 1916}; applyTT()`, film1900: `show('film'); filmYear(1900)`, without: `show('river'); showWithout([...ancestorsDist(state.home)].find(([, v]) => v.d === 3)[0]); state.hl.at = Infinity; applyHL()`,
-    dive: `show('river'); openDive()`, tip: `show('fan'); tipOf(fatherOf(P(state.home)).id)`});
+  const open = {}; for (const v of ['tree', 'leaf', 'sky', 'rings', 'river', 'fan', 'time', 'ped', 'film']) open[v] = `globalThis.show('${v}')`;
+  for (const l of ['century', 'country', 'surname', 'lifespan', 'complete']) open[`lens-${l}`] = `globalThis.show('fan', '${l}')`;
+  Object.assign(open, {'places-tree': `globalThis.show('tree'); $('#placesBtn').click()`, 'places-fan': `globalThis.show('fan'); $('#placesBtn').click()`, group: `globalThis.show('river'); $('#legend [data-lk="ln:1"], #legend .lg').click()`, 'group-lens': `globalThis.show('fan', 'lifespan'); $('#legend .lg').click()`,
+    year: `globalThis.show('tree'); state.tt = {year: 1916}; applyTT()`, film1900: `globalThis.show('film'); filmYear(1900)`, without: `globalThis.show('river'); showWithout([...ancestorsDist(state.home)].find(([, v]) => v.d === 3)[0]); state.hl.at = Infinity; applyHL()`,
+    dive: `globalThis.show('river'); openDive()`, tip: `globalThis.show('fan'); tipOf(fatherOf(P(state.home)).id)`});
   await both({ev, shot, sleep}, open, 'chartWords()', /* Generations: the label of the rail, checked with the header */ /^(G\d+|\+\d+|Region: .*|Generations|Pause|Esc)$/);
-  await both({ev, shot, sleep}, {statistics: `closePage()`}, `(d => (d.innerHTML = migrationSVG([...D.people.values()]) + onThisDay(new Set(D.people.keys())), d))(document.createElement('div'))`);
   await ev(`setLang('de'); ${open.year}; 0`); await sleep(200); await check('ages on cards', `(c => !!c && / Jahre$/.test(c.dataset.age))($('.card[data-age]'))`);
   // cards say what their small buttons do, also to a screen reader
-  const cards = l => ev(`setLang('${l}'); show('tree'); [...document.querySelectorAll('#cards .more')].map(b => b.title).join(' | ')`), en = await cards('en'), de = await cards('de');
+  const cards = l => ev(`setLang('${l}'); globalThis.show('tree'); [...document.querySelectorAll('#cards .more')].map(b => b.title).join(' | ')`), en = await cards('en'), de = await cards('de');
   console.log(/Show ancestors: \d+ over \d+ gen/.test(en) && /Vorfahren zeigen: \d+ in \d+ Gen/.test(de) && !/Show|Hide/.test(de) ? 'ok  ' : 'FAIL', 'buttons on cards', de.slice(0, 200));
   await check('kinship of generations', `[[0, 'Maja'], [1, 'Maja'], [3, 'Maja'], [-1, 'Maja'], [-2, 'Maja']].map(a => kin().generation(...a)).join() === 'Generation von Maja,Generation der Eltern von Maja,Generation der Urgroßeltern von Maja,Generation der Kinder von Maja,Generation der Enkel von Maja'`);
   await ev(`setLang('en')`); await check('the same in English', `[[0, 'Maja'], [1, 'Maja'], [4, 'Maja'], [-1, 'Maja'], [-3, 'Maja']].map(a => kin().generation(...a)).join() === 'Maja’s generation,Maja’s parents’ generation,Maja’s 2× great-grandparents’ generation,Maja’s children’s generation,Maja’s great-grandchildren’s generation'`);
   await check('relationship by number', `[2, 5, 6, 9, 16].map(relation).join() === 'Father,Grandmother · paternal,Grandfather · maternal,Great-grandmother · paternal,2× great-grandfather · paternal'`);
   // switching the language draws the open chart anew
-  await ev(`show('river'); 0`); await sleep(400); await ev(`painted.clear(); setLang('de'); 0`); await sleep(500); await check('the river follows the language', `[...painted].some(x => x.startsWith('um ')) && ![...painted].some(x => x.startsWith('c. ')) && $('#legend').textContent.includes('Vaterlinie')`);
-  await ev(`show('ped'); 0`); await sleep(300); await check('so does the pedigree', `$('#pedOut').textContent.includes('Vorfahren')`);
-  await ev(`show('river'); openDive(); 0`); await sleep(300); await ev(`setLang('en')`); await check('a dive ends', `!dive.on && !$('#diveCard')`);
+  await ev(`globalThis.show('river'); 0`); await sleep(400); await ev(`painted.clear(); setLang('de'); 0`); await sleep(500); await check('the river follows the language', `[...painted].some(x => x.startsWith('um ')) && ![...painted].some(x => x.startsWith('c. ')) && $('#legend').textContent.includes('Vaterlinie')`);
+  await ev(`globalThis.show('ped'); 0`); await sleep(300); await check('so does the pedigree', `$('#pedOut').textContent.includes('Vorfahren')`);
+  await ev(`globalThis.show('river'); openDive(); 0`); await sleep(300); await ev(`setLang('en')`); await check('a dive ends', `!dive.on && !$('#diveCard')`);
   // German is longer: nothing is cut off, on a phone neither
   const cut = `[...document.querySelectorAll('#legend .lg span, #legend h4, #hlText, #ttOut, #diveCard button')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.textContent)`;
   await ev(`setLang('de')`);

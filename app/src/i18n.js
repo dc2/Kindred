@@ -17,6 +17,7 @@ export const i18n = createI18n({
 // for plain functions; components take both from useI18n()
 export const { t, n: num } = i18n.global;
 export const lang = () => i18n.global.locale.value;
-export const dayMonth = (d, m) => new Intl.DateTimeFormat({ en: 'en-GB' }[lang()] || lang(), { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.UTC(2000, m - 1, d));
+export const dateText = (at, opts) => new Intl.DateTimeFormat({ en: 'en-GB' }[lang()] || lang(), opts).format(at);
+export const dayMonth = (d, m) => dateText(Date.UTC(2000, m - 1, d), { day: 'numeric', month: 'long', timeZone: 'UTC' });
 // the words of the parser and the page itself follow the language
 watch(i18n.global.locale, l => { useWords(l); document.documentElement.lang = l; }, { immediate: true, flush: 'sync' });

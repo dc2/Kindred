@@ -70,7 +70,7 @@ export function readLink(h){ // the other way round; null if it means nothing in
   if ((m = /^dna-(all|y|mt|x)-(.+)$/.exec(h)) && id(m[2])) return page('dna', {id: id(m[2]), tab: m[1]});
   if ((m = /^day-(\d{5,8})-(.+)$/.exec(h)) && id(m[2]) && lifeRange(P(id(m[2])))) return page('day', {id: id(m[2]), key: +m[1]});
   if ((m = /^cal-(\d+)$/.exec(h)) && m[1] >= 1 && m[1] <= 12) return page('cal', {key: +m[1]});
-  if ((m = /^clues-(\w+)$/.exec(h)) && Object.hasOwn(CASES, m[1])) return page('clues', {tab: m[1]});
+  if ((m = /^clues-(\w+)$/.exec(h)) && CASES.includes(m[1])) return page('clues', {tab: m[1]});
   if (h === 'notes' || h === 'meet') return page(h); if (h === 'god') return page('god', {id: null, key: null});
   if (m = /^god-name-([a-z0-9]+)$/.exec(h)) return page('god', {id: null, key: uncode(nameNet().at.keys(), m[1]) ?? uncode(LISTS.surnames(), m[1]) ?? null});
   if ((m = /^god-(.+)$/.exec(h)) && id(m[1])) return page('god', {id: id(m[1]), key: null});

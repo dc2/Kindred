@@ -10,10 +10,9 @@ import { handsFromHome } from '../pages/chain.js';
 import { docsOf } from '../pages/documents.js';
 import { placeLine } from '../pages/lines.js';
 import { journeys } from '../pages/map.js';
-import { mineHTML } from '../pages/notebook.js';
 import { birthOf, deathOf, firstName, ringsSVG } from '../pages/pages.js';
 import { factsOf, godkids, journeyOf, lifetimesOf } from '../pages/profile.js';
-import { caseHTML, casesOf } from '../pages/questions.js';
+import { casesOf } from '../pages/questions.js';
 import { pageEl, prefs, state } from '../ui/dom.js';
 import { alsoNames, srcsOf } from '../ui/panel.js';
 import { STAR_IC, quick } from '../ui/quick.js';
@@ -22,6 +21,7 @@ import FactText from './FactText.vue';
 import KinText from './KinText.vue';
 import LifeEvents from './LifeEvents.vue';
 import NoteText from './NoteText.vue';
+import OpenCase from './OpenCase.vue';
 import PageClose from './PageClose.vue';
 import PersonAvatar from './PersonAvatar.vue';
 import PhotoGrid from './PhotoGrid.vue';
@@ -29,6 +29,7 @@ import PlaceButton from './PlaceButton.vue';
 import ProfileFamily from './ProfileFamily.vue';
 import ProfileGodparents from './ProfileGodparents.vue';
 import ProfileLifetimes from './ProfileLifetimes.vue';
+import ProfileNotes from './ProfileNotes.vue';
 import ProfileSection from './ProfileSection.vue';
 import RecordDetails from './RecordDetails.vue';
 import SourceButton from './SourceButton.vue';
@@ -125,9 +126,9 @@ onUnmounted(() => pageEl.removeEventListener('scroll', look));
     <ProfileSection v-if="has.sources" id="sources"><ol class="srcs"><li v-for="s in srcs" :key="s"><SourceButton :src="s" /></li></ol></ProfileSection>
     <ProfileSection id="mine">
       <template #extra><span class="hint">{{ t('profile.mineHint') }}</span></template>
-      <div v-html="mineHTML(p)"></div>
+      <ProfileNotes :p="p" />
     </ProfileSection>
-    <ProfileSection v-if="has.open" id="open"><div v-html="open.map((c) => caseHTML(c)).join('')"></div></ProfileSection>
+    <ProfileSection v-if="has.open" id="open"><OpenCase v-for="c in open" :key="c.k" :c="c" /></ProfileSection>
     <ProfileSection id="record"><RecordDetails :p="p" /></ProfileSection>
     <p class="pfoot">{{ pid.replace(/@/g, '') }}{{ p.uid && ` · ${p.uid}` }}</p>
   </div>

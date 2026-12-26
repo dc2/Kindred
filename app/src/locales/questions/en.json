@@ -1,0 +1,76 @@
+{
+  "title": "Open questions",
+  "lead": "What is still missing about {name}’s ancestors, what this file already hints at, and where to look next.",
+  "couples": "For {n} person, the file has couples who were in the right place at the right time. They come first. These are suggestions to check, not findings: names and places repeat. | For {n} people, the file has couples who were in the right place at the right time. They come first. These are suggestions to check, not findings: names and places repeat.",
+  "csv": "Save as research list (CSV)",
+  "csvName": "Open questions",
+  "saved": "Saved {n} question | Saved {n} questions",
+  "checks": "Research checks",
+  "none": "Nothing open here.",
+  "note": "Add note",
+  "tells": "What the file tells",
+  "check": "Worth checking",
+  "where": "Where to look",
+  "around": " in and around {place}",
+  "ofYear": ", {year}",
+  "tab": {
+    "parents": "Missing parents",
+    "death": "Unknown death",
+    "birth": "Unknown birth"
+  },
+  "col": {
+    "question": "Question",
+    "person": "Person",
+    "life": "Life",
+    "relation": "Relation",
+    "tells": "What the file tells",
+    "check": "Worth checking",
+    "look": "Where to look"
+  },
+  "q": {
+    "parents": "Who were the parents of {name}?",
+    "father": "Who was the father of {name}?",
+    "mother": "Who was the mother of {name}?",
+    "death": "When did {name} die?",
+    "birth": "When was {name} born?"
+  },
+  "ages": {
+    "parents": "Father probably born {father} and mother probably born {mother}, going by how old parents usually were.",
+    "father": "Father probably born {father}, going by how old parents usually were.",
+    "mother": "Mother probably born {mother}, going by how old parents usually were."
+  },
+  "clue": {
+    "bornIn": "{name} was born in {place}, so the family was there in {year}.",
+    "bornThen": "{name} was born in {place}, so the family was there then.",
+    "patronym": "The surname {surname} may be a patronymic: look for a father called {name}.",
+    "firstBoth": "The first known son is {son}, the first known daughter {daughter}. First children were often named after grandparents.",
+    "firstSon": "The first known son is {son}. First children were often named after grandparents.",
+    "firstDaughter": "The first known daughter is {daughter}. First children were often named after grandparents.",
+    "seen": "Last seen in {year}: {what}{at}.",
+    "seenAged": "Last seen in {year}, aged about {n}: {what}{at}.",
+    "partner": "{partner}, {rel}, died in {year}; that record may say whether {name} was still alive.",
+    "married": "Married in {year}.",
+    "children": "Children born {years}.",
+    "siblings": "Brothers and sisters born {years}.",
+    "died": "Died in {year}.",
+    "bornAbout": "Probably born about {year}.",
+    "bornBetween": "Probably born {years}."
+  },
+  "look": {
+    "again": "Read the birth or baptism again in {source}.",
+    "also": "Also try {source}.",
+    "others": "Other records from there come from {source}.",
+    "there": "Records from there come from {source}.",
+    "birth": "Look for the birth or baptism record{at}{of}; it usually names the parents.",
+    "marriage": "The marriage record of {year}{at} may name the parents too.",
+    "death": "Search deaths and burials {years}{around}.",
+    "birthThen": "Look for a birth or baptism{years}{around}."
+  },
+  "why": {
+    "surname": "same surname",
+    "patronym": "the surname suggests a father called {name}",
+    "near": "a child born in {place} within 12 years | {n} children born in {place} within 12 years",
+    "taken": "but already has a child called {name}",
+    "named": "{name} named a child {names}"
+  }
+}

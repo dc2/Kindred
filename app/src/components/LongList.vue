@@ -9,6 +9,7 @@ const { items } = defineProps({ items: Array });
 const { t, n: num } = useI18n();
 const STEP = 120, seen = grown, key = JSON.stringify(state.page), n = ref(seen.get(key) || STEP), end = useTemplateRef('end');
 const more = () => { n.value += STEP; seen.set(key, n.value); };
+defineExpose({ show: (i) => { while (n.value <= i) more(); } }); // grow until item i is there
 const watcher = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) more(); }, { root: pageEl, rootMargin: '600px' });
 onMounted(() => watch(end, (el, old) => { if (old) watcher.unobserve(old); if (el) watcher.observe(el); }, { immediate: true, flush: 'post' }));
 watch(n, () => { if (end.value) { watcher.unobserve(end.value); watcher.observe(end.value); } }, { flush: 'post' }); // still in sight after growing

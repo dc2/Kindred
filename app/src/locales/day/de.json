@@ -1,0 +1,70 @@
+{
+  "title": "Ein Tag im Leben",
+  "noDates": "Für {name} sind keine Daten erfasst",
+  "year": "Jahr",
+  "known": "oder ein Tag, den die Datei kennt:",
+  "same": "An diesem Tag",
+  "expected": "Erwartet",
+  "expecting": "{mother} erwartete {child}, {when}.",
+  "family": "Die engste Familie",
+  "wedding": "Heirat an diesem Tag",
+  "old": "{n} Jahr alt | {n} Jahre alt",
+  "stranger": "In dieser Datei nicht verwandt",
+  "alsoIn": "Auch in {place}",
+  "folk": "{n} weitere Person mit demselben zuletzt erfassten Ort. Ob sie sich kannten, sagt die Datei nicht. | {n} weitere Personen mit demselben zuletzt erfassten Ort. Ob sie sich kannten, sagt die Datei nicht.",
+  "more": "und {n} weitere",
+  "rest": "Das übrige Jahr {year}",
+  "inYear": "Im Jahr {year}",
+  "moreEvents": "und {n} weiteres Ereignis in der Datei | und {n} weitere Ereignisse in der Datei",
+  "dinner": "Wenn alle zum Essen gekommen wären",
+  "guests": "{n} verwandte Person lebte {when}, Angeheiratete mitgezählt. | {n} Verwandte lebten {when}, Angeheiratete mitgezählt.",
+  "guestsGens": "{n} verwandte Person lebte {when}, Angeheiratete mitgezählt, dabei {g} Generationen von den Großeltern bis zu den Enkeln. | {n} Verwandte lebten {when}, Angeheiratete mitgezählt, darunter {g} Generationen von den Großeltern bis zu den Enkeln.",
+  "order": "Die Nächsten zuerst, mit Alter. Wer keinen erfassten Tod hat, zählt bis 60 Jahre nach der Geburt.",
+  "group": {
+    "grandparents": "Großeltern",
+    "parents": "Eltern",
+    "siblings": "Geschwister",
+    "partners": "Partner | Partner",
+    "children": "Kinder",
+    "grandchildren": "Enkelkinder"
+  },
+  "later": {
+    "more": "{n} weiteres später geboren | {n} weitere später geboren",
+    "children": "{n} Kind später geboren | {n} Kinder später geboren",
+    "grandchildren": "{n} Enkelkind später geboren | {n} Enkelkinder später geboren"
+  },
+  "on": {
+    "noDates": "keine Daten",
+    "bornMonth": "später im selben Monat geboren",
+    "bornMonths": "{n} Monat später geboren | {n} Monate später geboren",
+    "bornYear": "später im selben Jahr geboren",
+    "bornYears": "{n} Jahr später geboren | {n} Jahre später geboren",
+    "bornAboutYears": "etwa {n} Jahr später geboren | etwa {n} Jahre später geboren",
+    "bornLater": "später geboren",
+    "diedYear": "früher im selben Jahr gestorben",
+    "diedYears": "{n} Jahr zuvor gestorben | {n} Jahre zuvor gestorben",
+    "diedAboutYears": "etwa {n} Jahr zuvor gestorben | etwa {n} Jahre zuvor gestorben",
+    "noDeath": "kein Tod erfasst",
+    "diedDay": "an diesem Tag gestorben",
+    "bornDay": "an diesem Tag geboren",
+    "baby": "unter einem Jahr",
+    "about": "etwa {n}",
+    "alive": "am Leben"
+  },
+  "lead": {
+    "unborn": "{name} wurde {how}.",
+    "dead": "{name} war {how}.",
+    "unk": "{name}: {how}.",
+    "bornDay": "{name} wurde an diesem Tag geboren.",
+    "diedDay": "{name} war {n} Jahr alt und starb an diesem Tag. | {name} war {n} Jahre alt und starb an diesem Tag.",
+    "died": "{name} starb an diesem Tag.",
+    "baby": "{name} war noch kein Jahr alt.",
+    "age": "{name} war {n} Jahr alt. | {name} war {n} Jahre alt.",
+    "alive": "{name} lebte."
+  },
+  "last": {
+    "place": "Der letzte bis dahin erfasste Ort ist {place}.",
+    "work": "Als Beruf ist {job} erfasst.",
+    "both": "Der letzte bis dahin erfasste Ort ist {place}, als Beruf ist {job} erfasst."
+  }
+}

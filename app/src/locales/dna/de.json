@@ -1,0 +1,81 @@
+{
+  "title": "DNA",
+  "of": "DNA von {name}",
+  "kind": "Art der DNA",
+  "label": "{kind} von {name}",
+  "picture": "Vorfahren von {name}, {kind}",
+  "living": "Lebende Verwandte",
+  "relatives": "{n} Person in dieser Datei lebt vielleicht noch und ist mit {name} blutsverwandt. | {n} Personen in dieser Datei leben vielleicht noch und sind mit {name} blutsverwandt, die nächsten zuerst.",
+  "noRelatives": "Niemand sonst in dieser Datei, der noch leben könnte, ist mit {name} blutsverwandt.",
+  "line": "Die Linie",
+  "carriers": "Wer sie noch trägt",
+  "noCarriers": "Niemand sonst in dieser Datei.",
+  "people": "{n} Person in dieser Datei, von {top} abwärts. | {n} Personen in dieser Datei, von {top} abwärts.",
+  "testers": "{n} weitere Person lebt vielleicht noch und könnte anstelle von {name} einen Test machen: | {n} weitere Personen leben vielleicht noch und könnten anstelle von {name} einen Test machen:",
+  "noTesters": "Von niemandem sonst darauf ist bekannt, dass er noch lebt.",
+  "highlight": "{n} Person {where} hervorheben | {n} Personen {where} hervorheben",
+  "inChart": "{n} von {all} sind in dieser Ansicht.",
+  "hint": "Nur aus dem Stammbaum errechnet: Kindred liest keine DNA-Ergebnisse. Das sind Durchschnittswerte, und sie gelten nur, wenn die Eltern in der Datei die leiblichen sind. Als Adoptiv- oder Pflegeeltern gekennzeichnete Eltern bleiben außen vor.",
+  "pct": "{n} %",
+  "pctLow": "unter 0,1 %",
+  "cm": "etwa {n} cM",
+  "cmLow": "unter 1 cM",
+  "tab": {
+    "all": "Gemeinsame DNA",
+    "y": "Y-DNA",
+    "mt": "Mitochondriale DNA",
+    "x": "X-DNA"
+  },
+  "in": {
+    "tree": "im Baum",
+    "leaf": "im botanischen Baum",
+    "sky": "am Nachthimmel",
+    "rings": "in den Jahresringen",
+    "river": "im Fluss",
+    "fan": "im Fächer",
+    "time": "in der Zeitleiste",
+    "ped": "in der Ahnentafel",
+    "film": "in den Lichtern"
+  },
+  "see": {
+    "yes": "ein Test sollte es zeigen",
+    "nine": "ein Test zeigt es in etwa 9 von 10 Fällen",
+    "usually": "ein Test zeigt es meistens",
+    "half": "ein Test zeigt es in etwa der Hälfte der Fälle",
+    "may": "ein Test zeigt es vielleicht",
+    "rarely": "ein Test zeigt es selten"
+  },
+  "tip": {
+    "start": "beginnt hier",
+    "x": "im Schnitt {pct} dieser X-DNA",
+    "noX": "keine X-DNA von hier",
+    "all": "im Schnitt {pct} dieser DNA",
+    "on": "auf dieser Linie",
+    "off": "nicht auf dieser Linie"
+  },
+  "caption": {
+    "all": "Mit jeder Generation zurück halbiert sich der Anteil. Die Ringe zeigen, wie viel der DNA von {name} im Schnitt von welchen Vorfahren stammt; ab den Großeltern schwanken die echten Anteile. Auch Vollgeschwister teilen die Hälfte, aber Tests zählen doppelt gemeinsame Teile nur einmal und zeigen deshalb weniger cM.",
+    "x": "Je kräftiger die Farbe, desto mehr X-DNA kommt im Schnitt von dort. Von blassen Plätzen kommt keine.",
+    "y": "Eine Linie von vielen: von Vater zu Vater.",
+    "mt": "Eine Linie von vielen: von Mutter zu Mutter."
+  },
+  "x": {
+    "from": "Von wem sie kommen kann",
+    "unknown": "Die Datei nennt das Geschlecht von {name} nicht, und X-DNA wird an Männer und Frauen verschieden weitergegeben.",
+    "M": "Das X von {name} kam nur von der Mutter.",
+    "F": "{name} hat je ein X von beiden Eltern.",
+    "rule": "Ein Vater gibt nie ein X an einen Sohn weiter, deshalb fallen ganze Zweige weg.",
+    "places": "{n} von {all} Plätzen können sie tragen",
+    "share": "im Schnitt {pct} davon",
+    "more": "und {n} weitere, im Bild zu sehen"
+  },
+  "y": {
+    "lead": "{name} hat dieselbe Y-DNA wie die Männer auf dieser Linie, abgesehen von seltenen kleinen Änderungen. Sie geht nur vom Vater auf den Sohn über.",
+    "leadFather": "{name} hat keine Y-DNA, aber ihr Vater hat dieselbe Y-DNA wie die Männer auf dieser Linie, abgesehen von seltenen kleinen Änderungen. Sie geht nur vom Vater auf den Sohn über.",
+    "noFather": "Frauen haben keine Y-DNA, und die Datei nennt den Vater von {name} nicht.",
+    "unknown": "Die Datei nennt das Geschlecht von {name} nicht, deshalb lässt sich diese Linie nicht verfolgen."
+  },
+  "mt": {
+    "lead": "{name} hat dieselbe mitochondriale DNA wie die Frauen auf dieser Linie, abgesehen von seltenen kleinen Änderungen. Mütter geben sie an alle Kinder weiter, aber nur Töchter geben sie weiter."
+  }
+}

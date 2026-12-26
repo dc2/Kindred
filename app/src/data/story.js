@@ -14,6 +14,7 @@ const NUMW = {en: ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 
 export const numw = n => NUMW[lang()][n] || String(n);
 const ORDW = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 export const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+export const lower = s => lang() === 'de' ? s : s.toLowerCase(); // inside a sentence; German nouns keep their capital
 export const listJoin = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + (lang() === 'de' ? ' und ' : ' and ') + a[a.length - 1];
 const article = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
 export function when(d){

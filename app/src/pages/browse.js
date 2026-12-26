@@ -1,10 +1,9 @@
 import { reactive, ref, watch } from 'vue';
 import { num, t } from '../i18n.js';
 import { ageBetween, norm } from '../data/gedcom.js';
-import { D, P, lifespan, parentFamily, shortPlace } from '../data/relations.js';
-import { esc, pageEl, prefs, savePrefs, state } from '../ui/dom.js';
+import { D, P, parentFamily } from '../data/relations.js';
+import { pageEl, prefs, savePrefs, state } from '../ui/dom.js';
 import { animateCam } from '../charts/camera.js';
-import { avatar } from '../ui/photos.js';
 import { cardEls } from '../charts/tree.js';
 import { branchOf } from '../charts/slots.js';
 import { step } from '../ui/steps.js';
@@ -26,7 +25,6 @@ import { mapOn, mp } from './map.js';
 /* ---------- browse ---------- */
 const SORTS = ['name', 'given', 'born', 'young', 'age'];
 export const listQ = reactive({people: '', surnames: '', places: '', sources: '', sort: SORTS.includes(prefs.sort) ? prefs.sort : 'name', only: ''}); // what the lists are filtered by
-export const personRow = (p, extra) => `<button class="row s-${p.sex}" data-go="${esc(p.id)}">${avatar(p, 'sm')}<span class="a"><b>${esc(p.name)}</b><small>${esc(lifespan(p) || t('common.noDates'))}</small></span><span class="b">${esc(extra ?? shortPlace(p.birth?.place))}</span></button>`;
 export function freshLists(){ // another file, another question
   if (askD !== D){ setAskD(D); Object.assign(ask, ASK0); listQ.people = listQ.surnames = listQ.places = listQ.sources = listQ.only = ''; }
 }
