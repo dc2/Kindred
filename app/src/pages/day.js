@@ -1,3 +1,4 @@
+import { words } from '../locales/words.js';
 import { ageBetween } from '../data/gedcom.js';
 import { F, P, childrenOf, fatherOf, motherOf, parentFamily, shortPlace, siblingsOf, spouseIn, word } from '../data/relations.js';
 import { $, clamp, esc, pageEl, state } from '../ui/dom.js';
@@ -7,7 +8,7 @@ import { step } from '../ui/steps.js';
 import { toast } from '../ui/files.js';
 import { kinship } from '../data/kinship.js';
 import { lifeRange } from '../charts/timeline.js';
-import { MONTH_FULL, cap, numw, plink } from '../data/story.js';
+import { cap, numw, plink } from '../data/story.js';
 import { allEvents, birthOf, deathOf, firstName, memo, placeKey, placeParts, plural, rowsHTML } from './pages.js';
 import { pageFrame } from './book.js';
 
@@ -15,7 +16,7 @@ import { pageFrame } from './book.js';
    A day in their life — one date, one person, and everyone around them
    ===================================================================== */
 const dayD = s => ({y: Math.floor(s / 10000), m: Math.floor(s / 100) % 100, d: s % 100, sort: s, qual: null});
-const dayText = o => [o.d || '', o.m ? MONTH_FULL[o.m] : '', o.y].filter(Boolean).join(' ');
+const dayText = o => [o.d || '', o.m ? words().monthsFull[o.m] : '', o.y].filter(Boolean).join(' ');
 const daySort = d => d.y * 10000 + (d.m || 0) * 100 + (d.m && d.d || 0);
 export const loose = d => !d || d.y == null || ['before', 'after', 'range', '?', 'from', 'until'].includes(d.qual);
 // is date a certainly before / after b? null when the file is not exact enough to tell

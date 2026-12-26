@@ -1,5 +1,5 @@
+import { words } from '../locales/words.js';
 import { bloodLabel } from '../locales/kin.js';
-import { MN } from '../data/gedcom.js';
 import { D, F, P } from '../data/relations.js';
 import { $, esc, pageEl, prefs, savePrefs, state } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
@@ -46,7 +46,7 @@ export function calHTML(m){
   let last = 0; const row = x => { const h = x.on !== last ? `<h3 class="cdh" id="cal-${x.on}">${x.on} ${MLONG[m]}${x.on === now ? ' · today' : ''}</h3>` : ''; last = x.on;
     return `${h}<button class="row s-${P(x.pid).sex}" data-go="${esc(x.pid)}">${avatar(P(x.pid), 'sm')}<span class="a"><b>${esc(calWho(x))}</b><small>${esc(cap(calWhat(x, y)))}${x.d !== x.on ? ', on 29 February' : ''}${calRound(x, y) ? ' <i class="tagr">round number</i>' : ''}</small></span><span class="b">${x.y}</span></button>`; };
   return pageFrame('Family calendar', `<div class="wrap body"><div class="cal-t"><button class="btn icon" data-cal="${m === 1 ? 12 : m - 1}" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>${MLONG[m]} ${y}</h1><button class="btn icon" data-cal="${m === 12 ? 1 : m + 1}" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <div class="cal-m" role="group" aria-label="Month">${MN.slice(1).map((n, i) => `<button data-cal="${i + 1}" aria-current="${i + 1 === m}">${n}<i>${per[i + 1].toLocaleString()}</i></button>`).join('')}</div>
+    <div class="cal-m" role="group" aria-label="Month">${words().months.slice(1).map((n, i) => `<button data-cal="${i + 1}" aria-current="${i + 1 === m}">${n}<i>${per[i + 1].toLocaleString()}</i></button>`).join('')}</div>
     <div class="pa cal-o"><select id="calWho" aria-label="Whose dates">${Object.entries(CAL_WHO).map(([k, l]) => `<option value="${k}"${k === who ? ' selected' : ''}>${l}</option>`).join('')}</select>${Object.entries(CAL_KIND).map(([k, l]) => `<button class="btn sm k${k}" data-calkind="${k}" aria-pressed="${!off.has(k)}"${who === 'living' && k === 'DEAT' ? ' disabled' : ''}><s></s>${l}</button>`).join('')}<button class="btn sm" data-calact="ics"${all.length ? '' : ' disabled'}>Save ${plural(all.length, 'date')} for a calendar app</button></div>
     <div class="cal-g">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<em>${d}</em>`).join('')}${'<div class="cd no"></div>'.repeat(lead)}${Array.from({length: len}, (_, i) => cell(i + 1)).join('')}${'<div class="cd no"></div>'.repeat((7 - (lead + len) % 7) % 7)}</div>
     <div class="rows cal-l">${list.length ? rowsHTML(list, row) : `<p class="missing">No dates in ${MLONG[m]} for this choice.</p>`}</div><p class="hint">Only dates recorded to the day are here, as written in the file; dates in the old calendar are not converted.</p></div>`);

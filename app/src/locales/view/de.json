@@ -1,0 +1,24 @@
+{
+  "back": {
+    "tree": "Zurück zum Baum (Esc)",
+    "leaf": "Zurück zum botanischen Baum (Esc)",
+    "sky": "Zurück zum Nachthimmel (Esc)",
+    "rings": "Zurück zu den Jahresringen (Esc)",
+    "river": "Zurück zum Fluss (Esc)",
+    "fan": "Zurück zum Fächer (Esc)",
+    "time": "Zurück zur Zeitleiste (Esc)",
+    "ped": "Zurück zur Ahnentafel (Esc)",
+    "film": "Zurück zu den Lichtern (Esc)"
+  },
+  "show": {
+    "tree": "Im Baum zeigen",
+    "leaf": "Im botanischen Baum zeigen",
+    "sky": "Am Nachthimmel zeigen",
+    "rings": "In den Jahresringen zeigen",
+    "river": "Im Fluss zeigen",
+    "fan": "Im Fächer zeigen",
+    "time": "In der Zeitleiste zeigen",
+    "ped": "In der Ahnentafel zeigen",
+    "film": "In den Lichtern zeigen"
+  }
+}

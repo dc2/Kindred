@@ -37,6 +37,7 @@ const escapeFFFD = {
 
 export default defineConfig(({ mode }) => ({
   root: at('app'),
+  json: { namedExports: false }, // or every key of a catalogue becomes a variable of the bundle
   plugins: [vue(), mode === 'test' && evalHook, escapeFFFD, viteSingleFile(), blocks],
   build: {
     outDir: mode === 'test' ? at('tools/test/out/build') : at('.'), emptyOutDir: false, minify: mode !== 'test', target: 'esnext',

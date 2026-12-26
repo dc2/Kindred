@@ -1,0 +1,14 @@
+{
+  "BIRT": "Geboren in {place}",
+  "CHR": "Getauft in {place}",
+  "BAPM": "Getauft in {place}",
+  "kin": {
+    "BIRT": "{who}: geboren in {place}",
+    "CHR": "{who}: getauft in {place}",
+    "BAPM": "{who}: getauft in {place}"
+  },
+  "event": "{what} in {place}",
+  "eventYear": "{what} in {place} ({year})",
+  "parents": "Eltern heirateten in {place}",
+  "maps": "{place} in Google Maps öffnen"
+}

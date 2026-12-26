@@ -1,0 +1,21 @@
+{
+  "title": "Sicher weitergeben",
+  "lead": "Erstellt eine Kopie deiner GEDCOM-Datei ohne Angaben zu lebenden Personen. Deine eigene Datei bleibt, wie sie ist.",
+  "living": "gelten als lebend",
+  "full": "vollständig enthalten",
+  "rule": "Wer keinen Sterbeeintrag hat, gilt als lebend, außer die Daten in der Datei ergeben ein Alter von über {max} Jahren.",
+  "unsure": "{n} Person ohne Geburtsjahr zählt vorsichtshalber dazu. | {n} Personen ohne Geburtsjahr zählen vorsichtshalber dazu.",
+  "who": "Wer als lebend gilt",
+  "people": "Lebende Personen",
+  "mask": "Als „Living“ zeigen",
+  "maskWhat": "Name, Daten und alles andere entfallen, ihr Platz im Baum und ihr Geschlecht bleiben.",
+  "drop": "Weglassen",
+  "dropWhat": "Als stünden sie nicht in der Datei.",
+  "notes": "Auch alle Notizen, Zitate und Verweise auf Fotos weglassen",
+  "notesWhat": "Empfohlen. Wenn du sie behältst, entfallen nur Stellen mit Vor- und Nachnamen einer lebenden Person. Spitznamen und Umschreibungen wie „ihr jüngster Sohn“ werden nicht erkannt.",
+  "author": "Name und Adresse der Person, die die Datei erstellt hat, entfallen immer. Lies die Kopie durch, bevor du sie weitergibst.",
+  "look": "Kopie hier öffnen",
+  "save": "Sichere Kopie herunterladen",
+  "suffix": "(sichere Kopie)",
+  "opened": "Das ist die sichere Kopie. Öffne deine eigene Datei wieder, um mit ihr weiterzuarbeiten."
+}

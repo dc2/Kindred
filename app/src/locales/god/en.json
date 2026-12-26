@@ -1,0 +1,11 @@
+{
+  "M": "Godfather",
+  "F": "Godmother",
+  "U": "Godparent",
+  "noName": "Name not recorded",
+  "bare": "not linked to anyone in the file",
+  "as": "recorded as “{word}”",
+  "to": "Godparent to",
+  "born": "born {date}",
+  "childOf": "child of"
+}

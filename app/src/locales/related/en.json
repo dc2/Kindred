@@ -1,0 +1,14 @@
+{
+  "title": "How are they related?",
+  "swap": "Swap",
+  "swapLabel": "Swap people",
+  "pick": "Pick someone else…",
+  "pickLabel": "Pick a person",
+  "paternal": "paternal side",
+  "maternal": "maternal side",
+  "is": "{name} is {kin}.",
+  "common": "Closest common ancestor: {who} — {a} above {nameA}, {b} above {nameB}.",
+  "commonPair": "Closest common ancestors: {who} and {with} — {a} above {nameA}, {b} above {nameB}.",
+  "gens": "{n} generation | {n} generations",
+  "show": "Show in tree"
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Direkte Linien von {name}",
+  "lead": "Folge einer Linie durch die Generationen, alle anderen treten zurück. „Zurück“ führt wieder hierher.",
+  "none": "Für diese Person sind noch keine Vorfahren erfasst.",
+  "path": "{line}: {from} bis {to}",
+  "father": "Vaterlinie",
+  "fatherNote": "von Vater zu Vater",
+  "mother": "Mutterlinie",
+  "motherNote": "von Mutter zu Mutter",
+  "longest": "Längste Linie",
+  "longestNote": "{n} Generation | {n} Generationen",
+  "earliest": "Früheste Geburt",
+  "earliestNote": "geboren {y}",
+  "oldest": "Längstes Leben",
+  "oldestNote": "wurde {n}",
+  "children": "Meiste Kinder",
+  "childrenNote": "{n} Kind | {n} Kinder"
+}

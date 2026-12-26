@@ -1,0 +1,24 @@
+{
+  "back": {
+    "tree": "Back to the tree (Esc)",
+    "leaf": "Back to the botanical tree (Esc)",
+    "sky": "Back to the night sky (Esc)",
+    "rings": "Back to the tree rings (Esc)",
+    "river": "Back to the river (Esc)",
+    "fan": "Back to the fan chart (Esc)",
+    "time": "Back to the timeline (Esc)",
+    "ped": "Back to the pedigree (Esc)",
+    "film": "Back to the lights (Esc)"
+  },
+  "show": {
+    "tree": "Show in tree",
+    "leaf": "Show in botanical tree",
+    "sky": "Show in night sky",
+    "rings": "Show in tree rings",
+    "river": "Show in river",
+    "fan": "Show in fan chart",
+    "time": "Show in timeline",
+    "ped": "Show in pedigree",
+    "film": "Show in lights"
+  }
+}

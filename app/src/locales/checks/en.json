@@ -1,0 +1,41 @@
+{
+  "title": "Research checks",
+  "lead": "Things in this file worth a second look. Click anyone to go to them.",
+  "kpi": {
+    "known": "ancestors known",
+    "odd": "possible errors",
+    "ends": "end-of-line ancestors",
+    "dups": "possible duplicates"
+  },
+  "howFar": "How far back {name}’s ancestry is known",
+  "noAncestors": "No ancestors recorded yet.",
+  "knownOf": "{known} of {total}",
+  "twice": "{n} ancestor appears more than once, a sign of cousin marriage: | {n} ancestors appear more than once, a sign of cousin marriage:",
+  "errors": "Possible errors",
+  "noErrors": "No impossible dates or ages found.",
+  "ends": "End-of-line ancestors of {name}",
+  "endsLead": "The next people to research: their parents are not in the file yet.",
+  "noEnds": "None — every ancestor shown has parents recorded.",
+  "dups": "Possible duplicates",
+  "noDups": "No people share a name and birth year.",
+  "missing": "Missing details",
+  "miss": {
+    "birth": "No birth date",
+    "place": "No birthplace",
+    "parents": "No parents recorded",
+    "sources": "No sources cited",
+    "sex": "Sex unknown"
+  },
+  "odd": {
+    "deathFirst": "Death date is before the birth date",
+    "old": "Lived {n} years",
+    "future": "Birth date is in the future",
+    "beforeFather": "Born before father {name} was born",
+    "beforeMother": "Born before mother {name} was born",
+    "whenFather": "Born when father {name} was {n}",
+    "whenMother": "Born when mother {name} was {n}",
+    "afterMother": "Born after mother {name} died",
+    "afterFather": "Born more than a year after father {name} died",
+    "marriedAt": "Married at {n}"
+  }
+}

@@ -1,10 +1,11 @@
-import { MN, ageBetween, norm } from '../data/gedcom.js';
+import { words } from '../locales/words.js';
+import { ageBetween, norm } from '../data/gedcom.js';
 import { D, F, P, fatherOf, lifespan, motherOf } from '../data/relations.js';
 import { esc } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
 import { bloodKin } from '../data/kinship.js';
 import { byYear } from '../charts/lenses.js';
-import { MONTH_FULL, cap, listJoin } from '../data/story.js';
+import { cap, listJoin } from '../data/story.js';
 import { birthOf, deathOf, firstName, memo, plural, rowsHTML } from './pages.js';
 
 /* =====================================================================
@@ -64,12 +65,12 @@ export function patternsPage(){
     list('Twins', 'Brothers and sisters born within a day of each other.', t.twins, g => row(g[0], `Children of ${listJoin([fatherOf(g[0]), motherOf(g[0])].filter(Boolean).map(p => p.name))}`, String(byYear(g[0])), listJoin(g.map(p => esc(firstName(p)))) + ' ' + esc(g[0].surname))),
     list('Named again', 'Children given the name of a brother or sister who had died.', t.again, ([a, b]) => row(b, `after ${firstName(a)}, ${lifespan(a)}`, String(byYear(b)))),
     list('Married within the family', 'Couples who share an ancestor within six generations.', t.kin, x => row(P(x.f.husb), `${/cousin/.test(x.k.label) ? cap(x.k.label.replace('cousin', 'cousins')) : `She was his ${x.k.label}`} · shared ancestor ${P(x.k.ca).name}`, String(x.f.marriage?.date?.y || ''), `${esc(P(x.f.husb).name)} and ${esc(P(x.f.wife).name)}`)),
-    list('Died on their birthday', 'Born and died on the same day of the year.', t.lastDay, p => row(p, `${birthOf(p).d} ${MONTH_FULL[birthOf(p).m]}`, `${deathOf(p).y - byYear(p)} years`))].filter(Boolean);
+    list('Died on their birthday', 'Born and died on the same day of the year.', t.lastDay, p => row(p, `${birthOf(p).d} ${words().monthsFull[birthOf(p).m]}`, `${deathOf(p).y - byYear(p)} years`))].filter(Boolean);
   const any = t.eras.length > 1 || t.names.length || t.trades.length || boxes.length;
   return `<h1>Family patterns</h1><p class="lead">${any ? 'What repeats across the generations, and what changed.' : 'There are not enough dates and names in this file to find patterns yet.'}</p>
     ${t.eras.length > 1 ? `<h2>How life changed</h2><p class="hint">The middle value for people in this file, by century of birth (children: by century of marriage). Shown where at least five are known.</p><div class="pt-e"><table><thead><tr><th>Born in</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th>Died before age 5</th></tr></thead><tbody>${t.eras.map(e => `<tr><th>${e.c}s<small>${plural(e.n, 'person', 'people')}</small></th>${cols.map(([k]) => { const v = cell(e[k]); return `<td>${v == null ? '<span class="missing">–</span>' : `<b>${v}</b><i style="width:${(v / max[k] * 100).toFixed(0)}%"></i>`}</td>`; }).join('')}<td>${e.age.length >= 5 ? `<b>${Math.round(e.young / e.age.length * 100)}%</b>` : '<span class="missing">–</span>'}</td></tr>`).join('')}</tbody></table></div>` : ''}
     <div class="two even">${t.names.length ? `<div><h2>Names passed down</h2><p class="hint">First names handed from parent or grandparent to child.</p>${t.names.map(x => line(x.ids, `${esc(firstName(P(x.ids.at(-1))))}, ${plural(x.ids.length, 'time')}`)).join('')}</div>` : ''}
     ${t.trades.length ? `<div><h2>In the trade</h2><p class="hint">The same occupation from parent to child.</p>${t.trades.map(x => line(x.ids, `${esc(cap(x.k))}, ${plural(x.ids.length, 'generation')}`)).join('')}</div>` : ''}</div>
-    ${nM >= 60 ? `<h2>Birthdays through the year</h2><p class="hint">${MONTH_FULL[hi]} has the most birthdays (${top}), ${MONTH_FULL[lo]} the fewest (${t.months[lo]}).</p><figure class="hist pt-m"><div>${t.months.slice(1).map((v, i) => `<i style="height:${(v / top * 100).toFixed(1)}%" data-tip="${MONTH_FULL[i + 1]}: ${plural(v, 'birthday')}"></i>`).join('')}</div><figcaption>${MN.slice(1).map(m => `<span>${m}</span>`).join('')}</figcaption></figure>` : ''}
+    ${nM >= 60 ? `<h2>Birthdays through the year</h2><p class="hint">${words().monthsFull[hi]} has the most birthdays (${top}), ${words().monthsFull[lo]} the fewest (${t.months[lo]}).</p><figure class="hist pt-m"><div>${t.months.slice(1).map((v, i) => `<i style="height:${(v / top * 100).toFixed(1)}%" data-tip="${words().monthsFull[i + 1]}: ${plural(v, 'birthday')}"></i>`).join('')}</div><figcaption>${words().months.slice(1).map(m => `<span>${m}</span>`).join('')}</figcaption></figure>` : ''}
     <div class="two even">${boxes.join('')}</div>`;
 }

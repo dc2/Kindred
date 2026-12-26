@@ -1,0 +1,15 @@
+{
+  "born": {
+    "M": "Birth of son",
+    "F": "Birth of daughter",
+    "U": "Birth of child"
+  },
+  "died": {
+    "M": "Death of father",
+    "F": "Death of mother"
+  },
+  "with": "with",
+  "age": "age {n}",
+  "aboutAge": "c. age {n}",
+  "cause": "Cause: {what}"
+}

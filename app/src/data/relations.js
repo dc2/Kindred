@@ -1,3 +1,4 @@
+import { words } from '../locales/words.js';
 /* ---------- relations ---------- */
 export let D = null; // current data
 export const P = id => D.people.get(id);
@@ -21,9 +22,9 @@ export function lifespan(p){
   const b = (p.birth?.date || p.birthAlt?.date), d = (p.death?.date || p.deathAlt?.date);
   const bs = b?.short || '', ds = d?.short || '';
   if (bs && ds) return `${bs} – ${ds}`;
-  if (bs) return p.deceased ? `${bs} – ?` : `b. ${bs}`;
-  if (ds) return `d. ${ds}`;
-  return p.deceased ? 'Deceased' : '';
+  if (bs) return p.deceased ? `${bs} – ?` : words().born(bs);
+  if (ds) return words().died(ds);
+  return p.deceased ? words().deceased : '';
 }
 export function shortPlace(pl){
   if (!pl) return '';

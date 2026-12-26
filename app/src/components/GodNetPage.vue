@@ -3,12 +3,12 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { P } from '../data/relations.js';
 import { state } from '../ui/dom.js';
-import { BACK_IC, firstName } from '../pages/pages.js';
+import { firstName } from '../pages/pages.js';
 import { busiest, contacts, nameNet, starNet } from '../pages/godnet.js';
 import GodContacts from './GodContacts.vue';
 import GodNames from './GodNames.vue';
 import GodStar from './GodStar.vue';
-import PageClose from './PageClose.vue';
+import PageFrame from './PageFrame.vue';
 
 const { pid, sur } = defineProps({ pid: String, sur: String });
 const { t } = useI18n();
@@ -20,16 +20,13 @@ const all = ref(false), shown = computed(() => (all.value ? list : list.slice(0,
 </script>
 
 <template>
-  <nav class="pnav">
-    <div class="wrap">
-      <button class="tb" data-navback><span class="ic" v-html="BACK_IC"></span>{{ t('pageBar.back') }}</button>
+  <PageFrame counts>
+  <template #bar>
       <div class="chips">
         <button data-godnet="" :aria-current="!pid">{{ t('net.whole') }}</button>
         <button :data-godnet="near.id" :aria-current="!!pid">{{ t('net.around', { name: firstName(near) }) }}</button>
       </div>
-      <PageClose />
-    </div>
-  </nav>
+  </template>
   <div class="wrap body gn">
     <h1>{{ p ? t('net.titleOf', { name: p.name }) : t('net.title') }}</h1>
     <p class="lead">{{ t(p ? 'net.leadOf' : 'net.lead') }}</p>
@@ -52,4 +49,5 @@ const all = ref(false), shown = computed(() => (all.value ? list : list.slice(0,
     <button v-if="shown.length < list.length" class="btn more-btn" @click="all = true">{{ t('net.more', { n: list.length - shown.length }) }}</button>
     <template v-if="!list.length && busiest().length"><h2>{{ t('net.busy') }}</h2><div class="gn-b"><button v-for="[x, n] in busiest()" :key="x.id" class="btn sm" :data-godnet="x.id">{{ x.name }} <small>{{ n }}</small></button></div></template>
   </div>
+  </PageFrame>
 </template>

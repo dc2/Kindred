@@ -1,0 +1,7 @@
+{
+  "generation": "Generation {n}",
+  "after": "{n} generation after {name} | {n} generations after {name}",
+  "no": "ancestor no. {n}",
+  "share": "about {share} of {name}’s ancestry",
+  "times": "appears {n} times"
+}

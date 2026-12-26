@@ -1,7 +1,8 @@
+import { words } from '../locales/words.js';
 import { num, t } from '../i18n.js';
 import { genName } from '../locales/kin.js';
 import ChecksDialog from '../components/ChecksDialog.vue';
-import { MN, ageBetween, norm } from '../data/gedcom.js';
+import { ageBetween, norm } from '../data/gedcom.js';
 import { D, F, P, hasParents, parentFamily } from '../data/relations.js';
 import { dlg, esc, state } from '../ui/dom.js';
 import { avatar } from '../ui/photos.js';
@@ -126,7 +127,7 @@ export function onThisDay(who){
   }
   out.sort((a, b) => a.y - b.y);
   if (!out.length) return '';
-  return `<h3>On this day, ${t.getDate()} ${MN[m]}</h3><div class="otd">${out.slice(0, 10).map(o => `<button class="pr s-${o.p.sex}" data-go="${esc(o.p.id)}">${avatar(o.p, 'sm')}<span class="t"><span class="n">${o.y}</span><span class="y">${esc(o.what)} ${esc(o.p.name)}${esc(o.extra || '')}</span></span></button>`).join('')}</div>`;
+  return `<h3>On this day, ${t.getDate()} ${words().months[m]}</h3><div class="otd">${out.slice(0, 10).map(o => `<button class="pr s-${o.p.sex}" data-go="${esc(o.p.id)}">${avatar(o.p, 'sm')}<span class="t"><span class="n">${o.y}</span><span class="y">${esc(o.what)} ${esc(o.p.name)}${esc(o.extra || '')}</span></span></button>`).join('')}</div>`;
 }
 
 export function init() {

@@ -1,0 +1,21 @@
+{
+  "cannotShow": "This kind of file cannot be shown here.",
+  "unreadable": "This picture could not be read. It may have been moved or changed.",
+  "linkAgain": "Link the folder again",
+  "previous": "Previous document",
+  "next": "Next document",
+  "of": "{i} of {n}",
+  "evidence": "Evidence: {what}",
+  "quay0": "unproven",
+  "quay1": "uncertain",
+  "quay2": "likely, or proven with reservations",
+  "quay3": "proven",
+  "inside": "Kept in the GEDCOM file",
+  "notLinked": "{files} not linked.",
+  "notFound": "{files} not found in “{folder}”.",
+  "allow": "Allow access to “{folder}”",
+  "linkOther": "Link another folder",
+  "link": "Link picture folder",
+  "open": "Open {n} document | Open {n} documents",
+  "count": "{n} document | {n} documents"
+}

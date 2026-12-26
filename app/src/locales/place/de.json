@@ -1,0 +1,7 @@
+{
+  "generation": "Generation {n}",
+  "after": "{n} Generation nach {name} | {n} Generationen nach {name}",
+  "no": "Ahnennummer {n}",
+  "share": "etwa {share} der Vorfahren von {name}",
+  "times": "kommt {n}-mal vor"
+}

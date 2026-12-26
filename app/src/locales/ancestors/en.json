@@ -1,0 +1,20 @@
+{
+  "title": "Ancestors of {name}",
+  "lead": "{people} in {gens}, by Ahnentafel number: a father has twice his child’s number, a mother one more.",
+  "people": "{n} person | {n} people",
+  "gens": "{n} generation | {n} generations",
+  "csv": "Download CSV",
+  "of": "{n} of {max}",
+  "saved": "Saved {n} person | Saved {n} people",
+  "col": {
+    "number": "Number",
+    "generation": "Generation",
+    "relationship": "Relationship",
+    "given": "Given name",
+    "surname": "Surname",
+    "born": "Born",
+    "birthplace": "Birthplace",
+    "died": "Died",
+    "deathplace": "Place of death"
+  }
+}

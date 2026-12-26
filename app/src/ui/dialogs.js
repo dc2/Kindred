@@ -1,7 +1,8 @@
+import { words } from '../locales/words.js';
 import KeysDialog from '../components/KeysDialog.vue';
 import { createApp } from 'vue';
 import { i18n } from '../i18n.js';
-import { MN, ageBetween, norm } from '../data/gedcom.js';
+import { ageBetween, norm } from '../data/gedcom.js';
 import { D, F, P, childrenOf, fatherOf, lifespan, motherOf, parentFamily, shortPlace, spouseIn } from '../data/relations.js';
 import { $, dlg, esc, pageEl, prefs, state } from './dom.js';
 import { avatar } from './photos.js';
@@ -15,7 +16,7 @@ import { ancestorsDist } from '../data/kinship.js';
 import { showPath } from '../charts/highlights.js';
 import { byYear, countryOf } from '../charts/lenses.js';
 import { completenessHTML, migrationSVG, onThisDay } from '../pages/checks.js';
-import { MONTH_FULL, cap, plink } from '../data/story.js';
+import { cap, plink } from '../data/story.js';
 import { download } from '../charts/export.js';
 import { homeSlots, pct } from '../pages/lines.js';
 import {
@@ -175,7 +176,7 @@ function chainsHTML(b){
 /* ---- ages and seasons ---- */
 const colsHTML = (title, note, entries, tip) => { const max = Math.max(...entries.map(e => e[1])), n = entries.reduce((a, e) => a + e[1], 0); return `<section><h3>${title}</h3><p class="hint">${n < 5 ? 'Too few dates.' : note}</p><figure class="hist pt-m"><div>${entries.map(([l, v]) => `<i style="height:${v ? Math.max(2, v / max * 100).toFixed(1) : 0}%" data-tip="${esc(tip(l, v))}"></i>`).join('')}</div><figcaption>${entries.map(([l]) => `<span>${esc(String(l))}</span>`).join('')}</figcaption></figure></section>`; };
 function lifeHTML(b){
-  const L = statPeople(b), C = statCouples(b), ages = L.filter(x => x.age), bin = (vals, st, a, z, last) => { const n = Array(Math.floor((z - a) / st) + 1).fill(0); for (const v of vals) if (v >= a) n[Math.min(n.length - 1, Math.floor((v - a) / st))]++; return n.map((v, i) => [last && i === n.length - 1 ? `${a + i * st}+` : a + i * st, v]); }, mon = ds => MN.slice(1).map((m, i) => [m, ds.filter(d => d?.m === i + 1 && !d.qual).length]), most = l => { const t = l.reduce((x, y) => y[1] > x[1] ? y : x); return MONTH_FULL[MN.indexOf(t[0])]; };
+  const L = statPeople(b), C = statCouples(b), ages = L.filter(x => x.age), bin = (vals, st, a, z, last) => { const n = Array(Math.floor((z - a) / st) + 1).fill(0); for (const v of vals) if (v >= a) n[Math.min(n.length - 1, Math.floor((v - a) / st))]++; return n.map((v, i) => [last && i === n.length - 1 ? `${a + i * st}+` : a + i * st, v]); }, mon = ds => words().months.slice(1).map((m, i) => [m, ds.filter(d => d?.m === i + 1 && !d.qual).length]), most = l => { const t = l.reduce((x, y) => y[1] > x[1] ? y : x); return words().monthsFull[words().months.indexOf(t[0])]; };
   const cent = new Map(), at = y => { const c = Math.floor(y / 100) * 100; return cent.get(c) || cent.set(c, {c, age: [], adult: [], wm: [], wf: []}).get(c); }; for (const x of L){ if (!x.bd?.y || x.bd.y < 1) continue; const e = at(x.bd.y); if (x.age && x.bd.y < today().y - 100){ e.age.push(x.age.y); if (x.age.y >= 20) e.adult.push(x.age.y); } if (x.wa) (x.p.sex === 'M' ? e.wm : x.p.sex === 'F' ? e.wf : []).push(x.wa.y); }
   const cs = [...cent.values()].sort((x, y) => x.c - y.c), mid = a => a.length >= 5 ? median(a) : null, by = (title, note, k) => { const l = cs.map(e => [`${e.c}s`, mid(e[k])]).filter(e => e[1] != null); return l.length > 1 ? `<section><h3>${title}</h3><p class="hint">${note}</p>${bars(l, Math.max(...l.map(e => e[1])))}</section>` : ''; };
   const births = mon(L.map(x => x.bd)), deaths = mon(L.map(x => x.dd)), weds = mon(C.map(x => x.wed)), kids = bin(C.filter(x => x.kids && (x.first || 9999) < today().y - 45).map(x => x.kids), 1, 1, 12, true), pt = (l, w) => `${most(l)} has the most ${w}.`;

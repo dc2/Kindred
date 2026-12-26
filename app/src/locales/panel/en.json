@@ -1,0 +1,15 @@
+{
+  "star": "Star {name}",
+  "unstar": "Unstar {name}",
+  "starKey": "Star (S)",
+  "unstarKey": "Unstar (S)",
+  "connection": "Show the connection",
+  "compare": "Compare with someone…",
+  "meet": "Where these lines meet",
+  "open": "Open profile",
+  "openKey": "Open the full profile (P)",
+  "root": "Start from here",
+  "home": "Set as home person",
+  "close": "Close details",
+  "top": "Back to the top"
+}

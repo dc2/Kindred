@@ -1,0 +1,14 @@
+{
+  "title": "Wie sind sie verwandt?",
+  "swap": "Tauschen",
+  "swapLabel": "Personen tauschen",
+  "pick": "Andere Person wählen…",
+  "pickLabel": "Person wählen",
+  "paternal": "väterliche Seite",
+  "maternal": "mütterliche Seite",
+  "is": "{name}: {kin}.",
+  "common": "Nächster gemeinsamer Vorfahr: {who}, {a} über {nameA}, {b} über {nameB}.",
+  "commonPair": "Nächste gemeinsame Vorfahren: {who} und {with}, {a} über {nameA}, {b} über {nameB}.",
+  "gens": "{n} Generation | {n} Generationen",
+  "show": "Im Baum zeigen"
+}

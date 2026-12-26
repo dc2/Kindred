@@ -1,4 +1,5 @@
-import { MN, ageBetween, norm } from '../data/gedcom.js';
+import { words } from '../locales/words.js';
+import { ageBetween, norm } from '../data/gedcom.js';
 import { D, P, childrenOf, lifespan } from '../data/relations.js';
 import { $, esc, pageEl, panel, prefs, reduced, savePrefs, state } from '../ui/dom.js';
 import { personTip, showTip } from '../charts/surface.js';
@@ -37,7 +38,7 @@ export function startPage(){
     <div class="pa" style="margin:0 0 26px"><button class="btn" data-act="film">Watch the family film</button><button class="btn" data-act="chain">Follow the chain of hands</button></div>
     ${m ? `<section class="meet s-${m.sex}">${avatar(m, 'xl')}<div><h3>Someone to meet</h3><h2>${esc(m.name)}</h2><p class="hint">${esc([lifespan(m), k ? k.text : ''].filter(Boolean).join(' · '))}</p><div class="prose">${storyOf(m).split('</p>')[0]}</p></div><div class="pa"><button class="btn primary" data-profile="${esc(m.id)}">Read the whole story</button><button class="btn" data-meet>Someone else</button></div></div></section>` : ''}
     <div class="two even">${recs.length ? `<div><h2>Records</h2><div class="rows">${recs.map(r => `<button class="row s-${r.p.sex}" data-go="${esc(r.p.id)}">${avatar(r.p, 'sm')}<span class="a"><small>${esc(r.t)}</small><b>${esc(r.p.name)}${r.q ? ` and ${esc(r.q.name)}` : ''}</b></span><span class="b">${esc(r.v)}</span></button>`).join('')}</div></div>` : ''}
-    <div>${soon.length ? `<h2>Coming anniversaries</h2><div class="rows">${soon.map(x => `<button class="row s-${P(x.pid).sex}" data-go="${esc(x.pid)}"><span class="w">${x.in === 0 ? 'Today' : `${x.d.d} ${MN[x.d.m]}`}</span><span class="a"><b>${esc(P(x.pid).name)}${x.pid2 ? ` and ${esc(P(x.pid2).name)}` : ''}</b><small>${evName[x.e.tag]} ${x.d.y}</small></span><span class="b">${plural(x.n, 'year')} ago</span></button>`).join('')}</div>` : ''}
+    <div>${soon.length ? `<h2>Coming anniversaries</h2><div class="rows">${soon.map(x => `<button class="row s-${P(x.pid).sex}" data-go="${esc(x.pid)}"><span class="w">${x.in === 0 ? 'Today' : `${x.d.d} ${words().months[x.d.m]}`}</span><span class="a"><b>${esc(P(x.pid).name)}${x.pid2 ? ` and ${esc(P(x.pid2).name)}` : ''}</b><small>${evName[x.e.tag]} ${x.d.y}</small></span><span class="b">${plural(x.n, 'year')} ago</span></button>`).join('')}</div>` : ''}
       ${st.length ? `<h2>Starred</h2><div class="rows">${st.map(p => personRow(p)).join('')}</div>` : ''}${rc.length ? `<h2>Recently viewed</h2><div class="rows">${rc.map(p => personRow(p)).join('')}</div>` : ''}</div></div>`;
 }
 function recordsOf(){

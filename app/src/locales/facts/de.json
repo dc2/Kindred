@@ -1,0 +1,16 @@
+{
+  "ages": "Bei der Geburt von {name} war der Vater {fa} {af} und die Mutter {mo} {am} Jahre alt.",
+  "ageFather": "Bei der Geburt von {name} war der Vater {fa} {af} Jahre alt.",
+  "ageMother": "Bei der Geburt von {name} war die Mutter {mo} {am} Jahre alt.",
+  "grandAll": "Alle {all} Großeltern mit bekannten Daten lebten bei der Geburt von {name}.",
+  "grandNone": "Keiner der {all} Großeltern mit bekannten Daten lebte bei der Geburt von {name}.",
+  "grandSome": "{n} der {all} Großeltern mit bekannten Daten lebte bei der Geburt von {name}. | {n} der {all} Großeltern mit bekannten Daten lebten bei der Geburt von {name}.",
+  "longest": "Lebte am längsten von {n} Geschwistern mit bekannten Daten.",
+  "outlived": "Überlebte {who} um {n} Jahre.",
+  "descendants": "Hat in dieser Datei {n} Nachkommen in {g} Generationen.",
+  "ancestors": "{n} Vorfahren bekannt, {g} Generationen zurück.",
+  "namesake": "Teilt den Vornamen mit {who}, {kin}.",
+  "birthday": "Teilt den Geburtstag, {day}, mit {who}.",
+  "birthdayMore": "Teilt den Geburtstag, {day}, mit {who} und {n} weiteren.",
+  "grandBoth": "Beide Großeltern mit bekannten Daten lebten bei der Geburt von {name}."
+}

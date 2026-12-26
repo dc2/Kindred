@@ -1,0 +1,10 @@
+{
+  "married": "Verheiratet",
+  "marriedOn": "Heirat {date}",
+  "marriedIn": "Heirat in {place}",
+  "marriedOnIn": "Heirat {date} in {place}",
+  "divorced": "geschieden",
+  "unknownPartner": "Unbekannter Partner",
+  "missing": "{who} nicht erfasst",
+  "siblings": "{n} Geschwister | {n} Geschwister"
+}

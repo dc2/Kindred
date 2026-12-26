@@ -1,3 +1,5 @@
+import { lang } from '../i18n.js';
+import { setLang } from './lang.js';
 import { D, P, childrenOf, fatherOf, motherOf, parentFamily } from '../data/relations.js';
 import { $, dlg, prefs, q, savePrefs, state } from './dom.js';
 import { shaped, zoomBy } from '../charts/camera.js';
@@ -52,6 +54,7 @@ export function act(a){
   else if (a === 'chain' && D) openChain();
   else if (a === 'meet' && D) openMeets();
   else if (a === 'god' && D) openGodNet();
+  else if (a === 'lang') setLang(lang() === 'de' ? 'en' : 'de');
   else if (a === 'weak' && D) setWeak(!prefs.weak);
   else if (a === 'file' && D) openBrowse('file');
   else if (a === 'compare' && D) openCompare();

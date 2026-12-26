@@ -1,0 +1,41 @@
+{
+  "title": "Prüfhinweise",
+  "lead": "Was in dieser Datei einen zweiten Blick lohnt. Ein Klick führt zur Person.",
+  "kpi": {
+    "known": "bekannte Vorfahren",
+    "odd": "mögliche Fehler",
+    "ends": "Spitzenahnen",
+    "dups": "mögliche Dubletten"
+  },
+  "howFar": "Wie weit die Vorfahren von {name} bekannt sind",
+  "noAncestors": "Noch keine Vorfahren erfasst.",
+  "knownOf": "{known} von {total}",
+  "twice": "{n} Vorfahr kommt mehrfach vor, ein Zeichen für Verwandtenehen: | {n} Vorfahren kommen mehrfach vor, ein Zeichen für Verwandtenehen:",
+  "errors": "Mögliche Fehler",
+  "noErrors": "Keine unmöglichen Daten oder Altersangaben gefunden.",
+  "ends": "Spitzenahnen von {name}",
+  "endsLead": "Hier lohnt die nächste Suche: Ihre Eltern stehen noch nicht in der Datei.",
+  "noEnds": "Keine. Bei allen gezeigten Vorfahren sind Eltern erfasst.",
+  "dups": "Mögliche Dubletten",
+  "noDups": "Niemand teilt Namen und Geburtsjahr.",
+  "missing": "Fehlende Angaben",
+  "miss": {
+    "birth": "Kein Geburtsdatum",
+    "place": "Kein Geburtsort",
+    "parents": "Keine Eltern erfasst",
+    "sources": "Keine Quellen genannt",
+    "sex": "Geschlecht unbekannt"
+  },
+  "odd": {
+    "deathFirst": "Sterbedatum liegt vor dem Geburtsdatum",
+    "old": "Lebte {n} Jahre",
+    "future": "Geburtsdatum liegt in der Zukunft",
+    "beforeFather": "Vor dem Vater {name} geboren",
+    "beforeMother": "Vor der Mutter {name} geboren",
+    "whenFather": "Bei der Geburt war der Vater {name} {n} Jahre alt",
+    "whenMother": "Bei der Geburt war die Mutter {name} {n} Jahre alt",
+    "afterMother": "Nach dem Tod der Mutter {name} geboren",
+    "afterFather": "Mehr als ein Jahr nach dem Tod des Vaters {name} geboren",
+    "marriedAt": "Mit {n} Jahren verheiratet"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Vorfahren von {name}",
+  "lead": "{people} in {gens}, nach Kekulé-Nummern: Der Vater hat die doppelte Nummer seines Kindes, die Mutter eine mehr.",
+  "people": "{n} Person | {n} Personen",
+  "gens": "{n} Generation | {n} Generationen",
+  "csv": "CSV herunterladen",
+  "of": "{n} von {max}",
+  "saved": "{n} Person gespeichert | {n} Personen gespeichert",
+  "col": {
+    "number": "Nummer",
+    "generation": "Generation",
+    "relationship": "Verwandtschaft",
+    "given": "Vorname",
+    "surname": "Nachname",
+    "born": "Geboren",
+    "birthplace": "Geburtsort",
+    "died": "Gestorben",
+    "deathplace": "Sterbeort"
+  }
+}

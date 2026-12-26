@@ -1,0 +1,21 @@
+{
+  "title": "Share safely",
+  "lead": "Make a copy of your GEDCOM file without the details of living people. Your own file stays as it is.",
+  "living": "treated as living",
+  "full": "shared in full",
+  "rule": "Anyone without a recorded death counts as living, unless dates in the file show they would be over {max}.",
+  "unsure": "{n} person without a birth year is included to be safe. | {n} people without a birth year are included to be safe.",
+  "who": "Who is treated as living",
+  "people": "Living people",
+  "mask": "Show as “Living”",
+  "maskWhat": "Names, dates and everything else removed; their place in the tree and their sex stay.",
+  "drop": "Leave them out",
+  "dropWhat": "As if they were not in the file.",
+  "notes": "Also leave out all notes, quoted text and photo links",
+  "notesWhat": "Recommended. If you keep them, only passages with a living person’s first name and surname are removed; nicknames and descriptions like “her youngest son” are not recognised.",
+  "author": "The name and address of whoever made the file are always removed. Read the copy through before you pass it on.",
+  "look": "Open the copy here",
+  "save": "Download safe copy",
+  "suffix": "(safe copy)",
+  "opened": "This is the safe copy. Open your own file again to go on with it."
+}

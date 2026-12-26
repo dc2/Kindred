@@ -1,0 +1,60 @@
+{
+  "title": "Wappen von {name}",
+  "shield": "Der Schild",
+  "border": "Rand:",
+  "borderWhat": "ein Stück für jeden der 16 Ururgroßeltern, in der Farbe des Namens.",
+  "known": "{n} von 16 sind bekannt.",
+  "noneKnown": "Noch ist niemand davon bekannt.",
+  "seal": "Siegel:",
+  "sealWhat": "aus Namen und Daten von {name} selbst. Geschwister teilen den Schild, nicht das Siegel.",
+  "family": "Engste Familie",
+  "avatars": "Wappen statt Initialen",
+  "avatarsWhat": "Bei Personen ohne Bild Wappen statt Initialen zeigen",
+  "madeUp": "Von Kindred aus deiner Datei erfunden. Das sind keine historischen Wappen.",
+  "blank": "Leer, kein Nachname in der Datei",
+  "arms": "{charge} in {colour} auf {field}",
+  "role": {
+    "own": "Eigener Name",
+    "f": "Vater",
+    "m": "Mutter",
+    "ff": "Vater des Vaters",
+    "fm": "Mutter des Vaters",
+    "mf": "Vater der Mutter",
+    "mm": "Mutter der Mutter"
+  },
+  "colour": {
+    "red": "Rot",
+    "blue": "Blau",
+    "green": "Grün",
+    "purple": "Violett",
+    "black": "Schwarz",
+    "teal": "Petrol",
+    "copper": "Kupfer",
+    "wine": "Weinrot",
+    "gold": "Gold",
+    "cream": "Creme"
+  },
+  "charge": {
+    "star": "Stern",
+    "sun": "Sonne",
+    "cross": "Kreuz",
+    "diamond": "Raute",
+    "crescent": "Mondsichel",
+    "tower": "Turm",
+    "tree": "Baum",
+    "leaf": "Blatt",
+    "heart": "Herz",
+    "fish": "Fisch",
+    "bell": "Glocke",
+    "arrow": "Pfeil",
+    "mountain": "Berg"
+  },
+  "field": {
+    "plain": "{colour}",
+    "stripes": "{colour} mit Streifen",
+    "bars": "{colour} mit Balken",
+    "slanting": "{colour} mit Schrägstreifen",
+    "checks": "{colour} mit Schachmuster",
+    "chevrons": "{colour} mit Sparren"
+  }
+}

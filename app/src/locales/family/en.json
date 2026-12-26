@@ -1,0 +1,10 @@
+{
+  "married": "Married",
+  "marriedOn": "Married {date}",
+  "marriedIn": "Married in {place}",
+  "marriedOnIn": "Married {date} in {place}",
+  "divorced": "divorced",
+  "unknownPartner": "Unknown partner",
+  "missing": "{who} not recorded",
+  "siblings": "{n} sibling | {n} siblings"
+}

@@ -1,0 +1,16 @@
+{
+  "ages": "Father {fa} was {af} and mother {mo} was {am} when {name} was born.",
+  "ageFather": "Father {fa} was {af} when {name} was born.",
+  "ageMother": "Mother {mo} was {am} when {name} was born.",
+  "grandAll": "All {all} grandparents with known dates were alive when {name} was born.",
+  "grandNone": "None of the {all} grandparents with known dates was alive when {name} was born.",
+  "grandSome": "{n} of the {all} grandparents with known dates was alive when {name} was born. | {n} of the {all} grandparents with known dates were alive when {name} was born.",
+  "longest": "Lived the longest of {n} brothers and sisters with known dates.",
+  "outlived": "Outlived {who} by {n} years.",
+  "descendants": "Has {n} descendants over {g} generations in this file.",
+  "ancestors": "{n} ancestors known, going back {g} generations.",
+  "namesake": "Shares a first name with {who}, {kin}.",
+  "birthday": "Shares a birthday, {day}, with {who}.",
+  "birthdayMore": "Shares a birthday, {day}, with {who} and {n} more.",
+  "grandBoth": "Both grandparents with known dates were alive when {name} was born."
+}

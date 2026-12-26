@@ -4,6 +4,7 @@ import { $, prefs, savePrefs, state } from '../ui/dom.js';
 import { goTo, render, shows } from '../ui/navigation.js';
 import { renderPanel } from '../ui/panel.js';
 import { connected, memo, refreshPage } from '../pages/pages.js';
+import { setLensCache } from '../charts/lenses.js';
 import { cardEls } from '../charts/tree.js';
 import { withData } from '../pages/compare.js';
 
@@ -29,11 +30,13 @@ export const withPlain = fn => withData(plainData(), fn); // for what is handed 
 
 export function setWeak(on){
   prefs.weak = on; savePrefs(); if (!D) return;
-  setD(buildData(parseTree(state.text), on)); state.hl = null; state.hover = null;
+  setD(buildData(parseTree(state.text), on));
   // whoever had no parents until now shows them at once
   if (on) state.exp = { ...state.exp, up: new Set([...state.exp.up, ...[...cardEls.values()].filter(c => ['root', 'parent'].includes(c.n.rel) && P(c.pid).maybe.length).map(c => c.pid)]) };
-  render({ anchor: state.root }); if (!shows(state.focus)) goTo(state.focus); renderPanel(); refreshPage(); syncWeak();
+  redraw(); syncWeak();
 }
+export function rebuild(){ if (!D) return; setD(buildData(parseTree(state.text), prefs.weak)); redraw(); }
+function redraw(){ state.hl = null; state.hover = null; setLensCache(null); render({ anchor: state.root }); if (!shows(state.focus)) goTo(state.focus); renderPanel(); refreshPage(); }
 export function syncWeak(){ const b = $('#weakBtn'); b.hidden = !D?.weak; b.setAttribute('aria-pressed', !!prefs.weak); }
 
 export function init(){ $('#weakBtn').onclick = () => setWeak(!prefs.weak); }

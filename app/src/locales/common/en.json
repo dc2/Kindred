@@ -1,0 +1,18 @@
+{
+  "more": "Show more ({n} left)",
+  "noDates": "no dates",
+  "unknown": "Unknown",
+  "saved": "Saved {name}",
+  "cancel": "Cancel",
+  "downloadPng": "Download PNG",
+  "downloadSvg": "Download SVG",
+  "imageFailed": "Could not make the image.",
+  "nameIs": "{name} is {kin}",
+  "files": "{n} file | {n} files",
+  "and": "{a} and {b}",
+  "years": "{n} year | {n} years",
+  "aboutYears": "about {n} year | about {n} years",
+  "also": "also {names}",
+  "homePerson": "Home person",
+  "everyoneIn": "Everyone in {place}"
+}

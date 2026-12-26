@@ -1,0 +1,21 @@
+{
+  "cannotShow": "Diese Art Datei kann hier nicht gezeigt werden.",
+  "unreadable": "Dieses Bild konnte nicht gelesen werden. Vielleicht wurde es verschoben oder geändert.",
+  "linkAgain": "Ordner erneut verbinden",
+  "previous": "Voriges Dokument",
+  "next": "Nächstes Dokument",
+  "of": "{i} von {n}",
+  "evidence": "Beleg: {what}",
+  "quay0": "unbewiesen",
+  "quay1": "unsicher",
+  "quay2": "wahrscheinlich oder mit Vorbehalt belegt",
+  "quay3": "belegt",
+  "inside": "In der GEDCOM-Datei enthalten",
+  "notLinked": "{files} nicht verbunden.",
+  "notFound": "{files} nicht in „{folder}“ gefunden.",
+  "allow": "Zugriff auf „{folder}“ erlauben",
+  "linkOther": "Anderen Ordner verbinden",
+  "link": "Bilderordner verbinden",
+  "open": "{n} Dokument öffnen | {n} Dokumente öffnen",
+  "count": "{n} Dokument | {n} Dokumente"
+}

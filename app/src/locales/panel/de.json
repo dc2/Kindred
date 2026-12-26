@@ -1,0 +1,15 @@
+{
+  "star": "{name} merken",
+  "unstar": "{name} nicht mehr merken",
+  "starKey": "Merken (S)",
+  "unstarKey": "Nicht mehr merken (S)",
+  "connection": "Verbindung zeigen",
+  "compare": "Mit jemandem vergleichen…",
+  "meet": "Wo diese Linien sich treffen",
+  "open": "Profil öffnen",
+  "openKey": "Ganzes Profil öffnen (P)",
+  "root": "Von hier aus zeigen",
+  "home": "Als Hauptperson setzen",
+  "close": "Details schließen",
+  "top": "Nach oben"
+}

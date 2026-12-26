@@ -1,0 +1,18 @@
+{
+  "more": "Mehr zeigen (noch {n})",
+  "noDates": "keine Daten",
+  "unknown": "Unbekannt",
+  "saved": "{name} gespeichert",
+  "cancel": "Abbrechen",
+  "downloadPng": "PNG herunterladen",
+  "downloadSvg": "SVG herunterladen",
+  "imageFailed": "Das Bild konnte nicht erstellt werden.",
+  "nameIs": "{name}: {kin}",
+  "files": "{n} Datei | {n} Dateien",
+  "and": "{a} und {b}",
+  "years": "{n} Jahr | {n} Jahre",
+  "aboutYears": "etwa {n} Jahr | etwa {n} Jahre",
+  "also": "auch {names}",
+  "homePerson": "Hauptperson",
+  "everyoneIn": "Alle in {place}"
+}

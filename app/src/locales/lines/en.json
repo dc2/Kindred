@@ -1,0 +1,18 @@
+{
+  "title": "Direct lines of {name}",
+  "lead": "Follow one line through the generations, with everyone else out of the way. Back returns to where you were.",
+  "none": "No ancestors recorded for this person yet.",
+  "path": "{line}: {from} to {to}",
+  "father": "Father’s line",
+  "fatherNote": "father to father",
+  "mother": "Mother’s line",
+  "motherNote": "mother to mother",
+  "longest": "Longest line",
+  "longestNote": "{n} generation | {n} generations",
+  "earliest": "Earliest birth",
+  "earliestNote": "born {y}",
+  "oldest": "Longest life",
+  "oldestNote": "reached {n}",
+  "children": "Most children",
+  "childrenNote": "{n} child | {n} children"
+}

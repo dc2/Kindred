@@ -1,3 +1,6 @@
+import { lang } from '../i18n.js';
+import { words } from '../locales/words.js';
+import { storyDe } from './story-de.js';
 import { ORD } from '../locales/kin.js';
 import { ageBetween } from './gedcom.js';
 import { F, P, fatherOf, motherOf, parentFamily, spouseIn } from './relations.js';
@@ -7,18 +10,18 @@ import { lifeRange } from '../charts/timeline.js';
 /* =====================================================================
    Life story — a short written biography from the records
    ===================================================================== */
-export const MONTH_FULL = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const NUMW = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-export const numw = n => NUMW[n] || String(n);
+const NUMW = {en: ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], de: ['kein', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf']};
+export const numw = n => NUMW[lang()][n] || String(n);
 const ORDW = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 export const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-export const listJoin = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+export const listJoin = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + (lang() === 'de' ? ' und ' : ' and ') + a[a.length - 1];
 const article = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
 export function when(d){
   if (!d || d.y == null) return '';
-  const y = d.y < 0 ? `${-d.y} BC` : d.y;
+  const w = words(), M = w.monthsFull, y = d.y < 0 ? w.bc(-d.y) : d.y;
+  if (lang() === 'de') return !d.qual ? d.d ? `am ${d.d}. ${M[d.m]} ${y}` : d.m ? `im ${M[d.m]} ${y}` : `${y}` : d.qual === 'range' ? `zwischen ${d.text.replace(' – ', ' und ')}` : `${{before: 'vor', after: 'nach', from: 'ab', until: 'bis'}[d.qual] || 'um'} ${y}`;
   switch (d.qual){
-    case null: case undefined: case '': return d.d ? `on ${d.d} ${MONTH_FULL[d.m]} ${y}` : d.m ? `in ${MONTH_FULL[d.m]} ${y}` : `in ${y}`;
+    case null: case undefined: case '': return d.d ? `on ${d.d} ${M[d.m]} ${y}` : d.m ? `in ${M[d.m]} ${y}` : `in ${y}`;
     case 'before': return `before ${y}`;
     case 'after': return `after ${y}`;
     case 'range': return `between ${d.text.replace(' – ', ' and ')}`;
@@ -29,7 +32,7 @@ export function when(d){
 }
 const at = pl => pl ? ` in ${esc(pl)}` : '';
 export const plink = p => `<button class="link" data-go="${esc(p.id)}">${esc(p.name)}</button>`;
-export function storyOf(p, hide){ // hide: living people whose weddings are not told
+function storyEn(p, hide){
   const NOW = new Date().getFullYear();
   const first = (p.given || '').split(' ')[0] || p.name;
   const he = p.sex === 'M' ? 'he' : p.sex === 'F' ? 'she' : first;
@@ -116,6 +119,9 @@ export function storyOf(p, hide){ // hide: living people whose weddings are not 
     const a = NOW - bd.y;
     if (a >= 0) out.push(`${cap(he)} would be about ${a} today.`);
   }
-  const paras = out.map(x => x ?? '\u0001').join(' ').split('\u0001').map(x => x.trim()).filter(Boolean);
-  return out.filter(Boolean).length > 1 || fa || mo || bd ? paras.map(x => `<p>${x}</p>`).join('') : '';
+  return out;
+}
+export function storyOf(p, hide){ // hide: living people whose weddings are not told
+  const out = (lang() === 'de' ? storyDe : storyEn)(p, hide), paras = out.map(x => x ?? '\u0001').join(' ').split('\u0001').map(x => x.trim()).filter(Boolean);
+  return out.filter(Boolean).length > 1 || fatherOf(p) || motherOf(p) || p.birth?.date || p.birthAlt?.date ? paras.map(x => `<p>${x}</p>`).join('') : '';
 }

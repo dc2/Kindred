@@ -1,3 +1,4 @@
+import { words } from '../locales/words.js';
 /* =====================================================================
    GEDCOM decoding & parsing
    ===================================================================== */
@@ -65,7 +66,6 @@ export const isPtr = v => /^@[^@#][^@]*@$/.test(v.trim());
 
 /* ---------- dates ---------- */
 const MONTHS = {JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
-export const MN = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const QUAL = {ABT:'c.',ABOUT:'c.',CIRCA:'c.',CA:'c.',C:'c.',EST:'est.',CAL:'calc.',BEF:'before',BEFORE:'before',AFT:'after',AFTER:'after',FROM:'from',TO:'until'};
 function simpleDate(s){
   const m = /^(?:(\d{1,2})\s+)?(?:([A-Z]{3,9})\.?\s+)?(\d{1,4})(?:\/\d{1,4})?(\s*B\.?\s?C\.?E?\.?)?$/.exec(s.trim());
@@ -75,7 +75,8 @@ function simpleDate(s){
   let y = +m[3]; if (m[4]) y = -y;
   return {y, m: mo, d: m[1] && mo ? +m[1] : 0};
 }
-const fmtSimple = o => (o.d ? o.d + ' ' : '') + (o.m ? MN[o.m] + ' ' : '') + (o.y < 0 ? (-o.y) + ' BC' : o.y);
+const yearText = y => y < 0 ? words().bc(-y) : String(y);
+const fmtSimple = o => (o.d ? words().day(o.d) + ' ' : '') + (o.m ? words().months[o.m] + ' ' : '') + yearText(o.y);
 const mkDate = (a, text, short, qual) => ({y: a.y, m: a.m, d: a.d, sort: a.y * 10000 + a.m * 100 + a.d, text, short, qual});
 export function parseDate(raw){
   if (!raw || !raw.trim()) return null;
@@ -87,12 +88,12 @@ export function parseDate(raw){
     return mkDate(a, `${fmtSimple(a)} – ${fmtSimple(b)}`, a.y === b.y ? String(a.y) : `${a.y}–${b.y}`, 'range');
   if ((m = /^(ABT|ABOUT|CIRCA|CA|C|EST|CAL|BEF|BEFORE|AFT|AFTER|FROM|TO)\.? (.+)$/.exec(s)) && (a = simpleDate(m[2]))){
     const q = QUAL[m[1]];
-    const short = q === 'before' ? `bef. ${a.y}` : q === 'after' ? `aft. ${a.y}` : (q === 'from' || q === 'until') ? String(a.y) : `c. ${a.y}`;
-    return mkDate(a, `${q} ${fmtSimple(a)}`, short, q);
+    const w = words(), short = (q === 'from' || q === 'until') ? String(a.y) : `${w.short[q] || w.short.about} ${a.y}`;
+    return mkDate(a, `${w.qual[q]} ${fmtSimple(a)}`, short, q);
   }
-  if ((a = simpleDate(s))) return mkDate(a, fmtSimple(a), a.y < 0 ? (-a.y) + ' BC' : String(a.y), null);
+  if ((a = simpleDate(s))) return mkDate(a, fmtSimple(a), yearText(a.y), null);
   const ym = /(\d{3,4})/.exec(s);
-  return {y: ym ? +ym[1] : null, m: 0, d: 0, sort: ym ? +ym[1] * 10000 : null, text: phrase || orig, short: ym ? 'c. ' + ym[1] : '', qual: '?'};
+  return {y: ym ? +ym[1] : null, m: 0, d: 0, sort: ym ? +ym[1] * 10000 : null, text: phrase || orig, short: ym ? `${words().short.about} ${ym[1]}` : '', qual: '?'};
 }
 export function ageBetween(a, b){
   if (!a || !b || a.y == null || b.y == null) return null;
@@ -105,7 +106,8 @@ export function ageBetween(a, b){
 }
 
 /* ---------- model ---------- */
-export const EV = {BIRT:'Birth',CHR:'Christening',BAPM:'Baptism',DEAT:'Death',BURI:'Burial',CREM:'Cremation',ADOP:'Adoption',BARM:'Bar mitzvah',BASM:'Bat mitzvah',BLES:'Blessing',CHRA:'Adult christening',CONF:'Confirmation',FCOM:'First communion',ORDN:'Ordination',NATU:'Naturalization',EMIG:'Emigration',IMMI:'Immigration',CENS:'Census',PROB:'Probate',WILL:'Will',GRAD:'Graduation',RETI:'Retirement',RESI:'Residence',OCCU:'Occupation',EDUC:'Education',RELI:'Religion',TITL:'Title',NATI:'Nationality',DSCR:'Description',PROP:'Property',CAST:'Caste',EVEN:'Event',FACT:'Fact',MARR:'Marriage',DIV:'Divorce',DIVF:'Divorce filed',ENGA:'Engagement',MARB:'Marriage banns',MARC:'Marriage contract',MARL:'Marriage licence',MARS:'Marriage settlement',ANUL:'Annulment',_MILT:'Military service',_MILI:'Military service',_DEG:'Degree',_ELEC:'Elected',_EMPLOY:'Employment'};
+export const EV = words().ev; // the tags that are events; what they are called: evName()
+export const evName = tag => words().ev[tag] || tag;
 export const IMG_EXT = /\.(jpe?g|png|gif|webp|bmp|avif|svg)$/i;
 
 function titleCaseCaps(s){
@@ -174,7 +176,7 @@ function parseEvent(k, ctx){
   for (const c of k.kids || []) if (c.tag === 'NOTE') { const t = noteText(c, ctx); if (t) notes.push(t); }
   const e = {
     tag: k.tag, gods: [],
-    label: (k.tag === 'EVEN' || k.tag === 'FACT') ? (type || EV[k.tag]) : (EV[k.tag] || k.tag),
+    label: (k.tag === 'EVEN' || k.tag === 'FACT') ? (type || evName(k.tag)) : evName(k.tag),
     value: val === 'Y' ? '' : (isPtr(val) ? '' : val) || ((k.tag !== 'EVEN' && k.tag !== 'FACT') ? type : ''),
     date: parseDate(sub(k, 'DATE')), place, cause: sub(k, 'CAUS'), note: notes.join('\n'),
     sources: citations(k, ctx, docs), docs,
@@ -202,7 +204,7 @@ function buildPerson(r, ctx){
   for (const e of p.events){ p.media.push(...e.docs.filter(m => isPhoto(m))); e.docs = e.docs.filter(m => !isPhoto(m)); }
   const n = p.names.find(x => !x.type || /birth/i.test(x.type)) || p.names[0] || {given: '', surname: '', full: ''};
   p.given = n.given; p.surname = n.surname; p.suffix = n.suffix || ''; p.nick = n.nick || '';
-  p.name = n.full || 'Unknown';
+  p.name = n.full || words().unknown;
   const first = (...tags) => { for (const t of tags){ const e = p.events.find(e => e.tag === t); if (e) return e; } return null; };
   p.birth = first('BIRT', 'CHR', 'BAPM');
   p.death = first('DEAT', 'BURI', 'CREM');

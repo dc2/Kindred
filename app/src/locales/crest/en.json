@@ -1,0 +1,60 @@
+{
+  "title": "Crest of {name}",
+  "shield": "The shield",
+  "border": "Border:",
+  "borderWhat": "one piece for each of the 16 great-great-grandparents, in the colour of their name.",
+  "known": "{n} of 16 are known.",
+  "noneKnown": "None are known yet.",
+  "seal": "Seal:",
+  "sealWhat": "from {name}’s own name and dates. Brothers and sisters share the shield, not the seal.",
+  "family": "Close family",
+  "avatars": "Crests instead of initials",
+  "avatarsWhat": "Show crests instead of initials for people without a picture",
+  "madeUp": "Made up by Kindred from your file. These are not historical arms.",
+  "blank": "Left blank, no surname in the file",
+  "arms": "{charge} in {colour} on {field}",
+  "role": {
+    "own": "Own name",
+    "f": "Father",
+    "m": "Mother",
+    "ff": "Father’s father",
+    "fm": "Father’s mother",
+    "mf": "Mother’s father",
+    "mm": "Mother’s mother"
+  },
+  "colour": {
+    "red": "red",
+    "blue": "blue",
+    "green": "green",
+    "purple": "purple",
+    "black": "black",
+    "teal": "teal",
+    "copper": "copper",
+    "wine": "wine",
+    "gold": "gold",
+    "cream": "cream"
+  },
+  "charge": {
+    "star": "A star",
+    "sun": "A sun",
+    "cross": "A cross",
+    "diamond": "A diamond",
+    "crescent": "A crescent",
+    "tower": "A tower",
+    "tree": "A tree",
+    "leaf": "A leaf",
+    "heart": "A heart",
+    "fish": "A fish",
+    "bell": "A bell",
+    "arrow": "An arrow",
+    "mountain": "A mountain"
+  },
+  "field": {
+    "plain": "{colour}",
+    "stripes": "{colour} with stripes",
+    "bars": "{colour} with bars",
+    "slanting": "{colour} with slanting stripes",
+    "checks": "{colour} with checks",
+    "chevrons": "{colour} with chevrons"
+  }
+}
