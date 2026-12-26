@@ -704,3 +704,14 @@ dialog .db>h2:first-child{position:sticky;top:-24px;z-index:3;margin:-24px -26px
 .fln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;pointer-events:none}.fln.g1{stroke-dasharray:8 6}.fln.g0{stroke-dasharray:1 5}.fseg.dk .fln{stroke:#fff}.fseg.bare path.f{stroke:var(--muted);stroke-dasharray:5 4}
 .ln.weak{stroke-dasharray:9 7}.card.weak:not(.sel){border:2px dashed color-mix(in oklab,var(--muted) 70%,transparent);box-shadow:none;background:color-mix(in oklab,var(--card) 72%,var(--bg))}.fc.weak{border-style:dashed}
 .fseg.weak path.f{fill-opacity:.45;stroke:var(--muted);stroke-dasharray:5 4;stroke-width:1.2}.fseg.weak.dk:not(.sel) text{fill:var(--ink)}.tlbar.weak{opacity:.6}.tlbar.weak .b{stroke-dasharray:5 4}
+
+/* horizon of lives: fills the page, the text stands in the empty corner */
+.page:has(.hzbox){display:flex;flex-direction:column}
+.hzbox{position:relative;flex:1;min-height:440px;padding:20px 28px 40px}
+.hzf{position:relative;height:100%}.hzf.on{cursor:pointer}
+.hzf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hzf path{fill:none;stroke:var(--ink);stroke-width:var(--w);vector-effect:non-scaling-stroke}
+.hzf .me{stroke:var(--brand-ink);stroke-width:max(3px,var(--w))}.hzf .hit{stroke:var(--b2);stroke-width:max(4px,var(--w))}
+.hzy{position:absolute;top:0;bottom:0;border-left:1px solid var(--cardline)}.hzy b{position:absolute;top:100%;translate:-50% 6px;font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.hzh{position:absolute;z-index:1;left:44px;top:28px;max-width:330px;pointer-events:none}.hzh h1{margin:0;font-size:clamp(44px,6vw,84px);line-height:1}.hzh p{margin:8px 0 12px}
+.hzh ul{list-style:none;margin:0;padding:0;font-size:13.5px}.hzh li{margin:4px 0}.hzh li i{display:inline-block;width:26px;height:2px;margin-right:10px;vertical-align:middle;background:var(--ink)}.hzh li b{font-weight:500;color:var(--muted);margin-left:4px}
+@media (max-width:720px){.hzy:nth-child(even) b{display:none}.hzbox{padding:14px 16px 36px}.hzh{left:22px;top:16px;max-width:190px}.hzh p,.hzh ul{font-size:12.5px}}

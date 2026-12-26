@@ -99,8 +99,8 @@ function ctxFor(e, el){
   if (inDlg) return {it: [[t('shell.close'), () => dlg.close(), {k: 'Esc'}]]};
   if (near('#psImg')) return {title: t('ctx.posterTitle'), it: [[t('common.downloadPng'), () => $('[data-posterdo=png]').click()], [t('common.downloadSvg'), () => $('[data-posterdo=svg]').click()], '-', ...Object.entries(POSTERS).filter(([k]) => k !== poster.style).map(([k, l]) => [t('ctx.style', {name: l}), () => $(`[data-poster=${k}]`).click()])]};
   if (el.id === 'mapCv') return ctxMap(e);
-  if (near('#page,.page')) return ctxPage();
   const who = near('[data-pid]'); if (who && D.people.has(who.dataset.pid)) return ctxPerson(who.dataset.pid, who.dataset.key);
+  if (near('#page,.page')) return ctxPage();
   if (near('#panel')) return ctxPerson(state.focus);
   if (near('#stage') && !near('.ctl,.rail,.genhead,.hlpill')){ const h = hitAt(e); return h ? ctxPerson(h.pid, h.key) : ctxChart(e); }
   if (near('#stage')) return ctxChart(e);

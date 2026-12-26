@@ -1,0 +1,16 @@
+{
+  "all": "Alle",
+  "line": "Direkte Linie von {name}",
+  "lineTip": "Nur Vorfahren und Nachkommen von {name}",
+  "lead": "So weit reicht es zurück: ein Leben, ein Strich von der Geburt bis zum Tod. | So weit reicht es zurück: {n} Leben, jedes ein Strich von der Geburt bis zum Tod, die ältesten unten.",
+  "lives": "{n} Leben | {n} Leben, die ältesten unten",
+  "grade": {
+    "2": "Geburt und Tod belegt",
+    "1": "Teilweise belegt",
+    "0": "Ohne Beleg"
+  },
+  "undated": "{n} weitere Person ist ohne Daten. | {n} weitere Personen sind ohne Daten.",
+  "aria": "{n} Leben als Strich, zurück bis {y} | {n} Leben als Striche, zurück bis {y}",
+  "empty": "Niemand in dieser Datei hat ein Geburts- oder Sterbedatum.",
+  "file": "horizont"
+}

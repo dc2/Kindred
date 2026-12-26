@@ -56,7 +56,7 @@ function linkNow(){
   if (g.k === 'day') return `day-${g.key}-${tok(g.id)}`; if (g.k === 'dna') return `dna-${g.tab}-${tok(g.id)}`; if (g.k === 'cal') return `cal-${g.key}`; if (g.k === 'clues') return `clues-${g.tab}`;
   const from = counting(g) ? `${g.wide ? '-wide' : ''}${hub() === state.home ? '' : `-from-${tok(hub())}`}` : '';
   if (g.k === 'stats') return `stats${g.tab ? `-${g.tab}` : ''}${g.key !== 'overview' ? `-${g.key}` : ''}${from}`;
-  if (g.k === 'god' && g.key) return `god-name-${code(g.key)}`;
+  if (g.k === 'horizon') return g.tab ? 'horizon-line' : 'horizon'; if (g.k === 'god' && g.key) return `god-name-${code(g.key)}`;
   if (g.k !== 'browse') return g.id ? `${g.k}-${tok(g.id)}` : g.k; if (g.tab === 'start') return 'browse';
   if (g.film) return `map-film${from}`;
   if (g.tab === 'map'){ const sel = mp.sel?.items.length === 1 ? mp.sel.items[0].s.key : null, pid = mapPerson(g.key); return `map${pid ? `-p-${tok(pid)}` : g.key?.startsWith('l:') ? `-l-${code(g.key.slice(2))}` : ''}${sel ? `-at-${code(sel)}` : ''}${mp.yr != null && !pid ? `-y${mp.yr}` : ''}${from}`; }
@@ -71,7 +71,7 @@ export function readLink(h){ // the other way round; null if it means nothing in
   if ((m = /^day-(\d{5,8})-(.+)$/.exec(h)) && id(m[2]) && lifeRange(P(id(m[2])))) return page('day', {id: id(m[2]), key: +m[1]});
   if ((m = /^cal-(\d+)$/.exec(h)) && m[1] >= 1 && m[1] <= 12) return page('cal', {key: +m[1]});
   if ((m = /^clues-(\w+)$/.exec(h)) && CASES.includes(m[1])) return page('clues', {tab: m[1]});
-  if (h === 'notes' || h === 'meet') return page(h); if (h === 'god') return page('god', {id: null, key: null});
+  if (h === 'notes' || h === 'meet') return page(h); if (h === 'god') return page('god', {id: null, key: null}); if (h === 'horizon' || h === 'horizon-line') return page('horizon', {tab: h === 'horizon' ? null : 'line'});
   if (m = /^god-name-([a-z0-9]+)$/.exec(h)) return page('god', {id: null, key: uncode(nameNet().at.keys(), m[1]) ?? uncode(LISTS.surnames(), m[1]) ?? null});
   if ((m = /^god-(.+)$/.exec(h)) && id(m[1])) return page('god', {id: id(m[1]), key: null});
   if ((m = /^map-film(-wide)?(?:-from-(.+))?$/.exec(h))) return page('browse', {tab: 'map', key: null, film: true, id: id(m[2]) || state.home, wide: !!m[1]});

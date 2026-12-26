@@ -9,6 +9,7 @@ import NotesPage from '../components/NotesPage.vue';
 import BrowsePage from '../components/BrowsePage.vue';
 import ComparePage from '../components/ComparePage.vue';
 import GodNetPage from '../components/GodNetPage.vue';
+import HorizonPage from '../components/HorizonPage.vue';
 import MapPage from '../components/MapPage.vue';
 import MigrationPage from '../components/MigrationPage.vue';
 import PosterPage from '../components/PosterPage.vue';
@@ -60,7 +61,7 @@ export const BACK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const PAGES = {
   person: g => [ProfilePage, {pid: g.id}], browse: g => [BrowsePage, {tab: g.tab, at: g.key}], map: g => g.film ? [MigrationPage] : [MapPage, {at: g.key}], stats: g => [StatsPage, {tab: g.tab, sec: g.key}],
   day: g => [DayPage, {pid: g.id, day: g.key}], clues: g => [CluesPage, {tab: g.tab}], cal: g => [CalendarPage, {m: g.key}], dna: g => [DnaPage, {pid: g.id, tab: g.tab}], notes: () => [NotesPage],
-  chain: g => [ChainPage, {pid: g.id}], book: g => [BookPage, {pid: g.id}], poster: g => [PosterPage, {pid: g.id}], compare: g => [ComparePage, {tab: g.tab}], meet: () => [MeetPage], god: g => [GodNetPage, {pid: g.id, sur: g.key}],
+  chain: g => [ChainPage, {pid: g.id}], book: g => [BookPage, {pid: g.id}], poster: g => [PosterPage, {pid: g.id}], compare: g => [ComparePage, {tab: g.tab}], meet: () => [MeetPage], horizon: g => [HorizonPage, {only: g.tab}], god: g => [GodNetPage, {pid: g.id, sur: g.key}],
 };
 export const grown = new Map(); // how many rows a long list had, per page (LongList)
 let pageApp = null;

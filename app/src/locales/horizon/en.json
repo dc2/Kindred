@@ -1,0 +1,16 @@
+{
+  "all": "Everyone",
+  "line": "{name}’s direct line",
+  "lineTip": "Only ancestors and descendants of {name}",
+  "lead": "That is how far back it goes: one life, one line from birth to death. | That is how far back it goes: {n} lives, each a line from birth to death, the oldest at the bottom.",
+  "lives": "{n} life | {n} lives, the oldest at the bottom",
+  "grade": {
+    "2": "Birth and death sourced",
+    "1": "Partly sourced",
+    "0": "No source"
+  },
+  "undated": "{n} more person has no dates. | {n} more people have no dates.",
+  "aria": "{n} life as a line, going back to {y} | {n} lives as lines, going back to {y}",
+  "empty": "Nobody in this file has a date of birth or death.",
+  "file": "horizon"
+}

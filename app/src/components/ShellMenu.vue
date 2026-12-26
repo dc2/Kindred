@@ -27,6 +27,7 @@ const { t, locale } = useI18n();
         <button data-act="lines" role="menuitem" data-need="file">{{ t('menu.lines') }} <kbd>L</kbd></button>
         <button data-act="list" role="menuitem" data-need="file">{{ t('menu.list') }} <kbd>A</kbd></button>
         <button data-act="chain" role="menuitem" data-need="file">{{ t('menu.chain') }} <kbd>K</kbd></button>
+        <button data-act="horizon" role="menuitem" data-need="file">{{ t('menu.horizon') }}</button>
         <button data-act="meet" role="menuitem" data-need="file">{{ t('menu.meet') }}</button>
         <button data-act="god" role="menuitem" data-need="file">{{ t('menu.god') }}</button>
       </div>

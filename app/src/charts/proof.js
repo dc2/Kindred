@@ -12,7 +12,7 @@ import { livingPeople } from '../pages/share.js';
    ===================================================================== */
 /* The step from a person to the parents. 2: a source or a scan for the birth or christening; 1: only for something else about the person or the parents' family, or a birth source the file itself calls doubtful; 0: nothing. */
 export const LINK_DASH = [[1, 5], [8, 6], []];
-const cited = e => e.sources.length || e.docs.length;
+export const cited = e => e.sources.length || e.docs.length;
 export function linkGrade(p){
   const m = memo('linkGrade', () => new Map()); if (m.has(p.id)) return m.get(p.id); const f = parentFamily(p);
   if (f && (isWeak(p, f.husb) || isWeak(p, f.wife))){ m.set(p.id, 0); return 0; }
