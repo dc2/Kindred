@@ -100,6 +100,7 @@ Every person has a **profile** with a life story written from the records, a fam
 
 - **Never get lost.** A trail shows the line from the home person to where you are. **Back** undoes any step, and **Overview** takes you home.
 - **Chain of hands.** How few people separate you from the 1400s? See a chain of close relatives whose lives overlapped, so each could have met the next.
+- **Godparent network.** Who was asked to stand godparent for whom: the whole file as a net of surnames, or one person with the children and godparents around them. Families are joined only by two contacts or by a godparent who is linked, and a name without a link is never matched to anyone.
 - **Where lines meet.** Ancestors who appear more than once (pedigree collapse, Ahnenschwund) drawn as loops: which couple, by which two lines, and whether they link two of the four branches. Also shows marriages between branches. **Meeting lines** draws the same loops on the fan chart and the pedigree.
 
   ![Where lines meet](docs/meet.png)

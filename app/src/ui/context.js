@@ -29,6 +29,7 @@ import { film, playFilm } from '../charts/lights.js';
 import { gmapsURL, journeys, mapChoose, mapFit, mapHit, mapNames, mapOpen, mapPerson, mapZoom, mp, placeFix } from '../pages/map.js';
 import { openDay } from '../pages/day.js';
 import { POSTERS, openPoster, poster } from '../pages/poster.js';
+import { contactsOf, openGodNet } from '../pages/godnet.js';
 import { openDNA } from '../pages/dna.js';
 import { openNote } from '../pages/notebook.js';
 import { zoomDoc } from '../pages/documents.js';
@@ -46,7 +47,7 @@ const cxView = () => VIEW_NAMES[prefs.view];
 function ctxPerson(pid, key){
   const p = P(pid), nm = firstName(p), charted = !state.page && !dlg.open, c = charted && prefs.view === 'tree' && (cardEls.get(key) || cardEls.get(pid)), n = c?.n, k = c && n.key, it = [];
   if (charted && shows(pid)) it.push(['Show details', () => { select(pid, {key}); setPanel(true); }]); else it.push([`Show in the ${cxView()}`, () => goTo(pid, {chart: true})]);
-  it.push(['Open profile', () => openProfile(pid)]); if (lifeRange(p)) it.push(['A day in this life', () => openDay(pid)]); if (journeys().has(pid)) it.push(['Life on the map', () => openBrowse('map', 'p:' + pid)]); it.push(['DNA', () => openDNA(pid)], ['Family crest', () => openCrest(pid)], ['Write a note', () => openNote(pid)]);
+  it.push(['Open profile', () => openProfile(pid)]); if (lifeRange(p)) it.push(['A day in this life', () => openDay(pid)]); if (journeys().has(pid)) it.push(['Life on the map', () => openBrowse('map', 'p:' + pid)]); it.push(['DNA', () => openDNA(pid)], ['Family crest', () => openCrest(pid)], ...contactsOf(pid).length ? [['Godparent network', () => openGodNet(pid)]] : [], ['Write a note', () => openNote(pid)]);
   if (pid !== state.home && ancestorsDist(state.home).has(pid)) it.push(['Dive to them', () => openDive(pid)]);
   if (hasChildren(p)) it.push(['Butterfly effect', () => showWithout(pid)]);
   if (pid !== state.home) it.push([`How related to ${firstName(P(state.home))}?`, () => openRelate(state.home, pid)]);
@@ -84,14 +85,14 @@ function ctxPage(){
   if (own){ if (g.k === 'person') own.it = own.it.filter(x => x[0] !== 'Open profile'); own.it.push('-', ...end); return own; } return {title: cap(pageName(g)), it: [...end, '-', ['Search', () => q.focus(), {k: '/'}], ['Overview', overview, {k: 'H'}]]};
 }
 function ctxFor(e, t){
-  const near = s => t.closest?.(s), inDlg = dlg.open, d = near('[data-place],[data-sur],[data-src],[data-go],[data-profile],[data-chain],[data-mapsel]')?.dataset;
+  const near = s => t.closest?.(s), inDlg = dlg.open, d = near('[data-place],[data-sur],[data-src],[data-go],[data-profile],[data-chain],[data-mapsel],[data-godnet],[data-godname]')?.dataset;
   if (near('input:not([type=range],[type=checkbox],[type=radio],[type=file]),textarea')) return ctxField(near('input,textarea'));
   const lb = near('.lightbox'); if (lb) return {it: [['Close', () => lb.remove()], ['Save photo', () => savePhoto(lb.querySelector('img'))]]};
   if (!D) return {it: [['Open GEDCOM file…', () => act('open'), {k: 'O'}], ['Load sample family', () => act('sample')], '-', ['Keyboard shortcuts', showKeys, {k: '?'}]]};
   const dp = near('.dv-pic img'); if (dp) return {title: dp.title, it: [[dp.parentNode.classList.contains('full') ? 'Fit to the window' : 'Enlarge', () => zoomDoc()], ['Save picture', () => savePhoto(dp)], '-', ['Close', () => dlg.close(), {k: 'Esc'}]]};
   const db = near('[data-doc]'); if (db) return {title: 'Document', sub: db.title, it: [['Open', () => db.click()]]};
   const ph = near('.gal img'); if (ph) return {title: ph.title || 'Photo', it: [['View larger', () => zoomImage({target: ph})], ['Save photo', () => savePhoto(ph)]]};
-  if (d){ const id = d.go || d.profile || d.chain; if (id && D.people.has(id)) return ctxPerson(id); if (d.place != null || d.mapsel != null) return ctxPlace(d.place ?? d.mapsel); if (d.sur != null) return ctxSurname(d.sur); if (d.src != null) return ctxSource(d.src); }
+  if (d){ const id = d.go || d.profile || d.chain || d.godnet; if (id && D.people.has(id)) return ctxPerson(id); if (d.place != null || d.mapsel != null) return ctxPlace(d.place ?? d.mapsel); if (d.sur != null || surnameIndex().has(d.godname)) return ctxSurname(d.sur ?? d.godname); if (d.src != null) return ctxSource(d.src); }
   const bb = near('[data-lit],[data-branch],[data-stats]'), bi = bb && +(bb.dataset.lit || bb.dataset.branch || bb.dataset.stats); if (bi) return ctxBranch(bi);
   const hit = near('.res[data-i]'); if (hit){ const h = hits[+hit.dataset.i], id = h?.id ?? h?.p?.id; if (id && D.people.has(id)) return ctxPerson(id); if (h) return {title: h.name, it: [['Open', () => choose(+hit.dataset.i)]]}; }
   if (inDlg) return {it: [['Close', () => dlg.close(), {k: 'Esc'}]]};

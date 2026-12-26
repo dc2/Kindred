@@ -435,5 +435,34 @@
   "note": {
     "more": "Show all",
     "less": "Show less"
+  },
+  "net": {
+    "whole": "Whole file",
+    "around": "Around {name}",
+    "title": "Godparent network",
+    "titleOf": "Godparents around {name}",
+    "lead": "Families by surname, joined where one chose godparents from the other: at least twice, or once with a godparent who is linked in the file. A shared surname is something to check, not a proof that people belong together.",
+    "leadOf": "In the middle the person, on the inner ring the children christened, on the outer ring their godparents or parents. Choose someone to put them in the middle.",
+    "nobody": "The file names no godparents around {name}.",
+    "empty": "No two families are joined by godparents in this file yet.",
+    "left": "{n} more surname has fewer contacts and is not drawn. | {n} more surnames have fewer contacts and are not drawn.",
+    "both": "Asked both ways:",
+    "again": "Surnames that come back:",
+    "againHint": "Something to check: the same surname need not be the same family.",
+    "name": "Contacts of the name {name}",
+    "nameHint": "As the family of the child or as godparents.",
+    "nameAlone": "Not in the picture: no other surname is joined to it firmly enough.",
+    "list": "All contacts",
+    "more": "Show {n} more",
+    "busy": "People with the most contacts",
+    "tie": "{god} for {child}: {n}×",
+    "god": "Godparent:",
+    "keyLine": "Godparents, thicker the more often",
+    "keyBoth": "Both ways",
+    "keyIn": "Godparents here",
+    "keyOut": "Stood godparent there",
+    "keyMaybe": "Uncertain christening",
+    "keyBare": "Only a name, not linked",
+    "open": "Show as a network"
   }
 }

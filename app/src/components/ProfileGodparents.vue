@@ -35,4 +35,5 @@ const when = ({ c, g }) => g.date?.text || (birthOf(c) ? t('god.born', { date: b
       </div>
     </dl>
   </template>
+  <button class="btn sm" :data-godnet="p.id">{{ t('net.open') }}</button>
 </template>

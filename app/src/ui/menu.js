@@ -28,6 +28,7 @@ import { openPoster } from '../pages/poster.js';
 import { openCal } from '../pages/calendar.js';
 import { openDNA } from '../pages/dna.js';
 import { openNotes } from '../pages/notebook.js';
+import { openGodNet } from '../pages/godnet.js';
 import { openMeets } from '../pages/meet.js';
 import { showWithout } from '../charts/butterfly.js';
 import { openCrest } from '../pages/crest.js';
@@ -49,6 +50,7 @@ export function act(a){
   else if (a === 'crest' && D) openCrest(state.page?.k === 'person' ? state.page.id : state.focus);
   else if (a === 'chain' && D) openChain();
   else if (a === 'meet' && D) openMeets();
+  else if (a === 'god' && D) openGodNet();
   else if (a === 'file' && D) openBrowse('file');
   else if (a === 'compare' && D) openCompare();
   else if (a === 'map' && D) openBrowse('map');

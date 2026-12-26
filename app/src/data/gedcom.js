@@ -160,6 +160,9 @@ function citations(n, ctx, docs){ // docs: takes the pictures that come with the
 export const isGod = k => k.tag === 'ASSO' && (sub(k, 'ROLE').toUpperCase() === 'GODP' || /^(god ?(parent|father|mother)|(tauf)?pat(e|in))$/i.test(sub(k, 'RELA')));
 const parseGod = (k, date, ctx) => ({id: k.value.trim(), name: sub(k, 'PHRASE'), as: sub(subNode(k, 'ROLE') || {}, 'PHRASE'), date,
   note: (k.kids || []).filter(c => c.tag === 'NOTE' || c.tag === 'SNOTE').map(c => noteText(c, ctx)).filter(Boolean).join('\n'), sources: citations(k, ctx)});
+// Someone else's christening told at a parent (EVEN): the godparents there have ROLE OTHER and are called so in words, since GODP would make them godparents of the parent.
+const GOD_WORD = /^((tauf)?pat(e|in)|god ?(parent|father|mother))\b/i;
+const parseOtherGod = (k, e, ctx) => { const g = parseGod(k, e.date, ctx); g.maybe = /möglich|possibl/i.test(g.as + ' ' + e.label); g.as = g.as.split(',').slice(1).join(',').trim(); return g; };
 function parseEvent(k, ctx){
   let place = sub(k, 'PLAC');
   if (!place){ const a = subNode(k, 'ADDR'); if (a) place = [a.value.trim(), sub(a, 'CITY'), sub(a, 'STAE'), sub(a, 'CTRY')].filter(Boolean).join(', '); }
@@ -167,14 +170,16 @@ function parseEvent(k, ctx){
   const val = k.value.trim();
   const notes = [], docs = (k.kids || []).filter(c => c.tag === 'OBJE').flatMap(c => mediaOf(c, ctx));
   for (const c of k.kids || []) if (c.tag === 'NOTE') { const t = noteText(c, ctx); if (t) notes.push(t); }
-  return {
-    tag: k.tag,
+  const e = {
+    tag: k.tag, gods: [],
     label: (k.tag === 'EVEN' || k.tag === 'FACT') ? (type || EV[k.tag]) : (EV[k.tag] || k.tag),
     value: val === 'Y' ? '' : (isPtr(val) ? '' : val) || ((k.tag !== 'EVEN' && k.tag !== 'FACT') ? type : ''),
     date: parseDate(sub(k, 'DATE')), place, cause: sub(k, 'CAUS'), note: notes.join('\n'),
     sources: citations(k, ctx, docs), docs,
     weak: (l => l.length > 0 && l.every(c => /^[01]$/.test(sub(c, 'QUAY').trim())))((k.kids || []).filter(c => c.tag === 'SOUR')), // every source is marked as unreliable or questionable
   };
+  if (k.tag === 'EVEN') for (const c of k.kids || []) if (c.tag === 'ASSO' && !isGod(c) && GOD_WORD.test(sub(subNode(c, 'ROLE') || {}, 'PHRASE'))) e.gods.push(parseOtherGod(c, e, ctx));
+  return e;
 }
 function buildPerson(r, ctx){
   const p = {id: r.xref, sex: 'U', names: [], events: [], famc: [], fams: [], notes: [], media: [], docs: [], sources: [], gods: [], uid: ''};
@@ -266,6 +271,7 @@ export function buildData(recs){
     if (f.wife && !people.has(f.wife)) f.wife = null;
   }
   for (const p of people.values()) for (const g of p.gods) if (!people.has(g.id)) g.id = null; // only a name
+  for (const x of [...people.values(), ...families.values()]) for (const e of x.events) for (const g of e.gods) if (!people.has(g.id)) g.id = null;
   // search index
   const index = [];
   for (const p of people.values()){
