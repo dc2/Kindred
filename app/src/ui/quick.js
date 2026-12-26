@@ -1,11 +1,12 @@
+import { t } from '../i18n.js';
+import { kin } from '../locales/kin.js';
 import { D, P, lifespan } from '../data/relations.js';
-import { esc, ls, results, state } from './dom.js';
+import { ls, state } from './dom.js';
 import { applyCam } from '../charts/camera.js';
-import { avatar } from './photos.js';
 import { cardHTML, live } from '../charts/tree.js';
 import { pedState } from '../charts/pedigree.js';
 import { renderPanel } from './panel.js';
-import { setHits, setSel } from './search.js';
+import { show } from './search.js';
 import { toast } from './files.js';
 import { kinship } from '../data/kinship.js';
 import { refreshPage } from '../pages/pages.js';
@@ -31,7 +32,7 @@ export const quick = {
     if (pedState) for (const s of pedState.gens.flat()) if (s.pid === id) s.wk = 0;
     applyCam();
     renderPanel(); refreshPage();
-    toast(on ? `Starred ${P(id).name} — find them under search` : `Removed ${P(id).name} from starred`);
+    toast(t(on ? 'search.nowStarred' : 'search.unstarred', {name: P(id).name}));
   },
   visit(id){
     if (!D) return;
@@ -40,11 +41,6 @@ export const quick = {
   },
 };
 export function showQuick(){
-  const st = quick.stars(), rc = quick.recent().filter(id => !st.includes(id) && id !== state.focus).slice(0, 8);
-  if (!st.length && !rc.length){ results.innerHTML = `<div class="empty">Type a name, place or year. People you star or visit will show up here.</div>`; results.hidden = false; setHits([]); return; }
-  setHits([...st, ...rc].map(P)); setSel(0);
-  const row = (p, i) => `<button class="res s-${p.sex}" role="option" data-i="${i}" aria-selected="${i === 0}">${avatar(p, 'sm')}<span class="t"><span class="n">${esc(p.name)}</span><span class="y">${esc([lifespan(p), kinship(p.id, state.root)?.label].filter(x => x && x !== 'same person').join(' · '))}</span></span></button>`;
-  results.innerHTML = (st.length ? `<div class="rh">Starred</div>` + st.map((id, i) => row(P(id), i)).join('') : '') +
-    (rc.length ? `<div class="rh">Recently viewed</div>` + rc.map((id, i) => row(P(id), st.length + i)).join('') : '');
-  results.hidden = false;
+  const st = quick.stars(), rc = quick.recent().filter(id => !st.includes(id) && id !== state.focus).slice(0, 8), same = kin().same;
+  show([...st, ...rc].map(P), {empty: t('search.hint'), heads: {...rc.length && {[st.length]: t('search.recent')}, ...st.length && {0: t('search.starred')}}, note: p => [lifespan(p), kinship(p.id, state.root)?.label].filter(x => x && x !== same).join(' · ')});
 }

@@ -3,7 +3,8 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { docName, docView, useText } from '../pages/documents.js';
 import { srcBtn } from '../ui/panel.js';
-import { isImage, mediaURL, picHint, unpercent } from '../ui/photos.js';
+import { isImage, mediaURL, unpercent } from '../ui/photos.js';
+import PicHint from './PicHint.vue';
 
 const { t, te } = useI18n();
 const broken = ref(false);
@@ -18,7 +19,7 @@ watch(docView, () => { broken.value = false; }, { flush: 'sync' });
   <div :key="docView.drawn" class="dv-pic">
     <p v-if="broken" class="missing">{{ t('docs.unreadable') }} <button class="link" data-act="photos">{{ t('docs.linkAgain') }}</button></p>
     <img v-else-if="url" :src="url" :alt="title" :title="title" draggable="false" @error="broken = true">
-    <div v-else-if="isImage(doc)" v-html="picHint(1)"></div>
+    <div v-else-if="isImage(doc)"><PicHint :n="1" /></div>
     <p v-else class="missing">{{ t('docs.cannotShow') }}</p>
   </div>
   <div class="dv-side">

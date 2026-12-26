@@ -26,10 +26,6 @@ export function mediaURL(file){
   const x = findPic(file); return x ? x.url ||= URL.createObjectURL(x.f) : null;
 }
 export const isImage = m => IMG_EXT.test(m.file) || /^data:image/.test(m.file);
-export function picHint(n){
-  const files = t('common.files', n), link = pics.wait ? t('docs.allow', {folder: pics.wait.name}) : t(pics.n ? 'docs.linkOther' : 'docs.link');
-  return `<p class="missing">${esc(pics.n ? t('docs.notFound', {files, folder: pics.name}) : t('docs.notLinked', {files}))} <button class="link" data-act="pics">${esc(link)}</button></p>`;
-}
 function photoOf(p){
   const imgs = p.media.filter(isImage);
   imgs.sort((a, b) => (b.prim ? 1 : 0) - (a.prim ? 1 : 0));

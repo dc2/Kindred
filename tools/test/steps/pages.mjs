@@ -20,9 +20,9 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   const n = await ev(`pageEl.querySelectorAll('.row').length`), far = await ev(`pageEl.scrollTop`); await check('the list grows', `${n} > 240`);
   await ev(`[...pageEl.querySelectorAll('.row')].at(-5).click()`); await sleep(300); await ev(`goBack()`); await sleep(500);
   await check('Back finds the place in a long list', `state.page.tab === 'people' && Math.abs(pageEl.scrollTop - ${far}) < 3`);
-  await ev(`$('#listQ').value = 'berg 18'; $('#listQ').dispatchEvent(new Event('input', {bubbles: true}))`); await check('filter', `[...pageEl.querySelectorAll('.row b')].length > 0 && drawPeople() === undefined`);
-  for (const o of ['anc', 'star', 'living', 'nodates']) await ev(`listQ.people = ''; listQ.only = '${o}'; drawPeople()`); await ev(`listQ.only = ''`);
-  for (const o of ['given', 'born', 'young', 'age']) await ev(`listQ.sort = '${o}'; drawPeople()`);
+  await ev(`$('#listQ').value = 'berg 18'; $('#listQ').dispatchEvent(new Event('input', {bubbles: true}))`); await check('filter', `found.length > 0 && found.length < D.people.size`);
+  for (const o of ['anc', 'star', 'living', 'nodates']) await ev(`listQ.people = ''; listQ.only = '${o}'`); await ev(`listQ.only = ''`);
+  for (const o of ['given', 'born', 'young', 'age']) await ev(`listQ.sort = '${o}'`);
   await click('[data-tab=sources]'); await sleep(150); await shot('7-sources'); await click('[data-src]'); await sleep(150); await check('a source lists its citations', `pageEl.querySelectorAll('.row').length > 0`); await shot('8-source');
   await click('.row[data-go]'); await sleep(300); await click('[data-show]'); await sleep(400); await check('Show in tree', `pageEl.hidden && cardEls.has(state.focus)`); await shot('9-panel');
   await ev(`openProfile(em.id)`); await sleep(200); await click('[data-fan]'); await sleep(400); await check('rings open the fan chart', `pageEl.hidden && prefs.view === 'fan' && state.root === em.id`);

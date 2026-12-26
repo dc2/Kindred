@@ -8,7 +8,6 @@ import { F, P, lifespan } from '../data/relations.js';
 import { storyOf } from '../data/story.js';
 import { handsFromHome } from '../pages/chain.js';
 import { docsOf } from '../pages/documents.js';
-import { recordHTML } from '../pages/explorer.js';
 import { placeLine } from '../pages/lines.js';
 import { journeys } from '../pages/map.js';
 import { mineHTML } from '../pages/notebook.js';
@@ -31,6 +30,7 @@ import ProfileFamily from './ProfileFamily.vue';
 import ProfileGodparents from './ProfileGodparents.vue';
 import ProfileLifetimes from './ProfileLifetimes.vue';
 import ProfileSection from './ProfileSection.vue';
+import RecordDetails from './RecordDetails.vue';
 import SourceButton from './SourceButton.vue';
 
 const { pid } = defineProps({ pid: String });
@@ -128,7 +128,7 @@ onUnmounted(() => pageEl.removeEventListener('scroll', look));
       <div v-html="mineHTML(p)"></div>
     </ProfileSection>
     <ProfileSection v-if="has.open" id="open"><div v-html="open.map((c) => caseHTML(c)).join('')"></div></ProfileSection>
-    <ProfileSection id="record"><div v-html="recordHTML(p)"></div></ProfileSection>
+    <ProfileSection id="record"><RecordDetails :p="p" /></ProfileSection>
     <p class="pfoot">{{ pid.replace(/@/g, '') }}{{ p.uid && ` · ${p.uid}` }}</p>
   </div>
 </template>

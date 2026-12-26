@@ -2,7 +2,7 @@ import { shallowReactive } from 'vue';
 import { lang, num, t } from '../i18n.js';
 import { isPtr, norm, sub, subNode } from '../data/gedcom.js';
 import { D } from '../data/relations.js';
-import { $, clamp, esc, pageEl, prefs, reduced, savePrefs, state } from '../ui/dom.js';
+import { $, clamp, pageEl, prefs, reduced, savePrefs, state } from '../ui/dom.js';
 import { MOVE } from '../charts/camera.js';
 import { onPixels } from '../charts/surface.js';
 import { branchOf } from '../charts/slots.js';
@@ -61,7 +61,6 @@ function lookUp(parts){
 }
 // Google Maps for a place: its own coordinates, or the name of a known town; null if only the region is known. A plain link, nothing is loaded before the click
 export const gmapsURL = key => { const c = fileCoords().get(key), l = c ? null : lookUp(placeParts(key)); return c || (l && !l.area) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c ? c.join() : key) : null; };
-export const gmapsBtn = key => { const u = gmapsURL(key); return u ? `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t('map.google'))}</a>` : ''; };
 // "Testdorf" and "Testdorf, St. Anna" with the same coordinates are one spot, under the shortest spelling. Names without a word in common stay apart, and so do a place and its own region
 function sameSpots(keys, own){
   const at = new Map(), main = new Map(), words = k => { const ps = placeParts(k), w = s => norm(s).split(/[^\p{L}\p{N}]+/u).filter(x => x.length > 2); return {k, first: w(ps[0]), all: w(k).sort().join(' '), name: norm(ps[0])}; };

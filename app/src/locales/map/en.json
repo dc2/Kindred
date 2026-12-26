@@ -59,11 +59,5 @@
   "direct": "{n} direct ancestor | {n} direct ancestors",
   "directAnd": "{direct}, {n} not related by blood",
   "allInTree": "Show all in the tree",
-  "noBlood": "No one here is related by blood.",
-  "role": {
-    "1": "father’s father",
-    "2": "father’s mother",
-    "3": "mother’s father",
-    "4": "mother’s mother"
-  }
+  "noBlood": "No one here is related by blood."
 }

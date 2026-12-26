@@ -1,4 +1,5 @@
 import { createApp } from 'vue';
+import BrowsePage from '../components/BrowsePage.vue';
 import ComparePage from '../components/ComparePage.vue';
 import GodNetPage from '../components/GodNetPage.vue';
 import MapPage from '../components/MapPage.vue';
@@ -15,7 +16,6 @@ import { goBack, step } from '../ui/steps.js';
 import { goTo, markViews } from '../ui/navigation.js';
 import { statsHTML } from '../ui/dialogs.js';
 import { ancestorsDist } from '../data/kinship.js';
-import { browseHTML, drawPeople } from './browse.js';
 import { chainHTML } from './chain.js';
 import { bookHTML } from './book.js';
 import { mapPerson } from './map.js';
@@ -41,8 +41,9 @@ export const kinScope = () => state.page?.wide ? connected(hub()) : directLine(h
 export const stayPut = fn => { const y = pageEl.scrollTop; step(fn); pageEl.scrollTop = y; }; // the page changes, but nothing jumps
 export const setWide = on => { prefs.kinWide = on; savePrefs(); stayPut(() => { state.page = {...state.page, wide: on}; }); };
 export const setHub = id => stayPut(() => { state.page = {...state.page, id}; });
-export const PAGE_TABS = {start: 'Highlights', patterns: 'Patterns', people: 'People', surnames: 'Surnames', places: 'Places', sources: 'Sources', file: 'The file'};
-export const pageName = g => g.tab === 'map' ? 'map' : g.k === 'day' ? 'day' : g.k === 'clues' ? 'open questions' : g.k === 'poster' ? 'poster' : g.k === 'cal' ? 'calendar' : g.k === 'dna' ? 'DNA' : g.k === 'notes' ? 'notebook' : g.k === 'god' ? 'godparent network' : g.k === 'meet' ? 'where lines meet' : g.k === 'stats' ? 'statistics' : g.k === 'person' ? 'profile' : g.k === 'chain' ? 'chain of hands' : g.k === 'book' ? 'family book' : g.k === 'compare' ? 'comparison' : g.key != null ? (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || PAGE_TABS[g.tab] : PAGE_TABS[g.tab].toLowerCase();
+const BROWSE_TABS = ['start', 'patterns', 'people', 'surnames', 'places', 'sources', 'file'];
+export const PAGE_TABS = Object.fromEntries(BROWSE_TABS.map(k => [k, `browse.tab.${k}`])); // the texts of the tabs
+export const pageName = g => g.k !== 'browse' || g.tab === 'map' ? t(`browse.page.${g.tab === 'map' ? 'map' : g.k}`) : g.key == null ? t(`browse.page.${g.tab}`) : (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || t(PAGE_TABS[g.tab]);
 let shownPage = null, shownData = null;
 export function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;
@@ -59,11 +60,11 @@ export function syncPage(scroll = 0){
 }
 export function refreshPage(){ if (!state.page || !D) return; const y = pageEl.scrollTop; drawPage(); syncPage(y); }
 export const BACK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-const PAGES = {person: g => [ProfilePage, {pid: g.id}], god: g => [GodNetPage, {pid: g.id, sur: g.key}], compare: g => [ComparePage, {tab: g.tab}], poster: g => [PosterPage, {pid: g.id}], map: g => g.film ? [MigrationPage] : [MapPage, {at: g.key}]}; // the pages that are Vue components; the others still are HTML
+const PAGES = {browse: g => [BrowsePage, {tab: g.tab, at: g.key}], person: g => [ProfilePage, {pid: g.id}], god: g => [GodNetPage, {pid: g.id, sur: g.key}], compare: g => [ComparePage, {tab: g.tab}], poster: g => [PosterPage, {pid: g.id}], map: g => g.film ? [MigrationPage] : [MapPage, {at: g.key}]}; // the pages that are Vue components; the others still are HTML
 export const grown = new Map(); // how many rows a long list had, per page (LongList)
 let pageApp = null;
 function clearPage(){ pageApp?.unmount(); pageApp = null; pageEl.innerHTML = ''; }
-function drawPage(){ const g = state.page; clearPage(); const page = PAGES[g.tab === 'map' ? 'map' : g.k]; if (page){ pageApp = createApp(...page(g)).use(i18n); pageApp.mount(pageEl); return; } pageEl.innerHTML = g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? withPlain(() => bookHTML(g.id)) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : g.k === 'meet' ? meetHTML() : g.k === 'stats' ? statsHTML(g.tab, g.key) : browseHTML(g); pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (prefs.weak && D.weak && ['stats', 'dna', 'meet', 'chain', 'clues', 'browse'].includes(g.k)) pageEl.querySelector('.wrap.body')?.insertAdjacentHTML('afterbegin', `<p class="hint weak-n">${t('weak.page')}</p>`); if (g.k === 'browse' && g.tab === 'people') drawPeople(); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
+function drawPage(){ const g = state.page; clearPage(); const page = PAGES[g.tab === 'map' ? 'map' : g.k]; if (page){ pageApp = createApp(...page(g)).use(i18n); pageApp.mount(pageEl); return; } pageEl.innerHTML = g.k === 'chain' ? chainHTML(g.id) : g.k === 'book' ? withPlain(() => bookHTML(g.id)) : g.k === 'day' ? dayHTML(g.id, g.key) : g.k === 'clues' ? cluesHTML(g.tab) : g.k === 'cal' ? calHTML(g.key) : g.k === 'dna' ? dnaHTML(g.id, g.tab) : g.k === 'notes' ? notesHTML() : g.k === 'meet' ? meetHTML() : statsHTML(g.tab, g.key); pageEl.querySelector('.pnav .wrap')?.insertAdjacentHTML('afterbegin', `<button class="tb" data-navback>${BACK_IC}Back</button>`); if (prefs.weak && D.weak && ['stats', 'dna', 'meet', 'chain', 'clues'].includes(g.k)) pageEl.querySelector('.wrap.body')?.insertAdjacentHTML('afterbegin', `<p class="hint weak-n">${t('weak.page')}</p>`); watchMore(); const on = pageEl.querySelector('.tabs [aria-current=true]'); if (on){ const box = on.parentElement; box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; } }
 export function openProfile(pid){ if (D && D.people.has(pid)) step(() => { goTo(pid, {keepPanel: true}); state.page = {k: 'person', id: pid}; }); }
 export function openBrowse(tab = 'start', key = null, from = countFrom()){ if (D) step(() => { state.page = {k: 'browse', tab, key, ...tab === 'map' && !mapPerson(key) ? from : {}}; }); }
 
@@ -100,7 +101,7 @@ export const sourceIndex = () => memo('sources', () => {
   const m = new Map();
   for (const [id, s] of D.sources) m.set(id, {id, ...s, cites: []});
   const add = (t, pid, what) => { const c = D.cites.get(t), id = c?.id || t; let s = m.get(id); if (!s) m.set(id, s = {id, title: c?.title || t, cites: []}); s.cites.push({pid, what, page: c?.page || ''}); };
-  for (const p of D.people.values()) { for (const t of p.sources) add(t, p.id, 'Person'); for (const g of p.gods) for (const t of g.sources) add(t, p.id, 'Godparent'); }
+  for (const p of D.people.values()) { for (const c of p.sources) add(c, p.id, t('browse.cite.person')); for (const g of p.gods) for (const c of g.sources) add(c, p.id, t('browse.cite.god')); }
   for (const x of allEvents()) for (const t of x.e.sources) add(t, x.pid, x.e.label + (x.e.date ? ` ${x.e.date.short}` : ''));
   return m;
 });
@@ -124,14 +125,13 @@ const moreSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersect
 export function watchMore(){ moreSeen.disconnect(); const b = pageEl.querySelector('[data-more]'); if (b) moreSeen.observe(b); }
 
 /* ---------- small pictures ---------- */
-// how many per decade (or per 50 years when the span is long)
-export function histogram(ys, what){
-  ys = ys.filter(Boolean); const r = minMax(ys); if (!r || ys.length < 3) return '';
-  const st = r[1] - r[0] > 320 ? 25 : 10, a = Math.floor(r[0] / st) * st, n = Math.floor((r[1] - a) / st) + 1, c = Array(n).fill(0);
-  if (n < 3) return '';
-  for (const y of ys) c[Math.floor((y - a) / st)]++;
-  const max = Math.max(...c);
-  return `<figure class="hist"><div>${c.map((v, i) => `<i style="height:${v ? Math.max(4, v / max * 100).toFixed(1) : 0}%" data-tip="${a + i * st}–${a + (i + 1) * st - 1}: ${plural(v, what)}"></i>`).join('')}</div><figcaption><span>${a}</span><span>${plural(ys.length, what)} by ${st === 10 ? 'decade' : 'quarter-century'}</span><span>${a + n * st}</span></figcaption></figure>`;
+// how many per decade (or per quarter-century when the span is long); null when there is too little to draw
+export function perDecade(ys){
+  ys = ys.filter(Boolean); const r = minMax(ys); if (!r || ys.length < 3) return null;
+  const step = r[1] - r[0] > 320 ? 25 : 10, from = Math.floor(r[0] / step) * step, n = Math.floor((r[1] - from) / step) + 1, bars = Array(n).fill(0);
+  if (n < 3) return null;
+  for (const y of ys) bars[Math.floor((y - from) / step)]++;
+  return {step, from, to: from + n * step, bars, max: Math.max(...bars), n: ys.length};
 }
 // someone's ancestors as rings, coloured by grandparent line
 export function ringsSVG(pid){

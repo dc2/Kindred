@@ -1,0 +1,28 @@
+{
+  "nothing": "Nothing matches “{text}”.",
+  "hint": "Type a name, place or year. People you star or visit will show up here.",
+  "starred": "Starred",
+  "recent": "Recently viewed",
+  "surname": "Surname · {people}",
+  "place": "Place · {people}",
+  "placeIn": "Place in {up} · {people}",
+  "goTo": "Go to",
+  "hit": "{what}: {text}",
+  "all": "All {n} mentions of “{text}”",
+  "allHint": "In notes, occupations, events and other text",
+  "quoted": "“{text}”",
+  "mentions": "{n} mention for {people} in notes, occupations, events and other text. | {n} mentions for {people} in notes, occupations, events and other text.",
+  "noMentions": "No mentions in notes, occupations, events and other text.",
+  "note": "{what}, note",
+  "cause": "{what}, cause",
+  "what": {
+    "note": "Note",
+    "god": "Godparent",
+    "photo": "Photo",
+    "doc": "Document",
+    "record": "Record",
+    "family": "Family note"
+  },
+  "nowStarred": "Starred {name} — find them under search",
+  "unstarred": "Removed {name} from starred"
+}

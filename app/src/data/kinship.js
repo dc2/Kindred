@@ -21,7 +21,7 @@ export function ancestorsDist(pid, max = 60){
   return m;
 }
 const unsure = path => !!path && D.weak && path.some((id, i) => i && weakPair(path[i - 1], id));
-export function bloodKin(xId, rId){ const k = sureKin(xId, rId); return k && unsure(k.path) ? {...k, label: kin().maybe(k.label)} : k; }
+export function bloodKin(xId, rId){ const k = sureKin(xId, rId); return k && unsure(k.path) ? {...k, label: kin().maybe(k.label), maybe: true} : k; }
 function sureKin(xId, rId){
   if (xId === rId) return null;
   const A = ancestorsDist(rId), B = ancestorsDist(xId);
@@ -37,7 +37,7 @@ function sureKin(xId, rId){
   }
   let side = null;
   if (best.a >= 2){ const f = parentFamily(P(rId)); side = f && rUp[1] === f.husb ? 'paternal' : 'maternal'; }
-  return {label: bloodLabel(best.a, best.b, P(xId).sex, half), side, path: [...rUp, ...xDown.slice(1)], kind: 'blood', a: best.a, b: best.b, ca: best.id};
+  return {label: bloodLabel(best.a, best.b, P(xId).sex, half), side, path: [...rUp, ...xDown.slice(1)], kind: 'blood', a: best.a, b: best.b, half, ca: best.id};
 }
 function graphPath(from, to, limit = 200000){
   const prev = new Map([[from, null]]), queue = [from];

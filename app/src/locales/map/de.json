@@ -59,11 +59,5 @@
   "direct": "{n} direkter Vorfahr | {n} direkte Vorfahren",
   "directAnd": "{direct}, {n} nicht blutsverwandt",
   "allInTree": "Alle im Baum zeigen",
-  "noBlood": "Hier ist niemand blutsverwandt.",
-  "role": {
-    "1": "Vater des Vaters",
-    "2": "Mutter des Vaters",
-    "3": "Vater der Mutter",
-    "4": "Mutter der Mutter"
-  }
+  "noBlood": "Hier ist niemand blutsverwandt."
 }

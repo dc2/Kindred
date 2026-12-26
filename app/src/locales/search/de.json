@@ -1,0 +1,28 @@
+{
+  "nothing": "Nichts passt zu „{text}“.",
+  "hint": "Name, Ort oder Jahr eingeben. Gemerkte und besuchte Personen erscheinen hier.",
+  "starred": "Gemerkt",
+  "recent": "Zuletzt angesehen",
+  "surname": "Nachname · {people}",
+  "place": "Ort · {people}",
+  "placeIn": "Ort in {up} · {people}",
+  "goTo": "Öffnen",
+  "hit": "{what}: {text}",
+  "all": "Alle {n} Fundstellen für „{text}“",
+  "allHint": "In Notizen, Berufen, Ereignissen und anderem Text",
+  "quoted": "„{text}“",
+  "mentions": "{n} Fundstelle bei {people} in Notizen, Berufen, Ereignissen und anderem Text. | {n} Fundstellen bei {people} in Notizen, Berufen, Ereignissen und anderem Text.",
+  "noMentions": "Keine Fundstellen in Notizen, Berufen, Ereignissen und anderem Text.",
+  "note": "{what}, Notiz",
+  "cause": "{what}, Ursache",
+  "what": {
+    "note": "Notiz",
+    "god": "Pate oder Patin",
+    "photo": "Foto",
+    "doc": "Dokument",
+    "record": "Datensatz",
+    "family": "Notiz zur Familie"
+  },
+  "nowStarred": "{name} gemerkt, zu finden im Suchfeld",
+  "unstarred": "{name} nicht mehr gemerkt"
+}

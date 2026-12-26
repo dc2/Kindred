@@ -18,6 +18,7 @@ const en = {
     const c = Math.min(a, b) - 1, r = Math.abs(a - b);
     return `${hw}${ORD(c)} cousin${r ? ' ' + (r === 1 ? 'once' : r === 2 ? 'twice' : r + ' times') + ' removed' : ''}`;
   },
+  cousins: (a, b, half) => en.blood(a, b, 'U', half).replace('cousin', 'cousins'), // a couple who are cousins
   ancestors: g => g === 1 ? 'Parents' : g === 2 ? 'Grandparents' : g === 3 ? 'Great-grandparents' : `${g - 2}× great-grandparents`,
   descendants: g => g === 1 ? 'Children' : g === 2 ? 'Grandchildren' : g === 3 ? 'Great-grandchildren' : `${g - 2}× great-grandchildren`,
   // g generations above (or below, less than 0) someone
@@ -53,6 +54,7 @@ const de = {
       : `${w(0, 'Cousin', 'Cousine')} ${c}. Grades${r ? `, ${r} ${r === 1 ? 'Generation' : 'Generationen'} versetzt` : ''}`;
     return word + (half ? ' (halbbürtig)' : '');
   },
+  cousins: (a, b, half) => de.blood(a, b, 'U', half).replace(' oder ', ' und '),
   ancestors: g => g === 1 ? 'Eltern' : ur(g - 2, 'Großeltern'),
   descendants: g => g === 1 ? 'Kinder' : ur(g - 2, 'Enkel'),
   generation: (g, name) => `Generation ${g ? `der ${g > 0 ? de.ancestors(g) : de.descendants(-g)} ` : ''}von ${name}`,
