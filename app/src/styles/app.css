@@ -343,6 +343,8 @@ dialog h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
 .tlh{font:600 15px var(--serif);fill:var(--muted)}
 .tlbar{cursor:pointer}
 .tlbar .b{fill:color-mix(in oklab,var(--bc) 28%,var(--card));stroke:color-mix(in oklab,var(--bc) 70%,transparent);stroke-width:1.2;transition:fill .15s}
+.tlbar .b.far{fill:color-mix(in oklab,var(--bc) 75%,var(--card));stroke:none}
+.tlh,.era-t,.tlbar text,.tlbar .mr{transform-box:fill-box;transform-origin:left;scale:var(--tx,1) 1}.tlbar .mr{transform-origin:center} /* the timeline is stretched when it is far away, its texts are not */
 .tlbar .b.est{stroke-dasharray:4 3}
 .tlbar:hover .b{fill:color-mix(in oklab,var(--bc) 46%,var(--card))}
 .tlbar.sel .b{fill:var(--brand);stroke:var(--brand)}

@@ -4,7 +4,7 @@ import { kin } from '../locales/kin.js';
 import { F, P, lifespan } from '../data/relations.js';
 import { LAY, layoutTree } from './layout.js';
 import { $, clamp, esc, prefs, savePrefs, stage, state, tip } from '../ui/dom.js';
-import { MOVE, animateCam, cam, drag, dragDist, viewSize } from './camera.js';
+import { MOVE, animateCam, cam, drag, dragDist, kxOf, viewSize } from './camera.js';
 import { sexVar } from './surface.js';
 import { genOf, genTag, setLastBounds } from './tree.js';
 import { FF, hideTip, mctx } from './fan.js';
@@ -38,7 +38,7 @@ function barHTML(it, plain){
   const p = it.p, X = tlState.X, x1 = X(it.s), x2 = Math.max(X(it.e), x1 + 8), w = x2 - x1, bh = 20, by = it.y, L2 = lens();
   const col = L2.keyOf ? (L2.color(p) || 'var(--u)') : sexVar(p);
   const open = `<g class="tlbar${shaky(p.id) ? ' weak' : ''}${p.id === state.focus ? ' sel' : ''}${state.hl && state.hl.pids.has(p.id) ? ' hl' : ''}" data-pid="${esc(p.id)}" style="--bc:${col}">`;
-  if (plain) return `${open}<rect class="b" x="${x1}" y="${by}" width="${w}" height="${bh}"/></g>`;
+  if (plain) return `${open}<rect class="b far" x="${x1}" y="${by}" width="${w}" height="${bh}"/></g>`;
   const mask = it.open || it.estE ? ' mask="url(#tlFadeR)"' : it.estS ? ' mask="url(#tlFadeL)"' : '';
   const nm = p.name, fits = (mctx.font = `600 12.5px ${FF}`, mctx.measureText(nm).width + 16 < w);
   let marks = '';
@@ -63,8 +63,8 @@ export function syncBars(all){
 export function showBar(pid){
   for (const g of tlLayer.querySelectorAll('.tlbar')) g.classList.toggle('sel', g.dataset.pid === pid);
   const it = tlState && tlState.items.find(i => i.p.id === pid); if (!it) return;
-  const {w, h} = viewSize(), k = cam.k < .3 ? .9 : cam.k, x = cam.x + tlState.X(it.s) * k, y = cam.y + it.y * k, to = {x: cam.x, y: cam.y, k};
-  if (k !== cam.k || x < 20 || x > w - 200) to.x = w / 3 - tlState.X(it.s) * k;
+  const {w, h} = viewSize(), k = cam.k < .3 ? .9 : cam.k, x = cam.x + tlState.X(it.s) * kxOf(k), y = cam.y + it.y * k, to = {x: cam.x, y: cam.y, k};
+  if (k !== cam.k || x < 20 || x > w - 200) to.x = w / 3 - tlState.X(it.s) * kxOf(k);
   if (k !== cam.k || y < 90 || y > h - 100) to.y = h / 2 - it.y * k;
   if (to.x !== cam.x || to.y !== cam.y || k !== cam.k) animateCam(to);
   scheduleMinimap();
@@ -116,11 +116,10 @@ export function renderTimeline(opts = {}){
 export function updateAxis(){
   if (prefs.view !== 'time' || !tlState){ tlAxis.hidden = true; return; }
   tlAxis.hidden = false;
-  const w = stage.clientWidth, px10 = cam.k * TLC.yr * 10;
-  const step = px10 >= 44 ? 10 : px10 * 5 >= 44 ? 50 : 100;
-  const a = Math.ceil(tlState.toYear(-cam.x / cam.k) / step) * step, b = tlState.toYear((w - cam.x) / cam.k);
+  const w = stage.clientWidth, kx = kxOf(cam.k), step = [10, 20, 50, 100, 200].find(n => n * TLC.yr * kx >= 44) || 500;
+  const a = Math.ceil(Math.max(tlState.y0, tlState.toYear(-cam.x / kx)) / step) * step, b = Math.min(tlState.y1, tlState.toYear((w - cam.x) / kx)); // no years where nobody lived
   let h = '';
-  for (let yr = a; yr <= b; yr += step) h += `<span style="left:${(cam.x + tlState.X(yr) * cam.k).toFixed(1)}px"${yr % 50 === 0 ? ' class="mj"' : ''}>${yr}</span>`;
+  for (let yr = a; yr <= b; yr += step) h += `<span style="left:${(cam.x + tlState.X(yr) * kx).toFixed(1)}px"${yr % (step < 50 ? 50 : 100) === 0 ? ' class="mj"' : ''}>${yr}</span>`;
   tlAxis.innerHTML = h;
 }
 let scrubRaf = 0;
@@ -135,7 +134,7 @@ export function init() {
     if (prefs.view !== 'time' || !tlState || (drag && dragDist > 4) || e.target.closest('.ctl')){ return; }
     cancelAnimationFrame(scrubRaf);
     scrubRaf = requestAnimationFrame(() => {
-      const r = stage.getBoundingClientRect(), wx = (e.clientX - r.left - cam.x) / cam.k;
+      const r = stage.getBoundingClientRect(), wx = (e.clientX - r.left - cam.x) / kxOf(cam.k);
       const yr = Math.round(tlState.toYear(wx));
       if (yr < tlState.y0 || yr > tlState.y1){ hideScrub(); return; }
       const line = $('#tlLine'); if (!line) return;
@@ -146,7 +145,7 @@ export function init() {
       for (const g of tlLayer.querySelectorAll('.tlbar')) g.classList.toggle('alive', alive.has(g.dataset.pid));
       tlLayer.classList.add('scrubbing');
       tlScrub.hidden = false;
-      tlScrub.style.left = (cam.x + tlState.X(yr) * cam.k) + 'px';
+      tlScrub.style.left = (cam.x + tlState.X(yr) * kxOf(cam.k)) + 'px';
       tlScrub.textContent = t('chart.aliveIn', {y: yr, n: num(n)});
       state.scrubYear = yr;
     });
