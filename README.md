@@ -16,6 +16,8 @@ To get your own file, look for "Export GEDCOM" in Ancestry, MyHeritage, Gramps, 
 
 ## What you can do
 
+**English and German.** Kindred follows the language of your browser; the main menu switches it. Dates, kinship words, life stories, the family book and everything you export are in that language too.
+
 ### See the whole family
 
 | View | What it is good for |
@@ -153,7 +155,7 @@ Kindred needs no connection: everything, including its fonts, is in the one file
 - Kindred is a viewer: it never changes your file.
 - It reads UTF-8, UTF-16, ANSEL and Windows-1252 files, and copes with many of the quirks of older exporters.
 - Large files are fine. It is tested with more than 8,000 people.
-- Life stories are put together from the facts in the file by simple rules, in English. No AI service is involved.
+- Life stories are put together from the facts in the file by simple rules, in English or German. No AI service is involved.
 
 ## For developers
 

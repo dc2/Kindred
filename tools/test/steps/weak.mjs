@@ -15,7 +15,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await ev(`goTo(A, {chart: true})`); await sleep(600); await shot('2-tree-near'); await check('cards too', `!!$('.card.weak')`); await check('the panel says how sure', `(t => ['Father, unproven', '· wahrscheinlich', 'Mother, unproven', '· Kandidat'].every(w => t.includes(w)))($('#panel').textContent)`);
   for (const v of ['fan', 'ped', 'time', 'leaf', 'sky', 'rings', 'river', 'film']){ await ev(`setView('${v}')`); await sleep(500); await shot('3-' + v); }
   await ev(`setView('fan')`); await sleep(300); await check('fan', `fanLayer.querySelectorAll('.fseg.weak').length > 3 && !fanLayer.querySelector('.fseg.weak[data-pid="' + A + '"]')`);
-  await ev(`openPoster(state.home)`); await sleep(500); await check('never on the poster', `!poster.ex.text.includes(P(Afa).name)`); await check('nor in the book', `!withPlain(() => bookHTML(state.home)).includes(P(Afa).name) && D === [D][0] && fatherOf(P(A)).id === Afa`);
+  await ev(`openPoster(state.home)`); await sleep(500); await check('never on the poster', `!poster.ex.text.includes(P(Afa).name)`); await check('nor in the book', `!bookPage(state.home).html.includes(P(Afa).name) && D === [D][0] && fatherOf(P(A)).id === Afa`);
   await ev(`openBrowse('patterns')`); await sleep(200); await check('pages that count say so', `!!pageEl.querySelector('.weak-n')`); await ev(`closePage(); setView('tree'); goTo(Agr)`); await sleep(300);
   await ev(`$('#weakBtn').click()`); await sleep(400); await check('off again', `!fatherOf(P(A)) && shows(state.focus) && !$('#weakBtn').matches('[aria-pressed=true]')`);
   // one couple that is already a family, one lone father, a known mother that stays, a link the file made itself
