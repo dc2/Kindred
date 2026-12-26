@@ -1,0 +1,18 @@
+{
+  "title": "Wall of documents",
+  "wall": "Wall",
+  "list": "List",
+  "lead": "One document about {some} of {all} people | {n} documents about {some} of {all} people",
+  "empty": "This file mentions no documents. Scans of records that hang on an event, a person or a source appear here.",
+  "cover": "{n} of {all}",
+  "coverTip": "{n} of {all} person of this name has a document | {n} of {all} people of this name have a document",
+  "none": "Without a single document",
+  "noneMore": "and {n} more",
+  "col": {
+    "doc": "Document",
+    "what": "About",
+    "who": "Person",
+    "year": "Year",
+    "src": "Source"
+  }
+}

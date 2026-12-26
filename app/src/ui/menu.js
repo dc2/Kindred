@@ -34,6 +34,7 @@ import { openNotes } from '../pages/notebook.js';
 import { setWeak } from '../data/weak.js';
 import { openGodNet } from '../pages/godnet.js';
 import { openMeets } from '../pages/meet.js';
+import { openDocs } from '../pages/docwall.js';
 import { openHorizon } from '../pages/horizon.js';
 import { openCrest } from '../pages/crest.js';
 import { dive, diveKey, endDive, openDive } from '../charts/dive.js';
@@ -54,6 +55,7 @@ export function act(a){
   else if (a === 'chain' && D) openChain();
   else if (a === 'meet' && D) openMeets();
   else if (a === 'horizon' && D) openHorizon();
+  else if (a === 'docs' && D) openDocs();
   else if (a === 'god' && D) openGodNet();
   else if (a === 'lang') setLang(lang() === 'de' ? 'en' : 'de');
   else if (a === 'weak' && D) setWeak(!prefs.weak);

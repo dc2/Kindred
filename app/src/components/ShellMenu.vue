@@ -18,6 +18,7 @@ const { t, locale } = useI18n();
       <div class="mg" role="group" aria-labelledby="mgFind"><h4 id="mgFind">{{ t('menu.research') }}</h4>
         <button data-act="clues" role="menuitem" data-need="file">{{ t('menu.clues') }}</button>
         <button data-act="checks" role="menuitem" data-need="file">{{ t('menu.checks') }}</button>
+        <button data-act="docs" role="menuitem" data-need="file">{{ t('menu.docs') }}</button>
         <button data-act="notes" role="menuitem" data-need="file">{{ t('menu.notes') }}</button>
       </div>
     </div>

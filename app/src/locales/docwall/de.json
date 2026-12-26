@@ -1,0 +1,18 @@
+{
+  "title": "Dokumentenwand",
+  "wall": "Wand",
+  "list": "Liste",
+  "lead": "Ein Dokument zu {some} von {all} Personen | {n} Dokumente zu {some} von {all} Personen",
+  "empty": "Diese Datei nennt keine Dokumente. Hier erscheinen Scans, die an einem Ereignis, einer Person oder einer Quelle hängen.",
+  "cover": "{n} von {all}",
+  "coverTip": "{n} von {all} Person dieses Namens hat ein Dokument | {n} von {all} Personen dieses Namens haben ein Dokument",
+  "none": "Ohne ein einziges Dokument",
+  "noneMore": "und {n} weitere",
+  "col": {
+    "doc": "Dokument",
+    "what": "Worüber",
+    "who": "Person",
+    "year": "Jahr",
+    "src": "Quelle"
+  }
+}
