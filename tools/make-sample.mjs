@@ -415,6 +415,17 @@ const MERGE = new Set([2, 4, 6]); // here one line runs into an existing family:
   couple('it', 'fr', 1885, 1910, 'Montréal, Québec, Canada', 'The French and the Italian families knew each other from the same parish in Montréal.');
 }
 
+// Godparents: a brother or sister of a parent where one was old enough and alive, and someone known by name only.
+// No random numbers here, so everyone else in the sample stays as they are.
+const KIN = { mm: 'patruus', mf: 'amita', fm: 'avunculus', ff: 'matertera' };
+people.forEach((p, i) => {
+  const chr = p.events.find((e) => e.tag === 'CHR'); if (!chr || !p.famc || i % 2) return;
+  const y = chr.date.y, kin = [p.famc.husb, p.famc.wife].filter((x) => x && x.famc).flatMap((x) => x.famc.children.filter((s) => s !== x && people.includes(s) && s.birth.date.y + 14 < y && (!s.deathYear || s.deathYear > y)).map((s) => ({ p: s, as: KIN[x.sex + s.sex] })));
+  const r = R[p.region], sex = i % 4 ? 'm' : 'f';
+  chr.gods = [{ name: `${r[sex][i % r[sex].length]} ${r.s[(i >> 2) % r.s.length]}` }];
+  if (kin.length) chr.gods.unshift({ p: kin[i % kin.length].p, as: i % 3 ? '' : kin[i % kin.length].as });
+});
+
 // ---------- write GEDCOM ----------
 const L = [];
 const line = (lvl, tag, val) => L.push(`${lvl} ${tag}${val !== undefined && val !== '' ? ' ' + val : ''}`);
@@ -433,6 +444,12 @@ const evt = (lvl, tag, e) => {
   if (e.date) line(lvl + 1, 'DATE', fmt(e.date));
   if (e.place) line(lvl + 1, 'PLAC', e.place);
   if (e.src) line(lvl + 1, 'SOUR', e.src);
+  for (const g of e.gods || []) {
+    line(lvl + 1, 'ASSO', g.p ? g.p.id : '@VOID@');
+    if (g.name) line(lvl + 2, 'PHRASE', g.name);
+    line(lvl + 2, 'ROLE', 'GODP');
+    if (g.as) line(lvl + 3, 'PHRASE', g.as);
+  }
 };
 
 line(0, 'HEAD');

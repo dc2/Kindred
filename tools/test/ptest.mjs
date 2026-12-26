@@ -28,6 +28,12 @@ ok(JSON.stringify(fam.children) === '["@I4@","@I3@"]', 'children reconciled, mis
 ok(D.people.get('@I3@').famc.length === 1, 'dangling FAMC dropped');
 ok(D.home === '@I3@', 'home person from _ROOT');
 ok(D.version === '7.0', 'version');
+// godparents: GEDCOM 7 under the christening, 5.5.1 under the person
+const G = (chr, indi) => { const d = api.buildData(api.parseTree(['0 @K@ INDI', '1 NAME Kid /Elm/', ...indi, '1 CHR', '2 DATE 9 FEB 1763', ...chr, '0 @P@ INDI', '1 NAME Pat /Oak/', '0 TRLR'].join('\n'))); return JSON.stringify(d.people.get('@K@').gods.map(g => [g.id, g.name, g.as, g.date && g.date.text])); };
+const g7 = G(['2 ASSO @P@', '3 ROLE GODP'], []), g5 = G([], ['1 ASSO @P@', '2 RELA Godparent']);
+ok(g7 === g5 && g7 === '[["@P@","","","9 Feb 1763"]]', 'both forms give the same godparent: ' + g7 + ' ' + g5);
+const gv = G(['2 ASSO @VOID@', '3 PHRASE Pat Oak', '3 ROLE GODP', '4 PHRASE avus', '2 ASSO @P@', '3 ROLE WITN'], ['1 ASSO @P@', '2 RELA Friend']);
+ok(gv === '[[null,"Pat Oak","avus","9 Feb 1763"]]', 'a bare name is matched to nobody, other roles are no godparents: ' + gv);
 // sample
 const sample = /<script id="sample-ged" type="text\/plain">([\s\S]*?)<\/script>/.exec(html)[1];
 let t = performance.now(); const S = api.buildData(api.parseTree(sample));

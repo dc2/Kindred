@@ -50,6 +50,8 @@ Every person has a **profile** with a life story written from the records, a fam
 
 ![The lives around one person](docs/lifetimes.png)
 
+**Godparents.** The profile names the godparents, and everyone this person was godparent to, with dates and parents. Godparents were often relatives, so this can help to find missing parents. Kindred reads them from the file (`ASSO`) and never links a bare name to someone by itself.
+
 ### Browse the file
 
 **Browse** lists people, surnames, places and sources, all linked to each other. Open a village to see everyone who was born, married or died there, or a church book to see who it documents. **Highlights** shows records, coming anniversaries and someone new to meet.
