@@ -1,0 +1,12 @@
+// The branch list: numbers, opening and closing, Back, both ways to group, on a phone.
+export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(300);
+  const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
+  await ev(`openBrowse('branches')`); await sleep(300); await shot('1-branches');
+  await check('everyone is in it', `new Set(branchList(null).flatMap(g => g.ps.map(p => p.id))).size === D.people.size`);
+  await check('people as many as in the statistics', `[1, 2, 3, 4].every(i => branchList(null).find(g => g.branch === i).n === ofBranch(D.people.keys(), i).length)`);
+  await check('generations of a name', `(g => g.gens >= 3 && g.gens <= 20 || g.gens)(branchList('names').find(g => g.name === 'Lindqvist'))`);
+  await ev(`document.querySelector('.brh').click()`); await sleep(150); await ev(`document.querySelectorAll('.brb .brh')[0].click()`); await sleep(150); await shot('2-open'); await check('a branch opens to names, a name to people', `document.querySelectorAll('.brb .brp').length > 3`);
+  await ev(`globalThis.y = pageEl.scrollTop = 120; document.querySelector('.brp').click()`); await sleep(250); await check('a person opens their profile', `state.page.k === 'person'`); await ev(`goBack()`); await sleep(350); await check('Back finds it open, at the same place', `document.querySelectorAll('.brb .brp').length > 3 && Math.abs(pageEl.scrollTop - 120) < 2 || pageEl.scrollTop`);
+  const at = await ev(`document.querySelector('.brseg').getBoundingClientRect().top`); await ev(`document.querySelectorAll('.brseg button')[1].click()`); await sleep(250); await shot('3-names'); await check('by surname, the switch stays where it was', `state.page.key === 'names' && Math.abs(document.querySelector('.brseg').getBoundingClientRect().top - ${at}) < 1`); await check('one line for each name', `branchList('names').length === surnameIndex().size`);
+  await ev(`setLang('de')`); await sleep(400); await shot('4-de'); await ev(`setLang('en')`); await sleep(300); await ev(`openBrowse('branches')`); await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 800, deviceScaleFactor: 1, mobile: true}); await sleep(300); await shot('5-phone'); await check('fits a phone', `pageEl.scrollWidth <= pageEl.clientWidth`);
+};

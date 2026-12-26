@@ -6,7 +6,8 @@
     "surnames": "Surnames",
     "places": "Places",
     "sources": "Sources",
-    "file": "The file"
+    "file": "The file",
+    "branches": "Branches"
   },
   "page": {
     "map": "map",
@@ -30,7 +31,8 @@
     "surnames": "surnames",
     "places": "places",
     "sources": "sources",
-    "file": "the file"
+    "file": "the file",
+    "branches": "branches"
   },
   "people": "{n} person | {n} people",
   "families": "{n} family | {n} families",

@@ -41,9 +41,9 @@ export const kinScope = () => state.page?.wide ? connected(hub()) : directLine(h
 export const stayPut = fn => { const y = pageEl.scrollTop; step(fn); pageEl.scrollTop = y; }; // the page changes, but nothing jumps
 export const setWide = on => { prefs.kinWide = on; savePrefs(); stayPut(() => { state.page = {...state.page, wide: on}; }); };
 export const setHub = id => stayPut(() => { state.page = {...state.page, id}; });
-const BROWSE_TABS = ['start', 'patterns', 'people', 'surnames', 'places', 'sources', 'file'];
+const BROWSE_TABS = ['start', 'patterns', 'people', 'surnames', 'branches', 'places', 'sources', 'file'];
 export const PAGE_TABS = Object.fromEntries(BROWSE_TABS.map(k => [k, `browse.tab.${k}`])); // the texts of the tabs
-export const pageName = g => g.k !== 'browse' || g.tab === 'map' ? t(`browse.page.${g.tab === 'map' ? 'map' : g.k}`) : g.key == null ? t(`browse.page.${g.tab}`) : (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || t(PAGE_TABS[g.tab]);
+export const pageName = g => g.k !== 'browse' || g.tab === 'map' ? t(`browse.page.${g.tab === 'map' ? 'map' : g.k}`) : g.key == null || g.tab === 'branches' ? t(`browse.page.${g.tab}`) : (g.tab === 'sources' ? sourceIndex().get(g.key)?.title : g.key) || t(PAGE_TABS[g.tab]);
 let shownPage = null, shownData = null;
 export function syncPage(scroll = 0){
   const g = state.page, changed = !samePage(g, shownPage) || shownData !== D;

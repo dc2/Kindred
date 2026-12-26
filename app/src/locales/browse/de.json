@@ -6,7 +6,8 @@
     "surnames": "Nachnamen",
     "places": "Orte",
     "sources": "Quellen",
-    "file": "Die Datei"
+    "file": "Die Datei",
+    "branches": "Zweige"
   },
   "page": {
     "map": "Karte",
@@ -30,7 +31,8 @@
     "surnames": "Nachnamen",
     "places": "Orte",
     "sources": "Quellen",
-    "file": "die Datei"
+    "file": "die Datei",
+    "branches": "Zweige"
   },
   "people": "{n} Person | {n} Personen",
   "families": "{n} Familie | {n} Familien",

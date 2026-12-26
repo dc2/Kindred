@@ -5,6 +5,7 @@ import { num } from '../i18n.js';
 import { D } from '../data/relations.js';
 import { freshLists } from '../pages/browse.js';
 import { PAGE_TABS, placeIndex, sourceIndex, surnameIndex } from '../pages/pages.js';
+import BrowseBranches from './BrowseBranches.vue';
 import BrowseFile from './BrowseFile.vue';
 import BrowseList from './BrowseList.vue';
 import BrowseMentions from './BrowseMentions.vue';
@@ -20,8 +21,8 @@ const { tab, at } = defineProps({ tab: String, at: String }); // at: one surname
 const { t } = useI18n();
 freshLists();
 const n = { people: D.people.size, surnames: surnameIndex().size, places: placeIndex().size, sources: sourceIndex().size };
-const ONE = { find: BrowseMentions, surnames: BrowseSurname, places: BrowsePlace, sources: BrowseSource };
-const ALL = { start: BrowseStart, patterns: BrowsePatterns, file: BrowseFile, people: BrowsePeople };
+const ONE = { find: BrowseMentions, surnames: BrowseSurname, branches: BrowseBranches, places: BrowsePlace, sources: BrowseSource };
+const ALL = { start: BrowseStart, patterns: BrowsePatterns, branches: BrowseBranches, file: BrowseFile, people: BrowsePeople };
 const tabs = useTemplateRef('tabs');
 onMounted(() => { const box = tabs.value, on = box.querySelector('[aria-current=true]'); if (on) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; });
 </script>

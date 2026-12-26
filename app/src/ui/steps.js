@@ -60,6 +60,7 @@ function linkNow(){
   if (g.k !== 'browse') return g.id ? `${g.k}-${tok(g.id)}` : g.k; if (g.tab === 'start') return 'browse';
   if (g.film) return `map-film${from}`;
   if (g.tab === 'map'){ const sel = mp.sel?.items.length === 1 ? mp.sel.items[0].s.key : null, pid = mapPerson(g.key); return `map${pid ? `-p-${tok(pid)}` : g.key?.startsWith('l:') ? `-l-${code(g.key.slice(2))}` : ''}${sel ? `-at-${code(sel)}` : ''}${mp.yr != null && !pid ? `-y${mp.yr}` : ''}${from}`; }
+  if (g.tab === 'branches' && g.key) return 'branches-names';
   return g.tab === 'find' ? 'people' : g.tab + (g.key != null && LISTS[g.tab] ? '-' + code(g.key) : '');
 }
 export function readLink(h){ // the other way round; null if it means nothing in this file
@@ -79,7 +80,7 @@ export function readLink(h){ // the other way round; null if it means nothing in
     const pid = m[1] && id(m[1]), pl = m[2] && uncode(LISTS.places(), m[2]), at = m[4] && uncode(placeFix().spots.keys(), m[4]);
     return {...page('browse', {tab: 'map', key: pid ? 'p:' + pid : pl ? 'l:' + pl : null, ...pid ? {} : {id: id(m[7]) || state.home, wide: !!m[6]}}), map: {sel: at || '', yr: m[5] ? +m[5] : null}};
   }
-  if (h === 'browse') return page('browse', {tab: 'start', key: null}); if (Object.hasOwn(PAGE_TABS, h) && h !== 'start') return page('browse', {tab: h, key: null});
+  if (h === 'branches-names') return page('browse', {tab: 'branches', key: 'names'}); if (h === 'browse') return page('browse', {tab: 'start', key: null}); if (Object.hasOwn(PAGE_TABS, h) && h !== 'start') return page('browse', {tab: h, key: null});
   if (m = /^(places|surnames|sources)-([a-z0-9]+)$/.exec(h)){ const key = uncode(LISTS[m[1]](), m[2]); return page('browse', {tab: m[1], key: key ?? null}); }
   if (m = new RegExp(`^stats(?:-([1-4]|all))?(?:-(${ST_SECS.join('|')}))?(-wide)?(?:-from-(.+))?$`).exec(h)) return page('stats', {tab: m[1] === 'all' ? 'all' : +m[1] || 0, key: m[2] || 'overview', id: id(m[4]) || state.home, wide: !!m[3]});
   if (['checks', 'keys', 'share', 'export'].includes(h)) return {dlg: h};
