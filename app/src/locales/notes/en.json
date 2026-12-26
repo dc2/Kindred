@@ -6,7 +6,7 @@
   "first": "Write about {name}",
   "ged": "Save a GEDCOM copy with these notes",
   "csv": "Save as list (CSV)",
-  "hint": "Notes are kept in this browser only and your file is not changed. They come along when you open a newer copy with the same file name. Clearing the browser’s data deletes them, so save a copy now and then.",
+  "hint": "Kept only in this browser.",
   "notKept": "This browser does not keep notes. Save them from the Notebook before you leave.",
   "add": "Add note",
   "placeholder": "What to check next, what someone told you…",

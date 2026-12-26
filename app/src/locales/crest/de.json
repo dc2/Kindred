@@ -1,16 +1,9 @@
 {
   "title": "Wappen von {name}",
   "shield": "Der Schild",
-  "border": "Rand:",
-  "borderWhat": "ein Stück für jeden der 16 Ururgroßeltern, in der Farbe des Namens.",
-  "known": "{n} von 16 sind bekannt.",
-  "noneKnown": "Noch ist niemand davon bekannt.",
-  "seal": "Siegel:",
-  "sealWhat": "aus Namen und Daten von {name} selbst. Geschwister teilen den Schild, nicht das Siegel.",
   "family": "Engste Familie",
   "avatars": "Wappen statt Initialen",
   "avatarsWhat": "Bei Personen ohne Bild Wappen statt Initialen zeigen",
-  "madeUp": "Von Kindred aus deiner Datei erfunden. Das sind keine historischen Wappen.",
   "blank": "Leer, kein Nachname in der Datei",
   "arms": "{charge} in {colour} auf {field}",
   "role": {

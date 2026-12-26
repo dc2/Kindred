@@ -20,14 +20,14 @@ const chains = statChains(b).map((c, i) => ({ ...c, runs: c.runs.map((ids, k) =>
 
 <template>
   <section v-if="hand" class="chn">
-    <h2>{{ t('stats.hands.title') }}</h2><p class="hint">{{ t('stats.hands.note') }}</p>
+    <h2>{{ t('stats.hands.title') }}</h2>
     <p class="big">
       <i18n-t keypath="stats.hands.text" scope="global"><template #hands><b>{{ t('stats.hands.n', hand.d) }}</b></template><template #a><PersonLink :p="P(chainStart())" /></template><template #b><PersonLink :p="P(hand.id)" /></template><template #y>{{ hand.y }}</template></i18n-t>
       {{ ' ' }}<button class="link" :data-chain="hand.id">{{ t('stats.hands.see') }}</button>
     </p>
   </section>
   <section v-for="c in chains" :key="c.k" class="chn">
-    <h2>{{ c.title }}</h2><p class="hint">{{ c.note }}</p>
+    <h2>{{ c.title }}</h2>
     <template v-for="(r, k) in c.runs" :key="k">
       <template v-if="!k"><p class="big"><b>{{ r.size }}</b>{{ r.tag }}<template v-if="r.years">, {{ t('stats.bornYears', { years: r.years }) }}</template>{{ ' ' }}<button class="link" :data-stpath="r.path">{{ t('stats.inTree') }}</button></p><ChainStrip :ids="r.ids" /></template>
       <details v-else>

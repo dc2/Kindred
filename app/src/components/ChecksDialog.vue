@@ -15,7 +15,6 @@ const lifeAndPlace = (p) => [lifespan(p), p.birth?.place && shortPlace(p.birth.p
 
 <template>
   <h2>{{ t('checks.title') }}</h2>
-  <p class="missing" style="margin-top: -8px">{{ t('checks.lead') }}</p>
   <div class="kpis">
     <div v-for="(v, k) in kpis" :key="k" class="kpi"><b>{{ v }}</b><span>{{ t(`checks.kpi.${k}`) }}</span></div>
   </div>
@@ -33,7 +32,6 @@ const lifeAndPlace = (p) => [lifespan(p), p.birth?.place && shortPlace(p.birth.p
   <p v-if="!r.odd.length" class="missing">{{ t('checks.noErrors') }}</p>
 
   <h3 style="margin-top: 20px">{{ t('checks.ends', { name }) }}</h3>
-  <p class="missing" style="margin-top: -4px">{{ t('checks.endsLead') }}</p>
   <PersonRow v-for="e in r.ends.slice(0, MAX)" :key="e.p.id" :p="e.p" :note="`${bloodLabel(e.d, 0, e.p.sex)} · ${lifespan(e.p) || t('common.noDates')}`" />
   <p v-if="r.ends.length > MAX" class="missing">{{ t('common.more', { n: r.ends.length - MAX }) }}</p>
   <p v-if="!r.ends.length" class="missing">{{ t('checks.noEnds') }}</p>

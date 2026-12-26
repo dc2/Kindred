@@ -5,7 +5,6 @@
   "depth": "Generationen",
   "hide": "Angaben zu Lebenden weglassen",
   "cover": "Nur der Name von {name} auf dem Titelblatt bleibt.",
-  "hideNotes": "Auch Notizen fehlen dann, weil sie Lebende erwähnen können.",
   "cite": "Quellen auflisten",
   "print": "Drucken oder als PDF speichern",
   "save": "Als Webseite herunterladen",

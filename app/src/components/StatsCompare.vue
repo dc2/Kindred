@@ -4,9 +4,8 @@ import { P } from '../data/relations.js';
 import { cap } from '../data/story.js';
 import { branchBits } from '../pages/browse.js';
 import { median } from '../pages/patterns.js';
-import { firstName, hub, kinScope } from '../pages/pages.js';
+import { kinScope } from '../pages/pages.js';
 import { bornIn, statsOf } from '../pages/stats.js';
-import { state } from '../ui/dom.js';
 import BirthRiver from './BirthRiver.vue';
 import MiniFan from './MiniFan.vue';
 
@@ -38,5 +37,4 @@ const rows = [
       </tbody>
     </table>
   </div>
-  <p class="missing">{{ t(state.page.wide ? 'stats.branchesWide' : 'stats.branches', { name: firstName(P(hub())) }) }}</p>
 </template>

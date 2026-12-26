@@ -15,7 +15,6 @@
   "noTesters": "Von niemandem sonst darauf ist bekannt, dass er noch lebt.",
   "highlight": "{n} Person {where} hervorheben | {n} Personen {where} hervorheben",
   "inChart": "{n} von {all} sind in dieser Ansicht.",
-  "hint": "Nur aus dem Stammbaum errechnet: Kindred liest keine DNA-Ergebnisse. Das sind Durchschnittswerte, und sie gelten nur, wenn die Eltern in der Datei die leiblichen sind. Als Adoptiv- oder Pflegeeltern gekennzeichnete Eltern bleiben außen vor.",
   "pct": "{n} %",
   "pctLow": "unter 0,1 %",
   "cm": "etwa {n} cM",
@@ -53,29 +52,22 @@
     "on": "auf dieser Linie",
     "off": "nicht auf dieser Linie"
   },
-  "caption": {
-    "all": "Mit jeder Generation zurück halbiert sich der Anteil. Die Ringe zeigen, wie viel der DNA von {name} im Schnitt von welchen Vorfahren stammt; ab den Großeltern schwanken die echten Anteile. Auch Vollgeschwister teilen die Hälfte, aber Tests zählen doppelt gemeinsame Teile nur einmal und zeigen deshalb weniger cM.",
-    "x": "Je kräftiger die Farbe, desto mehr X-DNA kommt im Schnitt von dort. Von blassen Plätzen kommt keine.",
-    "y": "Eine Linie von vielen: von Vater zu Vater.",
-    "mt": "Eine Linie von vielen: von Mutter zu Mutter."
-  },
   "x": {
     "from": "Von wem sie kommen kann",
     "unknown": "Die Datei nennt das Geschlecht von {name} nicht, und X-DNA wird an Männer und Frauen verschieden weitergegeben.",
     "M": "Das X von {name} kam nur von der Mutter.",
     "F": "{name} hat je ein X von beiden Eltern.",
-    "rule": "Ein Vater gibt nie ein X an einen Sohn weiter, deshalb fallen ganze Zweige weg.",
     "places": "{n} von {all} Plätzen können sie tragen",
     "share": "im Schnitt {pct} davon",
     "more": "und {n} weitere, im Bild zu sehen"
   },
   "y": {
-    "lead": "{name} hat dieselbe Y-DNA wie die Männer auf dieser Linie, abgesehen von seltenen kleinen Änderungen. Sie geht nur vom Vater auf den Sohn über.",
-    "leadFather": "{name} hat keine Y-DNA, aber ihr Vater hat dieselbe Y-DNA wie die Männer auf dieser Linie, abgesehen von seltenen kleinen Änderungen. Sie geht nur vom Vater auf den Sohn über.",
+    "lead": "{name} hat dieselbe Y-DNA wie die Männer auf dieser Linie.",
+    "leadFather": "{name} hat keine Y-DNA, der Vater dieselbe wie die Männer auf dieser Linie.",
     "noFather": "Frauen haben keine Y-DNA, und die Datei nennt den Vater von {name} nicht.",
     "unknown": "Die Datei nennt das Geschlecht von {name} nicht, deshalb lässt sich diese Linie nicht verfolgen."
   },
   "mt": {
-    "lead": "{name} hat dieselbe mitochondriale DNA wie die Frauen auf dieser Linie, abgesehen von seltenen kleinen Änderungen. Mütter geben sie an alle Kinder weiter, aber nur Töchter geben sie weiter."
+    "lead": "{name} hat dieselbe mitochondriale DNA wie die Frauen auf dieser Linie."
   }
 }

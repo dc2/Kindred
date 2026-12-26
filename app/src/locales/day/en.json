@@ -11,7 +11,7 @@
   "old": "{n} year old | {n} years old",
   "stranger": "Not related in this file",
   "alsoIn": "Also in {place}",
-  "folk": "{n} other person whose last recorded place by then was the same. The file cannot say whether they knew each other. | {n} other people whose last recorded place by then was the same. The file cannot say whether they knew each other.",
+  "folk": "{n} other person whose last recorded place by then was the same. | {n} other people whose last recorded place by then was the same.",
   "more": "and {n} more",
   "rest": "The rest of {year}",
   "inYear": "In {year}",
@@ -19,7 +19,6 @@
   "dinner": "If they had all come to dinner",
   "guests": "{n} relative was alive {when}, in-laws included. | {n} relatives were alive {when}, in-laws included.",
   "guestsGens": "{n} relative was alive {when}, in-laws included, among them {g} generations from grandparents to grandchildren. | {n} relatives were alive {when}, in-laws included, among them {g} generations from grandparents to grandchildren.",
-  "order": "Closest first, with ages. People without a recorded death count for 60 years after their birth.",
   "group": {
     "grandparents": "Grandparents",
     "parents": "Parents",

@@ -5,7 +5,6 @@
   "depth": "Generations",
   "hide": "Leave out the details of living people",
   "cover": "Only {name}’s name on the cover stays.",
-  "hideNotes": "Notes are left out too, because they may mention someone living.",
   "cite": "List sources",
   "print": "Print or save as PDF",
   "save": "Download as a web page",

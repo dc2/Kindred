@@ -11,7 +11,7 @@
   "old": "{n} Jahr alt | {n} Jahre alt",
   "stranger": "In dieser Datei nicht verwandt",
   "alsoIn": "Auch in {place}",
-  "folk": "{n} weitere Person mit demselben zuletzt erfassten Ort. Ob sie sich kannten, sagt die Datei nicht. | {n} weitere Personen mit demselben zuletzt erfassten Ort. Ob sie sich kannten, sagt die Datei nicht.",
+  "folk": "{n} weitere Person mit demselben zuletzt erfassten Ort. | {n} weitere Personen mit demselben zuletzt erfassten Ort.",
   "more": "und {n} weitere",
   "rest": "Das übrige Jahr {year}",
   "inYear": "Im Jahr {year}",
@@ -19,7 +19,6 @@
   "dinner": "Wenn alle zum Essen gekommen wären",
   "guests": "{n} verwandte Person lebte {when}, Angeheiratete mitgezählt. | {n} Verwandte lebten {when}, Angeheiratete mitgezählt.",
   "guestsGens": "{n} verwandte Person lebte {when}, Angeheiratete mitgezählt, dabei {g} Generationen von den Großeltern bis zu den Enkeln. | {n} Verwandte lebten {when}, Angeheiratete mitgezählt, darunter {g} Generationen von den Großeltern bis zu den Enkeln.",
-  "order": "Die Nächsten zuerst, mit Alter. Wer keinen erfassten Tod hat, zählt bis 60 Jahre nach der Geburt.",
   "group": {
     "grandparents": "Großeltern",
     "parents": "Eltern",

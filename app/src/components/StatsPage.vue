@@ -3,7 +3,7 @@ import { onMounted, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { descDist } from '../charts/fan.js';
 import { ancestorsDist } from '../data/kinship.js';
-import { D, P } from '../data/relations.js';
+import { P } from '../data/relations.js';
 import { cap } from '../data/story.js';
 import { branchInfo } from '../pages/browse.js';
 import { connected, directLine, firstName, hub } from '../pages/pages.js';
@@ -24,7 +24,7 @@ const { tab, sec: wanted } = defineProps({ tab: [Number, String], sec: String })
 const { t, n } = useI18n();
 const got = statScopes(), all = tab === 'all' && got.length > 1, b = got.some((x) => x.i === tab) ? tab : 0; // b: the branch, 0 for everyone
 const sec = ST_SECS.includes(wanted) ? wanted : 'overview', table = !all && !!ST_TABLES[sec];
-const me = P(hub()), name = firstName(me), near = connected(hub()).size, rest = D.people.size - near;
+const me = P(hub()), name = firstName(me), near = connected(hub()).size;
 const Section = { overview: StatsOverview, records: StatsRecords, chains: StatsChains, life: StatsLife, time: StatsTime }[sec];
 const color = b ? { '--c': `var(--b${b})` } : null;
 
@@ -45,7 +45,7 @@ onMounted(() => { const box = tabs.value, on = box.querySelector('[aria-current=
         <button v-if="got.length > 1" data-stats="all" :aria-pressed="all" :title="t('stats.compareTip')">{{ t('stats.compare') }}</button>
       </div>
       <div class="stw0">
-        <label class="chk"><input type="checkbox" data-kinwide :checked="state.page.wide"><span>{{ t('stats.wide') }} <small>{{ t('stats.wideHint') }}</small></span></label>
+        <label class="chk"><input type="checkbox" data-kinwide :checked="state.page.wide"><span>{{ t('stats.wide') }}</span></label>
         <span style="display: contents" v-html="hubBtn('link')"></span>
       </div>
       <p class="lead">
@@ -61,7 +61,6 @@ onMounted(() => { const box = tabs.value, on = box.querySelector('[aria-current=
       <StatsCompare v-if="all" :got="got" />
       <StatsTable v-else-if="table" :k="sec" :b="b" />
       <component :is="Section" v-else :b="b" />
-      <p v-if="rest" class="missing">{{ nText('stats.rest', rest, { name }) }}</p>
     </div>
   </PageFrame>
 </template>

@@ -17,7 +17,7 @@ const b = bookPage(pid), name = firstName(b.p);
       <p class="lead">{{ t('book.lead', { n: num(b.count) }, b.count) }}</p>
       <div class="bk-o">
         <label>{{ t('book.depth') }} <select id="bkGens"><option v-for="i in b.max" :key="i" :selected="i === b.use">{{ i }}</option></select></label>
-        <label class="chk"><input id="bkHide" type="checkbox" :checked="b.hide"><span><b>{{ t('book.hide') }}</b><br>{{ b.alive ? `${t('book.cover', { name })} ` : '' }}{{ t('book.hideNotes') }}</span></label>
+        <label class="chk"><input id="bkHide" type="checkbox" :checked="b.hide"><span><b>{{ t('book.hide') }}</b><template v-if="b.alive"><br>{{ t('book.cover', { name }) }}</template></span></label>
         <label class="chk"><input id="bkSrc" type="checkbox" :checked="b.src"><span><b>{{ t('book.cite') }}</b></span></label>
       </div>
       <div class="pa"><button class="btn primary" data-book="print">{{ t('book.print') }}</button><button class="btn" data-book="save">{{ t('book.save') }}</button></div>

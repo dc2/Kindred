@@ -1,7 +1,6 @@
 {
   "title": "Open questions",
-  "lead": "What is still missing about {name}’s ancestors, what this file already hints at, and where to look next.",
-  "couples": "For {n} person, the file has couples who were in the right place at the right time. They come first. These are suggestions to check, not findings: names and places repeat. | For {n} people, the file has couples who were in the right place at the right time. They come first. These are suggestions to check, not findings: names and places repeat.",
+  "couples": "For {n} person, the file has couples who were in the right place at the right time. | For {n} people, the file has couples who were in the right place at the right time.",
   "csv": "Save as research list (CSV)",
   "csvName": "Open questions",
   "saved": "Saved {n} question | Saved {n} questions",

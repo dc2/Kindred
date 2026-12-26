@@ -31,7 +31,7 @@ const p = P(pid), name = firstName(p), it = dnaOf(pid, tab);
           <p v-else-if="tab === 'x' && p.sex === 'U'" class="lead">{{ t('dna.x.unknown', { name }) }}</p>
           <template v-else-if="tab === 'x'">
             <h2>{{ t('dna.x.from') }}</h2>
-            <p class="lead">{{ t(`dna.x.${p.sex}`, { name }) }} {{ t('dna.x.rule') }}</p>
+            <p class="lead">{{ t(`dna.x.${p.sex}`, { name }) }}</p>
             <template v-for="{ g, list } in it.gens" :key="g">
               <h3>{{ genName(g) }}</h3>
               <p class="hint">{{ t('dna.x.places', { n: list.length, all: 2 ** g }) }}</p>
@@ -53,9 +53,8 @@ const p = P(pid), name = firstName(p), it = dnaOf(pid, tab);
           </template>
           <div v-if="it.set.length > 1" class="pa" style="margin-top: 18px"><button class="btn" data-dnahl>{{ t('dna.highlight', { n: num(it.set.length), where: t(`dna.in.${prefs.view}`) }, it.set.length) }}</button></div>
         </div>
-        <figure><div v-html="dnaFan(p, tab)"></div><figcaption>{{ t(`dna.caption.${tab}`, { name }) }}</figcaption></figure>
+        <figure><div v-html="dnaFan(p, tab)"></div></figure>
       </div>
-      <p class="hint">{{ t('dna.hint') }}</p>
     </div>
   </PageFrame>
 </template>

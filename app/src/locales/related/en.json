@@ -15,10 +15,6 @@
   "toParents": "from {name} to the parents",
   "wedding": "the marriage of {name} and {other}",
   "andMore": "{n} more",
-  "asCertain": "The whole relationship is only as certain as this step. {help}",
-  "asCertainMore": "The whole relationship is only as certain as these steps. {help}",
-  "help": ["A record of the birth or christening would close the gap.", "A record of the birth or christening would make it better."],
-  "helpWed": ["A marriage record would close the gap.", "A marriage record would make it better."],
   "allGood": "Every step cites a source for a birth, christening or marriage.",
   "show": "Show in tree"
 }

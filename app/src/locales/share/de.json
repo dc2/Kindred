@@ -1,6 +1,5 @@
 {
   "title": "Sicher weitergeben",
-  "lead": "Erstellt eine Kopie deiner GEDCOM-Datei ohne Angaben zu lebenden Personen. Deine eigene Datei bleibt, wie sie ist.",
   "living": "gelten als lebend",
   "full": "vollständig enthalten",
   "rule": "Wer keinen Sterbeeintrag hat, gilt als lebend, außer die Daten in der Datei ergeben ein Alter von über {max} Jahren.",

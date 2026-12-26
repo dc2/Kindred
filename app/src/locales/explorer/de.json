@@ -80,7 +80,6 @@
   "compare": "Mit anderer Datei vergleichen…",
   "share": "Sicher weitergeben…",
   "complete": "Wie vollständig ist sie?",
-  "completeHint": "Ein Klick auf eine Zeile zeigt, wem die Angabe fehlt.",
   "full": {
     "born": "Geburtsdatum",
     "place": "Geburtsort",
@@ -91,9 +90,7 @@
   },
   "lacking": "{n} ohne",
   "recorded": "Was erfasst ist",
-  "recordedHint": "Die Zeilen in den Datensätzen der Personen und Familien. Ein Klick zeigt, wer sie hat.",
   "rare": "Seltenere Zeilen",
-  "rareHint": "Kindred nutzt sie nicht in Ansichten und Geschichten. Sie stehen in jedem Profil unter „In der Datei“.",
   "rareNone": "Keine. Alles in dieser Datei hat in Kindred seinen Platz.",
   "lines": "{n} Zeile | {n} Zeilen",
   "tag": {

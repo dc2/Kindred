@@ -25,13 +25,11 @@
   "compare": "Side by side",
   "compareTip": "Compare the branches",
   "wide": "Include indirectly related people",
-  "wideHint": "brothers and sisters, cousins, partners and their families",
   "fromHome": "Count from {name}",
   "fromHomeTip": "Count from the home person",
   "lead": "Counted from {me}: {up}, {down}, {more} indirectly related.",
   "leadAll": "The four branches of {me} compared.",
   "leadBranch": "Through {who}, {name}’s {role}.",
-  "rest": "{n} person in this file has no known connection to {name} and never counts. | {n} people in this file have no known connection to {name} and never count.",
   "ancestors": "{n} ancestor | {n} ancestors",
   "descendants": "{n} descendant | {n} descendants",
   "generations": "{n} generation | {n} generations",
@@ -150,16 +148,6 @@
     "far": "Furthest from birth to death",
     "places": "Most places in one life"
   },
-  "recNote": {
-    "oldest": "by age at death",
-    "living": "no death recorded",
-    "widowed": "years after the partner’s death",
-    "children": "with one partner",
-    "descendants": "known in this file",
-    "siblings": "years between a couple’s children",
-    "marriage": "until the first death",
-    "far": "as the crow flies"
-  },
   "chain": {
     "names": "The same first name",
     "trades": "The same trade",
@@ -171,20 +159,8 @@
     "first": "First-born of first-born",
     "big": "Big families"
   },
-  "chainNote": {
-    "names": "Handed on from a parent or grandparent.",
-    "trades": "The occupation passed from parent to child.",
-    "line": "From parent to child, through fathers and mothers alike.",
-    "sons": "The longest unbroken male line.",
-    "daughters": "The longest unbroken female line. Mitochondrial DNA travels this way.",
-    "town": "Parent and child born in the same place, again and again.",
-    "long": "Everyone in the line reached 70.",
-    "first": "Each the eldest of several children with known births.",
-    "big": "Everyone in the line had five children or more."
-  },
   "hands": {
     "title": "Chain of hands",
-    "note": "Close relatives whose lives overlapped, so that each could have met the next.",
     "n": "{n} handshake | {n} handshakes",
     "text": "{hands} from {a} back to {b}, born about {y}.",
     "see": "See the chain"
@@ -206,15 +182,9 @@
   },
   "lifeNote": {
     "death": "The middle is {m} years, of {n} person with both dates. | The middle is {m} years, of {n} people with both dates.",
-    "wed": "Women and men together.",
-    "kids": "Couples with children, complete by now.",
     "births": "{month} has the most births.",
     "marriages": "{month} has the most marriages.",
-    "deaths": "{month} has the most deaths.",
-    "age": "Middle age at death, children included, where at least five are known.",
-    "adult": "The same without early deaths.",
-    "wf": "Middle age at first marriage, by century of birth.",
-    "wm": "Middle age at first marriage, by century of birth."
+    "deaths": "{month} has the most deaths."
   },
   "filter": {
     "people": "Filter people",
@@ -318,8 +288,6 @@
     "country": "Main country or region",
     "job": "Top occupation"
   },
-  "branches": "A branch is one grandparent and that grandparent’s ancestors, so {name} counts in more than one. Ages at marriage are the middle value, shown where at least five are known.",
-  "branchesWide": "A branch is one grandparent and that grandparent’s ancestors, with everyone descended from them, so {name} and close family count in more than one. Ages at marriage are the middle value, shown where at least five are known.",
   "time": {
     "ages": "Age at death",
     "women": "Women",

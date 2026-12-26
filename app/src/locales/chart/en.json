@@ -20,20 +20,43 @@
   "other": "Other",
   "unknown": "Unknown",
   "years": "{y}s",
-  "ages": ["Under 20", "20–39", "40–59", "60–79", "80 and over"],
+  "ages": [
+    "Under 20",
+    "20–39",
+    "40–59",
+    "60–79",
+    "80 and over"
+  ],
   "noAge": "Unknown or living",
-  "full": ["Sparse", "Partial", "Good", "Complete"],
+  "full": [
+    "Sparse",
+    "Partial",
+    "Good",
+    "Complete"
+  ],
   "light": "Highlight these people",
   "lightWhat": "{what}: highlight these people",
   "from": "Where they come from",
   "sources": "Sources for the parents",
   "places": "Places",
-  "placesHint": "Paler, with ~: no birthplace recorded, taken from another event or a relative",
+  "placesHint": "~ no birthplace recorded",
   "otherPlaces": "Other places",
   "noPlace": "No place known",
-  "link": ["No source yet", "Partly sourced", "Well sourced"],
-  "linkHint": ["No source for this person or the parents’ marriage", "A source for something else, but none, or a doubtful one, for the birth or christening", "A source or a scan for the birth or christening"],
-  "linkTip": ["Parents: no source yet", "Parents: partly sourced", "Parents: well sourced"],
+  "link": [
+    "No source yet",
+    "Partly sourced",
+    "Well sourced"
+  ],
+  "linkHint": [
+    "No source for this person or the parents’ marriage",
+    "A source for something else, but none, or a doubtful one, for the birth or christening",
+    "A source or a scan for the birth or christening"
+  ],
+  "linkTip": [
+    "Parents: no source yet",
+    "Parents: partly sourced",
+    "Parents: well sourced"
+  ],
   "around": "Around {place}",
   "andMore": "{list} and {n} more",
   "fatherLine": "Father’s line",

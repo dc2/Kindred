@@ -104,7 +104,6 @@
     "places": "Kein Ort passt dazu.",
     "sources": "Keine Quellen in dieser Datei."
   },
-  "countries": "Zuerst die Länder. Ein Klick auf eines zeigt seine Regionen und Orte.",
   "surnameLead": "{people}.",
   "surnameFrom": "{people}, beginnend mit {who} ({life}).",
   "surnameMine": "{n} davon gehört zu den direkten Vorfahren von {name}. | {n} davon gehören zu den direkten Vorfahren von {name}.",

@@ -33,7 +33,6 @@ async function save() {
 
 <template>
   <h2>{{ t('share.title') }}</h2>
-  <p class="missing" style="margin-top: -8px">{{ t('share.lead') }}</p>
   <div class="kpis share">
     <div class="kpi"><b>{{ n(living.length) }}</b><span>{{ t('share.living') }}</span></div>
     <div class="kpi"><b>{{ n(others) }}</b><span>{{ t('share.full') }}</span></div>

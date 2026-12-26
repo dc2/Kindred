@@ -54,7 +54,7 @@ const { p, on, here, groups, expecting, folk, alive, lead, stops, from, to, gens
       </template>
       <template v-if="alive.length">
         <h2 class="dyh">{{ t('day.dinner') }}</h2>
-        <p class="hint">{{ t(gens > 2 ? 'day.guestsGens' : 'day.guests', { n: num(alive.length), when: when(on), g: numw(gens) }, alive.length) }} {{ t('day.order') }}</p>
+        <p class="hint">{{ t(gens > 2 ? 'day.guestsGens' : 'day.guests', { n: num(alive.length), when: when(on), g: numw(gens) }, alive.length) }}</p>
         <div class="rows"><LongList v-slot="{ item }" :items="alive"><RowButton :p="P(item)" v-bind="rowOf(P(item))" /></LongList></div>
       </template>
     </div>

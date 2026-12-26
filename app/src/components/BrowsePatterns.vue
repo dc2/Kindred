@@ -27,10 +27,9 @@ const any = eras.length > 1 || x.names.length || x.trades.length || lists.length
 
 <template>
   <h1>{{ t('patterns.title') }}</h1>
-  <p class="lead">{{ t(any ? 'patterns.lead' : 'patterns.empty') }}</p>
+  <p v-if="!any" class="lead">{{ t('patterns.empty') }}</p>
   <template v-if="eras.length > 1">
     <h2>{{ t('patterns.changed') }}</h2>
-    <p class="hint">{{ t('patterns.changedHint') }}</p>
     <div class="pt-e">
       <table>
         <thead><tr><th>{{ t('patterns.bornIn') }}</th><th v-for="c in eras[0].cells" :key="c.k">{{ t(`patterns.col.${c.k}`) }}</th><th>{{ t('patterns.young') }}</th></tr></thead>
@@ -45,8 +44,8 @@ const any = eras.length > 1 || x.names.length || x.trades.length || lists.length
     </div>
   </template>
   <div class="two even">
-    <div v-if="x.names.length"><h2>{{ t('patterns.names') }}</h2><p class="hint">{{ t('patterns.namesHint') }}</p><PatternLine v-for="(l, i) in x.names" :key="i" :ids="l.ids" :title="t('patterns.nameTimes', { name: firstName(P(l.ids.at(-1))), n: num(l.ids.length) }, l.ids.length)" /></div>
-    <div v-if="x.trades.length"><h2>{{ t('patterns.trades') }}</h2><p class="hint">{{ t('patterns.tradesHint') }}</p><PatternLine v-for="(l, i) in x.trades" :key="i" :ids="l.ids" :title="t('patterns.tradeGens', { name: cap(l.k), n: num(l.ids.length) }, l.ids.length)" /></div>
+    <div v-if="x.names.length"><h2>{{ t('patterns.names') }}</h2><PatternLine v-for="(l, i) in x.names" :key="i" :ids="l.ids" :title="t('patterns.nameTimes', { name: firstName(P(l.ids.at(-1))), n: num(l.ids.length) }, l.ids.length)" /></div>
+    <div v-if="x.trades.length"><h2>{{ t('patterns.trades') }}</h2><PatternLine v-for="(l, i) in x.trades" :key="i" :ids="l.ids" :title="t('patterns.tradeGens', { name: cap(l.k), n: num(l.ids.length) }, l.ids.length)" /></div>
   </div>
   <template v-if="born >= 60">
     <h2>{{ t('patterns.year') }}</h2>
@@ -57,6 +56,6 @@ const any = eras.length > 1 || x.names.length || x.trades.length || lists.length
     </figure>
   </template>
   <div class="two even">
-    <div v-for="l in lists" :key="l.k"><h2>{{ t(`patterns.${l.k}`) }}</h2><p class="hint">{{ t(`patterns.${l.k}Hint`) }}</p><div class="rows"><LongList v-slot="{ item }" :items="l.items"><PersonItem v-bind="l.row(item)" /></LongList></div></div>
+    <div v-for="l in lists" :key="l.k"><h2>{{ t(`patterns.${l.k}`) }}</h2><div class="rows"><LongList v-slot="{ item }" :items="l.items"><PersonItem v-bind="l.row(item)" /></LongList></div></div>
   </div>
 </template>

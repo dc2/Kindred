@@ -25,13 +25,11 @@
   "compare": "Nebeneinander",
   "compareTip": "Die Zweige vergleichen",
   "wide": "Auch indirekt Verwandte mitzählen",
-  "wideHint": "Geschwister, Cousins und Cousinen, Partner und deren Familien",
   "fromHome": "Ab {name} zählen",
   "fromHomeTip": "Ab der Hauptperson zählen",
   "lead": "Gezählt ab {me}: {up}, {down}, {more} indirekt verwandt.",
   "leadAll": "Die vier Zweige von {me} im Vergleich.",
   "leadBranch": "Über {who}, {role} von {name}.",
-  "rest": "{n} Person in dieser Datei hat keine bekannte Verbindung zu {name} und zählt nie mit. | {n} Personen in dieser Datei haben keine bekannte Verbindung zu {name} und zählen nie mit.",
   "ancestors": "{n} Vorfahr | {n} Vorfahren",
   "descendants": "{n} Nachkomme | {n} Nachkommen",
   "generations": "{n} Generation | {n} Generationen",
@@ -150,16 +148,6 @@
     "far": "Größte Entfernung zwischen Geburt und Tod",
     "places": "Meiste Orte in einem Leben"
   },
-  "recNote": {
-    "oldest": "nach Alter beim Tod",
-    "living": "kein Tod erfasst",
-    "widowed": "Jahre nach dem Tod des Partners",
-    "children": "mit einem Partner",
-    "descendants": "in dieser Datei bekannt",
-    "siblings": "Jahre zwischen den Kindern eines Paares",
-    "marriage": "bis zum ersten Todesfall",
-    "far": "Luftlinie"
-  },
   "chain": {
     "names": "Derselbe Vorname",
     "trades": "Derselbe Beruf",
@@ -171,20 +159,8 @@
     "first": "Erstgeborene von Erstgeborenen",
     "big": "Große Familien"
   },
-  "chainNote": {
-    "names": "Von Eltern oder Großeltern weitergegeben.",
-    "trades": "Der Beruf ging von einem Elternteil auf das Kind über.",
-    "line": "Von den Eltern zum Kind, über Väter wie Mütter.",
-    "sons": "Die längste ununterbrochene männliche Linie.",
-    "daughters": "Die längste ununterbrochene weibliche Linie. Auf diesem Weg wird mitochondriale DNA vererbt.",
-    "town": "Elternteil und Kind im selben Ort geboren, immer wieder.",
-    "long": "In dieser Linie wurden alle mindestens 70 Jahre alt.",
-    "first": "Jeweils das älteste von mehreren Kindern mit bekannter Geburt.",
-    "big": "In dieser Linie hatten alle mindestens fünf Kinder."
-  },
   "hands": {
     "title": "Kette der Hände",
-    "note": "Nahe Verwandte, deren Leben sich überschnitten, sodass jeder den nächsten gekannt haben könnte.",
     "n": "{n} Händedruck | {n} Händedrücke",
     "text": "{hands} von {a} zurück zu {b}, geboren um {y}.",
     "see": "Kette zeigen"
@@ -206,15 +182,9 @@
   },
   "lifeNote": {
     "death": "Der mittlere Wert liegt bei {m} Jahren, aus {n} Person mit beiden Daten. | Der mittlere Wert liegt bei {m} Jahren, aus {n} Personen mit beiden Daten.",
-    "wed": "Frauen und Männer zusammen.",
-    "kids": "Paare mit Kindern, deren Familie inzwischen vollständig ist.",
     "births": "Die meisten Geburten fallen in den {month}.",
     "marriages": "Die meisten Heiraten fallen in den {month}.",
-    "deaths": "Die meisten Todesfälle fallen in den {month}.",
-    "age": "Mittleres Alter beim Tod, Kinder eingeschlossen, wo mindestens fünf bekannt sind.",
-    "adult": "Dasselbe ohne frühe Todesfälle.",
-    "wf": "Mittleres Alter bei der ersten Heirat, nach Geburtsjahrhundert.",
-    "wm": "Mittleres Alter bei der ersten Heirat, nach Geburtsjahrhundert."
+    "deaths": "Die meisten Todesfälle fallen in den {month}."
   },
   "filter": {
     "people": "Personen filtern",
@@ -318,8 +288,6 @@
     "country": "Wichtigstes Land oder Region",
     "job": "Häufigster Beruf"
   },
-  "branches": "Ein Zweig ist ein Großelternteil mit dessen Vorfahren, daher zählt {name} in mehreren mit. Heiratsalter sind mittlere Werte und stehen da, wo mindestens fünf bekannt sind.",
-  "branchesWide": "Ein Zweig ist ein Großelternteil mit dessen Vorfahren und allen, die von ihnen abstammen, daher zählen {name} und die engste Familie in mehreren mit. Heiratsalter sind mittlere Werte und stehen da, wo mindestens fünf bekannt sind.",
   "time": {
     "ages": "Alter beim Tod",
     "women": "Frauen",

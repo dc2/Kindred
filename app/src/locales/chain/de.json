@@ -1,6 +1,5 @@
 {
   "title": "Kette der Hände",
-  "what": "Wie wenige Menschen liegen zwischen heute und der fernen Vergangenheit? Jemand aus der Familie kannte noch einen viel älteren Menschen, und der kannte einen noch älteren. Diese Seite findet die kürzeste solche Linie in der Familie.",
   "none": "Noch keine Kette",
   "noYears": "Dafür muss die Datei sagen, wann sie lebten: Hier fehlen die Jahre für {name} und die nächsten Verwandten. Eine andere Hauptperson wählen oder die Jahre in der Datei ergänzen.",
   "starts": "Hier beginnt die Kette: {name}",
@@ -12,7 +11,6 @@
   "length": "{n} Händedruck bis {year} | {n} Händedrücke bis {year}",
   "fromTo": "Von {a} bis {b}, {life}.",
   "other": "Anfang der Kette: {kin}, denn für {name} enthält die Datei keine Daten.",
-  "how": "Je zwei sind nahe Verwandte, deren Leben sich um mindestens {n} Jahre überschnitten. Sie könnten sich also begegnet sein; ob es so war, sagt die Datei nicht.",
   "then": ", dann zu ",
   "say": {
     "1": "{a} könnte {b} begegnet sein.",
@@ -22,6 +20,5 @@
   },
   "sharedSoFar": "Bisher {n} gemeinsames Lebensjahr. | Bisher {n} gemeinsame Lebensjahre.",
   "shared": "{n} gemeinsames Lebensjahr. | {n} gemeinsame Lebensjahre.",
-  "when": "{young} war etwa {n} Jahr alt, als {old} {year} starb. | {young} war etwa {n} Jahre alt, als {old} {year} starb.",
-  "hint": "Jedes Profil hat einen Knopf, der die Kette zu dieser Person zeigt."
+  "when": "{young} war etwa {n} Jahr alt, als {old} {year} starb. | {young} war etwa {n} Jahre alt, als {old} {year} starb."
 }

@@ -2,7 +2,7 @@
   "all": "Everyone",
   "line": "{name}’s direct line",
   "lineTip": "Only ancestors and descendants of {name}",
-  "lead": "That is how far back it goes: one life, one line from birth to death. | That is how far back it goes: {n} lives, each a line from birth to death, the oldest at the bottom.",
+  "lead": "One life | {n} lives",
   "lives": "{n} life | {n} lives, the oldest at the bottom",
   "grade": {
     "2": "Birth and death sourced",

@@ -15,10 +15,6 @@
   "toParents": "von {name} zu den Eltern",
   "wedding": "die Heirat von {name} und {other}",
   "andMore": "{n} weitere",
-  "asCertain": "Die ganze Verwandtschaft ist nur so sicher wie dieser Schritt. {help}",
-  "asCertainMore": "Die ganze Verwandtschaft ist nur so sicher wie diese Schritte. {help}",
-  "help": ["Ein Beleg für Geburt oder Taufe würde die Lücke schließen.", "Ein Beleg für Geburt oder Taufe würde ihn stützen."],
-  "helpWed": ["Ein Beleg für die Heirat würde die Lücke schließen.", "Ein Beleg für die Heirat würde ihn stützen."],
   "allGood": "Jeder Schritt nennt eine Quelle für Geburt, Taufe oder Heirat.",
   "show": "Im Baum zeigen"
 }

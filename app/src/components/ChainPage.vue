@@ -2,8 +2,8 @@
 import { useI18n } from 'vue-i18n';
 import { kinship } from '../data/kinship.js';
 import { P, lifespan } from '../data/relations.js';
-import { cap, numw } from '../data/story.js';
-import { KNOWN_AGE, chainOf, chainStart, handSteps } from '../pages/chain.js';
+import { cap } from '../data/story.js';
+import { chainOf, chainStart, handSteps } from '../pages/chain.js';
 import { firstName } from '../pages/pages.js';
 import { state } from '../ui/dom.js';
 import ChainSteps from './ChainSteps.vue';
@@ -23,7 +23,7 @@ const { path, links, ticks, from } = chainOf(pid), n = path.length - 1;
     <div class="wrap body">
       <template v-if="!found">
         <h1>{{ t('chain.none') }}</h1>
-        <p class="lead">{{ t('chain.what') }} <i18n-t keypath="chain.noYears" scope="global"><template #name><PersonLink :p="me" /></template></i18n-t></p>
+        <p class="lead"><i18n-t keypath="chain.noYears" scope="global"><template #name><PersonLink :p="me" /></template></i18n-t></p>
       </template>
       <template v-else-if="n < 1">
         <h1>{{ to === start ? t('chain.starts', { name: firstName(start) }) : t('chain.noWay', { name: to.name }) }}</h1>
@@ -32,10 +32,9 @@ const { path, links, ticks, from } = chainOf(pid), n = path.length - 1;
       </template>
       <template v-else>
         <h1>{{ t('chain.length', { n, year: from }, n) }}</h1>
-        <p class="lead">{{ t('chain.what') }}</p>
         <p class="lead">
           <i18n-t keypath="chain.fromTo" scope="global"><template #a><PersonLink :p="start" /></template><template #b><PersonLink :p="to" /></template><template #life>{{ lifespan(to) }}</template></i18n-t>
-          {{ start === me ? '' : `${t('chain.other', { kin: kinship(start.id, me.id).text, name: firstName(me) })} ` }}{{ t('chain.how', { n: numw(KNOWN_AGE) }) }}
+          {{ start === me ? '' : t('chain.other', { kin: kinship(start.id, me.id).text, name: firstName(me) }) }}
         </p>
         <div class="prose">
           <p>
@@ -57,7 +56,6 @@ const { path, links, ticks, from } = chainOf(pid), n = path.length - 1;
           </li>
         </ol>
         <ChainSteps :pid="pid" />
-        <p class="hint">{{ t('chain.hint') }}</p>
       </template>
     </div>
   </PageFrame>

@@ -1,6 +1,5 @@
 {
   "title": "Prüfhinweise",
-  "lead": "Was in dieser Datei einen zweiten Blick lohnt. Ein Klick führt zur Person.",
   "kpi": {
     "known": "bekannte Vorfahren",
     "odd": "mögliche Fehler",
@@ -14,7 +13,6 @@
   "errors": "Mögliche Fehler",
   "noErrors": "Keine unmöglichen Daten oder Altersangaben gefunden.",
   "ends": "Spitzenahnen von {name}",
-  "endsLead": "Hier lohnt die nächste Suche: Ihre Eltern stehen noch nicht in der Datei.",
   "noEnds": "Keine. Bei allen gezeigten Vorfahren sind Eltern erfasst.",
   "dups": "Mögliche Dubletten",
   "noDups": "Niemand teilt Namen und Geburtsjahr.",

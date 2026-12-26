@@ -34,7 +34,6 @@ const fields = (x) => [...new Set(x.d.map((d) => d.f))].slice(0, 4).join(', ');
     <div v-else class="wrap body">
       <h1>{{ t(all ? 'compare.same' : 'compare.title') }}</h1>
       <p class="lead">{{ t('compare.files', { mine: state.fileName, other: cmp.name }) }} {{ both ? t(all ? 'compare.bothSame' : 'compare.both', { n: num(both), same: num(same) }, both) : t('compare.nobody') }}</p>
-      <p class="hint">{{ t(cmp.copies ? 'compare.copies' : 'compare.others') }} {{ t('compare.what') }}</p>
       <div class="pa cx-a">
         <button v-if="!all && tab !== 'b' && count[tab]" class="btn sm" data-found="show">{{ t('compare.light') }}</button>
         <button v-if="!all" class="btn sm" data-cmpdo="csv">{{ t('compare.csv') }}</button>
@@ -42,7 +41,6 @@ const fields = (x) => [...new Set(x.d.map((d) => d.f))].slice(0, 4).join(', ');
         <button class="btn sm" data-cmpdo="new">{{ t('compare.again') }}</button>
       </div>
       <template v-if="!all">
-        <p class="hint">{{ t(`compare.hint.${tab}`) }}</p>
         <div class="rows">
           <p v-if="!count[tab]" class="missing">{{ t(`compare.empty.${tab}`) }}</p>
           <LongList v-else v-slot="{ item: x }" :items="items">

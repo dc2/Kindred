@@ -6,7 +6,7 @@
   "first": "Über {name} schreiben",
   "ged": "GEDCOM-Kopie mit diesen Notizen speichern",
   "csv": "Als Liste speichern (CSV)",
-  "hint": "Notizen bleiben nur in diesem Browser, die Datei wird nicht geändert. Beim Öffnen einer neueren Kopie mit demselben Dateinamen kommen sie mit. Wer die Browserdaten löscht, löscht auch sie; deshalb ab und zu eine Kopie speichern.",
+  "hint": "Nur in diesem Browser gespeichert.",
   "notKept": "Dieser Browser behält keine Notizen. Bitte vor dem Verlassen im Notizbuch speichern.",
   "add": "Notiz hinzufügen",
   "placeholder": "Was als Nächstes zu prüfen ist, was jemand erzählt hat…",

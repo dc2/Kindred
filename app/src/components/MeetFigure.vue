@@ -1,6 +1,5 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
-import { P } from '../data/relations.js';
 import { branchInfo } from '../pages/browse.js';
 import { meetFigure, meetTops } from '../pages/meet.js';
 
@@ -21,6 +20,5 @@ const f = meetFigure(m), info = branchInfo(), color = (i) => ({ '--c': `var(--b$
         </small></span>
       </button>
     </div>
-    <figcaption>{{ t('meet.figureNote', { name: P(m.root).name }) }}</figcaption>
   </figure>
 </template>

@@ -80,7 +80,6 @@
   "compare": "Compare with another file…",
   "share": "Share safely…",
   "complete": "How complete is it?",
-  "completeHint": "Choose a line to see who is missing it.",
   "full": {
     "born": "Birth date",
     "place": "Birthplace",
@@ -91,9 +90,7 @@
   },
   "lacking": "{n} missing",
   "recorded": "What is recorded",
-  "recordedHint": "The lines in people’s and families’ records. Choose one to see who has it.",
   "rare": "Less common lines",
-  "rareHint": "Kindred does not use these in charts and stories. You find them on each profile under “In the file”.",
   "rareNone": "None. Everything in this file has a place in Kindred.",
   "lines": "{n} line | {n} lines",
   "tag": {

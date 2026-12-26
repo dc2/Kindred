@@ -34,16 +34,16 @@ const gens = m.gens.map((gen, g) => ({ g, n: gen.length, d: new Set(gen.map((s) 
       <p class="lead">{{ lead }}</p>
       <MeetFigure v-if="m.loops.length" :m="m" />
       <template v-for="x in lists" :key="x.k">
-        <h2>{{ t(`meet.${x.k}`) }}</h2><p class="hint">{{ t(`meet.${x.k}Note`, { name }) }}</p>
+        <h2>{{ t(`meet.${x.k}`) }}</h2>
         <div class="mt-l"><MeetCard v-for="l in x.loops.slice(0, MAX)" :key="l.no" :l="l" /></div>
         <p v-if="x.loops.length > MAX" class="hint">{{ t('meet.more', { n: n(x.loops.length - MAX) }) }}</p>
       </template>
       <template v-if="ties.length">
-        <h2>{{ t('meet.ties') }}</h2><p class="hint">{{ t('meet.tiesNote', { name }) }}</p>
+        <h2>{{ t('meet.ties') }}</h2>
         <div class="rows"><div v-for="{ f, a, b, y } in ties.slice(0, 200)" :key="f.id" class="mt-r"><div v-for="[id, bits] in [[f.husb, a], [f.wife, b]]" :key="id"><PersonLink :p="P(id)" /><small>{{ branches(bits) }}</small></div><span>{{ y }}</span></div></div>
       </template>
       <template v-if="gens.length">
-        <h2>{{ t('meet.gens') }}</h2><p class="hint">{{ t('meet.gensNote') }}</p>
+        <h2>{{ t('meet.gens') }}</h2>
         <div class="mt-n"><template v-for="r in gens" :key="r.g"><span>{{ genName(r.g) }}</span><b>{{ t('meet.places', { n: n(r.n) }) }}</b><b>{{ t('meet.people', { n: n(r.d) }) }}</b><span>{{ t('meet.fewer', { share: pct(1 - r.d / r.n) }) }}</span></template></div>
       </template>
     </div>

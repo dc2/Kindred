@@ -9,7 +9,6 @@
   "leapDay": ", am 29. Februar",
   "day": "{day}: {n} Eintrag | {day}: {n} Einträge",
   "none": "Keine Tage im {month} für diese Auswahl.",
-  "hint": "Hier stehen nur Daten, die auf den Tag genau erfasst sind, so wie in der Datei; Daten im alten Kalender werden nicht umgerechnet.",
   "save": "{n} Termin für eine Kalender-App speichern | {n} Termine für eine Kalender-App speichern",
   "saved": "{n} Termin gespeichert. Zum Übernehmen die Datei mit der Kalender-App öffnen. | {n} Termine gespeichert. Zum Übernehmen die Datei mit der Kalender-App öffnen.",
   "fileName": "Familientage",

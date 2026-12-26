@@ -1,6 +1,6 @@
 {
   "title": "Ancestors of {name}",
-  "lead": "{people} in {gens}, by Ahnentafel number: a father has twice his child’s number, a mother one more.",
+  "lead": "{people} in {gens}",
   "people": "{n} person | {n} people",
   "gens": "{n} generation | {n} generations",
   "csv": "Download CSV",

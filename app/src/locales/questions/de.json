@@ -1,7 +1,6 @@
 {
   "title": "Offene Fragen",
-  "lead": "Was über die Vorfahren von {name} noch fehlt, worauf diese Datei schon hinweist und wo die Suche weitergehen kann.",
-  "couples": "Für {n} Person enthält die Datei Paare, die zur richtigen Zeit am richtigen Ort waren. Sie steht zuerst. Das sind Vorschläge zum Prüfen, keine Ergebnisse: Namen und Orte wiederholen sich. | Für {n} Personen enthält die Datei Paare, die zur richtigen Zeit am richtigen Ort waren. Sie stehen zuerst. Das sind Vorschläge zum Prüfen, keine Ergebnisse: Namen und Orte wiederholen sich.",
+  "couples": "Für {n} Person enthält die Datei Paare, die zur richtigen Zeit am richtigen Ort waren. | Für {n} Personen enthält die Datei Paare, die zur richtigen Zeit am richtigen Ort waren.",
   "csv": "Als Suchliste speichern (CSV)",
   "csvName": "Offene Fragen",
   "saved": "{n} Frage gespeichert | {n} Fragen gespeichert",

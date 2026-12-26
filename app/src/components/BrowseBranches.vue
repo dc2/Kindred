@@ -14,7 +14,6 @@ const list = branchList(at), all = minMax(list.flatMap((g) => g.span || [])) || 
 
 <template>
   <h1>{{ t('branches.title') }}</h1>
-  <p class="lead">{{ t('branches.lead') }}</p>
   <div class="seg brseg" role="group"><button :aria-pressed="!at" @click="to(null)">{{ t('branches.byBranch', { name: firstName(P(state.home)) }) }}</button><button :aria-pressed="!!at" @click="to('names')">{{ t('branches.byName') }}</button></div>
   <div class="brlist"><LongList :key="at" v-slot="{ item }" :items="list"><BranchLine :key="item.key" :g="item" :all="all" /></LongList></div>
 </template>

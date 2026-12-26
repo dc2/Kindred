@@ -1,6 +1,5 @@
 {
   "title": "Zweige",
-  "lead": "Je eine Zeile: wie viele Personen, wie viele Generationen in Folge, von wann bis wann, und wo sie anfangs, zwischendurch und zuletzt geboren wurden.",
   "byBranch": "Nach den Großeltern von {name}",
   "byName": "Nach Nachname",
   "noName": "Ohne Nachnamen",

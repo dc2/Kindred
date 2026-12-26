@@ -7,7 +7,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await ev(`globalThis.line = id => new Set([...ancestorsDist(id).keys(), ...descDist(id).keys()]); globalThis.same = (a, b) => a.length === b.size && a.every(x => b.has(x)); 0`);
   await check('only the direct line of the root counts', `state.page.id === state.root && !state.page.wide && same(statPeople(0).map(x => x.p.id), line(state.root)) && $('.kpi b').textContent === line(state.root).size.toLocaleString() && $('.lead').textContent.startsWith('Counted from') && ${clean}`);
   for (const k of ['records', 'chains', 'life', 'time', 'people', 'couples', 'surnames', 'given', 'places', 'jobs']){ await ev(`showStats(0, '${k}')`); await check(`${k}: only the direct line`, `(l => [...pageEl.querySelectorAll('.rec [data-go],.chn .pt-l [data-go],.sts tbody td:nth-child(2) [data-go]')].every(b => l.has(b.dataset.go) || P(b.dataset.go).fams.some(f => l.has(spouseIn(F(f), b.dataset.go)))))(line(state.root)) && ${clean}`); }
-  await check('winners belong to it', `(l => statRecords(0).flatMap(x => x[1]).filter(x => !/marriage|children|difference|youngest$/i.test(x[0])).every(x => x[2].every(o => l.has(o.p.id))))(line(state.root))`);
+  await check('winners belong to it', `(l => statRecords(0).flatMap(x => x[1]).filter(x => !/marriage|children|difference|youngest$/i.test(x[0])).every(x => x[1].every(o => l.has(o.p.id))))(line(state.root))`);
   await ev(`showStats(0, 'overview'); $('[data-kinwide]').click()`); await sleep(200); await check('with everyone related to them', `state.page.wide && prefs.kinWide && $('[data-kinwide]').checked && same(statPeople(0).map(x => x.p.id), connected(state.root)) && location.hash === '#stats-wide'`);
   await ev(`goBack()`); await sleep(300); await check('Back undoes it', `!state.page.wide && !$('[data-kinwide]').checked && location.hash === '#stats'`);
   // nothing moves when who counts, the branch, the sorting or a filter changes
@@ -33,7 +33,7 @@ export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__
   await ev(`goBack()`); await sleep(300); await check('Back returns to the branch', `state.page.tab === 3 && location.hash === '#stats-3-wide'`);
   // records, counted again in another way
   await ev(`showStats(0, 'records')`); await sleep(200); await shot('5-records'); await check('records are complete', `document.querySelectorAll('.rec').length >= 15 && ${clean}`);
-  await ev(`globalThis.rec = t => statRecords(0).flatMap(x => x[1]).find(x => x[0] === t)[2]; 0`);
+  await ev(`globalThis.rec = t => statRecords(0).flatMap(x => x[1]).find(x => x[0] === t)[1]; 0`);
   await check('the oldest person', `(m => { const x = rec('Oldest person')[0].p; return ageBetween(birthOf(x), deathOf(x)).y === m || m; })(Math.max(...[...D.people.values()].map(p => ageBetween(birthOf(p), deathOf(p))?.y || 0)))`);
   await check('the overview names the same person', `statsOf(0).oldest.p.id === rec('Oldest person')[0].p.id`);
   await check('most children', `rec('Most children')[0].val === Math.max(...[...D.families.values()].map(f => f.children.length)) + ' children'`);

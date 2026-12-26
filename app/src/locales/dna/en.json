@@ -15,7 +15,6 @@
   "noTesters": "No one else on it is known to be living.",
   "highlight": "Highlight {n} person {where} | Highlight {n} people {where}",
   "inChart": "{n} of {all} are in this chart.",
-  "hint": "Worked out from the family tree only: Kindred reads no DNA results. These are averages, and they hold only if the parents in the file are the biological ones. Parents marked as adoptive or foster are left out.",
   "pct": "{n}%",
   "pctLow": "under 0.1%",
   "cm": "about {n} cM",
@@ -53,29 +52,22 @@
     "on": "on this line",
     "off": "not on this line"
   },
-  "caption": {
-    "all": "Each generation back passes on half as much. The rings show how much of {name}’s DNA comes from each ancestor on average; from grandparents on, real shares vary. Full brothers and sisters share half as well, but tests count the parts they have twice only once, so they show fewer cM.",
-    "x": "The stronger the colour, the more X-DNA comes from there on average. Pale places pass on none.",
-    "y": "One line out of all: father to father.",
-    "mt": "One line out of all: mother to mother."
-  },
   "x": {
     "from": "Who it can come from",
     "unknown": "The file does not record {name}’s sex, and X-DNA is passed on differently to men and women.",
     "M": "{name}’s X came only from his mother.",
     "F": "{name} has one X from each parent.",
-    "rule": "A father never passes an X to a son, so whole branches drop out.",
     "places": "{n} of {all} places can carry it",
     "share": "on average {pct} of it",
     "more": "and {n} more, shown in the picture"
   },
   "y": {
-    "lead": "{name} has the same Y-DNA as the men on this line, apart from rare small changes. It passes only from father to son.",
-    "leadFather": "{name} has no Y-DNA, but her father has the same Y-DNA as the men on this line, apart from rare small changes. It passes only from father to son.",
+    "lead": "{name} has the same Y-DNA as the men on this line.",
+    "leadFather": "{name} has no Y-DNA; {name}’s father has that of the men on this line.",
     "noFather": "Women have no Y-DNA, and the file does not name {name}’s father.",
     "unknown": "The file does not record {name}’s sex, so this line cannot be followed."
   },
   "mt": {
-    "lead": "{name} has the same mitochondrial DNA as the women on this line, apart from rare small changes. Mothers pass it to all their children, but only daughters pass it on."
+    "lead": "{name} has the same mitochondrial DNA as the women on this line."
   }
 }

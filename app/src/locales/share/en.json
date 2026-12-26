@@ -1,6 +1,5 @@
 {
   "title": "Share safely",
-  "lead": "Make a copy of your GEDCOM file without the details of living people. Your own file stays as it is.",
   "living": "treated as living",
   "full": "shared in full",
   "rule": "Anyone without a recorded death counts as living, unless dates in the file show they would be over {max}.",

@@ -88,34 +88,34 @@ export const kmApart = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.lat 
 export function statRecords(b){
   const L = statPeople(b), C = statCouples(b), {fix} = placeFix(), top = (list, val, ok = v => v > 0, dir = 1) => list.map(x => ({x, v: val(x)})).filter(o => o.v != null && ok(o.v)).sort((p, q) => (q.v - p.v) * dir).slice(0, 5);
   const one = (o, val, sub = '') => ({p: o.x.p, name: o.x.p.name, val, sub: sub || lifespan(o.x.p)}), two = (o, val, sub = '') => ({p: o.x.h, name: pairName(o.x.h, o.x.w), val, sub: sub || (o.x.wed ? t('stats.marriedIn', {y: o.x.wed.y}) : '')});
-  const card = (k, list, note) => [t(`stats.rec.${k}`), note ? t(`stats.recNote.${k}`) : '', list], parent = (list, k, dir, lo, hi) => list.filter(x => x.p.sex === (k === 'moAge' ? 'F' : 'M')).map(x => ({p: x.p, o: x.raised.filter(o => o.a.y >= lo && o.a.y <= hi).sort((p, q) => (q.a.v - p.a.v) * dir)[0]})).filter(x => x.o).sort((p, q) => (q.o.a.v - p.o.a.v) * dir).slice(0, 5).map(({p, o}) => ({p, name: p.name, val: lifeText(o.a), sub: t(byYear(o.c) ? 'stats.atBirthIn' : 'stats.atBirth', {name: firstName(o.c), y: byYear(o.c)})}));
+  const card = (k, list) => [t(`stats.rec.${k}`), list], parent = (list, k, dir, lo, hi) => list.filter(x => x.p.sex === (k === 'moAge' ? 'F' : 'M')).map(x => ({p: x.p, o: x.raised.filter(o => o.a.y >= lo && o.a.y <= hi).sort((p, q) => (q.a.v - p.a.v) * dir)[0]})).filter(x => x.o).sort((p, q) => (q.o.a.v - p.o.a.v) * dir).slice(0, 5).map(({p, o}) => ({p, name: p.name, val: lifeText(o.a), sub: t(byYear(o.c) ? 'stats.atBirthIn' : 'stats.atBirth', {name: firstName(o.c), y: byYear(o.c)})}));
   const far = L.map(x => { const a = x.p.birth?.place && fix.get(placeKey(x.p.birth.place)), z = x.p.death?.place && fix.get(placeKey(x.p.death.place)); return {x, v: a && z && a !== z && a.how !== 'area' && z.how !== 'area' ? kmApart(a, z) : 0, a, z}; }).filter(o => o.v >= 1).sort((p, q) => q.v - p.v).slice(0, 5);
   const who = new Set(statIds(b)), sibs = [...D.families.values()].filter(f => f.children.length > 1 && (who.has(f.husb) || who.has(f.wife))).map(f => { const k = f.children.map(P).filter(byYear).sort((x, y) => birthOf(x).sort - birthOf(y).sort); return {k, f, v: k.length > 1 ? byYear(k.at(-1)) - byYear(k[0]) : 0}; }).filter(o => o.v > 0 && o.v < 45).sort((p, q) => q.v - p.v).slice(0, 5);
   return [
     [t('stats.group.lives'), [
-      card('oldest', top(L, x => x.age?.v).map(o => one(o, lifeText(o.x.age))), true),
-      card('living', top(L, x => x.now?.v).map(o => one(o, lifeText(o.x.now))), true),
+      card('oldest', top(L, x => x.age?.v).map(o => one(o, lifeText(o.x.age)))),
+      card('living', top(L, x => x.now?.v).map(o => one(o, lifeText(o.x.now)))),
       card('earliest', L.filter(x => x.bd?.y > 0).sort((p, q) => p.bd.sort - q.bd.sort).slice(0, 5).map(x => ({p: x.p, name: x.p.name, val: bornIn(x.p), sub: shortPlace(x.p.birth?.place) || lifespan(x.p)}))),
-      card('widowed', top(C, x => x.widow?.a?.v, v => v >= 1).map(o => ({p: o.x.widow.p, name: o.x.widow.p.name, val: lifeText(o.x.widow.a), sub: t('stats.after', {name: firstName(o.x.widow.p === o.x.h ? o.x.w : o.x.h)})})), true)]],
+      card('widowed', top(C, x => x.widow?.a?.v, v => v >= 1).map(o => ({p: o.x.widow.p, name: o.x.widow.p.name, val: lifeText(o.x.widow.a), sub: t('stats.after', {name: firstName(o.x.widow.p === o.x.h ? o.x.w : o.x.h)})})))]],
     [t('stats.group.families'), [
-      card('children', top(C, x => x.kids, v => v > 1).map(o => two(o, t('stats.children', o.v))), true),
+      card('children', top(C, x => x.kids, v => v > 1).map(o => two(o, t('stats.children', o.v)))),
       card('grand', top(L, x => x.grand, v => v > 1).map(o => one(o, num(o.v)))),
-      card('descendants', top(L, x => x.desc, v => v > 1).map(o => one(o, num(o.v))), true),
-      card('siblings', sibs.map(o => { const [a, z] = [o.f.husb, o.f.wife].filter(Boolean).map(P); return {p: a, name: z ? pairName(a, z) : a.name, val: t('common.years', o.v), sub: t('stats.to', {a: `${firstName(o.k[0])}, ${byYear(o.k[0])},`, b: `${firstName(o.k.at(-1))}, ${byYear(o.k.at(-1))}`})}; }), true),
+      card('descendants', top(L, x => x.desc, v => v > 1).map(o => one(o, num(o.v)))),
+      card('siblings', sibs.map(o => { const [a, z] = [o.f.husb, o.f.wife].filter(Boolean).map(P); return {p: a, name: z ? pairName(a, z) : a.name, val: t('common.years', o.v), sub: t('stats.to', {a: `${firstName(o.k[0])}, ${byYear(o.k[0])},`, b: `${firstName(o.k.at(-1))}, ${byYear(o.k.at(-1))}`})}; })),
       card('youngMothers', parent(L, 'moAge', -1, 12, 60)), card('oldMothers', parent(L, 'moAge', 1, 12, 60)), card('youngFathers', parent(L, 'faAge', -1, 12, 90)), card('oldFathers', parent(L, 'faAge', 1, 12, 90))]],
     [t('stats.group.marriages'), [
-      card('marriage', top(C, x => x.len?.v, v => v >= 1).map(o => two(o, o.x.sofar ? t('stats.soFar', {n: lifeText(o.x.len)}) : lifeText(o.x.len))), true),
+      card('marriage', top(C, x => x.len?.v, v => v >= 1).map(o => two(o, o.x.sofar ? t('stats.soFar', {n: lifeText(o.x.len)}) : lifeText(o.x.len)))),
       card('gap', top(C, x => x.gap, v => v > 1 && v < 60).map(o => two(o, t('common.years', o.v)))),
       card('youngWed', top(L, x => x.wa?.v, v => v > 0, -1).map(o => one(o, lifeText(o.x.wa), t('stats.inYear', {y: o.x.wed.y})))), card('oldWed', top(L, x => x.wa?.v).map(o => one(o, lifeText(o.x.wa), t('stats.inYear', {y: o.x.wed.y})))),
       card('partners', top(L, x => x.weds, v => v > 1).map(o => one(o, String(o.v))))]],
-    [t('stats.group.move'), [card('far', far.map(o => ({p: o.x.p, name: o.x.p.name, val: `${num(Math.round(o.v))} km`, sub: t('stats.to', {a: o.a.name, b: o.z.name})})), true),
+    [t('stats.group.move'), [card('far', far.map(o => ({p: o.x.p, name: o.x.p.name, val: `${num(Math.round(o.v))} km`, sub: t('stats.to', {a: o.a.name, b: o.z.name})}))),
       card('places', L.map(x => ({x, v: new Set((journeys().get(x.p.id) || []).filter(s => s.s.how !== 'area').map(s => s.s)).size})).filter(o => o.v > 2).sort((p, q) => q.v - p.v).slice(0, 5).map(o => one(o, t('stats.places', o.v))))]]
   ];
 }
 
 /* ---- chains: the longest runs from parent to child in which something holds ---- */
 export const statChains = b => stMemo('chains', b, () => {
-  const L = statPeople(b), by = new Map(L.map(x => [x.p.id, x])), out = [], chain = k => ({k, title: t(`stats.chain.${k}`), note: t(`stats.chainNote.${k}`)}), both = p => [fatherOf(p), motherOf(p)].filter(Boolean);
+  const L = statPeople(b), by = new Map(L.map(x => [x.p.id, x])), out = [], chain = k => ({k, title: t(`stats.chain.${k}`)}), both = p => [fatherOf(p), motherOf(p)].filter(Boolean);
   const run = (k, ok, ups, min) => {
     const best = new Map(), go = p => { if (best.has(p.id)) return best.get(p.id); best.set(p.id, null); const x = by.get(p.id); if (!x || !ok(x)) return null; let u = null; for (const q of ups(p)){ const r = go(q); if (r && (!u || r.n > u.n)) u = r; } const r = {n: u ? u.n + 1 : 1, id: p.id, up: u}; best.set(p.id, r); return r; };
     for (const x of L) go(x.p); const used = new Set(), found = [];
@@ -140,8 +140,8 @@ export function statLife(b){
   const L = statPeople(b), C = statCouples(b), ages = L.filter(x => x.age), bin = (vals, st, a, z) => { const n = Array(Math.floor((z - a) / st) + 1).fill(0); for (const v of vals) if (v >= a) n[Math.min(n.length - 1, Math.floor((v - a) / st))]++; return n.map((v, i) => { const x = a + i * st, last = i === n.length - 1; return [last ? `${x}+` : String(x), v, last || st === 1 ? `${x}${last ? '+' : ''}` : t('stats.to', {a: x, b: x + st - 1})]; }); };
   const aged = l => l.map(([x, v, ages]) => [x, v, t('stats.ageTip', {ages, n: num(v)}, v)]), months = (what, ds) => { const n = words().months.slice(1).map((_, i) => ds.filter(d => d?.m === i + 1 && !d.qual).length), top = n.indexOf(Math.max(...n)) + 1; return {title: t(`stats.life.${what}`), note: t(`stats.lifeNote.${what}`, {month: words().monthsFull[top]}), cols: n.map((v, i) => [words().months[i + 1], v, `${words().months[i + 1]}: ${nText(`stats.${what}`, v)}`])}; };
   const cent = new Map(), at = y => { const c = Math.floor(y / 100) * 100; return cent.get(c) || cent.set(c, {c, age: [], adult: [], wm: [], wf: []}).get(c); }; for (const x of L){ if (!x.bd?.y || x.bd.y < 1) continue; const e = at(x.bd.y); if (x.age && x.bd.y < today().y - 100){ e.age.push(x.age.y); if (x.age.y >= 20) e.adult.push(x.age.y); } if (x.wa) (x.p.sex === 'M' ? e.wm : x.p.sex === 'F' ? e.wf : []).push(x.wa.y); }
-  const cs = [...cent.values()].sort((x, y) => x.c - y.c), by = k => ({title: t(`stats.life.${k}`), note: t(`stats.lifeNote.${k}`), bars: cs.filter(e => e[k].length >= 5).map(e => [centuryName(e.c), median(e[k])])});
-  const chart = (k, cols, note = t(`stats.lifeNote.${k}`)) => ({title: t(`stats.life.${k}`), note, cols}), births = months('births', L.map(x => x.bd));
+  const cs = [...cent.values()].sort((x, y) => x.c - y.c), by = k => ({title: t(`stats.life.${k}`), bars: cs.filter(e => e[k].length >= 5).map(e => [centuryName(e.c), median(e[k])])});
+  const chart = (k, cols, note) => ({title: t(`stats.life.${k}`), note, cols}), births = months('births', L.map(x => x.bd));
   if (!ages.length && !births.cols.some(c => c[1])) return [];
   return [chart('death', aged(bin(ages.map(x => x.age.y), 10, 0, 100)), t('stats.lifeNote.death', {m: median(ages.map(x => x.age.y)) ?? '–', n: num(ages.length)}, ages.length)), chart('wed', aged(bin(L.filter(x => x.wa).map(x => x.wa.y), 5, 15, 60))),
     chart('kids', bin(C.filter(x => x.kids && (x.first || 9999) < today().y - 45).map(x => x.kids), 1, 1, 12).map(([x, v], i) => [x, v, `${t('stats.children', {n: x}, i + 1)}: ${nText('stats.couples', v)}`])),

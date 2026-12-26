@@ -29,13 +29,12 @@ const all = ref(false), shown = computed(() => (all.value ? list : list.slice(0,
   </template>
   <div class="wrap body gn">
     <h1>{{ p ? t('net.titleOf', { name: p.name }) : t('net.title') }}</h1>
-    <p class="lead">{{ t(p ? 'net.leadOf' : 'net.lead') }}</p>
     <template v-if="p">
       <GodStar v-if="star.list.length" :net="star" :p="p" />
       <p v-else class="hint">{{ t('net.nobody', { name: p.name }) }}</p>
       <div v-if="star.both.length || star.back.length" class="gn-k">
         <p v-if="star.both.length"><b>{{ t('net.both') }}</b> <button v-for="n in star.both" :key="n.k" class="link" :data-godnet="n.k">{{ n.name }}</button></p>
-        <p v-if="star.back.length"><b>{{ t('net.again') }}</b> <button v-for="[s, n] in star.back" :key="s" class="link" :data-godname="s">{{ s }} {{ n }}×</button> <small>{{ t('net.againHint') }}</small></p>
+        <p v-if="star.back.length"><b>{{ t('net.again') }}</b> <button v-for="[s, n] in star.back" :key="s" class="link" :data-godname="s">{{ s }} {{ n }}×</button></p>
       </div>
     </template>
     <template v-else>
@@ -43,7 +42,7 @@ const all = ref(false), shown = computed(() => (all.value ? list : list.slice(0,
       <p v-else class="hint">{{ t('net.empty') }}</p>
       <p v-if="net.left" class="hint">{{ t('net.left', { n: net.left }, net.left) }}</p>
     </template>
-    <template v-if="sur"><h2>{{ t('net.name', { name: sur }) }}</h2><p class="hint">{{ t(node ? 'net.nameHint' : 'net.nameAlone') }}</p></template>
+    <template v-if="sur"><h2>{{ t('net.name', { name: sur }) }}</h2><p v-if="!node" class="hint">{{ t('net.nameAlone') }}</p></template>
     <h2 v-else-if="list.length">{{ t('net.list') }}</h2>
     <GodContacts v-if="list.length" :list="shown" />
     <button v-if="shown.length < list.length" class="btn more-btn" @click="all = true">{{ t('net.more', { n: list.length - shown.length }) }}</button>

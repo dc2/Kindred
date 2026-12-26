@@ -104,7 +104,6 @@
     "places": "No place matches.",
     "sources": "No sources in this file."
   },
-  "countries": "Countries first. Open one to see its regions and towns.",
   "surnameLead": "{people}.",
   "surnameFrom": "{people}, from {who} ({life}) onward.",
   "surnameMine": "{n} is direct ancestor of {name}. | {n} are direct ancestors of {name}.",

@@ -54,7 +54,6 @@ async function toDay(d) {
         </LongList>
         <p v-else class="missing">{{ t('calendar.none', { month: words().monthsFull[m] }) }}</p>
       </div>
-      <p class="hint">{{ t('calendar.hint') }}</p>
     </div>
   </PageFrame>
 </template>

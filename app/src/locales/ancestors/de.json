@@ -1,6 +1,6 @@
 {
   "title": "Vorfahren von {name}",
-  "lead": "{people} in {gens}, nach Kekulé-Nummern: Der Vater hat die doppelte Nummer seines Kindes, die Mutter eine mehr.",
+  "lead": "{people} in {gens}",
   "people": "{n} Person | {n} Personen",
   "gens": "{n} Generation | {n} Generationen",
   "csv": "CSV herunterladen",

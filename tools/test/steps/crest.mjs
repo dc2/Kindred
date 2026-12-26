@@ -1,9 +1,9 @@
 // Family crest: the same every time, one of a kind, blank where the file knows nothing.
 export default async ({ev: ev0, shot, sleep, send}) => { const ev = x => ev0(`__ev(${JSON.stringify(x)})`); await sleep(400);
   const check = async (what, expr) => { const v = await ev(expr); console.log(v === true ? 'ok  ' : 'FAIL', what, v === true ? '' : JSON.stringify(v)); };
-  await ev(`globalThis.bare = p => crestSVG(p).replace(/cr\\d+/g, '').replace(/aria-label="[^"]*"/, ''); openCrest(state.home)`); await sleep(200); await shot('1-dialog');
-  await check('no two people share a crest', `(l => new Set(l).size === l.length || [...D.people.values()].filter(p => l.filter(x => x === bare(p)).length > 1).slice(0, 6).map(p => [p.name, lifespan(p)]))([...D.people.values()].map(bare))`);
-  await check('the same crest every time', `bare(P(state.home)) === bare(P(state.home))`);
+  await ev(`globalThis.bareCrest = p => crestSVG(p).replace(/cr\\d+/g, '').replace(/aria-label="[^"]*"/, ''); openCrest(state.home)`); await sleep(200); await shot('1-dialog');
+  await check('no two people share a crest', `(l => new Set(l).size === l.length || [...D.people.values()].filter(p => l.filter(x => x === bareCrest(p)).length > 1).slice(0, 6).map(p => [p.name, lifespan(p)]))([...D.people.values()].map(bareCrest))`);
+  await check('the same crest every time', `bareCrest(P(state.home)) === bareCrest(P(state.home))`);
   await check('siblings share the shield, not the seal', `(a => { const b = siblingsOf(a)[0], sh = p => crestParts(p).map(q => armsSVG(crName(q.p), q.x, q.y, q.w, q.h)).join(); return sh(a) === sh(b) && sealSVG(a, 0, 0, 15) !== sealSVG(b, 0, 0, 15); })(P(state.home))`);
   await check('four grandparents make four quarters', `crestParts(P(state.home)).map(q => q.p.id).join() === [fatherOf, motherOf].flatMap(a => [fatherOf, motherOf].map(b => b(a(P(state.home))).id)).join()`);
   await check('no grandparents, no parents, no name', `(l => l.every(p => !/NaN|undefined|null/.test(crestSVG(p) + crestMini(p))))([...D.people.values()].filter(p => !hasParents(p) || !crName(p)).slice(0, 200)) && !/NaN|undefined/.test(crestSVG({...P(state.home), surname: '', famc: []}))`);

@@ -37,7 +37,6 @@ watch(() => mp.sel, () => { if (one.value && card.value) card.value.scrollTop = 
       <button class="btn icon x" data-mapdo="close" :aria-label="t('map.close')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
       <template v-if="mp.sel.lost">
         <h2>{{ t('map.lostTitle') }}</h2>
-        <p class="hint">{{ t('map.lostHint') }}</p>
         <div class="mapl"><button v-for="k in mp.sel.lost.slice(0, LOST)" :key="k" :data-place="k"><b>{{ k }}</b><span>{{ n(placeIndex().get(k).pids.size) }}</span></button></div>
         <p v-if="mp.sel.lost.length > LOST" class="hint">{{ t('map.more', { n: n(mp.sel.lost.length - LOST) }) }}</p>
       </template>

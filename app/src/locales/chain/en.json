@@ -1,6 +1,5 @@
 {
   "title": "Chain of hands",
-  "what": "How few people stand between you and the distant past? Someone you knew had once met someone much older, who had met someone older still. This page finds the shortest such line in your family.",
   "none": "No chain yet",
   "noYears": "For that the file must say when they lived: here the years are missing for {name} and for close relatives. Choose another home person, or add the years to the file.",
   "starts": "It starts with {name}",
@@ -12,7 +11,6 @@
   "length": "{n} handshake to {year} | {n} handshakes to {year}",
   "fromTo": "From {a} to {b}, {life}.",
   "other": "The chain starts with {kin}, because the file has no dates for {name}.",
-  "how": "Each pair are close relatives whose lives overlapped by at least {n} years, so they could have met; the file cannot say whether they did.",
   "then": ", then ",
   "say": {
     "1": "{a} could have met {b}.",
@@ -22,6 +20,5 @@
   },
   "sharedSoFar": "{n} year of life in common so far. | {n} years of life in common so far.",
   "shared": "{n} year of life in common. | {n} years of life in common.",
-  "when": "{young} was about {n} when {old} died in {year}.",
-  "hint": "Any profile has a button to show the chain to that person."
+  "when": "{young} was about {n} when {old} died in {year}."
 }

@@ -72,7 +72,6 @@ function show() {
             </i18n-t></template><template v-if="proof.more > 0">, {{ t('related.andMore', { n: proof.more }) }}</template></template>
             <template #grade>{{ t(`chart.link.${proof.low}`) }}</template>
           </i18n-t>
-          <p class="missing">{{ t(proof.one ? 'related.asCertain' : 'related.asCertainMore', { help: t(`related.${proof.wed ? 'helpWed' : 'help'}.${proof.low}`) }) }}</p>
         </template>
       </section>
       <div v-html="diagram"></div>

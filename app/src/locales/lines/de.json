@@ -1,6 +1,5 @@
 {
   "title": "Direkte Linien von {name}",
-  "lead": "Folge einer Linie durch die Generationen, alle anderen treten zurück. „Zurück“ führt wieder hierher.",
   "none": "Für diese Person sind noch keine Vorfahren erfasst.",
   "path": "{line}: {from} bis {to}",
   "father": "Vaterlinie",

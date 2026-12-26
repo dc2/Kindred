@@ -14,18 +14,10 @@
   "both": "{n} person is in both, {same} of them recorded the same way. | {n} people are in both, {same} of them recorded the same way.",
   "bothSame": "{n} person is in both, recorded the same way. | {n} people are in both, recorded the same way.",
   "nobody": "They have nobody in common.",
-  "copies": "These look like two copies of one file, so people are matched by record number, then by name, dates and relatives.",
-  "others": "People are matched by name, dates, places and relatives. Uncertain matches are left apart, so someone may appear in both lists.",
-  "what": "Compared are names, sex, events, family, notes, sources, photos and documents. Neither file is changed.",
   "light": "Highlight in chart",
   "csv": "Save all differences as CSV",
   "swap": "Open the other file",
   "again": "Compare with another file…",
-  "hint": {
-    "b": "Open a line to see what the other file knows.",
-    "diff": "The same people, recorded differently.",
-    "a": "People the other file does not have."
-  },
   "empty": {
     "b": "Everyone in the other file is also in this one.",
     "diff": "Everyone in both files is recorded the same way.",
@@ -39,14 +31,38 @@
   "apart": "{n} person not connected to anyone in both files | {n} people not connected to anyone in both files",
   "joined": "{n} people joined through {via}, {rel}",
   "rel": {
-    "child": { "M": "a son of {who}", "F": "a daughter of {who}", "U": "a child of {who}" },
-    "parent": { "M": "the father of {who}", "F": "the mother of {who}", "U": "a parent of {who}" },
-    "partner": { "M": "a partner of {who}", "F": "a partner of {who}", "U": "a partner of {who}" }
+    "child": {
+      "M": "a son of {who}",
+      "F": "a daughter of {who}",
+      "U": "a child of {who}"
+    },
+    "parent": {
+      "M": "the father of {who}",
+      "F": "the mother of {who}",
+      "U": "a parent of {who}"
+    },
+    "partner": {
+      "M": "a partner of {who}",
+      "F": "a partner of {who}",
+      "U": "a partner of {who}"
+    }
   },
   "one": {
-    "child": { "M": "Son of {who}", "F": "Daughter of {who}", "U": "Child of {who}" },
-    "parent": { "M": "Father of {who}", "F": "Mother of {who}", "U": "Parent of {who}" },
-    "partner": { "M": "Partner of {who}", "F": "Partner of {who}", "U": "Partner of {who}" }
+    "child": {
+      "M": "Son of {who}",
+      "F": "Daughter of {who}",
+      "U": "Child of {who}"
+    },
+    "parent": {
+      "M": "Father of {who}",
+      "F": "Mother of {who}",
+      "U": "Parent of {who}"
+    },
+    "partner": {
+      "M": "Partner of {who}",
+      "F": "Partner of {who}",
+      "U": "Partner of {who}"
+    }
   },
   "f": {
     "name": "Name",
@@ -65,14 +81,23 @@
     "document": "Document",
     "with": "{what} with {name}"
   },
-  "sex": { "M": "Male", "F": "Female", "U": "Unknown" },
+  "sex": {
+    "M": "Male",
+    "F": "Female",
+    "U": "Unknown"
+  },
   "yes": "yes",
   "cause": "cause: {what}",
   "busy": "Comparing with {name}…",
   "noPeople": "No people found — is this a GEDCOM file?",
   "failed": "Could not compare with this file: {why}",
   "swapped": "{name} is open now. Your first file is the other one in the comparison.",
-  "col": { "where": "Where", "name": "Name", "life": "Life", "what": "What" },
+  "col": {
+    "where": "Where",
+    "name": "Name",
+    "life": "Life",
+    "what": "What"
+  },
   "file": "Comparison.csv",
   "saved": "Saved {n} line | Saved {n} lines"
 }

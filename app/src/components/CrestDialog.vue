@@ -2,14 +2,13 @@
 import { useI18n } from 'vue-i18n';
 import { P, fatherOf, motherOf, siblingsOf } from '../data/relations.js';
 import { bloodLabel } from '../locales/kin.js';
-import { armsOf, armsSVG, armsText, crName, crest16, crestParts, crestSVG } from '../pages/crest.js';
+import { armsOf, armsSVG, armsText, crName, crestParts, crestSVG } from '../pages/crest.js';
 import { firstName } from '../pages/pages.js';
 import { prefs } from '../ui/dom.js';
 
 const { pid } = defineProps({ pid: String });
 const { t } = useI18n();
 const p = P(pid), father = fatherOf(p), mother = motherOf(p), parts = crestParts(p);
-const known = crest16(p).filter((q) => armsOf(crName(q))).length;
 const kin = [[father, 1, 0], [mother, 1, 0], ...siblingsOf(p).map((x) => [x, 1, 1])].filter(([x]) => x);
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const role = (q) => (q.p === p ? 'own' : q.of ? (q.of === father ? 'f' : 'm') + (q.y ? 'm' : 'f') : q.x ? 'm' : 'f');
@@ -29,8 +28,6 @@ const role = (q) => (q.p === p ? 'own' : q.of ? (q.of === father ? 'f' : 'm') + 
           </button>
         </li>
       </ul>
-      <p class="hint"><b>{{ t('crest.border') }}</b> {{ t('crest.borderWhat') }} {{ known ? t('crest.known', { n: known }) : t('crest.noneKnown') }}</p>
-      <p class="hint"><b>{{ t('crest.seal') }}</b> {{ t('crest.sealWhat', { name: firstName(p) }) }}</p>
     </div>
   </div>
   <template v-if="kin.length">
@@ -44,5 +41,4 @@ const role = (q) => (q.p === p ? 'own' : q.of ? (q.of === father ? 'f' : 'm') + 
     <button class="btn" data-crsave="svg" :data-who="pid">{{ t('common.downloadSvg') }}</button>
     <button class="btn" data-crav :aria-pressed="!!prefs.crests" :title="t('crest.avatarsWhat')">{{ t('crest.avatars') }}</button>
   </div>
-  <p class="hint">{{ t('crest.madeUp') }}</p>
 </template>

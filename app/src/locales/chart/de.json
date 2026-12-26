@@ -20,20 +20,43 @@
   "other": "Andere",
   "unknown": "Unbekannt",
   "years": "{y}–{z}",
-  "ages": ["Unter 20", "20–39", "40–59", "60–79", "80 und älter"],
+  "ages": [
+    "Unter 20",
+    "20–39",
+    "40–59",
+    "60–79",
+    "80 und älter"
+  ],
   "noAge": "Unbekannt/lebend",
-  "full": ["Dürftig", "Teilweise", "Gut", "Vollständig"],
+  "full": [
+    "Dürftig",
+    "Teilweise",
+    "Gut",
+    "Vollständig"
+  ],
   "light": "Diese Personen hervorheben",
   "lightWhat": "{what}: diese Personen hervorheben",
   "from": "Woher sie kommen",
   "sources": "Quellen für die Eltern",
   "places": "Orte",
-  "placesHint": "Blasser, mit ~: kein Geburtsort erfasst, aus einem anderen Ereignis oder von Verwandten übernommen",
+  "placesHint": "~ kein Geburtsort erfasst",
   "otherPlaces": "Andere Orte",
   "noPlace": "Kein Ort bekannt",
-  "link": ["Ohne Quelle", "Teilweise belegt", "Gut belegt"],
-  "linkHint": ["Keine Quelle für diese Person oder die Heirat der Eltern", "Eine Quelle für etwas anderes, aber keine oder nur eine zweifelhafte für Geburt oder Taufe", "Eine Quelle oder ein Scan für Geburt oder Taufe"],
-  "linkTip": ["Eltern: ohne Quelle", "Eltern: teilweise belegt", "Eltern: gut belegt"],
+  "link": [
+    "Ohne Quelle",
+    "Teilweise belegt",
+    "Gut belegt"
+  ],
+  "linkHint": [
+    "Keine Quelle für diese Person oder die Heirat der Eltern",
+    "Eine Quelle für etwas anderes, aber keine oder nur eine zweifelhafte für Geburt oder Taufe",
+    "Eine Quelle oder ein Scan für Geburt oder Taufe"
+  ],
+  "linkTip": [
+    "Eltern: ohne Quelle",
+    "Eltern: teilweise belegt",
+    "Eltern: gut belegt"
+  ],
   "around": "Rund um {place}",
   "andMore": "{list} und {n} weitere",
   "fatherLine": "Vaterlinie",

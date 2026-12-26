@@ -2,13 +2,13 @@
 import { onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { DPI, download, pngSizes, svgToPNG } from '../charts/export.js';
-import { dlg, prefs, state } from '../ui/dom.js';
+import { dlg, prefs } from '../ui/dom.js';
 import { fmtBytes, toast } from '../ui/files.js';
 
 const { ex } = defineProps({ ex: Object });
 const { t, n } = useI18n();
 const svg = new Blob([ex.text], { type: 'image/svg+xml' }), url = URL.createObjectURL(svg);
-const sizes = pngSizes(ex), withYear = state.tt && prefs.view !== 'time' && prefs.view !== 'film';
+const sizes = pngSizes(ex);
 const pick = ref(Math.max(0, sizes.findLastIndex((s) => s.k <= 4 && s.w * s.h <= 120e6))); // sharp, but quick to make and to open
 const progress = ref(null); // null while nothing is being made
 const cm = (px) => { const v = px / DPI * 2.54; return n(v < 10 ? +v.toFixed(1) : Math.round(v)); };
@@ -34,7 +34,6 @@ async function savePng() {
 
 <template>
   <h2>{{ t(`export.${prefs.view}`) }}</h2>
-  <p class="missing" style="margin-top: -8px">{{ t(withYear ? 'export.leadYear' : 'export.lead') }}</p>
   <div class="ex-prev"><img :src="url" :alt="t('export.preview')"></div>
   <fieldset class="ex-size">
     <legend>{{ t('export.resolution') }}</legend>

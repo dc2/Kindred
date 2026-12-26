@@ -1,6 +1,5 @@
 {
   "title": "Branches",
-  "lead": "One line for each: how many people, how many generations in a row, from when to when, and where they were born at first, in between and last.",
   "byBranch": "By {name}’s grandparents",
   "byName": "By surname",
   "noName": "No surname",

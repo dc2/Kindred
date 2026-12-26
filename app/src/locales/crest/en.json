@@ -1,16 +1,9 @@
 {
   "title": "Crest of {name}",
   "shield": "The shield",
-  "border": "Border:",
-  "borderWhat": "one piece for each of the 16 great-great-grandparents, in the colour of their name.",
-  "known": "{n} of 16 are known.",
-  "noneKnown": "None are known yet.",
-  "seal": "Seal:",
-  "sealWhat": "from {name}’s own name and dates. Brothers and sisters share the shield, not the seal.",
   "family": "Close family",
   "avatars": "Crests instead of initials",
   "avatarsWhat": "Show crests instead of initials for people without a picture",
-  "madeUp": "Made up by Kindred from your file. These are not historical arms.",
   "blank": "Left blank, no surname in the file",
   "arms": "{charge} in {colour} on {field}",
   "role": {

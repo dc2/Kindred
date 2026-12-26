@@ -108,12 +108,10 @@ onUnmounted(() => pageEl.removeEventListener('scroll', look));
     </ProfileSection>
     <ProfileSection v-if="has.family" id="family"><ProfileFamily :p="p" /></ProfileSection>
     <ProfileSection v-if="has.god" id="god">
-      <template #extra><span class="hint">{{ t('profile.godHint') }}</span></template>
       <ProfileGodparents :p="p" />
     </ProfileSection>
     <ProfileSection v-if="has.life" id="life"><LifeEvents :p="p" class="big" /></ProfileSection>
     <ProfileSection v-if="has.lifetimes" id="lifetimes" :name="name">
-      <template #extra><span class="hint">{{ t('profile.bandHint') }}</span></template>
       <ProfileLifetimes :rows="rows" />
     </ProfileSection>
     <ProfileSection v-if="has.places" id="places">
@@ -125,7 +123,6 @@ onUnmounted(() => pageEl.removeEventListener('scroll', look));
     <ProfileSection v-if="has.notes" id="notes"><div class="nts"><NoteText v-for="(x, i) in notes" :key="i" :text="x" /></div></ProfileSection>
     <ProfileSection v-if="has.sources" id="sources"><ol class="srcs"><li v-for="s in srcs" :key="s"><SourceButton :src="s" /></li></ol></ProfileSection>
     <ProfileSection id="mine">
-      <template #extra><span class="hint">{{ t('profile.mineHint') }}</span></template>
       <ProfileNotes :p="p" />
     </ProfileSection>
     <ProfileSection v-if="has.open" id="open"><OpenCase v-for="c in open" :key="c.k" :c="c" /></ProfileSection>

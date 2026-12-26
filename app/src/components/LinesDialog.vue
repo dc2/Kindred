@@ -23,7 +23,6 @@ function follow(l) {
 <template>
   <h2>{{ t('lines.title', { name: root.name }) }}</h2>
   <template v-if="lines.length">
-    <p class="missing" style="margin-top: -8px">{{ t('lines.lead') }}</p>
     <div class="dlines">
       <button v-for="l in lines" :key="l.what" @click="follow(l)">
         <b>{{ t(`lines.${l.what}`) }}</b><span class="t">{{ l.p.name }} <em>{{ lifespan(l.p) }}</em></span><span class="y">{{ about(l) }}</span>
