@@ -365,10 +365,8 @@
     "openKey": "Open the full profile (P)",
     "root": "Start from here",
     "home": "Set as home person",
-    "parents": "Parents",
-    "siblings": "Siblings",
-    "partner": "Partner & children",
-    "partners": "Partners & children"
+    "close": "Close details",
+    "top": "Back to the top"
   },
   "profile": {
     "sec": {
@@ -392,8 +390,6 @@
     "diedAt": "{date}, {n} years old",
     "diedAbout": "{date}, about {n} years old",
     "noDate": "date not recorded",
-    "star": "Star",
-    "starred": "Starred",
     "hands": "Chain of hands",
     "day": "A day in this life",
     "dna": "DNA",
@@ -435,5 +431,9 @@
     "birthday": "Shares a birthday, {day}, with {who}.",
     "birthdayMore": "Shares a birthday, {day}, with {who} and {n} more.",
     "grandBoth": "Both grandparents with known dates were alive when {name} was born."
+  },
+  "note": {
+    "more": "Show all",
+    "less": "Show less"
   }
 }

@@ -365,10 +365,8 @@
     "openKey": "Ganzes Profil öffnen (P)",
     "root": "Von hier aus zeigen",
     "home": "Als Hauptperson setzen",
-    "parents": "Eltern",
-    "siblings": "Geschwister",
-    "partner": "Partner und Kinder",
-    "partners": "Partner und Kinder"
+    "close": "Details schließen",
+    "top": "Nach oben"
   },
   "profile": {
     "sec": {
@@ -392,8 +390,6 @@
     "diedAt": "{date}, {n} Jahre alt",
     "diedAbout": "{date}, etwa {n} Jahre alt",
     "noDate": "Datum nicht erfasst",
-    "star": "Merken",
-    "starred": "Gemerkt",
     "hands": "Kette der Hände",
     "day": "Ein Tag in diesem Leben",
     "dna": "DNA",
@@ -435,5 +431,9 @@
     "birthday": "Teilt den Geburtstag, {day}, mit {who}.",
     "birthdayMore": "Teilt den Geburtstag, {day}, mit {who} und {n} weiteren.",
     "grandBoth": "Beide Großeltern mit bekannten Daten lebten bei der Geburt von {name}."
+  },
+  "note": {
+    "more": "Alles zeigen",
+    "less": "Weniger zeigen"
   }
 }

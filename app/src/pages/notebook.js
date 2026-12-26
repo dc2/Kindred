@@ -1,3 +1,4 @@
+import { md } from '../data/markdown.js';
 import { parseTree, sub, subNode } from '../data/gedcom.js';
 import { D, P, lifespan } from '../data/relations.js';
 import { $, esc, ls, pageEl, state } from '../ui/dom.js';
@@ -38,7 +39,7 @@ function noteHTML(n, full){
   if (noteGone?.n.k === n.k) return '';
   const p = n.id && P(n.id), when = new Date(n.at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}), head = full ? `<h3>${p ? `<button class="link" data-profile="${esc(p.id)}">${esc(p.name)}</button>` : esc(n.name)} <small class="hint">${esc(p ? lifespan(p) : n.life || '')}</small></h3>` : '';
   if (noteEdit === n.k) return `<article class="mynote">${head}<textarea data-notetext="${n.k}" aria-label="Edit note" maxlength="20000">${esc(n.t)}</textarea><footer><button class="btn sm primary" data-note="keep" data-k="${n.k}">Save</button><button class="btn sm" data-note="cancel" data-k="${n.k}">Cancel</button></footer></article>`;
-  return `<article class="mynote${n.done ? ' done' : ''}">${head}<p>${esc(n.t)}</p><footer><span>${when}</span><button class="link" data-note="done" data-k="${n.k}">${n.done ? 'Not done yet' : 'Mark as done'}</button><button class="link" data-note="edit" data-k="${n.k}">Edit</button><button class="link" data-note="drop" data-k="${n.k}">Delete</button></footer></article>`;
+  return `<article class="mynote${n.done ? ' done' : ''}">${head}<div class="md">${md(n.t)}</div><footer><span>${when}</span><button class="link" data-note="done" data-k="${n.k}">${n.done ? 'Not done yet' : 'Mark as done'}</button><button class="link" data-note="edit" data-k="${n.k}">Edit</button><button class="link" data-note="drop" data-k="${n.k}">Delete</button></footer></article>`;
 }
 const goneHTML = () => noteGone && noteGone.D === D ? '<p class="missing" role="status">Note deleted. <button class="link" data-note="undo">Undo</button></p>' : '';
 export const mineHTML = p => `${goneHTML()}${notesOf(p.id).map(n => noteHTML(n)).join('')}<div class="nadd"><textarea id="noteNew" data-who="${esc(p.id)}" maxlength="20000" placeholder="What to check next, what someone told you…" aria-label="New note about ${esc(p.name)}">${esc(drafts.get(p.id) || '')}</textarea><button class="btn sm" data-note="add" data-who="${esc(p.id)}">Add note</button></div>`;

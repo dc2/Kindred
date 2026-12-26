@@ -1,9 +1,10 @@
 <script setup>
+import { nextTick, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { lifeRange } from '../charts/timeline.js';
 import { ageBetween } from '../data/gedcom.js';
 import { kinship } from '../data/kinship.js';
-import { F, P } from '../data/relations.js';
+import { F, P, lifespan } from '../data/relations.js';
 import { storyOf } from '../data/story.js';
 import { handsFromHome } from '../pages/chain.js';
 import { docsOf } from '../pages/documents.js';
@@ -14,13 +15,14 @@ import { mineHTML } from '../pages/notebook.js';
 import { birthOf, deathOf, firstName, ringsSVG } from '../pages/pages.js';
 import { factsOf, godkids, journeyOf, lifetimesOf } from '../pages/profile.js';
 import { caseHTML, casesOf } from '../pages/questions.js';
-import { prefs, state } from '../ui/dom.js';
+import { pageEl, prefs, state } from '../ui/dom.js';
 import { alsoNames, srcsOf } from '../ui/panel.js';
-import { quick } from '../ui/quick.js';
+import { STAR_IC, quick } from '../ui/quick.js';
 import DocsList from './DocsList.vue';
 import FactText from './FactText.vue';
 import KinText from './KinText.vue';
 import LifeEvents from './LifeEvents.vue';
+import NoteText from './NoteText.vue';
 import PageClose from './PageClose.vue';
 import PersonAvatar from './PersonAvatar.vue';
 import PhotoGrid from './PhotoGrid.vue';
@@ -47,6 +49,18 @@ const vital = [
   { l: 'died', text: died, place: p.death?.place || p.deathAlt?.place },
   { l: 'occupation', text: [...new Set(p.events.filter((e) => e.tag === 'OCCU' && e.value).map((e) => e.value))].join(', ') },
 ].filter((v) => v.text || v.place);
+// the bar shows who this is once the name has scrolled away, and which section one is in
+const title = useTemplateRef('title'), chips = useTemplateRef('chips'), scrolled = ref(false), here = ref('');
+function look() {
+  const top = pageEl.getBoundingClientRect().top + 80;
+  scrolled.value = title.value.getBoundingClientRect().bottom < top - 80;
+  const id = [...pageEl.querySelectorAll('.sec')].findLast((s) => s.getBoundingClientRect().top < top)?.id.slice(4) || '';
+  if (id === here.value) return;
+  here.value = id;
+  nextTick(() => { const box = chips.value, on = box?.querySelector('[aria-current=true]'); if (on) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2; });
+}
+onMounted(() => { pageEl.addEventListener('scroll', look, { passive: true }); look(); });
+onUnmounted(() => pageEl.removeEventListener('scroll', look));
 </script>
 
 <template>
@@ -54,7 +68,7 @@ const vital = [
     <div class="wrap">
       <PersonAvatar :p="p" size="xxl" />
       <div class="who">
-        <h1>{{ p.name }}</h1>
+        <h1 ref="title">{{ p.name }}</h1>
         <p v-if="aka" class="aka">{{ t('common.also', { names: aka }) }}</p>
         <p class="rel"><template v-if="isHome">{{ t('common.homePerson') }}</template><template v-else><span><KinText :k="k" /></span><small>{{ placeLine(pid) }}</small></template></p>
         <dl>
@@ -62,21 +76,24 @@ const vital = [
         </dl>
         <div class="pa">
           <button class="btn sm primary" data-show>{{ t(`view.show.${prefs.view}`) }}</button>
-          <button class="btn sm" data-pstar :aria-pressed="starred">{{ t(starred ? 'profile.starred' : 'profile.star') }}</button>
           <button v-if="k?.path" class="btn sm" data-conn>{{ t('panel.connection') }}</button>
-          <button v-if="handsFromHome().get(pid)?.d" class="btn sm" :data-chain="pid">{{ t('profile.hands') }}</button>
-          <button v-if="lifeRange(p)" class="btn sm" data-day="0" :data-who="pid">{{ t('profile.day') }}</button>
-          <button class="btn sm" :data-dnaof="pid">{{ t('profile.dna') }}</button>
-          <button class="btn sm" :data-crest="pid">{{ t('profile.crest') }}</button>
-          <button v-if="!isHome" class="btn sm" data-sethome>{{ t('panel.home') }}</button>
+          <span class="also">
+            <button v-if="handsFromHome().get(pid)?.d" class="link" :data-chain="pid">{{ t('profile.hands') }}</button>
+            <button v-if="lifeRange(p)" class="link" data-day="0" :data-who="pid">{{ t('profile.day') }}</button>
+            <button class="link" :data-dnaof="pid">{{ t('profile.dna') }}</button>
+            <button class="link" :data-crest="pid">{{ t('profile.crest') }}</button>
+            <button v-if="!isHome" class="link" data-sethome>{{ t('panel.home') }}</button>
+          </span>
         </div>
       </div>
       <button v-if="ringsSVG(pid)" class="rings" data-fan :title="t('profile.fan')" :aria-label="t('profile.fan')" v-html="ringsSVG(pid)"></button>
     </div>
   </header>
-  <nav class="pnav">
+  <nav class="pnav who">
     <div class="wrap">
-      <div class="chips"><template v-for="(on, id) in has" :key="id"><button v-if="on" :data-sec="id">{{ t(`profile.sec.${id}`, { name }) }}</button></template></div>
+      <div class="pb-id" :class="[`s-${p.sex}`, { on: scrolled }]" :aria-hidden="!scrolled"><PersonAvatar :p="p" /><span><b>{{ p.name }}</b><small>{{ lifespan(p) }}</small></span></div>
+      <div ref="chips" class="chips"><template v-for="(on, id) in has" :key="id"><button v-if="on" :data-sec="id" :aria-current="id === here">{{ t(`profile.sec.${id}`, { name }) }}</button></template></div>
+      <button class="btn icon star" data-pstar :aria-pressed="starred" :title="t(starred ? 'panel.unstarKey' : 'panel.starKey')" :aria-label="t(starred ? 'panel.unstar' : 'panel.star', { name: p.name })" v-html="STAR_IC"></button>
       <PageClose />
     </div>
   </nav>
@@ -104,7 +121,7 @@ const vital = [
     </ProfileSection>
     <ProfileSection v-if="has.photos" id="photos"><PhotoGrid :p="p" /></ProfileSection>
     <ProfileSection v-if="has.docs" id="docs"><DocsList :p="p" :docs="docs" /></ProfileSection>
-    <ProfileSection v-if="has.notes" id="notes"><div class="prose nt"><p v-for="(x, i) in notes" :key="i">{{ x }}</p></div></ProfileSection>
+    <ProfileSection v-if="has.notes" id="notes"><div class="nts"><NoteText v-for="(x, i) in notes" :key="i" :text="x" /></div></ProfileSection>
     <ProfileSection v-if="has.sources" id="sources"><ol class="srcs"><li v-for="s in srcs" :key="s"><SourceButton :src="s" /></li></ol></ProfileSection>
     <ProfileSection id="mine">
       <template #extra><span class="hint">{{ t('profile.mineHint') }}</span></template>

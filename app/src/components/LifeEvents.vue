@@ -6,6 +6,7 @@ import { birthOf } from '../pages/pages.js';
 import { DOC_IC } from '../pages/documents.js';
 import { lifeItems, srcsOf } from '../ui/panel.js';
 import { code } from '../ui/steps.js';
+import NoteText from './NoteText.vue';
 import PersonLink from './PersonLink.vue';
 import PlaceButton from './PlaceButton.vue';
 import SourceButton from './SourceButton.vue';
@@ -33,7 +34,7 @@ const items = lifeItems(p).map((e) => ({
         <button v-if="e.files" class="cite dc" :data-doc="code(e.docs[0].file)" :data-who="p.id" :title="t('docs.count', e.files)" :aria-label="t('docs.open', e.files)"><span class="ic" v-html="DOC_IC"></span>{{ e.files > 1 ? e.files : '' }}</button>
         <div v-if="e.place" class="where"><PlaceButton :place="e.place" /></div>
         <div v-if="e.cause" class="where">{{ t('life.cause', { what: e.cause }) }}</div>
-        <div v-if="e.note" class="note">{{ e.note }}</div>
+        <div v-if="e.note" class="note"><NoteText :text="e.note" /></div>
       </div>
     </li>
   </ol>

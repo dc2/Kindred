@@ -78,6 +78,5 @@ export function init() {
     if (e.target.closest('[data-star]')){ quick.toggle(state.focus); return; }
     zoomImage(e);
   });
-  $('#panelClose').onclick = () => setPanel(false);
   $('#panelBtn').onclick = () => setPanel(!prefs.panel);
 }
